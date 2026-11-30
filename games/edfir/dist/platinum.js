@@ -14,7 +14,7 @@ export function platinumHtml({stage,progress,weapons,trophies,missions,escape,it
  `<p class="route-lead">先用 Easy 完成 M01–M52，沿途拿 Drone、輪換裝備累積獎盃；通關後先補強，再按商店缺項補難度與擊殺，最後集中購買。</p>
  <div class="warning"><strong>不用把 52 關 Disaster 全破。</strong><p>難度盃只要求線上 Hardest 一關、線上 Disaster 一關、離線 Disaster 一關。但全武器、全道具與全外觀仍要補解鎖並實際取得，不能只打三關高難度就收工。</p></div>
  <ul><li><strong>Easy 首輪：</strong>先開全關、裝甲與後續路線；Normal 不是另一個必掃周目。</li><li><strong>Hard／Hardest：</strong>目前逐關獎勵表每關都有對應獎勵，預期會廣泛重打；先看缺項再安排，不預設只挑少數關。</li><li><strong>Disaster：</strong>處理兩個模式的獎盃與需要的刷取即可；額外挑戰留給自己想玩。</li><li><strong>線上先確認：</strong>Mercenary 有對戰／稱號需求，先安排可配合玩家；現行服務可用性須自行進遊戲確認。</li></ul>
- ${button('overview','查看進度總覽')}${trophy(['t02','t08','t09','t10'])}${sourceLinks(['ps4-exophase','gamefaqs'])}`,
+ ${trophy(['t02','t08','t09','t10'])}${sourceLinks(['ps4-exophase','gamefaqs'])}`,
  `<p class="route-lead">主線以 Easy 推 M01–M52；先把能順路完成的事情一起做，不為了買齊每把槍停下來刷錢。</p>
  <ol><li><strong>每關順路拿一架 Drone：</strong>拾取後必須成功完成任務，結算確認才勾選。Practice 另有三架，高處等 Jet Lifter 可用再補。</li><li><strong>四種 PA-Gear 各完成 10 場：</strong>新裝甲開放後輪換；順便做翻滾、飛行、空中移動與護盾挑戰。本站不會從關卡勾選推算裝甲場次。</li><li><strong>武器分類各 100 殺：</strong>某類跳盃就換另一類，同時累積總 3,000 殺與敵種擊殺。保留一格能應付本關威脅，別為刷數硬帶不合適武器。</li><li><strong>卡關才繞路：</strong>M02 Normal 解鎖便宜的 ${weapon('weapon-aw-outrage')}；或累計 3／5 架 Drone 選購清群／控場武器。能順推就繼續。</li></ol>
  <div class="panel"><h3>可選升級：早期火力不足再做</h3><p>M02 Hard → 解鎖並購買 ${weapon('weapon-tf-anger-gd')} → M01 Hard → 解鎖並購買 ${weapon('weapon-aw-furious-2')} → 回 Easy 推主線。兩把各 48,000 Credits，另需 Gems；不穩或資金不足就暫緩。</p>${button('advice','查看開局小撇步','m02')}</div>

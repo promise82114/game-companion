@@ -3,7 +3,7 @@
   "slug": "edfir",
   "title": "EARTH DEFENSE FORCE: IRON RAIN",
   "description": "白金遊玩路線、52 關分組攻略、55 架 Drone 與 PS4 本體 44 盃（含白金）",
-  "moduleVersion": "1.6.1",
+  "moduleVersion": "1.6.2",
   "progressSchema": 1,
   "entry": "dist/index.html",
   "publicPath": "games/edfir/",
