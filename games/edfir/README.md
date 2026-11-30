@@ -4,6 +4,8 @@
 
 ## 使用
 
+1.7.1 本機精簡：發布 JSON 去除縮排，裝備共用重複查證預設值與成本／外觀別名，載入時無損還原；可讀原稿仍在 research。白金只產生目前階段，武器完整清單仍全部顯示、詳情展開時才建立。資料約減少 37%，武器頁 DOM 節點約減少 68%；此為隔離 Edge 量測，不等於 Chrome 分頁總記憶體。見下方維護方式與 [整理紀錄](docs/ROADMAP_20261130.md)。
+
 1.7.0 依共通介面偏好精簡頂部：四個完成度方塊（全體任務／本體獎盃／無人機／本體武器）顯示數量、百分比與比例條，直接開啟相同範圍的缺項。下方只留下一步、目前任務及必要提醒；全體任務查漏跨 52 關，保留原十關閱讀分組。常用詞首次對照，完整譯名說明集中於來源頁，武器／獎盃原名與搜尋保留。新增 `node scripts/verify-edfir-summary-browser.mjs`。
 
 1.6.2 將進度總覽整合至白金路線圖上方，左側移除獨立入口。推薦下一步、目前任務與剩餘目標仍讀取原進度；舊 `?view=overview` 開啟整合頁，階段捷徑直接定位路線內容。
@@ -46,6 +48,8 @@ Drive 直接引用既有 Talos 的 GoogleAuth、DriveAppData、非同步 SyncSes
 
 `research/weapon-catalog.json` 保存完整武器索引、14 類逐類計數、英文對照依據、來源欄位證據與舊 ID 對照。產生器離線疊加這份已查證資料；不在建置時抓取網站。原始來源文字與暫存解析檔只放忽略的 `outputs/edfir/`，不發布。DLC／特典進度仍用同一 weapons map；進度 scope 的 base 契約表示白金範圍，不限制圖鑑收藏。
 
+`research/*.json` 保留可讀且完整的查證資料；`dist/data/*.json` 為精簡發布格式，不手工縮減研究原稿。裝備資料由 `dist/data-format.js` 還原，共用欄位只讀，`price`／`cosmetics` 為發布端正式欄位；相容用 `cost`／`appearance` 在記憶體中指向同一份內容。產生器逐次驗證還原後與完整內容完全相等（含 null 與所有證據）。
+
 `research/*.json` 保留查證資料；`scripts/prepare-data.mjs` 將原始目錄與兩份逐關資料、Drone 差異核對、裝備擴充合併到追蹤的 `dist/data/*.json`。保留既有 ID、名稱、別名及未知欄位，不根據關卡或 Drone 條件自動寫入已解鎖／已購買。`research/advice-research.json` 經同一產生器輸出 `dist/data/advice.json`；`dist/advice.js` 負責心得與唯讀條件呈現。武器持有共用 purchased，只有明確點擊才加入既有 target 預算，不另建配裝存檔。`dist/weapons.js` 負責武器 checklist 與唯讀篩選；`dist/guide.js` 只呈現文字、獎勵、查證範圍與候選路線，不操作進度。
 
 ```powershell
@@ -56,6 +60,7 @@ node scripts/build.mjs
 node scripts/verify-site.mjs
 node server.mjs
 node scripts/verify-edfir-browser.mjs
+node scripts/verify-edfir-slim-browser.mjs
 ```
 
 基礎 UI 直接引用 Grounded 已有 stylesheet，本模組覆寫只包含 EDFIR 需要的畫面。引用既有模組程式不會開啟其資料庫；artifact 檢查確認依賴存在。若未來獨立抽共用來源，應另行評估，不藉本任務重構原遊戲。

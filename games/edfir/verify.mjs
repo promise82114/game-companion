@@ -1,12 +1,16 @@
 import {equipmentNeeds,ownFarmTotals,routeWeapons,adviceHtml,weaponAdviceHtml} from './dist/advice.js';
 import {freshWeaponFilters,filterWeapons,sortWeapons} from './dist/weapons.js';
 import fs from 'node:fs/promises';
+import {compactEquipment,expandEquipment} from './dist/data-format.js';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {fresh,clone,validateProgress,migrate,parseImport,setMission,setDifficulty,setDrone,setTrophy,setWeapon,missionDone,droneDone,nextMission,resourcePlan,estimateRuns,arsenalProgress} from './dist/model.js';
 import {itemName,missionGuideHtml,droneAuditHtml} from './dist/guide.js';
 const read=async file=>JSON.parse(await fs.readFile(new URL(file,import.meta.url),'utf8'));
-const [catalog,droneData,equipment,module]=await Promise.all(['dist/data/catalog.json','dist/data/drones.json','dist/data/equipment.json','module.json'].map(read));
+const [catalog,droneData,rawEquipment,module]=await Promise.all(['dist/data/catalog.json','dist/data/drones.json','dist/data/equipment.json','module.json'].map(read));
+const equipment=expandEquipment(structuredClone(rawEquipment));
+const withNull=structuredClone(equipment);withNull.weapons[0].nameVerification=null;withNull.weapons[0].price.credits=null;assert.deepEqual(expandEquipment(compactEquipment(withNull)),withNull,'null 不可變成省略或預設值');
+assert.ok(rawEquipment._compact);assert.deepEqual(expandEquipment(compactEquipment(equipment)),equipment);assert.equal(equipment.appearance,equipment.cosmetics);for(const w of equipment.weapons)assert.equal(w.cost,w.price);assert.throws(()=>expandEquipment({_compact:{version:99}}),/不相容/);
 const {missions,trophies}=catalog,{drones}=droneData,{weapons}=equipment;
 assert.equal(missions.length,52);assert.equal(trophies.length,44);assert.equal(drones.length,55);
 const unique=rows=>assert.equal(new Set(rows.map(row=>row.id)).size,rows.length);

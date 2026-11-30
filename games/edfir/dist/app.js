@@ -1,5 +1,6 @@
 import {cf} from './chinese-first.js';
 import {decorateReading} from './reading.js';
+import {expandEquipment} from './data-format.js';
 import {platinumStages,platinumHtml} from './platinum.js';
 import {config,clone,difficulties,validateProgress,parseImport,missionDone,droneDone,setMission,setDifficulty,setDrone,setTrophy,setWeapon,nextMission,resourcePlan,estimateRuns,arsenalProgress} from './model.js';
 import {itemName,missionGuideHtml,droneAuditHtml,equipmentDescriptionHtml,researchIssuesHtml} from './guide.js';
@@ -12,7 +13,7 @@ const openAdviceRoutes=new Set();
 const source=import.meta.url.includes('/dist/');
 const {createStore}=await import(new URL(source?'../../../shared/roadmap-store.js':'../../shared/roadmap-store.js',import.meta.url));
 const {setupSync}=await import(new URL(source?'../../talos2/dist/roadmap/sync.js':'../talos2/roadmap/sync.js',import.meta.url));
-const read=async name=>{const result=await fetch(new URL(name,import.meta.url));if(!result.ok)throw Error('攻略資料讀取失敗：'+name);return result.json();};
+const read=async name=>{const result=await fetch(new URL(name,import.meta.url));if(!result.ok)throw Error('攻略資料讀取失敗：'+name);const data=await result.json();return name==='data/equipment.json'?expandEquipment(data):data;};
 const [catalog,droneCatalog,equipmentCatalog,adviceData]=await Promise.all([read('data/catalog.json'),read('data/drones.json'),read('data/equipment.json'),read('data/advice.json')]);
 const {missions,trophies}=catalog,{drones}=droneCatalog,{weapons}=equipmentCatalog;
 const allSources=[...catalog.sources,...droneCatalog.sources,...equipmentCatalog.sources,...adviceData.sources];
@@ -126,7 +127,7 @@ document.addEventListener('click',event=>{const el=event.target.closest('button,
  if(el.dataset.arsenalPending){go('weapons');weaponFilters.scope='base';weaponFilters.unpurchased=true;render();$('weapon-search').focus({preventScroll:true});}
  if(el.dataset.weaponScope){weaponFilters.scope=el.dataset.weaponScope;render();document.querySelector('[data-weapon-scope="'+el.dataset.weaponScope+'"]')?.focus();}
  if(el.dataset.weaponType){weaponFilters.type=el.dataset.weaponType;render();document.querySelector('[data-weapon-type="'+CSS.escape(el.dataset.weaponType)+'"]')?.focus();}
- if(el.dataset.weaponPeek){const id=el.dataset.weaponPeek;openedWeapons.has(id)?openedWeapons.delete(id):openedWeapons.add(id);el.setAttribute('aria-expanded',String(openedWeapons.has(id)));el.innerHTML=(openedWeapons.has(id)?'收合 <span aria-hidden="true">−</span>':'詳情 <span aria-hidden="true">+</span>');$('detail-'+id).hidden=!openedWeapons.has(id);}
+ if(el.dataset.weaponPeek){const id=el.dataset.weaponPeek;openedWeapons.has(id)?openedWeapons.delete(id):openedWeapons.add(id);refresh();}
  if(el.dataset.trophyLink){event.preventDefault();go('trophies');requestAnimationFrame(()=>$('trophy-'+el.dataset.trophyLink)?.scrollIntoView());}
  if(el.dataset.peek){const id=el.dataset.peek;if(revealed.has(id))revealed.delete(id);else revealed.add(id);if(!missionDone(progress,id)){const body=el.closest('.mission-row').querySelector('.mission-body');body.hidden=!body.hidden;el.setAttribute('aria-expanded',String(!body.hidden));el.textContent=body.hidden?'展開攻略':'收合攻略';}else refresh();}
  if(el.dataset.planWeapons)void action(async()=>{const ids=el.dataset.planWeapons.split(',');await update(p=>{for(const id of ids){if(!weapons.some(w=>w.id===id)||p.weapons[id]?.purchased)continue;p.weapons[id]={unlocked:false,purchased:false,...p.weapons[id],target:true};}});go('resources');message('已加入未持有項目；請按實際需求保留目標。');});

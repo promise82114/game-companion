@@ -1,6 +1,7 @@
 // 將已查證研究資料整理為網站資料；保留原始來源、空值與差異，不生成假內容。
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {compactEquipment,expandEquipment} from '../dist/data-format.js';
 const root=new URL('../',import.meta.url),read=async name=>JSON.parse(await fs.readFile(new URL('research/'+name,root),'utf8'));
 const catalog=await read('catalog-research.json'),drones=await read('drone-research.json'),equipment=await read('equipment-research.json');
 const [early,late,expansion,audit]=await Promise.all(['missions-01-26.json','missions-27-52.json','equipment-expansion.json','drone-audit.json'].map(read));
@@ -67,6 +68,7 @@ for(const key of ['paGear','items','cosmetics','mercenary','challenges'])for(con
 catalog.coverage={missionDetails:missionsCount(m=>m.tactics?.length>0),enemyLists:missionsCount(m=>m.enemies.length>0),rewardRows:catalog.missions.reduce((n,m)=>n+m.unlockRewards.length,0),excludedRewardRows:catalog.missions.reduce((n,m)=>n+m.excludedRewards.length,0),bossLists:missionsCount(m=>m.bossStatus==='listed'),pendingFields:catalog.missions.filter(m=>m.pendingFields?.length).map(m=>({id:m.id,fields:m.pendingFields}))};
 function missionsCount(predicate){return catalog.missions.filter(predicate).length;}
 await fs.mkdir(new URL('dist/data/',root),{recursive:true});
-for(const [name,data]of [['catalog',catalog],['drones',drones],['equipment',equipment]])await fs.writeFile(new URL('dist/data/'+name+'.json',root),JSON.stringify(data,null,2)+'\n');
-await fs.writeFile(new URL('dist/data/advice.json',root),JSON.stringify(await read('advice-research.json'),null,2)+'\n');
+const compact=compactEquipment(equipment);assert.deepEqual(expandEquipment(JSON.parse(JSON.stringify(compact))),JSON.parse(JSON.stringify(equipment)),'精簡資料必須無損還原');
+for(const [name,data]of [['catalog',catalog],['drones',drones],['equipment',compact]])await fs.writeFile(new URL('dist/data/'+name+'.json',root),JSON.stringify(data)+'\n');
+await fs.writeFile(new URL('dist/data/advice.json',root),JSON.stringify(await read('advice-research.json'))+'\n');
 console.log(JSON.stringify({prepared:true,missions:catalog.missions.length,trophies:catalog.trophies.length,drones:drones.drones.length,weapons:equipment.weapons.length}));
