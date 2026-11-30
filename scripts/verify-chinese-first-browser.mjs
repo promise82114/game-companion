@@ -22,10 +22,10 @@ const cases=[
  {slug:'mycopunk',views:[''],sample:'裝備'}
 ];
 try{
- for(const c of cases){
+ for(const c of cases.filter(c=>!process.env.TEST_GAME||c.slug===process.env.TEST_GAME)){
   const context=await browser.newContext({viewport:{width:1440,height:1000},serviceWorkers:'block'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
-  const visit=async(view='')=>{await page.goto(base+'games/'+c.slug+'/'+(view?'?view='+view:''));await page.waitForFunction(()=>{const text=(document.querySelector('main')||document.body).innerText;return text.length>100&&!/正在載入攻略|正在載入攻略與 IndexedDB|正在載入資料/.test(text);},{},{timeout:15000});if(c.slug==='mycopunk')await page.locator('.category-card').first().waitFor();else if(c.slug.startsWith('edf-wb'))await page.locator('.item-name').first().waitFor();else await page.locator('.cf-notice').first().waitFor();};
+  const visit=async(view='')=>{await page.goto(base+'games/'+c.slug+'/'+(view?'?view='+view:''));await page.waitForFunction(()=>{const text=(document.querySelector('main')||document.body).innerText;return text.length>100&&!/正在載入攻略|正在載入攻略與 IndexedDB|正在載入資料/.test(text);},{},{timeout:15000});if(c.slug==='mycopunk')await page.locator('.category-card').first().waitFor();else if(c.slug.startsWith('edf-wb'))await page.locator('.item-name').first().waitFor();else if(c.slug==='edfir')await page.locator('#save-state').waitFor();else await page.locator('.cf-notice').first().waitFor();};
   await visit();await page.waitForFunction(sample=>document.body.innerText.includes(sample),c.sample);
   for(const view of c.views){await visit(view);assert.deepEqual(errors,[],c.slug+' '+view);}
   if(c.search){

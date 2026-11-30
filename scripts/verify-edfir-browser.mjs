@@ -16,7 +16,7 @@ const download=async(p,id)=>{const waiting=p.waitForEvent('download');await p.lo
 try{
  await visit(page,'overview');assert.equal(await page.locator('#mission-count').innerText(),'0 / 52');assert.equal(await page.locator('#trophy-count').innerText(),'0 / 44');assert.equal(await page.locator('#drone-count').innerText(),'0 / 55');
  // 白金導覽與每十關分組只改閱讀位置；共用勾選與舊 URL 繼續有效。
- await page.goto(url);await page.locator('#platinum-stage').waitFor();assert.match(await page.locator('h1').innerText(),/白金.*Roadmap/);
+ await page.goto(url);await page.locator('#platinum-stage').waitFor();assert.match(await page.locator('h1').innerText(),/白金路線圖/);
  assert.equal(await page.locator('#handbook-nav>a').first().getAttribute('data-view'),'platinum');
  const navigationBefore=await get(page);
  for(const stage of ['story','upgrade','unlocks','farm','cleanup','start']){await page.locator('#platinum-stage').selectOption(stage);await page.locator('#platinum-'+stage).waitFor();assert.equal(await page.locator('.platinum-stage').count(),1);assert.equal(await page.locator('[data-mission-row]').count(),0);}
