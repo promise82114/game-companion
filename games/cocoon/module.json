@@ -1,0 +1,12 @@
+{
+  "gameId": "cocoon",
+  "slug": "cocoon",
+  "title": "COCOON｜世界之中",
+  "description": "PS5 白金手帳：百分比機關路線、守護者與11位月亮先祖",
+  "moduleVersion": "1.0.0",
+  "progressSchema": 1,
+  "entry": "dist/index.html",
+  "publicPath": "games/cocoon/",
+  "storagePrefix": "game-companion.cocoon.",
+  "cloudWritesEnabled": false
+}

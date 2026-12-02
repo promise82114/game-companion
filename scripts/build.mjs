@@ -26,6 +26,7 @@ assert.ok(modules.length>0);assert.equal(new Set(modules.map(m=>m.gameId)).size,
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let html=await fs.readFile(path.join(root,'portal/index.html'),'utf8');
 const presentation={
+ cocoon:{kind:'roadmap',features:['18座PS5本體獎盃','百分比機關與Boss路線','11位月亮先祖與獨立跳盃追蹤']},
  'astro-bot':{kind:'roadmap',features:['44 座本體／19 座追加獎盃','300 救援、120 拼圖與10秘密出口','逐關文字路線與獨立追加攻略']},
 
  'titanfall-2':{kind:'roadmap',features:['九章首輪戰役路線','46頭盔、8配置與7核心','51盃與個人畢業目標']},
