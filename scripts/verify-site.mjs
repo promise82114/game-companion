@@ -4,6 +4,12 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../_site/',import.meta.url));
 let files=0,links=0;
+const astro=path.join(root,'games/astro-bot');
+for(const file of ['index.html','app.js','model.js','astro-bot.css','data.json'])await fs.access(path.join(astro,file));
+const astroData=JSON.parse(await fs.readFile(path.join(astro,'data.json'),'utf8'));
+assert.equal(astroData.trophies.filter(r=>r.scope==='base').length,44);assert.equal(astroData.collectibles.filter(r=>r.scope==='base'&&r.kind==='puzzle').length,120);
+assert.ok((await fs.readFile(path.join(root,'index.html'),'utf8')).includes('href="games/astro-bot/"'));
+
 const cq3=path.join(root,'games/cat-quest-iii');
 for(const file of ['index.html','app.js','model.js','style.css','data.json'])await fs.access(path.join(cq3,file));
 const cq3Data=JSON.parse(await fs.readFile(path.join(cq3,'data.json'),'utf8'));assert.equal(cq3Data.trophies.length,31);assert.equal(cq3Data.steps.length,19);assert.equal(cq3Data.entities.filter(e=>e.kind==='equipment').length,96);

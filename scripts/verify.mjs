@@ -8,6 +8,8 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const results=[];
+const astroCheck=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/astro-bot'),encoding:'utf8'});
+assert.equal(astroCheck.status,0,astroCheck.stdout+astroCheck.stderr);results.push(JSON.parse(astroCheck.stdout));
 console.log(JSON.stringify({chineseFirst:await prepareChineseFirst({check:true})}));
 const alttlCheck=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/a-little-to-the-left'),encoding:'utf8'});
 assert.equal(alttlCheck.status,0,alttlCheck.stdout+alttlCheck.stderr);results.push(JSON.parse(alttlCheck.stdout));

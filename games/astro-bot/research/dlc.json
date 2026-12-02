@@ -1,0 +1,4475 @@
+{
+  "dataVersion": "2026-12-02",
+  "platform": "PS5",
+  "translationNote": "關卡/獎盃主名優先採官方繁中公告或PSN繁中列表轉錄；名稱證據逐項記錄。機器人/禮物其餘中文為本站參考譯名，原文及舊譯alias保留，未冒充官方實機核對。",
+  "sources": [
+    {
+      "id": "dlc-psn",
+      "url": "https://platseekers.app/game/24157-astro-bot/",
+      "title": "ASTRO BOT PS5 Trophy List",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "44本體+6 STELLAR SPEEDWAY+3 WINTER WONDER+5 VICIOUS VOID+5 VICIOUS VOID 2，共63杯；群組原名及19杯條件。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-trophy-cross",
+      "url": "https://www.pushsquare.com/guides/astro-bot-trophy-guide-all-ps5-trophies-and-how-to-get-the-platinum",
+      "title": "Astro Bot Trophy Guide",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "19追加獎盃條件及等級；Impossible Rescue為銀杯，其餘void救援銅杯。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-official-speedway",
+      "url": "https://blog.playstation.com/2024/10/16/astro-bot-new-speedrun-level-and-special-bots-out-tomorrow/?sf275076788=1",
+      "title": "Astro Bot: new speedrun level and Special Bots out tomorrow",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "五關各2機器人、2024-10-17至11-14發布、免費、本體通關後可用。",
+      "confidence": "官方明示"
+    },
+    {
+      "id": "dlc-official-winter",
+      "url": "https://blog.playstation.com/2024/12/11/astro-bot-winter-wonder-update-out-tomorrow/",
+      "title": "Astro Bot: Winter Wonder update out tomorrow",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "2024-12-12免費節慶關卡。",
+      "confidence": "官方明示"
+    },
+    {
+      "id": "dlc-official-void",
+      "url": "https://blog.playstation.com/2025/02/13/astro-bot-five-new-levels-and-special-bots-begin-rolling-out-today/",
+      "title": "Astro Bot: five new levels and Special Bots begin rolling out today",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "第一批五關、本體通關前置，救援後可玩Time Attack；PS5 Pro改善。",
+      "confidence": "官方明示"
+    },
+    {
+      "id": "dlc-official-void2",
+      "url": "https://blog.playstation.com/2025/06/04/astro-bot-five-new-vicious-void-galaxy-levels-special-bots-launch-this-july/",
+      "title": "Astro Bot: five new Vicious Void Galaxy levels, Special Bots launch this July",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "2025-07-10免費新增五關；官方先公布其中四關。",
+      "confidence": "官方明示"
+    },
+    {
+      "id": "dlc-times",
+      "url": "https://www.playstationtrophies.org/game/astro-bot/guide/",
+      "title": "Astro Bot Trophy Guide & Road Map",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "紅鳥全救援目標45/50/55/45/75秒；Megamix先完成另9關且無中途檢查點。以搜尋索引查閱，直接頁面403。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-times-cross",
+      "url": "https://everytrophy.com/en/astro-bot/trophies-and-achievements/full-platinum-guide/",
+      "title": "Astro Bot full platinum guide and all 63 trophies",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "紅鳥五關目標秒數交叉；部分能力與障礙；非原始PSN API。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-video-index",
+      "url": "https://www.dailymotion.com/video/x9n92em",
+      "title": "WishingTikal: Astro Bot Full DLC 100% Walkthrough",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "作者章節索引對應全部16關；僅核對影片描述與關卡時間，未宣稱逐影格實看。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-building-speed",
+      "url": "https://www.pushsquare.com/guides/astro-bot-building-speed-all-collectibles-and-how-to-go-faster",
+      "title": "Building Speed all collectibles and how to go faster",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "紅/藍火箭機器人配對；具體捷徑及操作。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-let-it-slide",
+      "url": "https://www.pushsquare.com/guides/astro-bot-let-it-slide-all-collectibles-and-how-to-go-faster",
+      "title": "Let It Slide all collectibles and how to go faster",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "紅/藍火箭機器人配對；具體捷徑及操作。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-spring-loaded-run",
+      "url": "https://www.pushsquare.com/guides/astro-bot-spring-loaded-run-all-collectibles-and-how-to-go-faster",
+      "title": "Spring-Loaded Run all collectibles and how to go faster",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "紅/藍火箭機器人配對；該頁速度建議仍為Coming soon，不可視為完整路線證據。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-helium-heights",
+      "url": "https://www.pushsquare.com/guides/astro-bot-helium-heights-all-collectibles-and-how-to-go-faster",
+      "title": "Helium Heights all collectibles and how to go faster",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "紅/藍火箭機器人配對；該頁速度建議仍為Coming soon，不可視為完整路線證據。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-rising-heat",
+      "url": "https://www.pushsquare.com/guides/astro-bot-rising-heat-all-collectibles-and-how-to-go-faster",
+      "title": "Rising Heat all collectibles and how to go faster",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "紅/藍火箭機器人配對；具體捷徑及操作。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-route-tick-tock-shock",
+      "url": "https://seekingtech.com/how-to-beat-astro-bots-tick-tock-shock/",
+      "title": "How to beat Tick-Tock Shock in Astro Bot",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "本關按行進順序的障礙與操作。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-tick-tock-shock",
+      "url": "https://www.pushsquare.com/guides/astro-bot-tick-tock-shock-all-collectibles-bots",
+      "title": "Tick-Tock Shock All Collectibles: Bots",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "終點救援的唯一機器人身分及取得方式。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-route-thrust-or-bust",
+      "url": "https://seekingtech.com/how-to-beat-astro-bots-thrust-or-bust/",
+      "title": "How to beat Thrust or Bust in Astro Bot",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "本關按行進順序的障礙與操作。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-thrust-or-bust",
+      "url": "https://www.pushsquare.com/guides/astro-bot-thrust-or-bust-all-collectibles-bots",
+      "title": "Thrust or Bust All Collectibles: Bots",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "終點救援的唯一機器人身分及取得方式。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-route-cock-a-doodle-doom",
+      "url": "https://seekingtech.com/how-to-beat-astro-bots-cock-a-doodle-doom-rooster-rescue-trophy/",
+      "title": "How to beat Cock-A-Doodle-Doom in Astro Bot",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "本關按行進順序的障礙與操作。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-cock-a-doodle-doom",
+      "url": "https://www.pushsquare.com/guides/astro-bot-cock-a-doodle-doom-all-collectibles-bots",
+      "title": "Cock-A-Doodle-Doom All Collectibles: Bots",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "終點救援的唯一機器人身分及取得方式。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-route-hard-to-bear",
+      "url": "https://seekingtech.com/how-to-beat-the-hard-to-bear-stage-in-astro-bot/",
+      "title": "How to beat Hard to Bear in Astro Bot",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "本關按行進順序的障礙與操作。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-hard-to-bear",
+      "url": "https://www.pushsquare.com/guides/astro-bot-hard-to-bear-all-collectibles-bots",
+      "title": "Hard to Bear All Collectibles: Bots",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "終點救援的唯一機器人身分及取得方式。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-route-armored-hardcore",
+      "url": "https://seekingtech.com/how-to-beat-the-armored-hardcore-stage-in-astro-bot/",
+      "title": "How to beat Armored Hardcore in Astro Bot",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "本關按行進順序的障礙與操作。Armored原文誤寫Bearly Rescued，獎盃名稱採PSN列表交叉更正。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-armored-hardcore",
+      "url": "https://www.pushsquare.com/guides/astro-bot-armored-hardcore-all-collectibles-bots",
+      "title": "Armored Hardcore All Collectibles: Bots",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "終點救援的唯一機器人身分及取得方式。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-megamix-community",
+      "url": "https://www.reddit.com/r/Astrobot/comments/1m1p94r",
+      "title": "Megamix Mastery was not that bad",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "玩家說明本關只有犬、鈸熊、雄雞三段；未當作官方或實機驗證。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-megamix-handle",
+      "url": "https://www.reddit.com/r/Astrobot/comments/1v6z4so/omgg_im_so_stuck_on_the_megamix_mastery_level/",
+      "title": "Megamix Mastery final block handle discussion",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "多名玩家指出最後方塊把手可從側面拉，不必等待爬到頂。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-twin-frog-trouble",
+      "url": "https://www.pushsquare.com/guides/astro-bot-twin-frog-trouble-all-collectibles-bots",
+      "title": "Twin-Frog Trouble All Collectibles: Bots",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "終點唯一特殊機器人；Megamix必須先完成全星系其他關卡。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-suck-it-up",
+      "url": "https://www.pushsquare.com/guides/astro-bot-suck-it-up-all-collectibles-bots",
+      "title": "Suck It Up All Collectibles: Bots",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "終點唯一特殊機器人；Megamix必須先完成全星系其他關卡。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-handhold-havoc",
+      "url": "https://www.pushsquare.com/guides/astro-bot-handhold-havoc-all-collectibles-bots",
+      "title": "Handhold Havoc All Collectibles: Bots",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "終點唯一特殊機器人；Megamix必須先完成全星系其他關卡。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-high-inflation",
+      "url": "https://www.pushsquare.com/guides/astro-bot-high-inflation-all-collectibles-bots",
+      "title": "High Inflation All Collectibles: Bots",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "終點唯一特殊機器人；Megamix必須先完成全星系其他關卡。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-megamix-mastery",
+      "url": "https://www.pushsquare.com/guides/astro-bot-megamix-mastery-all-collectibles-bots",
+      "title": "Megamix Mastery All Collectibles: Bots",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "終點唯一特殊機器人；Megamix必須先完成全星系其他關卡。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-winter-pyx",
+      "url": "https://www.powerpyx.com/astro-bot-winter-wonder-bots-presents-locations/",
+      "title": "Winter Wonder Bots & Presents Locations",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "7機器人、15禮物、樹頂額外獎盃；逐禮物能力、位置。原文Present10/12 bot編號與路線順序不一致，採具名ID。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-winter-push",
+      "url": "https://www.pushsquare.com/guides/astro-bot-winter-wonder-all-collectibles-bots-presents",
+      "title": "Winter Wonder All Collectibles: Bots, Presents",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容範圍；非最新執行檔版本證明",
+      "evidence": "15禮物/7機器人與具體位置交叉。兩攻略拜訪順序不同，物品不依賴其編號。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-tt-spring",
+      "url": "https://www.truetrophies.com/news/astro-bot-third-dlc-trophy-tips",
+      "title": "Astro Bot third DLC trophy: Spring-Loaded Run tips",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "對應關卡已發布版本；非PS5實機驗證",
+      "evidence": "藍鳥70秒、紅鳥55秒；開場彈床跳過兩台/木桶抓紅桿、斜坡後略第一根抓第二根、牆面短懸浮接桿。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-tt-building",
+      "url": "https://www.truetrophies.com/news/astro-bot-speedrun-level-1-tips",
+      "title": "Building Speed tips",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "對應關卡已發布版本；非PS5實機驗證",
+      "evidence": "藍鳥60秒、紅鳥45秒，短衝刺及滑坡右切捷徑。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-tt-slide",
+      "url": "https://www.truetrophies.com/news/astro-bot-stellar-blade-trophy-guide",
+      "title": "Let It Slide trophy guide",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "對應關卡已發布版本；非PS5實機驗證",
+      "evidence": "藍鳥60秒、紅鳥50秒；象鼻3次造台。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-tt-rising",
+      "url": "https://www.truetrophies.com/news/astro-bot-dlc-trophies-first-wave",
+      "title": "Astro Bot first wave DLC trophies available",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "對應關卡已發布版本；非PS5實機驗證",
+      "evidence": "藍鳥90秒（文內over疑誤用，應以先於鳥為準）、紅鳥75秒；搖桿輔助與甩桿。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-helium-controls",
+      "url": "https://seekingtech.com/astro-bot-breezy-rescue-trophy-guide/",
+      "title": "Astro Bot Breezy Rescue Trophy Guide",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "對應關卡已發布版本；非PS5實機驗證",
+      "evidence": "R2按下充氣；按住R2快速洩氣；影子協助判斷落點。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-patch-2026",
+      "url": "https://www.pushsquare.com/news/2026/05/sorry-astro-bots-new-ps5-update-doesnt-have-anything-to-do-with-state-of-play",
+      "title": "Astro Bot PS5 update May 27, 2026",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "對應關卡已發布版本；非PS5實機驗證",
+      "evidence": "報導1.019.000/400MB/無官方patch notes，指出Days of Play Tournaments宣傳彈窗；未證明2026-12最新。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-helium-route",
+      "url": "https://seekingtech.com/how-to-beat-astro-bots-helium-heights-step-by-step-guide/",
+      "title": "How to beat Astro Bot Helium Heights",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2024-11追加關卡；非實機驗證",
+      "evidence": "按實際行進順序說明旋轉台→彈床→浮島→黃桿→花葉→旋轉台→向日葵與吹風雲；紅鳥約45秒。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-void2-play-review",
+      "url": "https://www.egoclown.com/articles/astrobot-vicious-void-part-2-review",
+      "title": "AstroBot Vicious Void Part 2 Review",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容；作者遊玩評論",
+      "evidence": "確認四種能力；Handhold Havoc末段需丟沙漏減速；Megamix使用犬、鈸、雄雞。非逐段攻略。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-official-zh",
+      "url": "https://blog.zh-hant.playstation.com/2025/06/05/20250605-astrobot/",
+      "title": "PlayStation Blog 繁中：五大全新險惡虛空星系關卡",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容；本次查閱非PS5實機",
+      "evidence": "官方繁中明列雙蛙危機、吸力全開、掌管乾坤、高度膨脹，以及險惡虛空星系。",
+      "confidence": "官方明示"
+    },
+    {
+      "id": "dlc-psn-zh-transcription",
+      "url": "https://www.exophase.com/game/astro-bot-psn/trophies/zh-TW/",
+      "title": "Exophase ASTRO BOT PS5 繁中獎盃列表",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容；本次查閱非PS5實機",
+      "evidence": "19追加獎盃繁中名稱與說明內關卡名；屬PSN列表轉錄，未由本次PS5實機擷取。July四關名與官方繁中公告交叉。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "dlc-jp-masakun",
+      "url": "https://masakun-blog.com/astro-bot-dlc34-trophy/",
+      "title": "まさくん：暗黒星団ムズー3/4關卡介紹",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容；本次查閱非PS5實機",
+      "evidence": "日文實玩介紹：雙蛙後半三連抓握、吸力旋轉落點。僅局部難點，不是完整攻略。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-jp-final-cube",
+      "url": "https://note.com/utsukinoel/n/nd7de97d94019",
+      "title": "雨月聖夜：ASTRO BOT追加攻略與實玩",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容；本次查閱非PS5實機",
+      "evidence": "混亂大集合末端箱子需Square抓柄並維持雄雞推進；實玩心得，不能替代全關落點查核。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-jp-play12",
+      "url": "https://l-oiseau.skr.jp/blog/index.php/view/4990?continue=1",
+      "title": "三本足鳥：アストロボット プレイ感想12",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容；本次查閱非PS5實機",
+      "evidence": "掌管乾坤旋轉攀牆與末段減速跳牆；混亂大集合鈸聲垂直段、鳥砲、旋轉台、雄雞崩落柱及電箱順序。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "dlc-jp-gemaiki",
+      "url": "https://gemaiki.livedoor.blog/アストロボット高難度追加ステージ第2弾",
+      "title": "gemaiki：高難度追加ステージ第2弾感想",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "2025-07追加內容；本次查閱非PS5實機",
+      "evidence": "吸力全開終盤冰滑道、掌管乾坤中段輸送機、雙蛙90度連續抓跳等難點；非完整逐段攻略。",
+      "confidence": "單一來源"
+    }
+  ],
+  "groups": [
+    {
+      "id": "stellar-speedway",
+      "name": "星光公路",
+      "originalName": "ASTRO BOT [STELLAR SPEEDWAY]",
+      "releaseDate": "2024-10-17",
+      "sourceIds": [
+        "dlc-official-speedway",
+        "dlc-psn",
+        "dlc-psn-zh-transcription"
+      ],
+      "expectedTrophies": 6,
+      "expectedLevels": 5,
+      "aliases": [
+        "星際競速"
+      ]
+    },
+    {
+      "id": "winter-wonder",
+      "name": "驚奇冬境",
+      "originalName": "ASTRO BOT [WINTER WONDER]",
+      "releaseDate": "2024-12-12",
+      "sourceIds": [
+        "dlc-official-winter",
+        "dlc-psn",
+        "dlc-psn-zh-transcription"
+      ],
+      "expectedTrophies": 3,
+      "expectedLevels": 1,
+      "aliases": [
+        "冬日奇境"
+      ]
+    },
+    {
+      "id": "vicious-void",
+      "name": "險惡虛空",
+      "originalName": "ASTRO BOT [VICIOUS VOID]",
+      "releaseDate": "2025-02-13",
+      "sourceIds": [
+        "dlc-official-void",
+        "dlc-psn",
+        "dlc-psn-zh-transcription"
+      ],
+      "expectedTrophies": 5,
+      "expectedLevels": 5,
+      "aliases": [
+        "兇惡虛空"
+      ]
+    },
+    {
+      "id": "vicious-void-2",
+      "name": "險惡虛空二",
+      "originalName": "ASTRO BOT [VICIOUS VOID 2]",
+      "releaseDate": "2025-07-10",
+      "sourceIds": [
+        "dlc-official-void2",
+        "dlc-psn",
+        "dlc-psn-zh-transcription"
+      ],
+      "expectedTrophies": 5,
+      "expectedLevels": 5,
+      "aliases": [
+        "兇惡虛空二"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": "building-speed",
+      "scope": "stellar-speedway",
+      "galaxyId": "stellar-speedway",
+      "name": "加速狂飆",
+      "originalName": "Building Speed",
+      "order": 900,
+      "releaseDate": "2024-10-17",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先完成本體主線，安裝免費更新後由星圖進入Stellar Speedway。",
+      "sourceIds": [
+        "dlc-building-speed",
+        "dlc-official-speedway",
+        "dlc-tt-building",
+        "dlc-psn-zh-transcription"
+      ],
+      "collectibleIds": [
+        "building-speed-bot-1",
+        "building-speed-bot-2"
+      ],
+      "stepIds": [
+        "building-speed-step-1",
+        "building-speed-step-2",
+        "building-speed-step-3",
+        "building-speed-rescue"
+      ],
+      "counts": {
+        "bot": 2,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "redBirdSeconds": 45,
+      "blueBirdSeconds": 60,
+      "routeStatus": "已收錄分段重點",
+      "normalGoal": "比藍鳥先抵達可救一名；比紅鳥先到可救兩名。兩人都需另外打開火箭救援。",
+      "recovery": "失足或鳥先到時重新挑戰本關；已救者仍獨立記錄，不重設另一名進度。",
+      "blueBirdConfidence": "單一來源；實際先於藍鳥為準",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 16:18（作者描述已核對；非逐影格實看）",
+          "timestamp": "16:18"
+        }
+      ],
+      "aliases": [
+        "高速建築"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "section-guide-not-hardware-tested"
+    },
+    {
+      "id": "let-it-slide",
+      "scope": "stellar-speedway",
+      "galaxyId": "stellar-speedway",
+      "name": "風馳冰掣",
+      "originalName": "Let It Slide",
+      "order": 901,
+      "releaseDate": "2024-10-24",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先完成本體主線，安裝免費更新後由星圖進入Stellar Speedway。",
+      "sourceIds": [
+        "dlc-let-it-slide",
+        "dlc-official-speedway",
+        "dlc-tt-slide",
+        "dlc-psn-zh-transcription"
+      ],
+      "collectibleIds": [
+        "let-it-slide-bot-1",
+        "let-it-slide-bot-2"
+      ],
+      "stepIds": [
+        "let-it-slide-step-1",
+        "let-it-slide-step-2",
+        "let-it-slide-step-3",
+        "let-it-slide-rescue"
+      ],
+      "counts": {
+        "bot": 2,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "redBirdSeconds": 50,
+      "blueBirdSeconds": 60,
+      "routeStatus": "已收錄分段重點",
+      "normalGoal": "比藍鳥先抵達可救一名；比紅鳥先到可救兩名。兩人都需另外打開火箭救援。",
+      "recovery": "失足或鳥先到時重新挑戰本關；已救者仍獨立記錄，不重設另一名進度。",
+      "blueBirdConfidence": "單一來源；實際先於藍鳥為準",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 17:40（作者描述已核對；非逐影格實看）",
+          "timestamp": "17:40"
+        }
+      ],
+      "aliases": [
+        "冰上滑行"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "section-guide-not-hardware-tested"
+    },
+    {
+      "id": "spring-loaded-run",
+      "scope": "stellar-speedway",
+      "galaxyId": "stellar-speedway",
+      "name": "拳力衝刺",
+      "originalName": "Spring-Loaded Run",
+      "order": 902,
+      "releaseDate": "2024-10-31",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先完成本體主線，安裝免費更新後由星圖進入Stellar Speedway。",
+      "sourceIds": [
+        "dlc-spring-loaded-run",
+        "dlc-official-speedway",
+        "dlc-tt-spring",
+        "dlc-psn-zh-transcription"
+      ],
+      "collectibleIds": [
+        "spring-loaded-run-bot-1",
+        "spring-loaded-run-bot-2"
+      ],
+      "stepIds": [
+        "spring-loaded-run-step-1",
+        "spring-loaded-run-step-2",
+        "spring-loaded-run-rescue"
+      ],
+      "counts": {
+        "bot": 2,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "redBirdSeconds": 55,
+      "blueBirdSeconds": 70,
+      "routeStatus": "待補完整障礙路線",
+      "normalGoal": "比藍鳥先抵達可救一名；比紅鳥先到可救兩名。兩人都需另外打開火箭救援。",
+      "recovery": "失足或鳥先到時重新挑戰本關；已救者仍獨立記錄，不重設另一名進度。",
+      "blueBirdConfidence": "單一來源；實際先於藍鳥為準",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 19:00（作者描述已核對；非逐影格實看）",
+          "timestamp": "19:00"
+        }
+      ],
+      "aliases": [
+        "彈簧快跑"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "section-guide-not-hardware-tested"
+    },
+    {
+      "id": "helium-heights",
+      "scope": "stellar-speedway",
+      "galaxyId": "stellar-speedway",
+      "name": "氦氣高飛",
+      "originalName": "Helium Heights",
+      "order": 903,
+      "releaseDate": "2024-11-07",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先完成本體主線，安裝免費更新後由星圖進入Stellar Speedway。",
+      "sourceIds": [
+        "dlc-helium-heights",
+        "dlc-official-speedway",
+        "dlc-helium-route",
+        "dlc-psn-zh-transcription"
+      ],
+      "collectibleIds": [
+        "helium-heights-bot-1",
+        "helium-heights-bot-2"
+      ],
+      "stepIds": [
+        "helium-heights-step-1",
+        "helium-heights-step-2",
+        "helium-heights-step-3",
+        "helium-heights-rescue"
+      ],
+      "counts": {
+        "bot": 2,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "redBirdSeconds": 45,
+      "blueBirdSeconds": null,
+      "routeStatus": "已收錄分段路線；尚未實機驗證",
+      "normalGoal": "比藍鳥先抵達可救一名；比紅鳥先到可救兩名。兩人都需另外打開火箭救援。",
+      "recovery": "失足或鳥先到時重新挑戰本關；已救者仍獨立記錄，不重設另一名進度。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 20:32（作者描述已核對；非逐影格實看）",
+          "timestamp": "20:32"
+        }
+      ],
+      "aliases": [
+        "氦氣高地"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "section-guide-not-hardware-tested"
+    },
+    {
+      "id": "rising-heat",
+      "scope": "stellar-speedway",
+      "galaxyId": "stellar-speedway",
+      "name": "灼熱升騰",
+      "originalName": "Rising Heat",
+      "order": 904,
+      "releaseDate": "2024-11-14",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先完成本體主線，安裝免費更新後由星圖進入Stellar Speedway。",
+      "sourceIds": [
+        "dlc-rising-heat",
+        "dlc-official-speedway",
+        "dlc-tt-rising",
+        "dlc-psn-zh-transcription"
+      ],
+      "collectibleIds": [
+        "rising-heat-bot-1",
+        "rising-heat-bot-2"
+      ],
+      "stepIds": [
+        "rising-heat-step-1",
+        "rising-heat-step-2",
+        "rising-heat-step-3",
+        "rising-heat-rescue"
+      ],
+      "counts": {
+        "bot": 2,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "redBirdSeconds": 75,
+      "blueBirdSeconds": 90,
+      "routeStatus": "已收錄分段重點",
+      "normalGoal": "比藍鳥先抵達可救一名；比紅鳥先到可救兩名。兩人都需另外打開火箭救援。",
+      "recovery": "失足或鳥先到時重新挑戰本關；已救者仍獨立記錄，不重設另一名進度。",
+      "blueBirdConfidence": "單一來源；實際先於藍鳥為準",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 21:52（作者描述已核對；非逐影格實看）",
+          "timestamp": "21:52"
+        }
+      ],
+      "aliases": [
+        "熱浪攀升"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "section-guide-not-hardware-tested"
+    },
+    {
+      "id": "tick-tock-shock",
+      "name": "滴答衝擊",
+      "originalName": "Tick-Tock Shock",
+      "scope": "vicious-void",
+      "galaxyId": "vicious-void",
+      "order": 925,
+      "releaseDate": "2025-02-13",
+      "prerequisiteIds": [],
+      "prerequisiteText": "完成本體主線並安裝免費更新；由Vicious Void進入。",
+      "stepIds": [
+        "tick-tock-shock-step-1",
+        "tick-tock-shock-step-2",
+        "tick-tock-shock-step-3",
+        "tick-tock-shock-rescue"
+      ],
+      "collectibleIds": [
+        "tick-tock-shock-bot-1"
+      ],
+      "sourceIds": [
+        "dlc-tick-tock-shock",
+        "dlc-official-void",
+        "dlc-psn-zh-transcription"
+      ],
+      "counts": {
+        "bot": 1,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "routeStatus": "已收錄分段路線；尚未實機驗證",
+      "normalGoal": "走到終點救援唯一特殊機器人；救援不要求限時。",
+      "recovery": "失敗重新挑戰；完成救援後才開Time Attack，排行榜成績不影響獎盃。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 00:00（作者描述已核對；非逐影格實看）",
+          "timestamp": "00:00"
+        }
+      ],
+      "aliases": [
+        "滴答驚魂"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "section-guide-not-hardware-tested"
+    },
+    {
+      "id": "thrust-or-bust",
+      "name": "一觸即發",
+      "originalName": "Thrust or Bust",
+      "scope": "vicious-void",
+      "galaxyId": "vicious-void",
+      "order": 926,
+      "releaseDate": "2025-02-20",
+      "prerequisiteIds": [],
+      "prerequisiteText": "完成本體主線並安裝免費更新；由Vicious Void進入。",
+      "stepIds": [
+        "thrust-or-bust-step-1",
+        "thrust-or-bust-step-2",
+        "thrust-or-bust-step-3",
+        "thrust-or-bust-rescue"
+      ],
+      "collectibleIds": [
+        "thrust-or-bust-bot-1"
+      ],
+      "sourceIds": [
+        "dlc-thrust-or-bust",
+        "dlc-official-void",
+        "dlc-psn-zh-transcription"
+      ],
+      "counts": {
+        "bot": 1,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "routeStatus": "已收錄分段路線；尚未實機驗證",
+      "normalGoal": "走到終點救援唯一特殊機器人；救援不要求限時。",
+      "recovery": "失敗重新挑戰；完成救援後才開Time Attack，排行榜成績不影響獎盃。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 01:15（作者描述已核對；非逐影格實看）",
+          "timestamp": "01:15"
+        }
+      ],
+      "aliases": [
+        "衝刺或墜落"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "section-guide-not-hardware-tested"
+    },
+    {
+      "id": "cock-a-doodle-doom",
+      "name": "噴射升天",
+      "originalName": "Cock-A-Doodle-Doom",
+      "scope": "vicious-void",
+      "galaxyId": "vicious-void",
+      "order": 927,
+      "releaseDate": "2025-02-27",
+      "prerequisiteIds": [],
+      "prerequisiteText": "完成本體主線並安裝免費更新；由Vicious Void進入。",
+      "stepIds": [
+        "cock-a-doodle-doom-step-1",
+        "cock-a-doodle-doom-step-2",
+        "cock-a-doodle-doom-step-3",
+        "cock-a-doodle-doom-rescue"
+      ],
+      "collectibleIds": [
+        "cock-a-doodle-doom-bot-1"
+      ],
+      "sourceIds": [
+        "dlc-cock-a-doodle-doom",
+        "dlc-official-void",
+        "dlc-psn-zh-transcription"
+      ],
+      "counts": {
+        "bot": 1,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "routeStatus": "已收錄分段路線；尚未實機驗證",
+      "normalGoal": "走到終點救援唯一特殊機器人；救援不要求限時。",
+      "recovery": "失敗重新挑戰；完成救援後才開Time Attack，排行榜成績不影響獎盃。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 02:42（作者描述已核對；非逐影格實看）",
+          "timestamp": "02:42"
+        }
+      ],
+      "aliases": [
+        "咕咕末日"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "section-guide-not-hardware-tested"
+    },
+    {
+      "id": "hard-to-bear",
+      "name": "熊熊鈸聲",
+      "originalName": "Hard to Bear",
+      "scope": "vicious-void",
+      "galaxyId": "vicious-void",
+      "order": 928,
+      "releaseDate": "2025-03-06",
+      "prerequisiteIds": [],
+      "prerequisiteText": "完成本體主線並安裝免費更新；由Vicious Void進入。",
+      "stepIds": [
+        "hard-to-bear-step-1",
+        "hard-to-bear-step-2",
+        "hard-to-bear-step-3",
+        "hard-to-bear-rescue"
+      ],
+      "collectibleIds": [
+        "hard-to-bear-bot-1"
+      ],
+      "sourceIds": [
+        "dlc-hard-to-bear",
+        "dlc-official-void",
+        "dlc-psn-zh-transcription"
+      ],
+      "counts": {
+        "bot": 1,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "routeStatus": "已收錄分段路線；尚未實機驗證",
+      "normalGoal": "走到終點救援唯一特殊機器人；救援不要求限時。",
+      "recovery": "失敗重新挑戰；完成救援後才開Time Attack，排行榜成績不影響獎盃。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 04:07（作者描述已核對；非逐影格實看）",
+          "timestamp": "04:07"
+        }
+      ],
+      "aliases": [
+        "熊熊考驗"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "section-guide-not-hardware-tested"
+    },
+    {
+      "id": "armored-hardcore",
+      "name": "裝甲硬核",
+      "originalName": "Armored Hardcore",
+      "scope": "vicious-void",
+      "galaxyId": "vicious-void",
+      "order": 929,
+      "releaseDate": "2025-03-13",
+      "prerequisiteIds": [],
+      "prerequisiteText": "完成本體主線並安裝免費更新；由Vicious Void進入。",
+      "stepIds": [
+        "armored-hardcore-step-1",
+        "armored-hardcore-step-2",
+        "armored-hardcore-step-3",
+        "armored-hardcore-rescue"
+      ],
+      "collectibleIds": [
+        "armored-hardcore-bot-1"
+      ],
+      "sourceIds": [
+        "dlc-armored-hardcore",
+        "dlc-official-void",
+        "dlc-psn-zh-transcription"
+      ],
+      "counts": {
+        "bot": 1,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "routeStatus": "已收錄分段路線；尚未實機驗證",
+      "normalGoal": "走到終點救援唯一特殊機器人；救援不要求限時。",
+      "recovery": "失敗重新挑戰；完成救援後才開Time Attack，排行榜成績不影響獎盃。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 05:25（作者描述已核對；非逐影格實看）",
+          "timestamp": "05:25"
+        }
+      ],
+      "aliases": [
+        "鋼球硬派"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "section-guide-not-hardware-tested"
+    },
+    {
+      "id": "twin-frog-trouble",
+      "name": "雙蛙危機",
+      "originalName": "Twin-Frog Trouble",
+      "scope": "vicious-void-2",
+      "galaxyId": "vicious-void",
+      "order": 950,
+      "releaseDate": "2025-07-10",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先完成本體主線並安裝2025-07免費更新；若未顯示先清前五個Vicious Void關卡。",
+      "stepIds": [
+        "twin-frog-trouble-route",
+        "twin-frog-trouble-rescue"
+      ],
+      "collectibleIds": [
+        "twin-frog-trouble-bot-1"
+      ],
+      "sourceIds": [
+        "dlc-twin-frog-trouble",
+        "dlc-official-void2",
+        "dlc-psn-zh-transcription",
+        "dlc-official-zh"
+      ],
+      "counts": {
+        "bot": 1,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "routeStatus": "內容缺口：僅局部難點，未收錄完整障礙順序",
+      "normalGoal": "完成本關並救援終點機器人；獎盃不要求Time Attack秒數。",
+      "recovery": "可重玩；Megamix失敗從頭開始，網站保留獨立救援與獎盃勾選。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 06:45（作者描述已核對；非逐影格實看）",
+          "timestamp": "06:45"
+        }
+      ],
+      "aliases": [
+        "雙蛙難關"
+      ],
+      "nameEvidence": "官方繁中公告與PSN繁中轉錄交叉",
+      "routeCoverage": "partial-content"
+    },
+    {
+      "id": "suck-it-up",
+      "name": "吸力全開",
+      "originalName": "Suck It Up",
+      "scope": "vicious-void-2",
+      "galaxyId": "vicious-void",
+      "order": 951,
+      "releaseDate": "2025-07-10",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先完成本體主線並安裝2025-07免費更新；若未顯示先清前五個Vicious Void關卡。",
+      "stepIds": [
+        "suck-it-up-route",
+        "suck-it-up-rescue"
+      ],
+      "collectibleIds": [
+        "suck-it-up-bot-1"
+      ],
+      "sourceIds": [
+        "dlc-suck-it-up",
+        "dlc-official-void2",
+        "dlc-psn-zh-transcription",
+        "dlc-official-zh"
+      ],
+      "counts": {
+        "bot": 1,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "routeStatus": "內容缺口：僅局部難點，未收錄完整障礙順序",
+      "normalGoal": "完成本關並救援終點機器人；獎盃不要求Time Attack秒數。",
+      "recovery": "可重玩；Megamix失敗從頭開始，網站保留獨立救援與獎盃勾選。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 08:09（作者描述已核對；非逐影格實看）",
+          "timestamp": "08:09"
+        }
+      ],
+      "aliases": [
+        "吸力挑戰"
+      ],
+      "nameEvidence": "官方繁中公告與PSN繁中轉錄交叉",
+      "routeCoverage": "partial-content"
+    },
+    {
+      "id": "handhold-havoc",
+      "name": "掌管乾坤",
+      "originalName": "Handhold Havoc",
+      "scope": "vicious-void-2",
+      "galaxyId": "vicious-void",
+      "order": 952,
+      "releaseDate": "2025-07-10",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先完成本體主線並安裝2025-07免費更新；若未顯示先清前五個Vicious Void關卡。",
+      "stepIds": [
+        "handhold-havoc-route",
+        "handhold-havoc-rescue"
+      ],
+      "collectibleIds": [
+        "handhold-havoc-bot-1"
+      ],
+      "sourceIds": [
+        "dlc-handhold-havoc",
+        "dlc-official-void2",
+        "dlc-psn-zh-transcription",
+        "dlc-official-zh"
+      ],
+      "counts": {
+        "bot": 1,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "routeStatus": "內容缺口：僅局部難點，未收錄完整障礙順序",
+      "normalGoal": "完成本關並救援終點機器人；獎盃不要求Time Attack秒數。",
+      "recovery": "可重玩；Megamix失敗從頭開始，網站保留獨立救援與獎盃勾選。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 09:42（作者描述已核對；非逐影格實看）",
+          "timestamp": "09:42"
+        }
+      ],
+      "aliases": [
+        "攀握浩劫"
+      ],
+      "nameEvidence": "官方繁中公告與PSN繁中轉錄交叉",
+      "routeCoverage": "partial-content"
+    },
+    {
+      "id": "high-inflation",
+      "name": "高度膨脹",
+      "originalName": "High Inflation",
+      "scope": "vicious-void-2",
+      "galaxyId": "vicious-void",
+      "order": 953,
+      "releaseDate": "2025-07-10",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先完成本體主線並安裝2025-07免費更新；若未顯示先清前五個Vicious Void關卡。",
+      "stepIds": [
+        "high-inflation-route",
+        "high-inflation-rescue"
+      ],
+      "collectibleIds": [
+        "high-inflation-bot-1"
+      ],
+      "sourceIds": [
+        "dlc-high-inflation",
+        "dlc-official-void2",
+        "dlc-psn-zh-transcription",
+        "dlc-official-zh"
+      ],
+      "counts": {
+        "bot": 1,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "routeStatus": "內容缺口：僅局部難點，未收錄完整障礙順序",
+      "normalGoal": "完成本關並救援終點機器人；獎盃不要求Time Attack秒數。",
+      "recovery": "可重玩；Megamix失敗從頭開始，網站保留獨立救援與獎盃勾選。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 11:32（作者描述已核對；非逐影格實看）",
+          "timestamp": "11:32"
+        }
+      ],
+      "aliases": [
+        "超級膨脹"
+      ],
+      "nameEvidence": "官方繁中公告與PSN繁中轉錄交叉",
+      "routeCoverage": "partial-content"
+    },
+    {
+      "id": "megamix-mastery",
+      "name": "混亂大集合",
+      "originalName": "Megamix Mastery",
+      "scope": "vicious-void-2",
+      "galaxyId": "vicious-void",
+      "order": 954,
+      "releaseDate": "2025-07-10",
+      "prerequisiteIds": [
+        "tick-tock-shock",
+        "thrust-or-bust",
+        "cock-a-doodle-doom",
+        "hard-to-bear",
+        "armored-hardcore",
+        "twin-frog-trouble",
+        "suck-it-up",
+        "handhold-havoc",
+        "high-inflation"
+      ],
+      "prerequisiteText": "完成Vicious Void其他九關。",
+      "stepIds": [
+        "megamix-mastery-route",
+        "megamix-mastery-cymbals",
+        "megamix-mastery-chicken",
+        "megamix-mastery-rescue"
+      ],
+      "collectibleIds": [
+        "megamix-mastery-bot-1"
+      ],
+      "sourceIds": [
+        "dlc-megamix-mastery",
+        "dlc-official-void2",
+        "dlc-psn-zh-transcription"
+      ],
+      "counts": {
+        "bot": 1,
+        "puzzle": 0,
+        "secretExit": 0
+      },
+      "routeStatus": "已有三段主要難點；完整性及全部落點交叉驗證未完成",
+      "normalGoal": "完成本關並救援終點機器人；獎盃不要求Time Attack秒數。",
+      "recovery": "可重玩；Megamix失敗從頭開始，網站保留獨立救援與獎盃勾選。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 12:57（作者描述已核對；非逐影格實看）",
+          "timestamp": "12:57"
+        }
+      ],
+      "aliases": [
+        "混合大師試煉"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "validation-pending"
+    },
+    {
+      "id": "winter-wonder",
+      "name": "驚奇冬境",
+      "originalName": "Winter Wonder",
+      "scope": "winter-wonder",
+      "galaxyId": "winter-wonder",
+      "order": 910,
+      "releaseDate": "2024-12-12",
+      "prerequisiteIds": [],
+      "prerequisiteText": "完成主線並更新；星圖撞上戴聖誕帽的彗星，關卡出現在星圖最右側。",
+      "stepIds": [
+        "winter-step-festive-fellow",
+        "winter-step-rayman",
+        "winter-step-polygon-polychroma",
+        "winter-step-vengeful-spirit",
+        "winter-step-urban-dash",
+        "winter-step-gex",
+        "winter-step-jolly-holly",
+        "winter-step-tomba",
+        "winter-step-antler-adventurer",
+        "winter-step-croc",
+        "winter-step-retro-royale",
+        "winter-step-worm",
+        "winter-step-miles-morales",
+        "winter-step-archstone-explorer",
+        "winter-step-peter-parker",
+        "winter-tree-top"
+      ],
+      "collectibleIds": [
+        "winter-present-festive-fellow",
+        "winter-present-rayman",
+        "winter-bot-rayman",
+        "winter-present-polygon-polychroma",
+        "winter-present-vengeful-spirit",
+        "winter-present-urban-dash",
+        "winter-present-gex",
+        "winter-bot-gex",
+        "winter-present-jolly-holly",
+        "winter-present-tomba",
+        "winter-bot-tomba",
+        "winter-present-antler-adventurer",
+        "winter-present-croc",
+        "winter-bot-croc",
+        "winter-present-retro-royale",
+        "winter-present-worm",
+        "winter-bot-worm",
+        "winter-present-miles-morales",
+        "winter-bot-miles-morales",
+        "winter-present-archstone-explorer",
+        "winter-present-peter-parker",
+        "winter-bot-peter-parker"
+      ],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push",
+        "dlc-official-winter",
+        "dlc-psn-zh-transcription"
+      ],
+      "counts": {
+        "bot": 7,
+        "puzzle": 0,
+        "secretExit": 0,
+        "present": 15
+      },
+      "routeStatus": "已收錄全部15禮物與樹頂路線；尚未實機驗證",
+      "normalGoal": "開全部15份禮物、救7名機器人，另登樹頂完成第三杯。",
+      "recovery": "可自由返回同一區域換能力；遺漏禮物再進本關查漏，無限時目標。",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ],
+      "aliases": [
+        "冬日奇境"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對",
+      "routeCoverage": "section-guide-not-hardware-tested"
+    }
+  ],
+  "collectibles": [
+    {
+      "id": "building-speed-bot-1",
+      "scope": "stellar-speedway",
+      "levelId": "building-speed",
+      "kind": "bot",
+      "name": "絕地潛兵一號",
+      "originalName": "Helldiver 1",
+      "ordinal": 1,
+      "vip": true,
+      "sourceIds": [
+        "dlc-building-speed"
+      ],
+      "landmark": "終點的紅色火箭",
+      "action": "在45秒內並比紅鳥先抵達，擊打火箭救出機器人。",
+      "success": "遊戲顯示救援，回星圖確認本關對應頭像。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "building-speed-bot-2",
+      "scope": "stellar-speedway",
+      "levelId": "building-speed",
+      "kind": "bot",
+      "name": "浪人",
+      "originalName": "Ronin",
+      "ordinal": 2,
+      "vip": true,
+      "sourceIds": [
+        "dlc-building-speed",
+        "dlc-tt-building"
+      ],
+      "landmark": "終點的藍色火箭",
+      "action": "以60秒內為目標，實際先於藍鳥到達並擊打藍火箭救援。",
+      "success": "遊戲顯示救援，回星圖確認本關對應頭像。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "let-it-slide-bot-1",
+      "scope": "stellar-speedway",
+      "levelId": "let-it-slide",
+      "kind": "bot",
+      "name": "絕地潛兵二號",
+      "originalName": "Helldiver 2",
+      "ordinal": 1,
+      "vip": true,
+      "sourceIds": [
+        "dlc-let-it-slide"
+      ],
+      "landmark": "終點的紅色火箭",
+      "action": "在50秒內並比紅鳥先抵達，擊打火箭救出機器人。",
+      "success": "遊戲顯示救援，回星圖確認本關對應頭像。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "let-it-slide-bot-2",
+      "scope": "stellar-speedway",
+      "levelId": "let-it-slide",
+      "kind": "bot",
+      "name": "伊芙",
+      "originalName": "Eve",
+      "ordinal": 2,
+      "vip": true,
+      "sourceIds": [
+        "dlc-let-it-slide",
+        "dlc-tt-slide"
+      ],
+      "landmark": "終點的藍色火箭",
+      "action": "以60秒內為目標，實際先於藍鳥到達並擊打藍火箭救援。",
+      "success": "遊戲顯示救援，回星圖確認本關對應頭像。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "spring-loaded-run-bot-1",
+      "scope": "stellar-speedway",
+      "levelId": "spring-loaded-run",
+      "kind": "bot",
+      "name": "絕地潛兵三號",
+      "originalName": "Helldiver 3",
+      "ordinal": 1,
+      "vip": true,
+      "sourceIds": [
+        "dlc-spring-loaded-run"
+      ],
+      "landmark": "終點的紅色火箭",
+      "action": "在55秒內並比紅鳥先抵達，擊打火箭救出機器人。",
+      "success": "遊戲顯示救援，回星圖確認本關對應頭像。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "spring-loaded-run-bot-2",
+      "scope": "stellar-speedway",
+      "levelId": "spring-loaded-run",
+      "kind": "bot",
+      "name": "凱・奇斯克",
+      "originalName": "Ky Kiske",
+      "ordinal": 2,
+      "vip": true,
+      "sourceIds": [
+        "dlc-spring-loaded-run",
+        "dlc-tt-spring"
+      ],
+      "landmark": "終點的藍色火箭",
+      "action": "以70秒內為目標，實際先於藍鳥到達並擊打藍火箭救援。",
+      "success": "遊戲顯示救援，回星圖確認本關對應頭像。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "helium-heights-bot-1",
+      "scope": "stellar-speedway",
+      "levelId": "helium-heights",
+      "kind": "bot",
+      "name": "絕地潛兵四號",
+      "originalName": "Helldiver 4",
+      "ordinal": 1,
+      "vip": true,
+      "sourceIds": [
+        "dlc-helium-heights"
+      ],
+      "landmark": "終點的紅色火箭",
+      "action": "在45秒內並比紅鳥先抵達，擊打火箭救出機器人。",
+      "success": "遊戲顯示救援，回星圖確認本關對應頭像。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "helium-heights-bot-2",
+      "scope": "stellar-speedway",
+      "levelId": "helium-heights",
+      "kind": "bot",
+      "name": "奈璃子",
+      "originalName": "Nariko",
+      "ordinal": 2,
+      "vip": true,
+      "sourceIds": [
+        "dlc-helium-heights"
+      ],
+      "landmark": "終點的藍色火箭",
+      "action": "比藍鳥先抵達（本檔未核實藍鳥精確秒數），擊打火箭救出機器人。",
+      "success": "遊戲顯示救援，回星圖確認本關對應頭像。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "rising-heat-bot-1",
+      "scope": "stellar-speedway",
+      "levelId": "rising-heat",
+      "kind": "bot",
+      "name": "亞伯特・威斯卡",
+      "originalName": "Albert Wesker",
+      "ordinal": 1,
+      "vip": true,
+      "sourceIds": [
+        "dlc-rising-heat"
+      ],
+      "landmark": "終點的紅色火箭",
+      "action": "在75秒內並比紅鳥先抵達，擊打火箭救出機器人。",
+      "success": "遊戲顯示救援，回星圖確認本關對應頭像。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "rising-heat-bot-2",
+      "scope": "stellar-speedway",
+      "levelId": "rising-heat",
+      "kind": "bot",
+      "name": "凱德六號",
+      "originalName": "Cayde-6",
+      "ordinal": 2,
+      "vip": true,
+      "sourceIds": [
+        "dlc-rising-heat",
+        "dlc-tt-rising"
+      ],
+      "landmark": "終點的藍色火箭",
+      "action": "以90秒內為目標，實際先於藍鳥到達並擊打藍火箭救援。",
+      "success": "遊戲顯示救援，回星圖確認本關對應頭像。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "tick-tock-shock-bot-1",
+      "scope": "vicious-void",
+      "levelId": "tick-tock-shock",
+      "kind": "bot",
+      "name": "三島平八",
+      "originalName": "Heihachi Mishima",
+      "ordinal": 1,
+      "vip": true,
+      "landmark": "本關終點",
+      "action": "完成本關所有障礙，在終點救援。",
+      "success": "遊戲顯示救援成功，星圖本關頭像亮起。",
+      "sourceIds": [
+        "dlc-tick-tock-shock"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "thrust-or-bust-bot-1",
+      "scope": "vicious-void",
+      "levelId": "thrust-or-bust",
+      "kind": "bot",
+      "name": "托安",
+      "originalName": "Toan",
+      "ordinal": 1,
+      "vip": true,
+      "landmark": "本關終點",
+      "action": "完成本關所有障礙，在終點救援。",
+      "success": "遊戲顯示救援成功，星圖本關頭像亮起。",
+      "sourceIds": [
+        "dlc-thrust-or-bust"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "cock-a-doodle-doom-bot-1",
+      "scope": "vicious-void",
+      "levelId": "cock-a-doodle-doom",
+      "kind": "bot",
+      "name": "潔德",
+      "originalName": "Jade",
+      "ordinal": 1,
+      "vip": true,
+      "landmark": "本關終點",
+      "action": "完成本關所有障礙，在終點救援。",
+      "success": "遊戲顯示救援成功，星圖本關頭像亮起。",
+      "sourceIds": [
+        "dlc-cock-a-doodle-doom"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "hard-to-bear-bot-1",
+      "scope": "vicious-void",
+      "levelId": "hard-to-bear",
+      "kind": "bot",
+      "name": "加拉哈德爵士",
+      "originalName": "Sir Galahad",
+      "ordinal": 1,
+      "vip": true,
+      "landmark": "本關終點",
+      "action": "完成本關所有障礙，在終點救援。",
+      "success": "遊戲顯示救援成功，星圖本關頭像亮起。",
+      "sourceIds": [
+        "dlc-hard-to-bear"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "armored-hardcore-bot-1",
+      "scope": "vicious-void",
+      "levelId": "armored-hardcore",
+      "kind": "bot",
+      "name": "艾吉歐",
+      "originalName": "Ezio",
+      "ordinal": 1,
+      "vip": true,
+      "landmark": "本關終點",
+      "action": "完成本關所有障礙，在終點救援。",
+      "success": "遊戲顯示救援成功，星圖本關頭像亮起。",
+      "sourceIds": [
+        "dlc-armored-hardcore"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "twin-frog-trouble-bot-1",
+      "scope": "vicious-void-2",
+      "levelId": "twin-frog-trouble",
+      "kind": "bot",
+      "name": "賽吉",
+      "originalName": "Serge",
+      "ordinal": 1,
+      "vip": true,
+      "landmark": "關卡終點",
+      "action": "完成挑戰後救援終點機器人。",
+      "success": "遊戲顯示救援成功。",
+      "sourceIds": [
+        "dlc-twin-frog-trouble"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "suck-it-up-bot-1",
+      "scope": "vicious-void-2",
+      "levelId": "suck-it-up",
+      "kind": "bot",
+      "name": "二號B型",
+      "originalName": "2B",
+      "ordinal": 1,
+      "vip": true,
+      "landmark": "關卡終點",
+      "action": "完成挑戰後救援終點機器人。",
+      "success": "遊戲顯示救援成功。",
+      "sourceIds": [
+        "dlc-suck-it-up"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "handhold-havoc-bot-1",
+      "scope": "vicious-void-2",
+      "levelId": "handhold-havoc",
+      "kind": "bot",
+      "name": "阿津",
+      "originalName": "Atsu",
+      "ordinal": 1,
+      "vip": true,
+      "landmark": "關卡終點",
+      "action": "完成挑戰後救援終點機器人。",
+      "success": "遊戲顯示救援成功。",
+      "sourceIds": [
+        "dlc-handhold-havoc"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "high-inflation-bot-1",
+      "scope": "vicious-void-2",
+      "levelId": "high-inflation",
+      "kind": "bot",
+      "name": "克勞德・史特萊夫",
+      "originalName": "Cloud Strife",
+      "ordinal": 1,
+      "vip": true,
+      "landmark": "關卡終點",
+      "action": "完成挑戰後救援終點機器人。",
+      "success": "遊戲顯示救援成功。",
+      "sourceIds": [
+        "dlc-high-inflation"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "megamix-mastery-bot-1",
+      "scope": "vicious-void-2",
+      "levelId": "megamix-mastery",
+      "kind": "bot",
+      "name": "賽菲羅斯",
+      "originalName": "Sephiroth",
+      "ordinal": 1,
+      "vip": true,
+      "landmark": "關卡終點",
+      "action": "完成挑戰後救援終點機器人。",
+      "success": "遊戲顯示救援成功。",
+      "sourceIds": [
+        "dlc-megamix-mastery"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-festive-fellow",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "節慶夥伴服裝的禮物",
+      "originalName": "Festive Fellow Outfit",
+      "ordinal": 1,
+      "landmark": "起點金禮物",
+      "action": "抵達廣場後，連打左前方金禮物。服裝會自動換上；確認Astro-ho-ho!跳盃。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-rayman",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "雷射超人的禮物",
+      "originalName": "Limbless Legend",
+      "ordinal": 2,
+      "landmark": "起點上方屋頂",
+      "action": "開寶箱取得減速，踏飛盤到屋頂；飛禮物靠近時減速，拉出電線。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-bot-rayman",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "bot",
+      "name": "雷射超人",
+      "originalName": "Rayman",
+      "ordinal": 1,
+      "vip": true,
+      "landmark": "起點上方屋頂",
+      "action": "開寶箱取得減速，踏飛盤到屋頂；飛禮物靠近時減速，拉出電線。",
+      "success": "禮物內機器人加入基地。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-polygon-polychroma",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "多彩多邊形飛船塗裝的禮物",
+      "originalName": "Polygon Polychroma Dual Speeder",
+      "ordinal": 3,
+      "landmark": "雷射超人同屋頂",
+      "action": "旋轉掃雪露出機器人面板，懸浮雷射沿銀圈描成藍圈；取猴手攀屋頂，雙手拍地。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-vengeful-spirit",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "復仇之魂服裝的禮物",
+      "originalName": "Vengeful Spirit Outfit",
+      "ordinal": 4,
+      "landmark": "屋頂下方雙藍花",
+      "action": "落到建物側邊，以蓄力旋轉同時打兩朵藍花，進開啟的牆。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-urban-dash",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "都會衝刺飛船塗裝的禮物",
+      "originalName": "Urban Dash Dual Speeder",
+      "ordinal": 5,
+      "landmark": "左側懸崖UFO",
+      "action": "取象鼻吸綠膠，回UFO下連造台升高，以懸浮雷射切下禮物。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-gex",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "蓋克斯的禮物",
+      "originalName": "Square-Eyed Gecko",
+      "ordinal": 6,
+      "landmark": "象鼻寶箱上方膠塔",
+      "action": "吸橘色彈膠，跳起造台反彈連上塔頂，再吸掉塔身露出禮物。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-bot-gex",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "bot",
+      "name": "蓋克斯",
+      "originalName": "Gex",
+      "ordinal": 2,
+      "vip": true,
+      "landmark": "象鼻寶箱上方膠塔",
+      "action": "吸橘色彈膠，跳起造台反彈連上塔頂，再吸掉塔身露出禮物。",
+      "success": "禮物內機器人加入基地。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-jolly-holly",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "歡樂冬青飛船塗裝的禮物",
+      "originalName": "Jolly Holly Dual Speeder",
+      "ordinal": 7,
+      "landmark": "膠塔右側裝飾球坑",
+      "action": "找金色閃光，旋轉撥開裝飾，拉地上電線。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-tomba",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "東巴的禮物",
+      "originalName": "Wild Child",
+      "ordinal": 8,
+      "landmark": "企鵝圍繞的井",
+      "action": "跳井，開魟魚上的寶箱取企鵝；衝破水底牆，向上衝出水面到禮物。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-bot-tomba",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "bot",
+      "name": "東巴",
+      "originalName": "Tomba",
+      "ordinal": 3,
+      "vip": true,
+      "landmark": "企鵝圍繞的井",
+      "action": "跳井，開魟魚上的寶箱取企鵝；衝破水底牆，向上衝出水面到禮物。",
+      "success": "禮物內機器人加入基地。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-antler-adventurer",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "鹿角探險家服裝的禮物",
+      "originalName": "Antler Adventurer Outfit",
+      "ordinal": 9,
+      "landmark": "井後方玻璃地板",
+      "action": "雷射切玻璃落底，取縮小能力過鼠洞；變大拔瓶塞，再縮小進瓶。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-croc",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "克洛克的禮物",
+      "originalName": "Gobbo Defender",
+      "ordinal": 10,
+      "landmark": "鼠洞出口後燈塔",
+      "action": "取雄雞，沿牆壁藍坡跑近頂，後跳接雄雞升屋頂；抓錨後用雄雞拉出禮物。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-bot-croc",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "bot",
+      "name": "克洛克",
+      "originalName": "Croc",
+      "ordinal": 4,
+      "vip": true,
+      "landmark": "鼠洞出口後燈塔",
+      "action": "取雄雞，沿牆壁藍坡跑近頂，後跳接雄雞升屋頂；抓錨後用雄雞拉出禮物。",
+      "success": "禮物內機器人加入基地。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-retro-royale",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "復古王者飛船塗裝的禮物",
+      "originalName": "Retro Royale Dual Speeder",
+      "ordinal": 11,
+      "landmark": "膠塔後綠屋與遠島",
+      "action": "取蛙拳過紅桿、彈射到遠島；打落方塊取海綿。吸水澆一圈小葉，再澆中間長出的芽。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-worm",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "百戰小旅鼠蠕蟲的禮物",
+      "originalName": "Wriggly Warmonger",
+      "ordinal": 12,
+      "landmark": "遠島回程綠屋煙囪",
+      "action": "澆牆上海綿爬高取鋼球，火山彈回主島；用金屬彈板上屋頂，化球落煙囪進地下室。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-bot-worm",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "bot",
+      "name": "百戰小旅鼠蠕蟲",
+      "originalName": "Worm",
+      "ordinal": 5,
+      "vip": true,
+      "landmark": "遠島回程綠屋煙囪",
+      "action": "澆牆上海綿爬高取鋼球，火山彈回主島；用金屬彈板上屋頂，化球落煙囪進地下室。",
+      "success": "禮物內機器人加入基地。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-miles-morales",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "邁爾斯・摩拉斯的禮物",
+      "originalName": "Youthful Protector",
+      "ordinal": 13,
+      "landmark": "樹右側鈸聲寶箱與冰屋",
+      "action": "取鈸點亮四燈，搭綠軌再轉紅軌跳冰屋。旋轉破冰屋及地面取氣球；充氣金屬章魚飛到樹邊平台，逐台升到禮物並充氣打開。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-bot-miles-morales",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "bot",
+      "name": "邁爾斯・摩拉斯",
+      "originalName": "Miles Morales",
+      "ordinal": 6,
+      "vip": true,
+      "landmark": "樹右側鈸聲寶箱與冰屋",
+      "action": "取鈸點亮四燈，搭綠軌再轉紅軌跳冰屋。旋轉破冰屋及地面取氣球；充氣金屬章魚飛到樹邊平台，逐台升到禮物並充氣打開。",
+      "success": "禮物內機器人加入基地。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-archstone-explorer",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "拱心石探險家服裝的禮物",
+      "originalName": "Archstone Explorer Outfit",
+      "ordinal": 14,
+      "landmark": "紅色軌道右側屋內",
+      "action": "再乘紅軌，向右跳進建物；雷射懸浮找綠色地板的正確感應格。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-present-peter-parker",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "present",
+      "name": "彼得・帕克的禮物",
+      "originalName": "Neighborhood Hero",
+      "ordinal": 15,
+      "landmark": "大樹前最後藍禮物",
+      "action": "先開其他14份禮物，短片後回大樹前開新出現的大藍禮物。",
+      "success": "金/藍禮物打開，出現服裝/塗裝/機器人。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "winter-bot-peter-parker",
+      "scope": "winter-wonder",
+      "levelId": "winter-wonder",
+      "kind": "bot",
+      "name": "彼得・帕克",
+      "originalName": "Peter Parker",
+      "ordinal": 7,
+      "vip": true,
+      "landmark": "大樹前最後藍禮物",
+      "action": "先開其他14份禮物，短片後回大樹前開新出現的大藍禮物。",
+      "success": "禮物內機器人加入基地。",
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對"
+    }
+  ],
+  "steps": [
+    {
+      "id": "building-speed-step-1",
+      "levelId": "building-speed",
+      "order": 1,
+      "title": "箱堆與起重機",
+      "landmark": "箱堆與起重機",
+      "action": "取得鬥牛犬推進器，先對準下一座平台再衝刺；平地短按可反覆取得起步速度，長缺口才持續按住。",
+      "success": "抵達下一個安全平台。",
+      "risk": "速度門檻是救援兩名的要求；單關銅杯只需先救一名。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-building-speed"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 16:18（作者描述已核對；非逐影格實看）",
+          "timestamp": "16:18"
+        }
+      ]
+    },
+    {
+      "id": "building-speed-step-2",
+      "levelId": "building-speed",
+      "order": 2,
+      "title": "空中洗車機後的滑坡",
+      "landmark": "空中洗車機後的滑坡",
+      "action": "穿過洗車機後貼滑坡右緣，下滑取得動量再向右跳、短懸浮並衝刺到對面平台，可省去彈床繞路。",
+      "success": "抵達下一個安全平台。",
+      "risk": "速度門檻是救援兩名的要求；單關銅杯只需先救一名。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-building-speed"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 16:18（作者描述已核對；非逐影格實看）",
+          "timestamp": "16:18"
+        }
+      ]
+    },
+    {
+      "id": "building-speed-step-3",
+      "levelId": "building-speed",
+      "order": 3,
+      "title": "終點旋轉鋼梁",
+      "landmark": "終點旋轉鋼梁",
+      "action": "先看彈床位置；沿鋼梁跳躍，抓好朝向後衝向彈床。捷徑不穩時先走完整鋼梁，抵達終點檢查兩枚火箭。",
+      "success": "抵達下一個安全平台。",
+      "risk": "速度門檻是救援兩名的要求；單關銅杯只需先救一名。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-building-speed"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 16:18（作者描述已核對；非逐影格實看）",
+          "timestamp": "16:18"
+        }
+      ]
+    },
+    {
+      "id": "building-speed-rescue",
+      "levelId": "building-speed",
+      "order": 99,
+      "title": "終點確認救援與跳盃",
+      "landmark": "紅/藍火箭終點",
+      "action": "目標紅鳥 45 秒；先於紅鳥抵達後打開兩枚火箭。若只先於藍鳥，先救一名取得單關杯，再重跑追第二名。",
+      "success": "兩個頭像出現在本關收藏欄；PS5實際跳盃後才勾獎盃。",
+      "recovery": "重跑改善路線；不必追世界紀錄。",
+      "risk": "單關銅杯目標先於藍鳥（60秒；單一來源）。紅鳥門檻用於全10名救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "building-speed-bot-1",
+        "building-speed-bot-2"
+      ],
+      "trophyIds": [
+        "dlc-hurtle-rescue"
+      ],
+      "sourceIds": [
+        "dlc-building-speed",
+        "dlc-times",
+        "dlc-times-cross",
+        "dlc-tt-building"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 16:18（作者描述已核對；非逐影格實看）",
+          "timestamp": "16:18"
+        }
+      ]
+    },
+    {
+      "id": "let-it-slide-step-1",
+      "levelId": "let-it-slide",
+      "order": 1,
+      "title": "起點藍色液體",
+      "landmark": "起點藍色液體",
+      "action": "用大象吸滿液體，空中可放三塊冰平台；每遇補給池先補充，再踏上下一個缺口。",
+      "success": "抵達下一個安全平台。",
+      "risk": "速度門檻是救援兩名的要求；單關銅杯只需先救一名。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-let-it-slide"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 17:40（作者描述已核對；非逐影格實看）",
+          "timestamp": "17:40"
+        }
+      ]
+    },
+    {
+      "id": "let-it-slide-step-2",
+      "levelId": "let-it-slide",
+      "order": 2,
+      "title": "冰滑坡與玻璃彈床",
+      "landmark": "冰滑坡與玻璃彈床",
+      "action": "滑坡後可往右用跳躍、空中拳擊及懸浮延長距離，再放冰平台；重複兩次可直接接遠端易碎冰平台。",
+      "success": "抵達下一個安全平台。",
+      "risk": "速度門檻是救援兩名的要求；單關銅杯只需先救一名。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-let-it-slide"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 17:40（作者描述已核對；非逐影格實看）",
+          "timestamp": "17:40"
+        }
+      ]
+    },
+    {
+      "id": "let-it-slide-step-3",
+      "levelId": "let-it-slide",
+      "order": 3,
+      "title": "後段冰坡轉角",
+      "landmark": "後段冰坡轉角",
+      "action": "冰坡後右切，以跳躍、拳擊、懸浮接一塊平台，接回終點前平台。易碎冰不能停留，朝下一塊連續跳。",
+      "success": "抵達下一個安全平台。",
+      "risk": "速度門檻是救援兩名的要求；單關銅杯只需先救一名。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-let-it-slide"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 17:40（作者描述已核對；非逐影格實看）",
+          "timestamp": "17:40"
+        }
+      ]
+    },
+    {
+      "id": "let-it-slide-rescue",
+      "levelId": "let-it-slide",
+      "order": 99,
+      "title": "終點確認救援與跳盃",
+      "landmark": "紅/藍火箭終點",
+      "action": "目標紅鳥 50 秒；先於紅鳥抵達後打開兩枚火箭。若只先於藍鳥，先救一名取得單關杯，再重跑追第二名。",
+      "success": "兩個頭像出現在本關收藏欄；PS5實際跳盃後才勾獎盃。",
+      "recovery": "重跑改善路線；不必追世界紀錄。",
+      "risk": "單關銅杯目標先於藍鳥（60秒；單一來源）。紅鳥門檻用於全10名救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "let-it-slide-bot-1",
+        "let-it-slide-bot-2"
+      ],
+      "trophyIds": [
+        "dlc-ice-cold-rescue"
+      ],
+      "sourceIds": [
+        "dlc-let-it-slide",
+        "dlc-times",
+        "dlc-times-cross",
+        "dlc-tt-slide"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 17:40（作者描述已核對；非逐影格實看）",
+          "timestamp": "17:40"
+        }
+      ]
+    },
+    {
+      "id": "spring-loaded-run-step-1",
+      "levelId": "spring-loaded-run",
+      "order": 1,
+      "title": "開場彈床與紅桿",
+      "landmark": "開場彈床與紅桿",
+      "action": "先用開場彈床起跳，懸浮朝紅色黏桿，可略過兩座平台及一個木桶。抓桿甩向下個落點；只打擋路或藏彈床的木桶，不必逐桶清。",
+      "success": "抵達下一個安全平台。",
+      "risk": "速度門檻是救援兩名的要求；單關銅杯只需先救一名。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-tt-spring"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 19:00（作者描述已核對；非逐影格實看）",
+          "timestamp": "19:00"
+        }
+      ]
+    },
+    {
+      "id": "spring-loaded-run-step-2",
+      "levelId": "spring-loaded-run",
+      "order": 2,
+      "title": "下坡後雙桿與垂直攀升",
+      "landmark": "下坡後雙桿與垂直攀升",
+      "action": "滑下斜坡後看前方兩根紅桿，短懸浮略過第一根抓第二根。攀牆甩桿後短懸浮，能碰下一抓點就接桿，不必每次等落到彈床。保留最後跳的懸浮與空中拳擊延距。",
+      "success": "抵達下一個安全平台。",
+      "risk": "速度門檻是救援兩名的要求；單關銅杯只需先救一名。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-tt-spring"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 19:00（作者描述已核對；非逐影格實看）",
+          "timestamp": "19:00"
+        }
+      ]
+    },
+    {
+      "id": "spring-loaded-run-rescue",
+      "levelId": "spring-loaded-run",
+      "order": 99,
+      "title": "終點確認救援與跳盃",
+      "landmark": "紅/藍火箭終點",
+      "action": "目標紅鳥 55 秒；先於紅鳥抵達後打開兩枚火箭。若只先於藍鳥，先救一名取得單關杯，再重跑追第二名。",
+      "success": "兩個頭像出現在本關收藏欄；PS5實際跳盃後才勾獎盃。",
+      "recovery": "重跑改善路線；不必追世界紀錄。",
+      "risk": "單關銅杯目標先於藍鳥（70秒；單一來源）。紅鳥門檻用於全10名救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "spring-loaded-run-bot-1",
+        "spring-loaded-run-bot-2"
+      ],
+      "trophyIds": [
+        "dlc-punchy-rescue"
+      ],
+      "sourceIds": [
+        "dlc-spring-loaded-run",
+        "dlc-times",
+        "dlc-times-cross",
+        "dlc-tt-spring"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 19:00（作者描述已核對；非逐影格實看）",
+          "timestamp": "19:00"
+        }
+      ]
+    },
+    {
+      "id": "helium-heights-step-1",
+      "levelId": "helium-heights",
+      "order": 1,
+      "title": "旋轉台、彈床與浮島",
+      "landmark": "旋轉台、彈床與浮島",
+      "action": "長跳後充氣到旋轉平台，快速洩氣落彈床，再充氣到小浮島。接著從氣球的稍右側起跳充氣，登上較大的平台。按R2充氣、按住R2快速洩氣；看影子對落點。",
+      "success": "抵達下一個安全平台。",
+      "risk": "要在紅鳥約45秒前抵達，主要省時點是快速洩氣接彈床，避免高空飄太久。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-helium-route",
+        "dlc-helium-controls"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 20:32（作者描述已核對；非逐影格實看）",
+          "timestamp": "20:32"
+        }
+      ]
+    },
+    {
+      "id": "helium-heights-rescue",
+      "levelId": "helium-heights",
+      "order": 99,
+      "title": "終點確認救援與跳盃",
+      "landmark": "紅/藍火箭終點",
+      "action": "目標紅鳥 45 秒；先於紅鳥抵達後打開兩枚火箭。若只先於藍鳥，先救一名取得單關杯，再重跑追第二名。",
+      "success": "兩個頭像出現在本關收藏欄；PS5實際跳盃後才勾獎盃。",
+      "recovery": "重跑改善路線；不必追世界紀錄。",
+      "risk": "未核實藍鳥精確秒數；以遊戲同行鳥位置為準。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "helium-heights-bot-1",
+        "helium-heights-bot-2"
+      ],
+      "trophyIds": [
+        "dlc-breezy-rescue"
+      ],
+      "sourceIds": [
+        "dlc-helium-heights",
+        "dlc-times",
+        "dlc-times-cross"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 20:32（作者描述已核對；非逐影格實看）",
+          "timestamp": "20:32"
+        }
+      ]
+    },
+    {
+      "id": "rising-heat-step-1",
+      "levelId": "rising-heat",
+      "order": 1,
+      "title": "猴子攀爬操作",
+      "landmark": "猴子攀爬操作",
+      "action": "可在選項→輔助功能開啟Controller Tilt Assist，以左搖桿代替傾斜，L2/R2交替抓香蕉形握點。",
+      "success": "抵達下一個安全平台。",
+      "risk": "速度門檻是救援兩名的要求；單關銅杯只需先救一名。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-rising-heat"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 21:52（作者描述已核對；非逐影格實看）",
+          "timestamp": "21:52"
+        }
+      ]
+    },
+    {
+      "id": "rising-heat-step-2",
+      "levelId": "rising-heat",
+      "order": 2,
+      "title": "起點與第一組甩桿",
+      "landmark": "起點與第一組甩桿",
+      "action": "從岩石跳起接懸浮，可略過最低香蕉抓第二個；第一甩桿放手後接右側第二甩桿再上升。",
+      "success": "抵達下一個安全平台。",
+      "risk": "速度門檻是救援兩名的要求；單關銅杯只需先救一名。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-rising-heat"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 21:52（作者描述已核對；非逐影格實看）",
+          "timestamp": "21:52"
+        }
+      ]
+    },
+    {
+      "id": "rising-heat-step-3",
+      "levelId": "rising-heat",
+      "order": 3,
+      "title": "最後甩桿",
+      "landmark": "最後甩桿",
+      "action": "最後幾根桿只需足夠落上下一台的動量；不要多繞幾圈或彈得過高。落到終點前檢查紅鳥是否仍落後。",
+      "success": "抵達下一個安全平台。",
+      "risk": "速度門檻是救援兩名的要求；單關銅杯只需先救一名。",
+      "recovery": "重新開始本關練習這一段；不可將網站勾選當作遊戲已救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-rising-heat"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 21:52（作者描述已核對；非逐影格實看）",
+          "timestamp": "21:52"
+        }
+      ]
+    },
+    {
+      "id": "rising-heat-rescue",
+      "levelId": "rising-heat",
+      "order": 99,
+      "title": "終點確認救援與跳盃",
+      "landmark": "紅/藍火箭終點",
+      "action": "目標紅鳥 75 秒；先於紅鳥抵達後打開兩枚火箭。若只先於藍鳥，先救一名取得單關杯，再重跑追第二名。",
+      "success": "兩個頭像出現在本關收藏欄；PS5實際跳盃後才勾獎盃。",
+      "recovery": "重跑改善路線；不必追世界紀錄。",
+      "risk": "單關銅杯目標先於藍鳥（90秒；單一來源）。紅鳥門檻用於全10名救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "rising-heat-bot-1",
+        "rising-heat-bot-2"
+      ],
+      "trophyIds": [
+        "dlc-flaming-rescue"
+      ],
+      "sourceIds": [
+        "dlc-rising-heat",
+        "dlc-times",
+        "dlc-times-cross",
+        "dlc-tt-rising"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 21:52（作者描述已核對；非逐影格實看）",
+          "timestamp": "21:52"
+        }
+      ]
+    },
+    {
+      "id": "tick-tock-shock-step-1",
+      "levelId": "tick-tock-shock",
+      "order": 1,
+      "title": "滑坡與飛魚",
+      "landmark": "滑坡與飛魚",
+      "action": "滑出坡面前才啟動減速，立即踩飛魚接下一台；易碎冰上先跳再減速，接飛魚後打掉南瓜。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-tick-tock-shock"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 00:00（作者描述已核對；非逐影格實看）",
+          "timestamp": "00:00"
+        }
+      ]
+    },
+    {
+      "id": "tick-tock-shock-step-2",
+      "levelId": "tick-tock-shock",
+      "order": 2,
+      "title": "旋轉電線與撲克牌",
+      "landmark": "旋轉電線與撲克牌",
+      "action": "等電線缺口後逆時針跟著轉；清掉刺敵，等紙牌排成可走平面再減速，快速拿花前進。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-tick-tock-shock"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 00:00（作者描述已核對；非逐影格實看）",
+          "timestamp": "00:00"
+        }
+      ]
+    },
+    {
+      "id": "tick-tock-shock-step-3",
+      "levelId": "tick-tock-shock",
+      "order": 3,
+      "title": "末段冰面與風車",
+      "landmark": "末段冰面與風車",
+      "action": "飛魚開始出現時減速；側移閃南瓜並等牌橋，冰面滑到花，再減速風車穿過葉片空隙。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-tick-tock-shock"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 00:00（作者描述已核對；非逐影格實看）",
+          "timestamp": "00:00"
+        }
+      ]
+    },
+    {
+      "id": "tick-tock-shock-rescue",
+      "levelId": "tick-tock-shock",
+      "order": 99,
+      "title": "終點救援三島平八",
+      "landmark": "關卡終點",
+      "action": "走到終點並救出三島平八，確認遊戲救援演出及PS5跳盃。",
+      "success": "本關唯一機器人已加入基地。",
+      "recovery": "未救到時再進本關；網站不自動代填PSN。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "tick-tock-shock-bot-1"
+      ],
+      "trophyIds": [
+        "dlc-timely-rescue"
+      ],
+      "sourceIds": [
+        "dlc-tick-tock-shock"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 00:00（作者描述已核對；非逐影格實看）",
+          "timestamp": "00:00"
+        }
+      ]
+    },
+    {
+      "id": "thrust-or-bust-step-1",
+      "levelId": "thrust-or-bust",
+      "order": 1,
+      "title": "鐘敵與蜂巢",
+      "landmark": "鐘敵與蜂巢",
+      "action": "等鐘敲擊後跳到安全處再犬衝反擊；發射墊看好空檔再用。第一蜂巢直接跳，第二蜂巢落中心安全區後立刻再跳。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-thrust-or-bust"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 01:15（作者描述已核對；非逐影格實看）",
+          "timestamp": "01:15"
+        }
+      ]
+    },
+    {
+      "id": "thrust-or-bust-step-2",
+      "levelId": "thrust-or-bust",
+      "order": 2,
+      "title": "旋轉木與藤蔓",
+      "landmark": "旋轉木與藤蔓",
+      "action": "木頭剛停轉時跳上去衝掉史萊姆；旋轉藤蔓從缺口進入後逆時針走。易碎平台快速跨過，以衝刺穿出。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-thrust-or-bust"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 01:15（作者描述已核對；非逐影格實看）",
+          "timestamp": "01:15"
+        }
+      ]
+    },
+    {
+      "id": "thrust-or-bust-step-3",
+      "levelId": "thrust-or-bust",
+      "order": 3,
+      "title": "後半鐘敵與刺球",
+      "landmark": "後半鐘敵與刺球",
+      "action": "旋轉甩掉吸附物與刺敵；跳過鐘的震波後衝擊。發射墊只在安全時踩，迎面巨刺球以側邊懸浮閃過再回線。最後依震波節奏打倒鐘。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-thrust-or-bust"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 01:15（作者描述已核對；非逐影格實看）",
+          "timestamp": "01:15"
+        }
+      ]
+    },
+    {
+      "id": "thrust-or-bust-rescue",
+      "levelId": "thrust-or-bust",
+      "order": 99,
+      "title": "終點救援托安",
+      "landmark": "關卡終點",
+      "action": "走到終點並救出托安，確認遊戲救援演出及PS5跳盃。",
+      "success": "本關唯一機器人已加入基地。",
+      "recovery": "未救到時再進本關；網站不自動代填PSN。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "thrust-or-bust-bot-1"
+      ],
+      "trophyIds": [
+        "dlc-thrusting-rescue"
+      ],
+      "sourceIds": [
+        "dlc-thrust-or-bust"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 01:15（作者描述已核對；非逐影格實看）",
+          "timestamp": "01:15"
+        }
+      ]
+    },
+    {
+      "id": "cock-a-doodle-doom-step-1",
+      "levelId": "cock-a-doodle-doom",
+      "order": 1,
+      "title": "開場窄台與旋轉敵",
+      "landmark": "開場窄台與旋轉敵",
+      "action": "先跳到安全面，再跳接雄雞上升，最後才懸浮找落點；引電敵靠近後消滅，旋轉敵等缺口後從上方越過。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-cock-a-doodle-doom"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 02:42（作者描述已核對；非逐影格實看）",
+          "timestamp": "02:42"
+        }
+      ]
+    },
+    {
+      "id": "cock-a-doodle-doom-step-2",
+      "levelId": "cock-a-doodle-doom",
+      "order": 2,
+      "title": "尖刺滑索",
+      "landmark": "尖刺滑索",
+      "action": "跳接雄雞越刺抓繩，抓到後立即再跳、上升、懸浮接下一繩。每次跳躍的懸浮留在雄雞升空之後使用。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-cock-a-doodle-doom"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 02:42（作者描述已核對；非逐影格實看）",
+          "timestamp": "02:42"
+        }
+      ]
+    },
+    {
+      "id": "cock-a-doodle-doom-step-3",
+      "levelId": "cock-a-doodle-doom",
+      "order": 3,
+      "title": "按鈕與史萊姆",
+      "landmark": "按鈕與史萊姆",
+      "action": "滑索中段跳接雄雞再懸浮接繩；接下來先找安全落點，落地立即打開關後跳走。末段接繩避刺，迅速打開關，衝向史萊姆先手解決再到終點。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-cock-a-doodle-doom"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 02:42（作者描述已核對；非逐影格實看）",
+          "timestamp": "02:42"
+        }
+      ]
+    },
+    {
+      "id": "cock-a-doodle-doom-rescue",
+      "levelId": "cock-a-doodle-doom",
+      "order": 99,
+      "title": "終點救援潔德",
+      "landmark": "關卡終點",
+      "action": "走到終點並救出潔德，確認遊戲救援演出及PS5跳盃。",
+      "success": "本關唯一機器人已加入基地。",
+      "recovery": "未救到時再進本關；網站不自動代填PSN。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "cock-a-doodle-doom-bot-1"
+      ],
+      "trophyIds": [
+        "dlc-rooster-rescue"
+      ],
+      "sourceIds": [
+        "dlc-cock-a-doodle-doom"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 02:42（作者描述已核對；非逐影格實看）",
+          "timestamp": "02:42"
+        }
+      ]
+    },
+    {
+      "id": "hard-to-bear-step-1",
+      "levelId": "hard-to-bear",
+      "order": 1,
+      "title": "可反轉平台與滑索",
+      "landmark": "可反轉平台與滑索",
+      "action": "鈸聲反轉平台；起跳前先用鈸消滅高帽敵。滑索接近另一隻高帽時敲鈸，接著快速越過墜落平台、懸浮跳過電敵。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-hard-to-bear"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 04:07（作者描述已核對；非逐影格實看）",
+          "timestamp": "04:07"
+        }
+      ]
+    },
+    {
+      "id": "hard-to-bear-step-2",
+      "levelId": "hard-to-bear",
+      "order": 2,
+      "title": "伸縮平台與尖刺",
+      "landmark": "伸縮平台與尖刺",
+      "action": "敲鈸伸出平台後從側邊懸浮避南瓜彈；等刺在上方，跳躍懸浮接鈸聲登發射墊，越刺破牆。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-hard-to-bear"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 04:07（作者描述已核對；非逐影格實看）",
+          "timestamp": "04:07"
+        }
+      ]
+    },
+    {
+      "id": "hard-to-bear-step-3",
+      "levelId": "hard-to-bear",
+      "order": 3,
+      "title": "旋轉末段",
+      "landmark": "旋轉末段",
+      "action": "滑下後抓繩，接近高帽才敲鈸同時展開落點。旋轉甩掉吸附物，平台伸出後快速跨越；末段逆時針走，敲鈸移除阻礙及顯露出口。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-hard-to-bear"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 04:07（作者描述已核對；非逐影格實看）",
+          "timestamp": "04:07"
+        }
+      ]
+    },
+    {
+      "id": "hard-to-bear-rescue",
+      "levelId": "hard-to-bear",
+      "order": 99,
+      "title": "終點救援加拉哈德爵士",
+      "landmark": "關卡終點",
+      "action": "走到終點並救出加拉哈德爵士，確認遊戲救援演出及PS5跳盃。",
+      "success": "本關唯一機器人已加入基地。",
+      "recovery": "未救到時再進本關；網站不自動代填PSN。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "hard-to-bear-bot-1"
+      ],
+      "trophyIds": [
+        "dlc-bearly-rescued"
+      ],
+      "sourceIds": [
+        "dlc-hard-to-bear"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 04:07（作者描述已核對；非逐影格實看）",
+          "timestamp": "04:07"
+        }
+      ]
+    },
+    {
+      "id": "armored-hardcore-step-1",
+      "levelId": "armored-hardcore",
+      "order": 1,
+      "title": "金屬跳台與刺地",
+      "landmark": "金屬跳台與刺地",
+      "action": "先普通跳從第一金屬台跳到第三台再化球；往右懸浮躲敵，落刺地前化球。小缺口仍須跳過，不可直接滾落。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-armored-hardcore"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 05:25（作者描述已核對；非逐影格實看）",
+          "timestamp": "05:25"
+        }
+      ]
+    },
+    {
+      "id": "armored-hardcore-step-2",
+      "levelId": "armored-hardcore",
+      "order": 2,
+      "title": "敵群與火焰",
+      "landmark": "敵群與火焰",
+      "action": "先右懸浮避前兩敵，再往左避第三敵；火焰段看空檔跨兩金屬台，下一台快速前進。對火山敵落地後立即左移懸浮。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-armored-hardcore"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 05:25（作者描述已核對；非逐影格實看）",
+          "timestamp": "05:25"
+        }
+      ]
+    },
+    {
+      "id": "armored-hardcore-step-3",
+      "levelId": "armored-hardcore",
+      "order": 3,
+      "title": "螺絲與雪山",
+      "landmark": "螺絲與雪山",
+      "action": "看準空檔旋轉拔螺絲，沿雪山前進。最後從左螺絲敵與中螺絲間滾過，空檔旋轉消滅敵，開啟通往終點的雪山。",
+      "success": "進入下一段安全落點。",
+      "risk": "救援沒有秒數門檻，先穩定通過；不要為計時貿然離開安全平台。",
+      "recovery": "重新開始本關，先掌握出錯段的敵人或平台週期。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-route-armored-hardcore"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 05:25（作者描述已核對；非逐影格實看）",
+          "timestamp": "05:25"
+        }
+      ]
+    },
+    {
+      "id": "armored-hardcore-rescue",
+      "levelId": "armored-hardcore",
+      "order": 99,
+      "title": "終點救援艾吉歐",
+      "landmark": "關卡終點",
+      "action": "走到終點並救出艾吉歐，確認遊戲救援演出及PS5跳盃。",
+      "success": "本關唯一機器人已加入基地。",
+      "recovery": "未救到時再進本關；網站不自動代填PSN。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "armored-hardcore-bot-1"
+      ],
+      "trophyIds": [
+        "dlc-rolling-rescue"
+      ],
+      "sourceIds": [
+        "dlc-armored-hardcore"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 05:25（作者描述已核對；非逐影格實看）",
+          "timestamp": "05:25"
+        }
+      ]
+    },
+    {
+      "id": "twin-frog-trouble-route",
+      "levelId": "twin-frog-trouble",
+      "order": 1,
+      "title": "青蛙手套：仙人掌與輸送帶",
+      "landmark": "青蛙手套：仙人掌與輸送帶",
+      "action": "以手套抓握紅色目標跨越粉紅泥地。遇仙人掌丟出黏附炸彈時用蓄力旋轉甩除；輸送帶的落點選金屬條。這是已查到的重點，尚缺完整障礙順序。 日文實玩文另指出後半有三連抓握及90度轉向連續抓跳；完整落點與抓放時機仍待補，不能只照此段當作完整走法。",
+      "success": "安全到達關卡終點。",
+      "risk": "本關完整逐段路線尚未核實，不能宣稱文字攻略已足夠覆蓋每個障礙。",
+      "recovery": "先在安全處觀察週期，失敗重試本關；來源頁可作終點/角色核對。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-times-cross",
+        "dlc-jp-masakun",
+        "dlc-jp-gemaiki"
+      ],
+      "confidence": "待查",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 06:45（作者描述已核對；非逐影格實看）",
+          "timestamp": "06:45"
+        }
+      ]
+    },
+    {
+      "id": "twin-frog-trouble-rescue",
+      "levelId": "twin-frog-trouble",
+      "order": 99,
+      "title": "終點救援賽吉",
+      "landmark": "關卡終點",
+      "action": "完成本關後救援賽吉；不需要搶排行榜成績。",
+      "success": "星圖對應頭像亮起，PS5跳盃。",
+      "recovery": "可重玩本關。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "twin-frog-trouble-bot-1"
+      ],
+      "trophyIds": [
+        "dlc-springy-rescue"
+      ],
+      "sourceIds": [
+        "dlc-twin-frog-trouble"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 06:45（作者描述已核對；非逐影格實看）",
+          "timestamp": "06:45"
+        }
+      ]
+    },
+    {
+      "id": "suck-it-up-route",
+      "levelId": "suck-it-up",
+      "order": 1,
+      "title": "大象：鳥砲與臨時彈台",
+      "landmark": "大象：鳥砲與臨時彈台",
+      "action": "吸取橘色液體，以最多三塊臨時彈台連續上升；遇池先補滿。起點左右移動的機關會射出鳥，造台前先留閃避空間。尚缺後半全部障礙順序。 日文實玩文指出中段旋轉落點未對齊需等待，末段有冰滑道並受密集敵襲；安全造台位置仍待查。",
+      "success": "安全到達關卡終點。",
+      "risk": "本關完整逐段路線尚未核實，不能宣稱文字攻略已足夠覆蓋每個障礙。",
+      "recovery": "先在安全處觀察週期，失敗重試本關；來源頁可作終點/角色核對。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-times-cross",
+        "dlc-jp-masakun",
+        "dlc-jp-gemaiki"
+      ],
+      "confidence": "待查",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 08:09（作者描述已核對；非逐影格實看）",
+          "timestamp": "08:09"
+        }
+      ]
+    },
+    {
+      "id": "suck-it-up-rescue",
+      "levelId": "suck-it-up",
+      "order": 99,
+      "title": "終點救援二號B型",
+      "landmark": "關卡終點",
+      "action": "完成本關後救援二號B型；不需要搶排行榜成績。",
+      "success": "星圖對應頭像亮起，PS5跳盃。",
+      "recovery": "可重玩本關。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "suck-it-up-bot-1"
+      ],
+      "trophyIds": [
+        "dlc-slimy-rescue"
+      ],
+      "sourceIds": [
+        "dlc-suck-it-up"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 08:09（作者描述已核對；非逐影格實看）",
+          "timestamp": "08:09"
+        }
+      ]
+    },
+    {
+      "id": "handhold-havoc-route",
+      "levelId": "handhold-havoc",
+      "order": 1,
+      "title": "猴子：手印平台與香蕉握點",
+      "landmark": "猴子：手印平台與香蕉握點",
+      "action": "在猴子標記台以雙手落擊開路，交替抓香蕉握點；石塊可打敵。中段有輸送機與帶刺旋轉攀牆；不能在牆上猶豫等刺撞來。日文實玩者指出可短暫放手落到反轉牆，再迅速上移換面，先觀察刺配置。爬完牆後仍須穿移動尖刺、投減速沙漏並跳向攀牆；末段滑台須及時丟沙漏起跳，避免落電地板。前半完整落點仍待補。",
+      "success": "安全到達關卡終點。",
+      "risk": "本關完整逐段路線尚未核實，不能宣稱文字攻略已足夠覆蓋每個障礙。",
+      "recovery": "先在安全處觀察週期，失敗重試本關；來源頁可作終點/角色核對。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-times-cross",
+        "dlc-void2-play-review",
+        "dlc-jp-play12",
+        "dlc-jp-gemaiki"
+      ],
+      "confidence": "單一來源/局部交叉；非全關完整",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 09:42（作者描述已核對；非逐影格實看）",
+          "timestamp": "09:42"
+        }
+      ]
+    },
+    {
+      "id": "handhold-havoc-rescue",
+      "levelId": "handhold-havoc",
+      "order": 99,
+      "title": "終點救援阿津",
+      "landmark": "關卡終點",
+      "action": "完成本關後救援阿津；不需要搶排行榜成績。",
+      "success": "星圖對應頭像亮起，PS5跳盃。",
+      "recovery": "可重玩本關。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "handhold-havoc-bot-1"
+      ],
+      "trophyIds": [
+        "dlc-hanging-rescue"
+      ],
+      "sourceIds": [
+        "dlc-handhold-havoc"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 09:42（作者描述已核對；非逐影格實看）",
+          "timestamp": "09:42"
+        }
+      ]
+    },
+    {
+      "id": "high-inflation-route",
+      "levelId": "high-inflation",
+      "order": 1,
+      "title": "氣球能力挑戰",
+      "landmark": "氣球能力挑戰",
+      "action": "本關能力為章魚氣球，終點救援克勞德。尚未取得可靠全關文字障礙路線；不得把一般氣球操作當作本關已驗證解法。",
+      "success": "安全到達關卡終點。",
+      "risk": "本關完整逐段路線尚未核實，不能宣稱文字攻略已足夠覆蓋每個障礙。",
+      "recovery": "先在安全處觀察週期，失敗重試本關；來源頁可作終點/角色核對。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-times-cross"
+      ],
+      "confidence": "待查",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 11:32（作者描述已核對；非逐影格實看）",
+          "timestamp": "11:32"
+        }
+      ]
+    },
+    {
+      "id": "high-inflation-rescue",
+      "levelId": "high-inflation",
+      "order": 99,
+      "title": "終點救援克勞德・史特萊夫",
+      "landmark": "關卡終點",
+      "action": "完成本關後救援克勞德・史特萊夫；不需要搶排行榜成績。",
+      "success": "星圖對應頭像亮起，PS5跳盃。",
+      "recovery": "可重玩本關。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "high-inflation-bot-1"
+      ],
+      "trophyIds": [
+        "dlc-pumping-rescue"
+      ],
+      "sourceIds": [
+        "dlc-high-inflation"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 11:32（作者描述已核對；非逐影格實看）",
+          "timestamp": "11:32"
+        }
+      ]
+    },
+    {
+      "id": "megamix-mastery-route",
+      "levelId": "megamix-mastery",
+      "order": 1,
+      "title": "第一段：犬衝與鐘敵",
+      "landmark": "第一段：犬衝與鐘敵",
+      "action": "本關先用鬥牛犬。安全處等鐘敵敲地，跳過震波後才衝刺攻擊；落點對準後再發動犬衝，先求穩定走到換能力區。",
+      "success": "安全到達關卡終點。",
+      "risk": "全關沒有中途檢查點；救援沒有秒數門檻，可在安全平台稍停觀察。",
+      "recovery": "先在安全處觀察週期，失敗重試本關；來源頁可作終點/角色核對。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-times"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 12:57（作者描述已核對；非逐影格實看）",
+          "timestamp": "12:57"
+        }
+      ]
+    },
+    {
+      "id": "megamix-mastery-rescue",
+      "levelId": "megamix-mastery",
+      "order": 99,
+      "title": "終點救援賽菲羅斯",
+      "landmark": "關卡終點",
+      "action": "完成本關後救援賽菲羅斯；不需要搶排行榜成績。",
+      "success": "星圖對應頭像亮起，PS5跳盃。",
+      "recovery": "可重玩本關。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "megamix-mastery-bot-1"
+      ],
+      "trophyIds": [
+        "dlc-impossible-rescue"
+      ],
+      "sourceIds": [
+        "dlc-megamix-mastery"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 12:57（作者描述已核對；非逐影格實看）",
+          "timestamp": "12:57"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-festive-fellow",
+      "levelId": "winter-wonder",
+      "order": 1,
+      "title": "節慶夥伴服裝",
+      "landmark": "起點金禮物",
+      "action": "抵達廣場後，連打左前方金禮物。服裝會自動換上；確認Astro-ho-ho!跳盃。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-festive-fellow"
+      ],
+      "trophyIds": [
+        "dlc-astro-ho-ho"
+      ],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-rayman",
+      "levelId": "winter-wonder",
+      "order": 2,
+      "title": "雷射超人",
+      "landmark": "起點上方屋頂",
+      "action": "開寶箱取得減速，踏飛盤到屋頂；飛禮物靠近時減速，拉出電線。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-rayman",
+        "winter-bot-rayman"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-polygon-polychroma",
+      "levelId": "winter-wonder",
+      "order": 3,
+      "title": "多彩多邊形飛船塗裝",
+      "landmark": "雷射超人同屋頂",
+      "action": "旋轉掃雪露出機器人面板，懸浮雷射沿銀圈描成藍圈；取猴手攀屋頂，雙手拍地。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-polygon-polychroma"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-vengeful-spirit",
+      "levelId": "winter-wonder",
+      "order": 4,
+      "title": "復仇之魂服裝",
+      "landmark": "屋頂下方雙藍花",
+      "action": "落到建物側邊，以蓄力旋轉同時打兩朵藍花，進開啟的牆。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-vengeful-spirit"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-urban-dash",
+      "levelId": "winter-wonder",
+      "order": 5,
+      "title": "都會衝刺飛船塗裝",
+      "landmark": "左側懸崖UFO",
+      "action": "取象鼻吸綠膠，回UFO下連造台升高，以懸浮雷射切下禮物。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-urban-dash"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-gex",
+      "levelId": "winter-wonder",
+      "order": 6,
+      "title": "蓋克斯",
+      "landmark": "象鼻寶箱上方膠塔",
+      "action": "吸橘色彈膠，跳起造台反彈連上塔頂，再吸掉塔身露出禮物。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-gex",
+        "winter-bot-gex"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-jolly-holly",
+      "levelId": "winter-wonder",
+      "order": 7,
+      "title": "歡樂冬青飛船塗裝",
+      "landmark": "膠塔右側裝飾球坑",
+      "action": "找金色閃光，旋轉撥開裝飾，拉地上電線。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-jolly-holly"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-tomba",
+      "levelId": "winter-wonder",
+      "order": 8,
+      "title": "東巴",
+      "landmark": "企鵝圍繞的井",
+      "action": "跳井，開魟魚上的寶箱取企鵝；衝破水底牆，向上衝出水面到禮物。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-tomba",
+        "winter-bot-tomba"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-antler-adventurer",
+      "levelId": "winter-wonder",
+      "order": 9,
+      "title": "鹿角探險家服裝",
+      "landmark": "井後方玻璃地板",
+      "action": "雷射切玻璃落底，取縮小能力過鼠洞；變大拔瓶塞，再縮小進瓶。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-antler-adventurer"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-croc",
+      "levelId": "winter-wonder",
+      "order": 10,
+      "title": "克洛克",
+      "landmark": "鼠洞出口後燈塔",
+      "action": "取雄雞，沿牆壁藍坡跑近頂，後跳接雄雞升屋頂；抓錨後用雄雞拉出禮物。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-croc",
+        "winter-bot-croc"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-retro-royale",
+      "levelId": "winter-wonder",
+      "order": 11,
+      "title": "復古王者飛船塗裝",
+      "landmark": "膠塔後綠屋與遠島",
+      "action": "取蛙拳過紅桿、彈射到遠島；打落方塊取海綿。吸水澆一圈小葉，再澆中間長出的芽。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-retro-royale"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-worm",
+      "levelId": "winter-wonder",
+      "order": 12,
+      "title": "百戰小旅鼠蠕蟲",
+      "landmark": "遠島回程綠屋煙囪",
+      "action": "澆牆上海綿爬高取鋼球，火山彈回主島；用金屬彈板上屋頂，化球落煙囪進地下室。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-worm",
+        "winter-bot-worm"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-miles-morales",
+      "levelId": "winter-wonder",
+      "order": 13,
+      "title": "邁爾斯・摩拉斯",
+      "landmark": "樹右側鈸聲寶箱與冰屋",
+      "action": "取鈸點亮四燈，搭綠軌再轉紅軌跳冰屋。旋轉破冰屋及地面取氣球；充氣金屬章魚飛到樹邊平台，逐台升到禮物並充氣打開。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-miles-morales",
+        "winter-bot-miles-morales"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-archstone-explorer",
+      "levelId": "winter-wonder",
+      "order": 14,
+      "title": "拱心石探險家服裝",
+      "landmark": "紅色軌道右側屋內",
+      "action": "再乘紅軌，向右跳進建物；雷射懸浮找綠色地板的正確感應格。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "不同區域可自由選路；本站編號是閱讀順序，不是遊戲強制順序。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-archstone-explorer"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-step-peter-parker",
+      "levelId": "winter-wonder",
+      "order": 15,
+      "title": "彼得・帕克",
+      "landmark": "大樹前最後藍禮物",
+      "action": "先開其他14份禮物，短片後回大樹前開新出現的大藍禮物。",
+      "success": "開啟這份禮物；若內含機器人，兩種事實分開勾選。",
+      "risk": "最後大藍禮物需要前14份全開；只開14份不等於全完成。",
+      "recovery": "原路回區域寶箱換能力再嘗試。",
+      "prerequisiteIds": [],
+      "collectibleIds": [
+        "winter-present-peter-parker",
+        "winter-bot-peter-parker"
+      ],
+      "trophyIds": [
+        "dlc-unwrapped"
+      ],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "winter-tree-top",
+      "levelId": "winter-wonder",
+      "order": 13.5,
+      "title": "先登樹頂確認特殊杯",
+      "landmark": "樹邊最高禮物平台上方藍氣球",
+      "action": "保留章魚氣球能力；由最高禮物前的平台向上充氣，碰上方藍氣球再獲高度，落到聖誕樹最頂端。",
+      "success": "PS5跳出You’re a star!。",
+      "recovery": "掉下可回冰屋重取氣球、充氣章魚彈回樹邊。",
+      "risk": "開樹上禮物本身不等於已登頂。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "dlc-youre-a-star"
+      ],
+      "sourceIds": [
+        "dlc-winter-pyx",
+        "dlc-winter-push"
+      ],
+      "confidence": "交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 23:31（作者描述已核對；非逐影格實看）",
+          "timestamp": "23:31"
+        }
+      ]
+    },
+    {
+      "id": "megamix-mastery-cymbals",
+      "levelId": "megamix-mastery",
+      "order": 2,
+      "title": "第二段：鈸聲壁跑、彈砲與L形台",
+      "landmark": "第二段：鈸聲壁跑、彈砲與L形台",
+      "action": "壁跑時快速敲鈸改變平台、打掉擋路敵；此段不能靠跳躍補救。彈砲區先看炮彈位置再敲，避免把落點轉到炮彈上；靠近砲口後它不再發射。到兩座反向旋轉L形台，站第一座短端，等與第二座短端接合，跳過去的同時敲鈸反轉。",
+      "success": "安全進入下一段／抵達救援終點。",
+      "risk": "無中途檢查點；仍需實機核對視角與每一落點，文字已收錄來源描述的三段難點。",
+      "recovery": "失足重新開始本關，依能力分段練習；不是限時救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-times",
+        "dlc-jp-play12"
+      ],
+      "confidence": "部分交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 12:57（作者描述已核對；非逐影格實看）",
+          "timestamp": "12:57"
+        }
+      ]
+    },
+    {
+      "id": "megamix-mastery-chicken",
+      "levelId": "megamix-mastery",
+      "order": 3,
+      "title": "第三段：雄雞、崩落地板及電方塊",
+      "landmark": "第三段：雄雞、崩落地板及電方塊",
+      "action": "用雄雞上升後再懸浮對落點。崩落平台需連續前進，若跳失誤優先落回已重生的平台；末端移動電方塊露出把手時靠近抓住，再用雄雞拉起，不必等站上頂面。 抓箱把手用Square，雄雞按住直到拉升完成，途中鬆開會失敗。",
+      "success": "安全進入下一段／抵達救援終點。",
+      "risk": "無中途檢查點；仍需實機核對視角與每一落點，文字已收錄來源描述的三段難點。",
+      "recovery": "失足重新開始本關，依能力分段練習；不是限時救援。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-times",
+        "dlc-megamix-handle",
+        "dlc-jp-final-cube",
+        "dlc-jp-play12"
+      ],
+      "confidence": "部分交叉核對",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 12:57（作者描述已核對；非逐影格實看）",
+          "timestamp": "12:57"
+        }
+      ]
+    },
+    {
+      "id": "helium-heights-step-2",
+      "levelId": "helium-heights",
+      "order": 2,
+      "title": "移動黃桿與花葉",
+      "landmark": "移動黃桿與花葉",
+      "action": "先落低黃桿，迅速跳高黃桿；往鏡頭方向走一點，再跳接充氣到結構頂。接著充氣落在花左側葉片，再接左側旋轉台。",
+      "success": "抵達下一落點／終點。",
+      "risk": "先看下一葉片影子再洩氣，不把懸空時間耗在無用高度。",
+      "recovery": "失足可重跑本關；先在前段熟悉充氣/洩氣節奏。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-helium-route"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 20:32（作者描述已核對；非逐影格實看）",
+          "timestamp": "20:32"
+        }
+      ]
+    },
+    {
+      "id": "helium-heights-step-3",
+      "levelId": "helium-heights",
+      "order": 3,
+      "title": "巨向日葵與吹風雲",
+      "landmark": "巨向日葵與吹風雲",
+      "action": "朝巨向日葵充氣上升，利用雲吹到高處；往花左側中層葉片跳。最後在吹風雲與花之間充氣，讓風把你送到出口，落地救援兩枚火箭。",
+      "success": "抵達下一落點／終點。",
+      "risk": "先看下一葉片影子再洩氣，不把懸空時間耗在無用高度。",
+      "recovery": "失足可重跑本關；先在前段熟悉充氣/洩氣節奏。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "dlc-helium-route"
+      ],
+      "confidence": "單一來源",
+      "mediaLinks": [
+        {
+          "url": "https://www.dailymotion.com/video/x9n92em",
+          "label": "第三方 WishingTikal 完整關卡，章節 20:32（作者描述已核對；非逐影格實看）",
+          "timestamp": "20:32"
+        }
+      ]
+    }
+  ],
+  "trophies": [
+    {
+      "id": "dlc-hurtle-rescue",
+      "scope": "stellar-speedway",
+      "name": "疾速救援",
+      "originalName": "Hurtle Rescue",
+      "grade": "bronze",
+      "condition": "在Building Speed救援任一機器人。",
+      "instructions": "先於藍鳥到達並救出機器人即可；全救援銀杯才要求兩名。依本關路線重試。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "building-speed"
+      ],
+      "recovery": "可重玩本關；以PS5實際跳盃確認。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "疾速救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-ice-cold-rescue",
+      "scope": "stellar-speedway",
+      "name": "寒冰救援",
+      "originalName": "Ice-cold Rescue",
+      "grade": "bronze",
+      "condition": "在Let It Slide救援任一機器人。",
+      "instructions": "先於藍鳥到達並救出機器人即可；全救援銀杯才要求兩名。依本關路線重試。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "let-it-slide"
+      ],
+      "recovery": "可重玩本關；以PS5實際跳盃確認。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "冰冷救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-punchy-rescue",
+      "scope": "stellar-speedway",
+      "name": "拳力救援",
+      "originalName": "Punchy Rescue",
+      "grade": "bronze",
+      "condition": "在Spring-Loaded Run救援任一機器人。",
+      "instructions": "先於藍鳥到達並救出機器人即可；全救援銀杯才要求兩名。依本關路線重試。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "spring-loaded-run"
+      ],
+      "recovery": "可重玩本關；以PS5實際跳盃確認。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "拳力救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-breezy-rescue",
+      "scope": "stellar-speedway",
+      "name": "微風救援",
+      "originalName": "Breezy Rescue",
+      "grade": "bronze",
+      "condition": "在Helium Heights救援任一機器人。",
+      "instructions": "先於藍鳥到達並救出機器人即可；全救援銀杯才要求兩名。依本關路線重試。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "helium-heights"
+      ],
+      "recovery": "可重玩本關；以PS5實際跳盃確認。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "輕盈救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-flaming-rescue",
+      "scope": "stellar-speedway",
+      "name": "烈焰救援",
+      "originalName": "Flaming Rescue",
+      "grade": "bronze",
+      "condition": "在Rising Heat救援任一機器人。",
+      "instructions": "先於藍鳥到達並救出機器人即可；全救援銀杯才要求兩名。依本關路線重試。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "rising-heat"
+      ],
+      "recovery": "可重玩本關；以PS5實際跳盃確認。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "火熱救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-fast-and-found",
+      "scope": "stellar-speedway",
+      "name": "極速尋蹤",
+      "originalName": "Fast and Found",
+      "grade": "silver",
+      "condition": "救出Stellar Speedway全部10名機器人。",
+      "instructions": "五關都先於紅鳥到終點並救出兩名；紅鳥目標依關卡為45、50、55、45、75秒。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "building-speed",
+        "let-it-slide",
+        "spring-loaded-run",
+        "helium-heights",
+        "rising-heat"
+      ],
+      "recovery": "由本群組尚未取得清單找缺人，不必重跑已救齊的關卡。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-times",
+        "dlc-times-cross",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "迅速尋回"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-timely-rescue",
+      "scope": "vicious-void",
+      "name": "及時救援",
+      "originalName": "Timely Rescue",
+      "grade": "bronze",
+      "condition": "救出Tick-Tock Shock的機器人。",
+      "instructions": "依本關分段文字路線完成關卡；終點救援三島平八即可，不需Time Attack秒數。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "tick-tock-shock"
+      ],
+      "recovery": "本關可重玩；確認PS5實際跳盃再勾選。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-tick-tock-shock",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "及時救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-thrusting-rescue",
+      "scope": "vicious-void",
+      "name": "急切救援",
+      "originalName": "Thrusting Rescue",
+      "grade": "bronze",
+      "condition": "救出Thrust or Bust的機器人。",
+      "instructions": "依本關分段文字路線完成關卡；終點救援托安即可，不需Time Attack秒數。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "thrust-or-bust"
+      ],
+      "recovery": "本關可重玩；確認PS5實際跳盃再勾選。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-thrust-or-bust",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "推進救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-rooster-rescue",
+      "scope": "vicious-void",
+      "name": "火箭救援",
+      "originalName": "Rooster Rescue",
+      "grade": "bronze",
+      "condition": "救出Cock-A-Doodle-Doom的機器人。",
+      "instructions": "依本關分段文字路線完成關卡；終點救援潔德即可，不需Time Attack秒數。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "cock-a-doodle-doom"
+      ],
+      "recovery": "本關可重玩；確認PS5實際跳盃再勾選。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-cock-a-doodle-doom",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "雄雞救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-bearly-rescued",
+      "scope": "vicious-void",
+      "name": "熊熊救援",
+      "originalName": "Bearly Rescued",
+      "grade": "bronze",
+      "condition": "救出Hard to Bear的機器人。",
+      "instructions": "依本關分段文字路線完成關卡；終點救援加拉哈德爵士即可，不需Time Attack秒數。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "hard-to-bear"
+      ],
+      "recovery": "本關可重玩；確認PS5實際跳盃再勾選。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-hard-to-bear",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "熊式救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-rolling-rescue",
+      "scope": "vicious-void",
+      "name": "滾動救援",
+      "originalName": "Rolling Rescue",
+      "grade": "bronze",
+      "condition": "救出Armored Hardcore的機器人。",
+      "instructions": "依本關分段文字路線完成關卡；終點救援艾吉歐即可，不需Time Attack秒數。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "armored-hardcore"
+      ],
+      "recovery": "本關可重玩；確認PS5實際跳盃再勾選。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-armored-hardcore",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "滾動救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-springy-rescue",
+      "scope": "vicious-void-2",
+      "name": "彈跳救援",
+      "originalName": "Springy Rescue",
+      "grade": "bronze",
+      "condition": "救出Twin-Frog Trouble的機器人。",
+      "instructions": "抵達終點救援賽吉。獎盃無秒數門檻。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "twin-frog-trouble"
+      ],
+      "recovery": "失敗重玩；依實際PS5跳盃手動確認。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-twin-frog-trouble",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "彈簧救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-slimy-rescue",
+      "scope": "vicious-void-2",
+      "name": "黏滑救援",
+      "originalName": "Slimy Rescue",
+      "grade": "bronze",
+      "condition": "救出Suck It Up的機器人。",
+      "instructions": "抵達終點救援二號B型。獎盃無秒數門檻。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "suck-it-up"
+      ],
+      "recovery": "失敗重玩；依實際PS5跳盃手動確認。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-suck-it-up",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "黏液救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-hanging-rescue",
+      "scope": "vicious-void-2",
+      "name": "懸掛救援",
+      "originalName": "Hanging Rescue",
+      "grade": "bronze",
+      "condition": "救出Handhold Havoc的機器人。",
+      "instructions": "抵達終點救援阿津。獎盃無秒數門檻。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "handhold-havoc"
+      ],
+      "recovery": "失敗重玩；依實際PS5跳盃手動確認。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-handhold-havoc",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "懸掛救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-pumping-rescue",
+      "scope": "vicious-void-2",
+      "name": "躍升救援",
+      "originalName": "Pumping Rescue",
+      "grade": "bronze",
+      "condition": "救出High Inflation的機器人。",
+      "instructions": "抵達終點救援克勞德・史特萊夫。獎盃無秒數門檻。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "high-inflation"
+      ],
+      "recovery": "失敗重玩；依實際PS5跳盃手動確認。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-high-inflation",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "充氣救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-impossible-rescue",
+      "scope": "vicious-void-2",
+      "name": "不可能的救援",
+      "originalName": "Impossible Rescue",
+      "grade": "silver",
+      "condition": "救出Megamix Mastery的機器人。",
+      "instructions": "抵達終點救援賽菲羅斯。先完成其餘九關；三段連續挑戰無中途檢查點。",
+      "prerequisiteIds": [
+        "tick-tock-shock",
+        "thrust-or-bust",
+        "cock-a-doodle-doom",
+        "hard-to-bear",
+        "armored-hardcore",
+        "twin-frog-trouble",
+        "suck-it-up",
+        "handhold-havoc",
+        "high-inflation"
+      ],
+      "levelIds": [
+        "megamix-mastery"
+      ],
+      "recovery": "失敗重玩；依實際PS5跳盃手動確認。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-megamix-mastery",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "不可能的救援"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-astro-ho-ho",
+      "scope": "winter-wonder",
+      "name": "Astro齁齁！",
+      "originalName": "Astro-ho-ho!",
+      "grade": "bronze",
+      "condition": "換上Festive Fellow Outfit。",
+      "instructions": "開起點第一份大金禮物，自動穿上節慶服裝。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "winter-wonder"
+      ],
+      "recovery": "可返回同關補做；以PS5跳盃為準。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-winter-pyx",
+        "dlc-winter-push",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "機器人聖誕快樂"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-youre-a-star",
+      "scope": "winter-wonder",
+      "name": "你是閃亮之星！",
+      "originalName": "You’re a star!",
+      "grade": "bronze",
+      "condition": "爬到Winter Wonder聖誕樹頂。",
+      "instructions": "依樹頂步驟用氣球碰藍氣球升至最高點；開樹上禮物不能取代登頂。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "winter-wonder"
+      ],
+      "recovery": "可返回同關補做；以PS5跳盃為準。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-winter-pyx",
+        "dlc-winter-push",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "你是明星"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    },
+    {
+      "id": "dlc-unwrapped",
+      "scope": "winter-wonder",
+      "name": "拆掉包裝！",
+      "originalName": "Unwrapped!",
+      "grade": "bronze",
+      "condition": "打開Winter Wonder全部禮物。",
+      "instructions": "先找14份，再開樹前新出現的最後大藍禮物。",
+      "prerequisiteIds": [],
+      "levelIds": [
+        "winter-wonder"
+      ],
+      "recovery": "可返回同關補做；以PS5跳盃為準。",
+      "sourceIds": [
+        "dlc-psn",
+        "dlc-trophy-cross",
+        "dlc-winter-pyx",
+        "dlc-winter-push",
+        "dlc-psn-zh-transcription"
+      ],
+      "aliases": [
+        "拆封完畢"
+      ],
+      "nameEvidence": "PSN繁中列表轉錄，未本次PS5實機核對"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap-twin-frog-trouble",
+      "scope": "vicious-void-2",
+      "levelId": "twin-frog-trouble",
+      "severity": "content-gate",
+      "description": "Twin-Frog Trouble尚缺全關連續障礙、跳躍時機及安全落點的逐段文字核對。",
+      "resolution": "使用已列關卡專屬完整影片，以每次能力切換和障礙為單元實看記錄，再與第二來源或PS5實機交叉。",
+      "category": "content"
+    },
+    {
+      "id": "gap-suck-it-up",
+      "scope": "vicious-void-2",
+      "levelId": "suck-it-up",
+      "severity": "content-gate",
+      "description": "Suck It Up尚缺全關連續障礙、跳躍時機及安全落點的逐段文字核對。",
+      "resolution": "使用已列關卡專屬完整影片，以每次能力切換和障礙為單元實看記錄，再與第二來源或PS5實機交叉。",
+      "category": "content"
+    },
+    {
+      "id": "gap-handhold-havoc",
+      "scope": "vicious-void-2",
+      "levelId": "handhold-havoc",
+      "severity": "content-gate",
+      "description": "Handhold Havoc尚缺全關連續障礙、跳躍時機及安全落點的逐段文字核對。",
+      "resolution": "使用已列關卡專屬完整影片，以每次能力切換和障礙為單元實看記錄，再與第二來源或PS5實機交叉。",
+      "category": "content"
+    },
+    {
+      "id": "gap-high-inflation",
+      "scope": "vicious-void-2",
+      "levelId": "high-inflation",
+      "severity": "content-gate",
+      "description": "High Inflation尚缺全關連續障礙、跳躍時機及安全落點的逐段文字核對。",
+      "resolution": "使用已列關卡專屬完整影片，以每次能力切換和障礙為單元實看記錄，再與第二來源或PS5實機交叉。",
+      "category": "content"
+    },
+    {
+      "id": "gap-megamix-mastery",
+      "scope": "vicious-void-2",
+      "levelId": "megamix-mastery",
+      "severity": "validation",
+      "description": "已收錄犬→鈸→雄雞三段主要障礙，日英文實玩交叉確認垂直移動、鳥砲、旋轉台、崩落柱與電箱次序；仍未確認所有落點/時機及全關是否漏段，不能標為完整驗收。",
+      "resolution": "使用已列關卡專屬完整影片，以每次能力切換和障礙為單元實看記錄，再與第二來源或PS5實機交叉。",
+      "category": "validation"
+    },
+    {
+      "id": "gap-speedway-route",
+      "scope": "stellar-speedway",
+      "severity": "validation",
+      "description": "全部五關已有具體分段路線/捷徑；逐障礙實機及跨來源核對仍未驗收（尤其Spring/Helium主要依單一來源）。",
+      "resolution": "逐段實看對應完整關卡影片或PS5重玩，補每個障礙地標及落點。",
+      "category": "validation"
+    },
+    {
+      "id": "gap-blue-bird-seconds",
+      "scope": "stellar-speedway",
+      "severity": "research",
+      "description": "Building Speed60、Let It Slide60、Spring-Loaded Run70、Rising Heat90秒已有單一來源；Helium Heights藍鳥精確秒數仍待查。全部以實際先於鳥為判準。",
+      "resolution": "以PS5終點錄影或逐關可靠原始測試核對藍鳥抵達時間。",
+      "category": "research"
+    },
+    {
+      "id": "gap-latest-binary-version",
+      "severity": "research",
+      "description": "查得2026-05-27版本1.019.000新聞及2025-07最新追加關卡內容；尚未PS5實機核對2026-12最新執行檔版本。",
+      "resolution": "於PS5主畫面選遊戲→資訊記錄安裝版本，與更新履歷/官方新公告核對。",
+      "sourceIds": [
+        "dlc-patch-2026"
+      ],
+      "category": "research"
+    }
+  ],
+  "coverage": {
+    "groups": 4,
+    "levels": 16,
+    "trophies": 19,
+    "bots": 27,
+    "presents": 15,
+    "detailedRouteLevels": 12,
+    "partialRouteLevels": 4,
+    "note": "16關/19杯/27bots/15禮物具名清冊齊全；12關有分段攻略，其中混亂大集合完整性驗證仍未過；July前四關僅局部重點屬內容缺口，不能列完整逐關攻略驗收。全部尚未PS5實機測試。",
+    "contentGapLevels": 4,
+    "routeValidationPendingLevels": 1
+  },
+  "versionAudit": {
+    "latestLocatedPatch": "1.019.000",
+    "reportedAt": "2026-05-27",
+    "asOf": "2026-12-02",
+    "confidence": "單一來源；非目前PS5實機資訊",
+    "sourceIds": [
+      "dlc-patch-2026"
+    ],
+    "contentRange": "Stellar Speedway / Winter Wonder / Vicious Void / Vicious Void 2；已查得16關，未找到後續新增可玩關卡或獎盃組證據。"
+  },
+  "researchBlockers": [
+    {
+      "id": "dlc-video-frames",
+      "status": "unresolved",
+      "attemptedAt": "2026-12-02",
+      "evidence": "CUA createBrowserTab公開YouTube攻略影片失敗：GetCursorPos failed，存取被拒(0x80070005)。本機未安裝yt-dlp或ffmpeg，未下載/未假稱觀看片段。",
+      "impact": "July前四關完整障礙路線不能由現有收藏頁的終點獎勵說明推導；文本有局部重點但無完整序列。",
+      "remainingLevelIds": [
+        "twin-frog-trouble",
+        "suck-it-up",
+        "handhold-havoc",
+        "high-inflation"
+      ],
+      "nextStep": "需可用影片畫面工具或PS5實機，對已核對影片章節逐段實看/記錄並交叉。"
+    }
+  ],
+  "researchSearchAudit": {
+    "accessedAt": "2026-12-02",
+    "queries": [
+      "四關英文名+日文アストロボット/攻略",
+      "四關英文名+繁簡中宇宙機器人/攻略",
+      "四關Fandom站內搜尋與直接關卡頁",
+      "官方日文關名：ドクドク毒沼！ドクロック／古代遺跡トゲドラド／ノボレー自然保護区ツアー／雷雲ビリビリ気球旅行 + 攻略",
+      "官方繁中名：雙蛙危機／吸力全開／掌管乾坤／高度膨脹 + 攻略",
+      "影片原頁/搜尋索引可讀描述及作者章節時間，未讀到可用逐句策略字幕"
+    ],
+    "outcome": "日中官方名稱及多篇原作者實玩心得有局部新證據；未取得July前四關完整逐段障礙文本。Fandom四關直接頁均不可存取且無有效索引內文，未宣稱不存在。影片只核對章節，CUA畫面工具仍拒絕存取。",
+    "contentBlockedLevelIds": [
+      "twin-frog-trouble",
+      "suck-it-up",
+      "handhold-havoc",
+      "high-inflation"
+    ],
+    "validationPendingLevelIds": [
+      "megamix-mastery"
+    ]
+  }
+}

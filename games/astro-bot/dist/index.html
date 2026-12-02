@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-Hant" data-type="software">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="page-type" content="software"><meta name="site-kind" content="gaming"><title>ASTRO BOT 攻略手帳</title><meta name="description" content="PS5 本體白金逐關文字路線、機器人與拼圖清單、獨立免費追加內容。進度保存在此瀏覽器。"><link rel="stylesheet" href="./astro-bot.css"></head>
+<body>
+<a class="skip" href="#main">跳到攻略內容</a>
+<div class="layout">
+<aside><a class="portal" href="../../">Game Companion</a><div class="brand">ASTRO BOT<small>PS5 攻略手帳</small></div><details id="menu"><summary>功能與星系導覽</summary><nav aria-label="主功能" id="nav"></nav><nav aria-label="路線階段" id="phases"></nav></details><p class="aside-note">全劇透文字攻略<br>本體與追加進度分開</p></aside>
+<div class="workspace"><header><div class="header-inner"><span id="save-state" role="status" aria-live="polite">正在讀取攻略…</span><button id="retry" hidden>重試保存</button><button id="undo" hidden>撤銷這一筆</button><button id="backup">備份與還原</button></div></header><main id="main" tabindex="-1"></main><footer>非官方玩家攻略。官方名稱優先；其餘繁中為本站參考譯名，保留原文供對照。第三方攻略另開分頁。</footer></div>
+</div>
+<dialog id="backup-dialog" aria-labelledby="backup-title"><h2 id="backup-title">備份與還原</h2><p>進度只保存在此瀏覽器／網址。換裝置、瀏覽器或網址時，請先匯出再於新環境匯入。這不是 PS5 遊戲存檔。</p><div class="actions"><button id="export">下載進度 JSON</button><button id="export-all">下載全部原文與封存</button></div><label class="file-label">選擇匯入 JSON<input id="import-file" type="file" accept="application/json,.json"></label><button data-close="backup-dialog">關閉備份視窗</button></dialog>
+<dialog id="import-dialog" aria-labelledby="import-title"><h2 id="import-title">比較匯入差異</h2><p id="import-state" role="status"></p><div class="actions"><button id="choose-source">選取來源有值的差異</button><button id="choose-local">保留全部本機</button></div><div id="diff-rows"></div><button id="download-recovery">下載兩端原文與匯入前備份</button><label class="check"><input id="import-ack" type="checkbox" disabled><span>已確認備份檔案成功保存，套用選定差異。</span></label><label class="check"><input id="older-ack" type="checkbox"><span>已額外核對較舊來源，允許套用選取的舊紀錄。</span></label><button id="import-apply" disabled>確認套用差異</button><button data-close="import-dialog">取消匯入</button></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>

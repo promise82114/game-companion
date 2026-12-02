@@ -1,0 +1,12 @@
+{
+  "gameId": "astro-bot",
+  "slug": "astro-bot",
+  "title": "ASTRO BOT 攻略手帳",
+  "description": "PS5 本體白金逐關路線、收藏查漏與獨立免費追加內容",
+  "moduleVersion": "1.0.0",
+  "progressSchema": 1,
+  "entry": "dist/index.html",
+  "publicPath": "games/astro-bot/",
+  "storagePrefix": "game-companion.astro-bot.",
+  "cloudWritesEnabled": false
+}

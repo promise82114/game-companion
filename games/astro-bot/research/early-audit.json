@@ -1,0 +1,622 @@
+{
+  "auditVersion": 1,
+  "accessedAt": "2026-12-02",
+  "scope": "early.mjs 首兩星系獨立複核；未修改early.mjs或base.json",
+  "sources": [
+    {
+      "id": "audit-ps-sky-garden",
+      "url": "https://www.pushsquare.com/guides/astro-bot-sky-garden-all-collectibles-bots-puzzle-pieces",
+      "title": "Astro Bot sky-garden — All Collectibles",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；來源未寫目前修補版號",
+      "evidence": "已讀取逐項正文；交叉對照early.mjs收藏位置、分母及行進順序。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-ps-az-tech-trail",
+      "url": "https://www.pushsquare.com/guides/astro-bot-az-tech-trail-all-collectibles-bots-puzzle-pieces-lost-galaxy-warp-portals",
+      "title": "Astro Bot az-tech-trail — All Collectibles",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；來源未寫目前修補版號",
+      "evidence": "已讀取逐項正文；交叉對照early.mjs收藏位置、分母及行進順序。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-ps-creamy-canyon",
+      "url": "https://www.pushsquare.com/guides/astro-bot-creamy-canyon-all-collectibles-bots-puzzle-pieces-lost-galaxy-warp-portals",
+      "title": "Astro Bot creamy-canyon — All Collectibles",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；來源未寫目前修補版號",
+      "evidence": "已讀取逐項正文；交叉對照early.mjs收藏位置、分母及行進順序。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-ps-construction-derby",
+      "url": "https://www.pushsquare.com/guides/astro-bot-construction-derby-all-collectibles-bots-puzzle-pieces",
+      "title": "Astro Bot construction-derby — All Collectibles",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；來源未寫目前修補版號",
+      "evidence": "已讀取逐項正文；交叉對照early.mjs收藏位置、分母及行進順序。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-ps-apes-on-the-loose",
+      "url": "https://www.pushsquare.com/guides/astro-bot-apes-on-the-loose-all-collectibles-bots-puzzle-pieces",
+      "title": "Astro Bot apes-on-the-loose — All Collectibles",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；來源未寫目前修補版號",
+      "evidence": "已讀取逐項正文；交叉對照early.mjs收藏位置、分母及行進順序。",
+      "confidence": "單一來源（既有early也引用同一頁）"
+    },
+    {
+      "id": "audit-ps-go-go-archipelago",
+      "url": "https://www.pushsquare.com/guides/astro-bot-go-go-archipelago-all-collectibles-bots-puzzle-pieces-lost-galaxy-warp-portals",
+      "title": "Astro Bot go-go-archipelago — All Collectibles",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；來源未寫目前修補版號",
+      "evidence": "已讀取逐項正文；交叉對照early.mjs收藏位置、分母及行進順序。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-ps-downsize-surprise",
+      "url": "https://www.pushsquare.com/guides/astro-bot-downsize-surprise-all-collectibles-bots-puzzle-pieces-lost-galaxy-warp-portals",
+      "title": "Astro Bot downsize-surprise — All Collectibles",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；來源未寫目前修補版號",
+      "evidence": "已讀取逐項正文；交叉對照early.mjs收藏位置、分母及行進順序。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-ps-trunk-of-funk",
+      "url": "https://www.pushsquare.com/guides/astro-bot-trunk-of-funk-all-collectibles-bots-puzzle-pieces",
+      "title": "Astro Bot trunk-of-funk — All Collectibles",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；來源未寫目前修補版號",
+      "evidence": "已讀取逐項正文；交叉對照early.mjs收藏位置、分母及行進順序。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-ps-wormy-passage",
+      "url": "https://www.pushsquare.com/guides/astro-bot-wormy-passage-all-collectibles-bots-puzzle-pieces",
+      "title": "Astro Bot wormy-passage — All Collectibles",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；來源未寫目前修補版號",
+      "evidence": "已讀取逐項正文；交叉對照early.mjs收藏位置、分母及行進順序。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-ps-bot-of-war",
+      "url": "https://www.pushsquare.com/guides/astro-bot-bot-of-war-all-collectibles-bots-puzzle-pieces",
+      "title": "Astro Bot bot-of-war — All Collectibles",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；來源未寫目前修補版號",
+      "evidence": "已讀取逐項正文；交叉對照early.mjs收藏位置、分母及行進順序。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-pp-go-go",
+      "url": "https://www.powerpyx.com/astro-bot-go-go-archipelago-bots-puzzle-pieces-locations/",
+      "title": "PowerPyx Go-Go Archipelago!",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；安裝版本未實機確認",
+      "evidence": "明示bot5沙灘可在bot4 Yorda之前取；現有走法有來源支持。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-pp-war",
+      "url": "https://www.powerpyx.com/astro-bot-bot-of-war-bots-puzzle-pieces-locations/",
+      "title": "PowerPyx Bot of War",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；安裝版本未實機確認",
+      "evidence": "8烏鴉與收藏穿插、Sindri在雙噴泉/瀑布前；原文bot序號有7/8誤植，採7個逐項。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-ps-ravens",
+      "url": "https://www.pushsquare.com/guides/astro-bot-all-ravens-locations-in-bot-of-war",
+      "title": "Push Square All Ravens",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；安裝版本未實機確認",
+      "evidence": "8烏鴉依地標順序逐一核對。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-pp-apes",
+      "url": "https://www.powerpyx.com/astro-bot-apes-on-the-loose-bots-puzzle-pieces-locations/",
+      "title": "PowerPyx Apes on the Loose",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；安裝版本未實機確認",
+      "evidence": "10猴3拼圖、前9猴後開Specter、金蝶在玻璃橋前右草叢；不能拿本頁概括說明充當逐隻交叉查證。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-esc-chewy",
+      "url": "https://www.escapistmagazine.com/astro-bot-gorilla-nebula-walkthrough-collectibles/",
+      "title": "The Escapist Gorilla Nebula",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；安裝版本未實機確認",
+      "evidence": "原頁片段明示前四主關及20機器人後開Boss。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-fw-chewy",
+      "url": "https://fandomwire.com/astro-bot-boss-guide-how-to-beat-mighty-chewy/",
+      "title": "FandomWire Mighty Chewy",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；安裝版本未實機確認",
+      "evidence": "原頁片段核對20機器人及前四主關。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-vandal-wako",
+      "url": "https://vandal.elespanol.com/guias/guia-astro-bot-trucos-consejos-y-secretos/wako-tako",
+      "title": "Vandal Wako Tako",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；安裝版本未實機確認",
+      "evidence": "原頁片段核對60機器人門檻、2救援。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-wiki-wako",
+      "url": "https://astrosplayroom.fandom.com/wiki/Wako_Tako_%28level%29",
+      "title": "Astro Wiki Wako Tako level",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；安裝版本未實機確認",
+      "evidence": "原頁片段核對Wormy Passage後出現、60機器人。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-fw-wako",
+      "url": "https://fandomwire.com/astro-bot-boss-guide-how-to-beat-wako-tako/",
+      "title": "FandomWire Wako Tako",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；安裝版本未實機確認",
+      "evidence": "原頁片段核對60機器人解鎖。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "audit-tf-gorilla",
+      "url": "https://twinfinite.net/guides/astro-bot-gorilla-nebula-walkthrough-all-bot-locations-puzzle-pieces-secrets/",
+      "title": "Twinfinite Gorilla Nebula",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；安裝版本未實機確認",
+      "evidence": "原頁片段支持Az-Tech第一拼圖拉紅色機關放水入池。",
+      "confidence": "交叉核對"
+    }
+  ],
+  "verifiedLevels": [
+    {
+      "levelId": "sky-garden",
+      "counts": {
+        "bot": 7,
+        "puzzle": 3,
+        "secretExit": 0
+      },
+      "sourceIds": [
+        "audit-ps-sky-garden"
+      ],
+      "result": "分母及逐項地標大致相符；需依findings補必要操作或重排短支路。"
+    },
+    {
+      "levelId": "az-tech-trail",
+      "counts": {
+        "bot": 7,
+        "puzzle": 3,
+        "secretExit": 1
+      },
+      "sourceIds": [
+        "audit-ps-az-tech-trail"
+      ],
+      "result": "分母及逐項地標大致相符；需依findings補必要操作或重排短支路。"
+    },
+    {
+      "levelId": "creamy-canyon",
+      "counts": {
+        "bot": 7,
+        "puzzle": 3,
+        "secretExit": 1
+      },
+      "sourceIds": [
+        "audit-ps-creamy-canyon"
+      ],
+      "result": "分母及逐項地標大致相符；需依findings補必要操作或重排短支路。"
+    },
+    {
+      "levelId": "construction-derby",
+      "counts": {
+        "bot": 7,
+        "puzzle": 3,
+        "secretExit": 0
+      },
+      "sourceIds": [
+        "audit-ps-construction-derby"
+      ],
+      "result": "分母及逐項地標大致相符；需依findings補必要操作或重排短支路。"
+    },
+    {
+      "levelId": "apes-on-the-loose",
+      "counts": {
+        "bot": 10,
+        "puzzle": 3,
+        "secretExit": 0
+      },
+      "sourceIds": [
+        "audit-ps-apes-on-the-loose"
+      ],
+      "result": "13個細項與既有Push Square內容逐一吻合；PowerPyx只提供猴1–9的總體玩法，未足以獨立證明每隻地標。"
+    },
+    {
+      "levelId": "go-go-archipelago",
+      "counts": {
+        "bot": 7,
+        "puzzle": 3,
+        "secretExit": 1
+      },
+      "sourceIds": [
+        "audit-ps-go-go-archipelago"
+      ],
+      "result": "分母及逐項地標大致相符；需依findings補必要操作或重排短支路。"
+    },
+    {
+      "levelId": "downsize-surprise",
+      "counts": {
+        "bot": 7,
+        "puzzle": 3,
+        "secretExit": 1
+      },
+      "sourceIds": [
+        "audit-ps-downsize-surprise"
+      ],
+      "result": "分母及逐項地標大致相符；需依findings補必要操作或重排短支路。"
+    },
+    {
+      "levelId": "trunk-of-funk",
+      "counts": {
+        "bot": 7,
+        "puzzle": 3,
+        "secretExit": 0
+      },
+      "sourceIds": [
+        "audit-ps-trunk-of-funk"
+      ],
+      "result": "分母及逐項地標大致相符；需依findings補必要操作或重排短支路。"
+    },
+    {
+      "levelId": "wormy-passage",
+      "counts": {
+        "bot": 7,
+        "puzzle": 3,
+        "secretExit": 0
+      },
+      "sourceIds": [
+        "audit-ps-wormy-passage"
+      ],
+      "result": "分母及逐項地標大致相符；需依findings補必要操作或重排短支路。"
+    },
+    {
+      "levelId": "bot-of-war",
+      "counts": {
+        "bot": 7,
+        "puzzle": 3,
+        "secretExit": 0
+      },
+      "sourceIds": [
+        "audit-ps-bot-of-war"
+      ],
+      "result": "分母及逐項地標大致相符；需依findings補必要操作或重排短支路。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "go-go-order",
+      "levelId": "go-go-archipelago",
+      "target": "bot4/bot5",
+      "priority": "P2",
+      "conclusion": "屬兩條可行支路先後；不是缺收藏。現有路線普通bot先取而Yorda後取，與PowerPyx走法一致；但程式依陣列編ordinal會把Yorda標5，與常見欄位序4不同。",
+      "recommendation": "建議先擊碎橋面讓Yorda籠掉下，到沙灘先救Yorda再往左拿大石破牆救普通bot。若保留現路線，明示本站序號按走法，不等於遊戲欄位號。",
+      "sourceIds": [
+        "audit-ps-go-go-archipelago",
+        "audit-pp-go-go"
+      ]
+    },
+    {
+      "id": "war-puzzle3-gear",
+      "levelId": "bot-of-war",
+      "target": "bot-of-war-puzzle-3",
+      "priority": "P1",
+      "conclusion": "現有旋轉藍花說明缺少讓旋轉平台停止的必要操作。",
+      "recommendation": "推倒巨錘後先往左下找藍花，旋轉升起機關；以斧凍住齒輪後再跳上去取拼圖。",
+      "sourceIds": [
+        "audit-ps-bot-of-war"
+      ]
+    },
+    {
+      "id": "war-sindri-order",
+      "levelId": "bot-of-war",
+      "target": "bot-of-war-bot-7",
+      "priority": "verified",
+      "conclusion": "現有Sindri在拼圖3後、雙噴泉與瀑布前，位置與順序成立。",
+      "recommendation": "保留目前順序；補登巨錘後上階梯回頭找高台，再跳金箱。",
+      "sourceIds": [
+        "audit-ps-bot-of-war",
+        "audit-pp-war"
+      ]
+    },
+    {
+      "id": "war-puzzle1-order",
+      "levelId": "bot-of-war",
+      "target": "bot-of-war-puzzle-1",
+      "priority": "optional",
+      "conclusion": "先開水邊箱再救Thrud與先Thrud後箱均在同區，可自由選。",
+      "recommendation": "目前走法可保留；烏鴉2放在Thrud後，避免導覽要求未登頂時看鷹架。",
+      "sourceIds": [
+        "audit-ps-bot-of-war",
+        "audit-pp-war"
+      ]
+    },
+    {
+      "id": "apes-check",
+      "levelId": "apes-on-the-loose",
+      "target": "all bots",
+      "priority": "verified",
+      "conclusion": "現有十猴名、逐隻地標、三拼圖與Push Square逐項一致；PowerPyx僅能核對總數、工具及Specter前置。",
+      "recommendation": "保留現有路線；不將十猴細位置標為兩源核實。",
+      "sourceIds": [
+        "audit-ps-apes-on-the-loose",
+        "audit-pp-apes"
+      ]
+    },
+    {
+      "id": "apes-net-profit",
+      "levelId": "apes-on-the-loose",
+      "target": "before puzzle2",
+      "priority": "P1",
+      "conclusion": "特殊杯要在玻璃橋前提醒，而非關尾。",
+      "recommendation": "在到右側梯子/玻璃橋前，提示以網擊右草叢，追金色蝴蝶於起跳時揮網；捕捉後另手動確認Net Profit。",
+      "sourceIds": [
+        "audit-pp-apes"
+      ]
+    },
+    {
+      "id": "chewy-entry",
+      "levelId": "mighty-chewy",
+      "target": "entry",
+      "priority": "P1",
+      "conclusion": "已獨立核對20機器人。",
+      "recommendation": "前四主關完成且已救20機器人後，於星圖開Boss鎖。",
+      "sourceIds": [
+        "audit-esc-chewy",
+        "audit-fw-chewy"
+      ],
+      "botRequirement": 20
+    },
+    {
+      "id": "wako-entry",
+      "levelId": "wako-tako",
+      "target": "entry",
+      "priority": "P1",
+      "conclusion": "已獨立核對60機器人；Wormy Passage後Boss出現。",
+      "recommendation": "完成前四主關推進至Boss出現且已救60機器人，於星圖開鎖。",
+      "sourceIds": [
+        "audit-vandal-wako",
+        "audit-wiki-wako",
+        "audit-fw-wako"
+      ],
+      "botRequirement": 60
+    },
+    {
+      "id": "sky-pool-order",
+      "levelId": "sky-garden",
+      "target": "bot5/puzzle2",
+      "priority": "optional",
+      "conclusion": "現有先拿充氣能力追拼圖再回看水池救海龜旁機器人，增加回走但未證明不可行。",
+      "recommendation": "為順路建議Rivet後先回泳池救海龜旁bot5，再開章魚拉鍊拿能力追拼圖2。",
+      "sourceIds": [
+        "audit-ps-sky-garden"
+      ]
+    },
+    {
+      "id": "sky-tube-order",
+      "levelId": "sky-garden",
+      "target": "bot6/puzzle3",
+      "priority": "optional",
+      "conclusion": "同水箱內可自由選，先上魟魚取拼圖再下潛也可。",
+      "recommendation": "若採單次向上游，先下潛取泡泡bot6再取魟魚拼圖3，最後往上到花盆。",
+      "sourceIds": [
+        "audit-ps-sky-garden"
+      ]
+    },
+    {
+      "id": "aztech-puzzle1-action",
+      "levelId": "az-tech-trail",
+      "target": "az-tech-trail-puzzle-1",
+      "priority": "P2",
+      "conclusion": "PushSquare說拉左臉雕，Twinfinite也寫拉紅機關放水；現有「按按鈕」不夠精確。",
+      "recommendation": "第一次用紅橫桿擺盪後，向左用拳套拉出臉雕/紅機關，水和拼圖落入水池，入池取件。",
+      "sourceIds": [
+        "audit-ps-az-tech-trail",
+        "audit-tf-gorilla"
+      ]
+    },
+    {
+      "id": "construction-puzzle3-action",
+      "levelId": "construction-derby",
+      "target": "construction-derby-puzzle-3",
+      "priority": "P2",
+      "conclusion": "現有只寫按震動最強區塊，未說明腳雷射壓下；該處為地板面板。",
+      "recommendation": "返回雙兔/檢查點平台向左下落，拉線露發光地板；走格感應金屬觸感，在該格懸浮用腳雷射壓下取拼圖。",
+      "sourceIds": [
+        "audit-ps-construction-derby"
+      ]
+    },
+    {
+      "id": "downsize-puzzle2-route",
+      "levelId": "downsize-surprise",
+      "target": "downsize-surprise-puzzle-2",
+      "priority": "P2",
+      "conclusion": "現有只寫沿家具攀爬，缺上升機關。",
+      "recommendation": "臥室右側找發光旋轉記號小盆，縮小後旋轉升高，沿平台到空調/風扇頂。",
+      "sourceIds": [
+        "audit-ps-downsize-surprise"
+      ]
+    },
+    {
+      "id": "downsize-quill-entry",
+      "levelId": "downsize-surprise",
+      "target": "downsize-surprise-bot-7",
+      "priority": "P1",
+      "conclusion": "現有直接說鐘塔途中，缺進鐘塔的鎖與紅按鈕前置。",
+      "recommendation": "屋頂見貓撥弄掛鎖，縮小進鎖再變大破鎖；進房按紅按鈕啟動移台，沿齒輪攀上，頂部左邊緣救Quill。",
+      "sourceIds": [
+        "audit-ps-downsize-surprise"
+      ]
+    },
+    {
+      "id": "downsize-exit-switch",
+      "levelId": "downsize-surprise",
+      "target": "downsize-surprise-secretExit-1",
+      "priority": "P2",
+      "conclusion": "現有到樹枝即寫蟲洞，少紅開關。",
+      "recommendation": "乘泡泡到高枝，繞側邊按紅開關才顯示秘密出口。",
+      "sourceIds": [
+        "audit-ps-downsize-surprise"
+      ]
+    },
+    {
+      "id": "trunk-bot4-route",
+      "levelId": "trunk-of-funk",
+      "target": "trunk-of-funk-bot-4",
+      "priority": "P2",
+      "conclusion": "原文PowerPyx寫高處巢，PushSquare補蒸氣上升後轉身的實際路線；現有可再具體。",
+      "recommendation": "用蒸氣托升自造平台後先轉身，連造平台走到遠處支台；拉線救人，再繼續出樹。",
+      "sourceIds": [
+        "audit-ps-trunk-of-funk"
+      ]
+    },
+    {
+      "id": "worm-puzzle2-direction",
+      "levelId": "wormy-passage",
+      "target": "wormy-passage-puzzle-2",
+      "priority": "uncertain",
+      "conclusion": "PowerPyx以bot6處視角寫右下，PushSquare以進水後視角寫往左；可能是視角差，不能武斷刪一方。",
+      "recommendation": "寫成：bot6附近可看到下方水槽拼圖，拉前方機關放水後下水游向可見拼圖，避免單獨寫死左/右。",
+      "sourceIds": [
+        "audit-ps-wormy-passage"
+      ]
+    }
+  ],
+  "ravenPlacement": [
+    {
+      "stepId": "bot-of-war-raven-1",
+      "relation": "before",
+      "anchor": "bot-of-war-bot-1",
+      "detail": "開場飛行先處理，未落地前看左側。",
+      "sourceIds": [
+        "audit-ps-ravens",
+        "audit-pp-war"
+      ]
+    },
+    {
+      "stepId": "bot-of-war-raven-2",
+      "relation": "after",
+      "anchor": "bot-of-war-bot-2",
+      "detail": "Thrud所在巨型黃屍頂，左側木板/鷹架。",
+      "sourceIds": [
+        "audit-ps-ravens",
+        "audit-pp-war"
+      ]
+    },
+    {
+      "stepId": "bot-of-war-raven-3",
+      "relation": "before",
+      "anchor": "bot-of-war-bot-3",
+      "detail": "繩橋後到巨龜，龜左柱上；可先擊鳥再翻龜。",
+      "sourceIds": [
+        "audit-ps-ravens",
+        "audit-pp-war"
+      ]
+    },
+    {
+      "stepId": "bot-of-war-raven-4",
+      "relation": "after",
+      "anchor": "bot-of-war-bot-3",
+      "detail": "離巨龜回主台，左冰檐；在召世界蛇前。",
+      "sourceIds": [
+        "audit-ps-ravens",
+        "audit-pp-war"
+      ]
+    },
+    {
+      "stepId": "bot-of-war-raven-5",
+      "relation": "after",
+      "anchor": "bot-of-war-bot-4",
+      "detail": "Thor所在世界蛇頭，朝對面冰崖投斧。",
+      "sourceIds": [
+        "audit-ps-ravens",
+        "audit-pp-war"
+      ]
+    },
+    {
+      "stepId": "bot-of-war-raven-6",
+      "relation": "before",
+      "anchor": "bot-of-war-bot-5",
+      "detail": "穿門打大敵後，左冰面；先處理再去右側破冰彈床。",
+      "sourceIds": [
+        "audit-ps-ravens",
+        "audit-pp-war"
+      ]
+    },
+    {
+      "stepId": "bot-of-war-raven-7",
+      "relation": "with",
+      "anchor": "bot-of-war-bot-5",
+      "detail": "右側彈床越破牆到烏鴉樹；飛鳥攜Mimir，擊鳥同時救援但兩追蹤事實分開。",
+      "sourceIds": [
+        "audit-ps-ravens",
+        "audit-pp-war"
+      ]
+    },
+    {
+      "stepId": "bot-of-war-raven-8",
+      "relation": "after",
+      "anchor": "bot-of-war-puzzle-3",
+      "detail": "巨錘倒下且取藍花拼圖後，錘根另一側；在登錘取Sindri前。",
+      "sourceIds": [
+        "audit-ps-ravens",
+        "audit-pp-war"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "early-audit-coverage",
+      "message": "本次獨立交叉核對10個有大量收藏的關卡及兩個Boss門檻；9個短挑戰與兩星圖僅檢查資料計數，未逐關重新閱讀獨立解法源，不宣稱本次全數雙源。"
+    }
+  ],
+  "structuralCheck": {
+    "status": "PASS",
+    "levels": 24,
+    "items": 121,
+    "message": "early原有逐件ID唯一，所有關卡counts與steps逐項分母一致。"
+  }
+}

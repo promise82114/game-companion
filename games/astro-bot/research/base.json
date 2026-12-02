@@ -1,0 +1,4942 @@
+{
+  "sources": [
+    {
+      "id": "base-powerpyx",
+      "url": "https://www.powerpyx.com/astro-bot-trophy-guide-roadmap/",
+      "title": "PowerPyx — Trophy Guide & Roadmap",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "本體44杯、白金不含DLC、施設門檻、特殊操作與扭蛋前置。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-pushsquare",
+      "url": "https://www.pushsquare.com/guides/astro-bot-trophy-guide-all-ps5-trophies-and-how-to-get-the-platinum",
+      "title": "Push Square — PS5 Trophy Guide",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "本體杯單、劇情杯與全星系救援杯。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-platget",
+      "url": "https://platget.com/guides/astro-bot-trophy-guide/",
+      "title": "PlatGet — Trophy Guide",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "回基地安裝零件；關卡條件杯及基地互動交叉核對。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-fuzion",
+      "url": "https://www.fuzionbyte.com/astro-bot-trophy-guide/",
+      "title": "FuzionByte — Trophy Guide",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "本體杯單、關卡杯、基地杯與設施門檻；估時與其他指南不同，不採用。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-psx",
+      "url": "https://psxbrasil.com.br/trophy-guide-astro-bot/",
+      "title": "PSX Brasil — Trophy Guide",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "44杯分級、可重玩、重玩補收藏可離關；不替實機驗證。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-photo",
+      "url": "https://www.pushsquare.com/guides/astro-bot-is-there-a-photo-mode",
+      "title": "Push Square — Photo Mode",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "拍照模式與Safari Park。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "base-gacha",
+      "url": "https://www.pushsquare.com/guides/astro-bot-gatcha-lab-all-prizes-and-how-to-unlock",
+      "title": "Push Square — Gatcha Lab",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "具名角色道具與隨機扭蛋；現行清單已含追加獎品。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-thieves",
+      "url": "https://twinfinite.net/guides/how-to-find-legendary-explorers-in-crash-site-in-astro-bot-thick-as-thieves-trophy-guide/",
+      "title": "Twinfinite — Thick As Thieves",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "Nathan/Lara來源與同框拍照；可不依賴角色扭蛋拍照。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-ravens",
+      "url": "https://www.pushsquare.com/guides/astro-bot-all-ravens-locations-in-bot-of-war",
+      "title": "Push Square — All Ravens",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "戰神關8隻烏鴉逐點位置。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "base-eggs",
+      "url": "https://www.pushsquare.com/guides/astro-bot-all-egg-artefacts-locations-in-dude-raiding",
+      "title": "Push Square — All Egg Artefacts",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "秘境關3顆蛋文物逐點位置。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "base-butterfly",
+      "url": "https://www.pushsquare.com/guides/astro-bot-how-to-catch-the-gold-butterfly-in-apes-on-the-loose",
+      "title": "Push Square — Gold Butterfly",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "廣場後方右側草叢、金蝶沿雕像飛行、網捕方式。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-crash-ps",
+      "url": "https://www.pushsquare.com/guides/astro-bot-crash-site-all-collectibles-bots-puzzle-pieces",
+      "title": "Push Square — Crash Site",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "基地逐件位置與回訪解鎖；其列表包含額外Playroom角色及動物蛋。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-crash-pp",
+      "url": "https://www.powerpyx.com/astro-bot-crash-site-hub-area-bots-puzzle-pieces-locations/",
+      "title": "PowerPyx — Crash Site",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "基地人數門檻與分區；摘要30與正文42項計數口徑不同，保留差異。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-crash-gp",
+      "url": "https://gamerpillar.com/crash-site-collectibles-guide-all-bots-puzzle-pieces-locations-astro-bot/",
+      "title": "Gamerpillar — Crash Site",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "基地四區、普通Bot與動物蛋位置交叉核對。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-crash-fb",
+      "url": "https://www.fuzionbyte.com/astro-bot-crash-site-bot-locations/",
+      "title": "FuzionByte — Crash Site Bots",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "明示實際救援項與遊戲計數不一致；人數門檻。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-safari",
+      "url": "https://www.pushsquare.com/guides/astro-bot-safari-park-all-collectibles-bots",
+      "title": "Push Square — Safari Park",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "兩隻Aibo動物蛋位置。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-gmc",
+      "url": "https://www.powerpyx.com/astro-bot-great-master-challenge-walkthrough/",
+      "title": "PowerPyx — Great Master Challenge",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "300救援與120拼圖解鎖、鈴鐺至按鍵鳥群分段操作。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-gmc-ps",
+      "url": "https://www.pushsquare.com/guides/astro-bot-great-master-challenge-all-collectibles-bots",
+      "title": "Push Square — Great Master Challenge",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "終點洋蔥大師1隻。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-playsquadron",
+      "url": "https://www.powerpyx.com/astro-bot-playsquadron-go-puzzle-pieces-locations/",
+      "title": "PowerPyx — PlaySquadron Go!",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "4拼圖、無Bot及秘密出口。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-dejavu",
+      "url": "https://platget.com/guides/astro-bot-deja-vu-dimension-collectible-guide/",
+      "title": "PlatGet — Déjà Vu Dimension",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "4拼圖位置交叉核對；其泛用UFO提醒不採納。",
+      "confidence": "交叉核對"
+    },
+    {
+      "id": "base-nebulax",
+      "url": "https://www.powerpyx.com/astro-bot-space-bully-nebulax-walkthrough/",
+      "title": "PowerPyx — Space Bully Nebulax",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "最終序列入口、輪盤與三種能力反擊，無收藏。",
+      "confidence": "單一來源"
+    },
+    {
+      "id": "base-credits",
+      "url": "https://www.powerpyx.com/astro-bot-credits-clash-walkthrough/",
+      "title": "PowerPyx — Credits Clash",
+      "accessedAt": "2026-12-02",
+      "platform": "PS5",
+      "version": "本體；遊戲執行版本未實機讀取",
+      "evidence": "擊敗最終Boss後字幕關；無收藏。",
+      "confidence": "單一來源"
+    }
+  ],
+  "trophies": [
+    {
+      "id": "trophy-astro-nomical",
+      "scope": "base",
+      "name": "天文級成就！",
+      "originalName": "Astro-nomical!",
+      "translationStatus": "本站參考譯名",
+      "grade": "platinum",
+      "condition": "取得其餘43座本體獎盃。",
+      "instructions": "先逐杯核對PS5獎盃頁；免費追加群組不阻塞白金。",
+      "levelIds": [],
+      "sourceIds": [
+        "base-psx",
+        "base-pushsquare"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-unforgettable",
+      "scope": "base",
+      "name": "難以忘懷！",
+      "originalName": "Unforgettable!",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "取回母艦記憶體。",
+      "instructions": "完成該星系角色主題關，返回基地依提示裝回記憶體。",
+      "levelIds": [
+        "apes-on-the-loose",
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-solid-performance",
+      "scope": "base",
+      "name": "穩定效能",
+      "originalName": "Solid Performance",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "取回母艦SSD。",
+      "instructions": "完成該星系角色主題關，返回基地依提示裝回SSD。",
+      "levelIds": [
+        "bot-of-war",
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-doing-it-for-you",
+      "scope": "base",
+      "name": "為你運算",
+      "originalName": "Doing It For You",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "取回母艦GPU。",
+      "instructions": "完成該星系角色主題關，返回基地依提示裝回GPU。",
+      "levelIds": [
+        "dude-raiding",
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-keep-it-cool",
+      "scope": "base",
+      "name": "保持冷靜",
+      "originalName": "Keep It Cool",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "取回母艦風扇。",
+      "instructions": "完成該星系角色主題關，返回基地依提示裝回風扇。",
+      "levelIds": [
+        "going-loco",
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-take-cover",
+      "scope": "base",
+      "name": "裝上護蓋！",
+      "originalName": "Take Cover!",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "取回母艦外殼。",
+      "instructions": "完成該星系角色主題關，返回基地依提示裝回外殼。",
+      "levelIds": [
+        "machine-learning",
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-a-lot-to-process",
+      "scope": "base",
+      "name": "有好多要處理",
+      "originalName": "A Lot To Process",
+      "translationStatus": "本站參考譯名",
+      "grade": "gold",
+      "condition": "救回CPU小子。",
+      "instructions": "完成五大星系主線，返回基地修復母艦，擊打前方紅色容器進入最終序列並打倒Nebulax。",
+      "levelIds": [
+        "space-bully-nebulax"
+      ],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-nebulax"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-one-bot-down",
+      "scope": "base",
+      "name": "救援第一步……",
+      "originalName": "One Bot Down…",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "救回第一隻機器人。",
+      "instructions": "天空花園最初主路上靠近受困機器人並拳擊救援。",
+      "levelIds": [
+        "sky-garden"
+      ],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-monkey-see-monkey-rescue",
+      "scope": "base",
+      "name": "猴看猴救",
+      "originalName": "Monkey See, Monkey Rescue",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "救回該星系所有機器人。",
+      "instructions": "逐關補齊機器人；也要巡航星圖解開小行星、按鍵虛空與附加挑戰。只過主線不等於全救援。",
+      "levelIds": [],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "清掃gorilla-nebula後核對星系總表。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "galaxyId": "gorilla-nebula"
+    },
+    {
+      "id": "trophy-tentacular-spectacular",
+      "scope": "base",
+      "name": "觸手大救援",
+      "originalName": "Tentacular Spectacular",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "救回該星系所有機器人。",
+      "instructions": "逐關補齊機器人；也要巡航星圖解開小行星、按鍵虛空與附加挑戰。只過主線不等於全救援。",
+      "levelIds": [],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "清掃tentacle-system後核對星系總表。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "galaxyId": "tentacle-system"
+    },
+    {
+      "id": "trophy-fangs-very-much",
+      "scope": "base",
+      "name": "非常感蟒！",
+      "originalName": "Fangs Very Much!",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "救回該星系所有機器人。",
+      "instructions": "逐關補齊機器人；也要巡航星圖解開小行星、按鍵虛空與附加挑戰。只過主線不等於全救援。",
+      "levelIds": [],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "清掃serpent-starway後核對星系總表。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "galaxyId": "serpent-starway"
+    },
+    {
+      "id": "trophy-nowhere-to-hide",
+      "scope": "base",
+      "name": "無處可藏",
+      "originalName": "Nowhere To Hide",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "救回該星系所有機器人。",
+      "instructions": "逐關補齊機器人；也要巡航星圖解開小行星、按鍵虛空與附加挑戰。只過主線不等於全救援。",
+      "levelIds": [],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "清掃camo-cosmos後核對星系總表。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "galaxyId": "camo-cosmos"
+    },
+    {
+      "id": "trophy-back-to-the-nest",
+      "scope": "base",
+      "name": "重返巢穴",
+      "originalName": "Back To The Nest",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "救回該星系所有機器人。",
+      "instructions": "逐關補齊機器人；也要巡航星圖解開小行星、按鍵虛空與附加挑戰。只過主線不等於全救援。",
+      "levelIds": [],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "清掃feather-cluster後核對星系總表。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "galaxyId": "feather-cluster"
+    },
+    {
+      "id": "trophy-lost-and-found",
+      "scope": "base",
+      "name": "失而復得",
+      "originalName": "Lost And Found",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "救回該星系所有機器人。",
+      "instructions": "逐關補齊機器人；也要巡航星圖解開小行星、按鍵虛空與附加挑戰。只過主線不等於全救援。",
+      "levelIds": [],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "清掃lost-galaxy後核對星系總表。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "galaxyId": "lost-galaxy"
+    },
+    {
+      "id": "trophy-the-golden-bot",
+      "scope": "base",
+      "name": "金色機器人",
+      "originalName": "The Golden Bot",
+      "translationStatus": "本站參考譯名",
+      "grade": "gold",
+      "condition": "完成最終大師挑戰並救回特殊大師。",
+      "instructions": "集齊120拼圖建成金像，召集300機器人搭牆進入挑戰，穿過最終鳥群後拳擊終點洋蔥大師。",
+      "levelIds": [
+        "great-master-challenge"
+      ],
+      "sourceIds": [
+        "base-gmc",
+        "base-gmc-ps"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "120拼圖、300救援；攻略分母不以DLC補足本體查漏。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-a-puzzling-start",
+      "scope": "base",
+      "name": "拼圖起步",
+      "originalName": "A Puzzling Start",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "取得第一塊拼圖。",
+      "instructions": "在天空花園開場飛行段移動Dual Speeder碰到拼圖；漏掉可重開該關。",
+      "levelIds": [
+        "sky-garden"
+      ],
+      "sourceIds": [
+        "base-pushsquare",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-licence-to-spend",
+      "scope": "base",
+      "name": "消費許可",
+      "originalName": "Licence To Spend",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "開啟扭蛋研究所。",
+      "instructions": "取得16塊拼圖後返回基地，前往對應建築完成開啟。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "16塊拼圖。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "requirements": {
+        "counter": "basePuzzles",
+        "gte": 16
+      }
+    },
+    {
+      "id": "trophy-animal-attraction",
+      "scope": "base",
+      "name": "動物魅力",
+      "originalName": "Animal Attraction",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "開啟野生動物園。",
+      "instructions": "取得64塊拼圖後返回基地，前往對應建築完成開啟。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "64塊拼圖。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "requirements": {
+        "counter": "basePuzzles",
+        "gte": 64
+      }
+    },
+    {
+      "id": "trophy-splash-my-dash",
+      "scope": "base",
+      "name": "飛船新塗裝",
+      "originalName": "Splash My Dash",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "開啟Dual Speeder車庫。",
+      "instructions": "取得32塊拼圖後返回基地，前往對應建築完成開啟。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "32塊拼圖。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "requirements": {
+        "counter": "basePuzzles",
+        "gte": 32
+      }
+    },
+    {
+      "id": "trophy-time-for-a-change",
+      "scope": "base",
+      "name": "換裝時間",
+      "originalName": "Time For A Change",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "開啟更衣室。",
+      "instructions": "取得48塊拼圖後返回基地，前往對應建築完成開啟。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "48塊拼圖。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "requirements": {
+        "counter": "basePuzzles",
+        "gte": 48
+      }
+    },
+    {
+      "id": "trophy-monumental-achievement",
+      "scope": "base",
+      "name": "紀念碑成就",
+      "originalName": "Monumental Achievement",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "開啟金色雕像。",
+      "instructions": "取得120塊拼圖後返回基地，前往對應建築完成開啟。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "120塊拼圖。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "requirements": {
+        "counter": "basePuzzles",
+        "gte": 120
+      }
+    },
+    {
+      "id": "trophy-first-prize",
+      "scope": "base",
+      "name": "第一份獎品",
+      "originalName": "First Prize",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "從扭蛋研究所取得第一件獎品。",
+      "instructions": "16拼圖開門後，進入研究所拉動操縱桿、夾出並打開扭蛋。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-money-well-spent",
+      "scope": "base",
+      "name": "花得值得",
+      "originalName": "Money Well Spent",
+      "translationStatus": "本站參考譯名",
+      "grade": "silver",
+      "condition": "取得150件扭蛋獎品。",
+      "instructions": "每次抽取花100金幣；以研究所獎品計數到150為準，空罐不算。缺錢時重玩關卡收金幣與離關寶箱，救援更多Bot可擴充獎池。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-gacha"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "16拼圖解鎖研究所；150為獎盃門檻，不是現行全部獎品總量。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-strike-a-pose",
+      "scope": "base",
+      "name": "擺個姿勢！",
+      "originalName": "Strike A Pose!",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "在拍照點拍攝一次。",
+      "instructions": "64拼圖開啟Safari Park，首次入園拿相機。站在藍色拍照點，按方向鍵上進相機，再按R2拍攝。",
+      "levelIds": [
+        "safari-park"
+      ],
+      "sourceIds": [
+        "base-photo",
+        "base-powerpyx"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "64拼圖；已進入Safari Park領相機。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-singstars",
+      "scope": "base",
+      "name": "群星合唱",
+      "originalName": "SingStars",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "在基地觀看母艦零件合唱。",
+      "instructions": "主線完成後爬上母艦左側小梯架，靠近打開的外殼等待零件一起唱歌。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-fuzion",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "主線通關，母艦零件修復完畢。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-what-is-he-saying",
+      "scope": "base",
+      "name": "他在唱什麼？",
+      "originalName": "What Is He Saying?",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "在Papa Tree唱歌時向臉部噴水。",
+      "instructions": "開場以水柱讓幼苗長成大樹後，繼續把水瞄準樹的嘴臉，直到觸發。",
+      "levelIds": [
+        "trunk-of-funk"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-um-jammer-slammy",
+      "scope": "base",
+      "name": "灌籃高手",
+      "originalName": "Um Jammer Slammy",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "在工地關把籃球打入籃框。",
+      "instructions": "拿到火箭狗後進入籃球場區，撞碎木箱露出球；面向籃框拳擊一顆球入網。",
+      "levelIds": [
+        "construction-derby"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-net-profit",
+      "scope": "base",
+      "name": "網有所得",
+      "originalName": "Net Profit",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "捕捉金色蝴蝶。",
+      "instructions": "捕完第一隻猴、爬牆進廣場後，走到後方樓梯與梯子附近，撞入右草叢放出金蝶；繞中央雕像追趕，靠近按R2揮網。",
+      "levelIds": [
+        "apes-on-the-loose"
+      ],
+      "sourceIds": [
+        "base-butterfly",
+        "base-powerpyx"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-eyes-of-the-all-father",
+      "scope": "base",
+      "name": "眾神之父的眼睛",
+      "originalName": "Eyes Of The All-Father",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "打落戰神關全部8隻烏鴉。",
+      "instructions": "開場飛行時就留意左方第一隻；取得斧頭後邊前進邊查兩側高處，逐點清單列於路線。",
+      "levelIds": [
+        "bot-of-war"
+      ],
+      "sourceIds": [
+        "base-ravens",
+        "base-powerpyx"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-the-lost-eggacy",
+      "scope": "base",
+      "name": "失落蛋文物",
+      "originalName": "The Lost Eggacy",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "找到秘境關全部3顆蛋文物。",
+      "instructions": "不要滑坡後才回頭找第一顆：先在墜機下方左側跳到低台，轉四塊石頭成橫線眼睛。其餘兩顆見路線。",
+      "levelIds": [
+        "dude-raiding"
+      ],
+      "sourceIds": [
+        "base-eggs",
+        "base-powerpyx"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-what-a-trip",
+      "scope": "base",
+      "name": "絆倒好戲",
+      "originalName": "What A Trip!",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "用絆線陷阱擊倒7個敵人。",
+      "instructions": "在有三道紫絆線、七個敵人的區域繞行引怪穿線；不要用腳底雷射破壞陷阱，也別先射殺目標。",
+      "levelIds": [
+        "machine-learning"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "同一條命內完成；電擊敵人不受絆線影響。",
+      "timing": "進入三道絆線區前先看提醒。",
+      "recovery": "失敗或死亡後重試此關，重新完成同命7個。"
+    },
+    {
+      "id": "trophy-double-dug-in",
+      "scope": "base",
+      "name": "雙蟲拔起",
+      "originalName": "Double Dug-in",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "同時拔出兩隻Wormy。",
+      "instructions": "蛙手套左右手各抓住一隻地面蠕蟲，保持兩邊抓握後一齊往後拉。",
+      "levelIds": [
+        "wormy-passage"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-time-to-cash-in",
+      "scope": "base",
+      "name": "兌現時間！",
+      "originalName": "Time To Cash In!",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "減速並讓四台吃角子機全中大獎。",
+      "instructions": "進賭場布簾後，逐台減速觀察轉輪，在三個黃色Astro頭像同列時打停止鍵；失敗可再試，直到四台都中獎。",
+      "levelIds": [
+        "slo-mo-casino"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-jumping-through-hoops",
+      "scope": "base",
+      "name": "躍過圓環",
+      "originalName": "Jumping Through Hoops",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "在海底關躍過水上圓環。",
+      "instructions": "到需破壞鎖鏈救海星的開闊海域後浮上水面，找海豚群旁的空中圓環；用企鵝能力加速躍水穿過中央。",
+      "levelIds": [
+        "bubbling-under"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-thick-as-thieves",
+      "scope": "base",
+      "name": "傳奇探險搭檔",
+      "originalName": "Thick As Thieves",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "拍到Nathan Drake與Lara Croft同框。",
+      "instructions": "救回兩人並領取相機後，在基地按三角召集；將鏡頭對準兩人並拍照。沒跳杯時靠近推攏、換角度再拍。",
+      "levelIds": [
+        "crash-site",
+        "hieroglitch-pyramid",
+        "lady-venomara"
+      ],
+      "sourceIds": [
+        "base-thieves",
+        "base-powerpyx"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "Nathan：Lady Venomara後；Lara：Hieroglitch Pyramid第三座壓塊後罐子底下挖沙，慢走穿刺；相機：64拼圖Safari Park。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-thaw-god-of-thunder",
+      "scope": "base",
+      "name": "雷神凍起來！",
+      "originalName": "Thaw, God of Thunder!",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "讓斧頭在基地凍住Thor。",
+      "instructions": "拳擊Kratos引他丟斧，立刻躲到Thor另一側，使Thor擋在你與Kratos之間。",
+      "levelIds": [
+        "crash-site",
+        "bot-of-war",
+        "wako-tako"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "Kratos、Thor與Well-Stocked Campfire扭蛋道具。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-royally-stuck",
+      "scope": "base",
+      "name": "王子黏住你",
+      "originalName": "Royally Stuck",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "在基地被黏球黏住。",
+      "instructions": "找到王子與塊魂球，拳擊王子讓他滾球，再接觸滾動的球。",
+      "levelIds": [
+        "crash-site",
+        "downsize-surprise"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "Downsize Surprise的王子、Rolling Star道具。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-lets-twist-again",
+      "scope": "base",
+      "name": "再跳一支舞",
+      "originalName": "Let's Twist Again",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "在基地與Crash Bandicoot一起跳舞。",
+      "instructions": "靠近已戴上Aku-Aku面具、正在跳舞的Crash，按方向鍵下跳舞。",
+      "levelIds": [
+        "crash-site",
+        "az-tech-trail"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "Az-Tech Trail的Crash、Protective Spirit道具。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-deep-pocket-dragon",
+      "scope": "base",
+      "name": "深口袋之龍",
+      "originalName": "Deep-Pocket Dragon",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "讓基地的桐生一馬掉出全部物品。",
+      "instructions": "找到神室町入口前的桐生，持續拳擊，直到物品掉完並跳盃。",
+      "levelIds": [
+        "crash-site",
+        "boing-bonanza"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "Boing! Bonanza的桐生、Iconic Gate道具。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-ko",
+      "scope": "base",
+      "name": "擊倒！",
+      "originalName": "KO!",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "在基地挑戰兩位街頭格鬥家。",
+      "instructions": "拳擊Ryu與Ken後站到兩人中間，讓攻擊打到Astro。",
+      "levelIds": [
+        "crash-site",
+        "retro-rampage-1",
+        "retro-rampage-2"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "Retro Rampage 1救Ryu；Retro Rampage 2救Ken。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-wall-buster",
+      "scope": "base",
+      "name": "機器人牆破壞者",
+      "originalName": "Wall Buster",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "打散機器人牆。",
+      "instructions": "在基地藍標召集夥伴搭成可跑上的牆後，拳擊牆體。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-keep-it-together",
+      "scope": "base",
+      "name": "站穩別散！",
+      "originalName": "Keep It Together!",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "敲走塔底一隻Bot而不令塔倒塌。",
+      "instructions": "在主區10人搬石平台處召集，選至少兩層的承重塔，拳擊底層一隻。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-bot-bot-revolution",
+      "scope": "base",
+      "name": "百人舞蹈革命",
+      "originalName": "Bot Bot Revolution",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "在基地與100機器人共舞。",
+      "instructions": "救援至少100隻後按三角召集，等大家靠近，再按方向鍵下跳舞。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "100救援。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    },
+    {
+      "id": "trophy-at-the-top-of-my-game",
+      "scope": "base",
+      "name": "登上母艦頂端",
+      "originalName": "At The Top Of My Game",
+      "translationStatus": "本站參考譯名",
+      "grade": "bronze",
+      "condition": "爬上母艦頂端。",
+      "instructions": "完成主線修復後，沿母艦右側施工架一路攀上PS5頂端。",
+      "levelIds": [
+        "crash-site"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "指南對最早時機有GPU後與修復完成兩說；採通關後穩妥補做。",
+      "timing": "到達相關操作點時；實際跳盃後再勾選。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。"
+    }
+  ],
+  "levels": [
+    {
+      "id": "crash-site",
+      "scope": "base",
+      "name": "墜落基地",
+      "originalName": "Crash Site",
+      "translationStatus": "本站參考譯名",
+      "galaxyId": "crash-site",
+      "order": 0,
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "隨故事與救援數回訪；東北叢林25人與記憶體、東南海岸60人與SSD、西南雪地90人與GPU、西北神殿120人與風扇。",
+      "stepIds": [
+        "step-crash-site-bot-central-1",
+        "step-crash-site-bot-central-2",
+        "step-crash-site-bot-3",
+        "step-crash-site-bot-4",
+        "step-crash-site-bot-jungle-1",
+        "step-crash-site-bot-jungle-2",
+        "step-crash-site-bot-jungle-3",
+        "step-crash-site-bot-jungle-4",
+        "step-crash-site-animal-spyro",
+        "step-crash-site-animal-amaterasu",
+        "step-crash-site-animal-imp",
+        "step-crash-site-bot-12",
+        "step-crash-site-bot-13",
+        "step-crash-site-animal-mister-mosquito",
+        "step-crash-site-bot-15",
+        "step-crash-site-bot-16",
+        "step-crash-site-bot-coast-1",
+        "step-crash-site-bot-coast-2",
+        "step-crash-site-bot-coast-3",
+        "step-crash-site-bot-coast-4",
+        "step-crash-site-animal-shiba-inu",
+        "step-crash-site-animal-stray-cat",
+        "step-crash-site-bot-23",
+        "step-crash-site-bot-24",
+        "step-crash-site-bot-snow-1",
+        "step-crash-site-bot-snow-2",
+        "step-crash-site-bot-snow-3",
+        "step-crash-site-bot-snow-4",
+        "step-crash-site-animal-pomeranian",
+        "step-crash-site-animal-flower",
+        "step-crash-site-bot-31",
+        "step-crash-site-bot-32",
+        "step-crash-site-bot-33",
+        "step-crash-site-animal-ferox",
+        "step-crash-site-animal-trico",
+        "step-crash-site-bot-36",
+        "step-crash-site-bot-temple-1",
+        "step-crash-site-bot-temple-2",
+        "step-crash-site-bot-temple-3",
+        "step-crash-site-bot-temple-4",
+        "step-crash-site-animal-robbit",
+        "step-crash-site-animal-agro",
+        "step-crash-site-puzzle-1",
+        "step-crash-site-puzzle-2",
+        "step-crash-site-puzzle-3",
+        "step-crash-site-puzzle-4",
+        "step-crash-site-puzzle-5",
+        "step-crash-site-puzzle-6",
+        "step-crash-site-puzzle-7",
+        "step-crash-site-puzzle-8",
+        "step-crash-site-puzzle-9",
+        "step-crash-site-puzzle-10",
+        "step-crash-site-puzzle-11",
+        "step-gacha-well-stocked-campfire",
+        "step-gacha-rolling-star",
+        "step-gacha-protective-spirit",
+        "step-gacha-iconic-gate",
+        "step-gacha-squawky",
+        "step-gacha-heavy-roller",
+        "reminder-trophy-first-prize",
+        "reminder-trophy-singstars",
+        "reminder-trophy-thick-as-thieves",
+        "reminder-trophy-thaw-god-of-thunder",
+        "reminder-trophy-royally-stuck",
+        "reminder-trophy-lets-twist-again",
+        "reminder-trophy-deep-pocket-dragon",
+        "reminder-trophy-ko",
+        "reminder-trophy-wall-buster",
+        "reminder-trophy-keep-it-together",
+        "reminder-trophy-bot-bot-revolution",
+        "reminder-trophy-at-the-top-of-my-game"
+      ],
+      "collectibleIds": [
+        "crash-site-bot-central-1",
+        "crash-site-bot-central-2",
+        "crash-site-bot-3",
+        "crash-site-bot-4",
+        "crash-site-bot-jungle-1",
+        "crash-site-bot-jungle-2",
+        "crash-site-bot-jungle-3",
+        "crash-site-bot-jungle-4",
+        "crash-site-animal-spyro",
+        "crash-site-animal-amaterasu",
+        "crash-site-animal-imp",
+        "crash-site-bot-12",
+        "crash-site-bot-13",
+        "crash-site-animal-mister-mosquito",
+        "crash-site-bot-15",
+        "crash-site-bot-16",
+        "crash-site-bot-coast-1",
+        "crash-site-bot-coast-2",
+        "crash-site-bot-coast-3",
+        "crash-site-bot-coast-4",
+        "crash-site-animal-shiba-inu",
+        "crash-site-animal-stray-cat",
+        "crash-site-bot-23",
+        "crash-site-bot-24",
+        "crash-site-bot-snow-1",
+        "crash-site-bot-snow-2",
+        "crash-site-bot-snow-3",
+        "crash-site-bot-snow-4",
+        "crash-site-animal-pomeranian",
+        "crash-site-animal-flower",
+        "crash-site-bot-31",
+        "crash-site-bot-32",
+        "crash-site-bot-33",
+        "crash-site-animal-ferox",
+        "crash-site-animal-trico",
+        "crash-site-bot-36",
+        "crash-site-bot-temple-1",
+        "crash-site-bot-temple-2",
+        "crash-site-bot-temple-3",
+        "crash-site-bot-temple-4",
+        "crash-site-animal-robbit",
+        "crash-site-animal-agro",
+        "crash-site-puzzle-1",
+        "crash-site-puzzle-2",
+        "crash-site-puzzle-3",
+        "crash-site-puzzle-4",
+        "crash-site-puzzle-5",
+        "crash-site-puzzle-6",
+        "crash-site-puzzle-7",
+        "crash-site-puzzle-8",
+        "crash-site-puzzle-9",
+        "crash-site-puzzle-10",
+        "crash-site-puzzle-11",
+        "gacha-well-stocked-campfire",
+        "gacha-rolling-star",
+        "gacha-protective-spirit",
+        "gacha-iconic-gate",
+        "gacha-squawky",
+        "gacha-heavy-roller"
+      ]
+    },
+    {
+      "id": "safari-park",
+      "scope": "base",
+      "name": "野生動物園",
+      "originalName": "Safari Park",
+      "translationStatus": "本站參考譯名",
+      "galaxyId": "crash-site",
+      "order": 620,
+      "sourceIds": [
+        "base-safari",
+        "base-crash-pp"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "64拼圖開放；初次入園領相機。",
+      "stepIds": [
+        "step-safari-park-aibo-old",
+        "step-safari-park-aibo-new",
+        "reminder-trophy-strike-a-pose"
+      ],
+      "collectibleIds": [
+        "safari-park-aibo-old",
+        "safari-park-aibo-new"
+      ]
+    },
+    {
+      "id": "playsquadron-go",
+      "scope": "base",
+      "name": "遊戲中隊出擊！",
+      "originalName": "PlaySquadron Go!",
+      "translationStatus": "本站參考譯名",
+      "galaxyId": "deja-vu-dimension",
+      "order": 600,
+      "sourceIds": [
+        "base-playsquadron",
+        "base-dejavu"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "五主星系完成後修復母艦，擊打基地前方紅色容器進最終序列。",
+      "stepIds": [
+        "step-playsquadron-go-puzzle-1",
+        "step-playsquadron-go-puzzle-2",
+        "step-playsquadron-go-puzzle-3",
+        "step-playsquadron-go-puzzle-4",
+        "step-playsquadron-finish"
+      ],
+      "collectibleIds": [
+        "playsquadron-go-puzzle-1",
+        "playsquadron-go-puzzle-2",
+        "playsquadron-go-puzzle-3",
+        "playsquadron-go-puzzle-4"
+      ]
+    },
+    {
+      "id": "space-bully-nebulax",
+      "scope": "base",
+      "name": "宇宙惡霸Nebulax",
+      "originalName": "Space Bully Nebulax",
+      "translationStatus": "本站參考譯名",
+      "galaxyId": "deja-vu-dimension",
+      "order": 601,
+      "sourceIds": [
+        "base-nebulax"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "完成PlaySquadron Go!。",
+      "stepIds": [
+        "step-nebulax-wheel",
+        "step-nebulax-monkey",
+        "step-nebulax-magnet",
+        "step-nebulax-dog",
+        "step-nebulax-frog",
+        "step-nebulax-minigun"
+      ],
+      "collectibleIds": []
+    },
+    {
+      "id": "credits-clash",
+      "scope": "base",
+      "name": "製作名單大亂鬥",
+      "originalName": "Credits Clash",
+      "translationStatus": "本站參考譯名",
+      "galaxyId": "deja-vu-dimension",
+      "order": 602,
+      "sourceIds": [
+        "base-credits"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "擊敗Space Bully Nebulax。",
+      "stepIds": [
+        "step-credits-end"
+      ],
+      "collectibleIds": []
+    },
+    {
+      "id": "great-master-challenge",
+      "scope": "base",
+      "name": "終極大師挑戰",
+      "originalName": "Great Master Challenge",
+      "translationStatus": "本站參考譯名",
+      "galaxyId": "crash-site",
+      "order": 700,
+      "sourceIds": [
+        "base-gmc",
+        "base-gmc-ps"
+      ],
+      "prerequisiteIds": [],
+      "prerequisiteText": "120拼圖與300救援，在金像前按三角搭牆。",
+      "stepIds": [
+        "step-gmc-bells",
+        "step-gmc-glass",
+        "step-gmc-metal",
+        "step-gmc-birds",
+        "step-great-master-challenge-master"
+      ],
+      "collectibleIds": [
+        "great-master-challenge-master"
+      ]
+    }
+  ],
+  "collectibles": [
+    {
+      "id": "crash-site-bot-central-1",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "主區北側石下機器人1",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 1,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "中央",
+      "prerequisiteText": "此藍標需10人；分區仍需先完成對應主星系。",
+      "landmark": "中央"
+    },
+    {
+      "id": "crash-site-bot-central-2",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "主區北側石下機器人2",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 2,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "中央",
+      "prerequisiteText": "此藍標需10人；分區仍需先完成對應主星系。",
+      "landmark": "中央"
+    },
+    {
+      "id": "crash-site-bot-3",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "叢林樹上機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 3,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東北叢林",
+      "prerequisiteText": "先開放此分區。",
+      "landmark": "東北叢林"
+    },
+    {
+      "id": "crash-site-bot-4",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "叢林岩壁機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 4,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東北叢林",
+      "prerequisiteText": "先開放此分區。",
+      "landmark": "東北叢林"
+    },
+    {
+      "id": "crash-site-bot-jungle-1",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "叢林牢籠機器人1",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 5,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東北叢林",
+      "prerequisiteText": "此藍標需25人；分區仍需先完成對應主星系。",
+      "landmark": "東北叢林"
+    },
+    {
+      "id": "crash-site-bot-jungle-2",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "叢林牢籠機器人2",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 6,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東北叢林",
+      "prerequisiteText": "此藍標需25人；分區仍需先完成對應主星系。",
+      "landmark": "東北叢林"
+    },
+    {
+      "id": "crash-site-bot-jungle-3",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "叢林牢籠機器人3",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 7,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東北叢林",
+      "prerequisiteText": "此藍標需25人；分區仍需先完成對應主星系。",
+      "landmark": "東北叢林"
+    },
+    {
+      "id": "crash-site-bot-jungle-4",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "叢林牢籠機器人4",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 8,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東北叢林",
+      "prerequisiteText": "此藍標需25人；分區仍需先完成對應主星系。",
+      "landmark": "東北叢林"
+    },
+    {
+      "id": "crash-site-animal-spyro",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "史派羅／Spyro",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 9,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "東北叢林",
+      "prerequisiteText": "此藍標需20人；分區仍需先完成對應主星系。",
+      "landmark": "東北叢林"
+    },
+    {
+      "id": "crash-site-animal-amaterasu",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "天照／Amaterasu",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 10,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "東北叢林",
+      "prerequisiteText": "此藍標需50人；分區仍需先完成對應主星系。",
+      "landmark": "東北叢林"
+    },
+    {
+      "id": "crash-site-animal-imp",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "小惡魔／Imp",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 11,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "東北叢林",
+      "prerequisiteText": "此藍標需20人；分區仍需先完成對應主星系。",
+      "landmark": "東北叢林"
+    },
+    {
+      "id": "crash-site-bot-12",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "叢林高崖機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 12,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東北叢林",
+      "prerequisiteText": "此藍標需30人；分區仍需先完成對應主星系。",
+      "landmark": "東北叢林"
+    },
+    {
+      "id": "crash-site-bot-13",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "海岸入口機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 13,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東南海岸",
+      "prerequisiteText": "先開放此分區。",
+      "landmark": "東南海岸"
+    },
+    {
+      "id": "crash-site-animal-mister-mosquito",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "蚊先生／Mister Mosquito",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 14,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "東南海岸",
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "landmark": "東南海岸"
+    },
+    {
+      "id": "crash-site-bot-15",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "海岸池邊岩壁機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 15,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東南海岸",
+      "prerequisiteText": "先開放此分區。",
+      "landmark": "東南海岸"
+    },
+    {
+      "id": "crash-site-bot-16",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "海岸石台後機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 16,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東南海岸",
+      "prerequisiteText": "先開放此分區。",
+      "landmark": "東南海岸"
+    },
+    {
+      "id": "crash-site-bot-coast-1",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "海岸籠內機器人1",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 17,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東南海岸",
+      "prerequisiteText": "此藍標需60人；分區仍需先完成對應主星系。",
+      "landmark": "東南海岸"
+    },
+    {
+      "id": "crash-site-bot-coast-2",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "海岸籠內機器人2",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 18,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東南海岸",
+      "prerequisiteText": "此藍標需60人；分區仍需先完成對應主星系。",
+      "landmark": "東南海岸"
+    },
+    {
+      "id": "crash-site-bot-coast-3",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "海岸籠內機器人3",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 19,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東南海岸",
+      "prerequisiteText": "此藍標需60人；分區仍需先完成對應主星系。",
+      "landmark": "東南海岸"
+    },
+    {
+      "id": "crash-site-bot-coast-4",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "海岸籠內機器人4",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 20,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "東南海岸",
+      "prerequisiteText": "此藍標需60人；分區仍需先完成對應主星系。",
+      "landmark": "東南海岸"
+    },
+    {
+      "id": "crash-site-animal-shiba-inu",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "柴犬／Shiba Inu",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 21,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "東南海岸",
+      "prerequisiteText": "此藍標需60人；分區仍需先完成對應主星系。",
+      "landmark": "東南海岸"
+    },
+    {
+      "id": "crash-site-animal-stray-cat",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "迷途貓／Stray Cat",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 22,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "東南海岸",
+      "prerequisiteText": "此藍標需100人；分區仍需先完成對應主星系。",
+      "landmark": "東南海岸"
+    },
+    {
+      "id": "crash-site-bot-23",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "雪地入口機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 23,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西南雪地",
+      "prerequisiteText": "先開放此分區。",
+      "landmark": "西南雪地"
+    },
+    {
+      "id": "crash-site-bot-24",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "雪地外圍機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 24,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西南雪地",
+      "prerequisiteText": "先開放此分區。",
+      "landmark": "西南雪地"
+    },
+    {
+      "id": "crash-site-bot-snow-1",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "雪地冰封機器人1",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 25,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西南雪地",
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "landmark": "西南雪地"
+    },
+    {
+      "id": "crash-site-bot-snow-2",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "雪地冰封機器人2",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 26,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西南雪地",
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "landmark": "西南雪地"
+    },
+    {
+      "id": "crash-site-bot-snow-3",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "雪地冰封機器人3",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 27,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西南雪地",
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "landmark": "西南雪地"
+    },
+    {
+      "id": "crash-site-bot-snow-4",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "雪地冰封機器人4",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 28,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西南雪地",
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "landmark": "西南雪地"
+    },
+    {
+      "id": "crash-site-animal-pomeranian",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "博美犬／Pomeranian",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 29,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "西南雪地",
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "landmark": "西南雪地"
+    },
+    {
+      "id": "crash-site-animal-flower",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "花朵／Flower",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 30,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "西南雪地",
+      "prerequisiteText": "此藍標需100人；分區仍需先完成對應主星系。",
+      "landmark": "西南雪地"
+    },
+    {
+      "id": "crash-site-bot-31",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "雪地衛星旁機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 31,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西南雪地",
+      "prerequisiteText": "此藍標需90人；分區仍需先完成對應主星系。",
+      "landmark": "西南雪地"
+    },
+    {
+      "id": "crash-site-bot-32",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "神殿石柱機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 32,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西北神殿",
+      "prerequisiteText": "先開放此分區。",
+      "landmark": "西北神殿"
+    },
+    {
+      "id": "crash-site-bot-33",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "神殿入口左側機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 33,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西北神殿",
+      "prerequisiteText": "先開放此分區。",
+      "landmark": "西北神殿"
+    },
+    {
+      "id": "crash-site-animal-ferox",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "費洛克斯／Ferox",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 34,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "西北神殿",
+      "prerequisiteText": "此藍標需100人；分區仍需先完成對應主星系。",
+      "landmark": "西北神殿"
+    },
+    {
+      "id": "crash-site-animal-trico",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "大鷲／Trico",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 35,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "西北神殿",
+      "prerequisiteText": "此藍標需150人；分區仍需先完成對應主星系。",
+      "landmark": "西北神殿"
+    },
+    {
+      "id": "crash-site-bot-36",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "小金字塔機器人",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 36,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西北神殿",
+      "prerequisiteText": "先開放此分區。",
+      "landmark": "西北神殿"
+    },
+    {
+      "id": "crash-site-bot-temple-1",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "神殿高台機器人1",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 37,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西北神殿",
+      "prerequisiteText": "此藍標需120人；分區仍需先完成對應主星系。",
+      "landmark": "西北神殿"
+    },
+    {
+      "id": "crash-site-bot-temple-2",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "神殿高台機器人2",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 38,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西北神殿",
+      "prerequisiteText": "此藍標需120人；分區仍需先完成對應主星系。",
+      "landmark": "西北神殿"
+    },
+    {
+      "id": "crash-site-bot-temple-3",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "神殿高台機器人3",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 39,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西北神殿",
+      "prerequisiteText": "此藍標需120人；分區仍需先完成對應主星系。",
+      "landmark": "西北神殿"
+    },
+    {
+      "id": "crash-site-bot-temple-4",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "神殿高台機器人4",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 40,
+      "vip": false,
+      "counterClass": "crew",
+      "region": "西北神殿",
+      "prerequisiteText": "此藍標需120人；分區仍需先完成對應主星系。",
+      "landmark": "西北神殿"
+    },
+    {
+      "id": "crash-site-animal-robbit",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "跳躍機器人／Robbit",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 41,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "西南雪地回訪",
+      "prerequisiteText": "此藍標需200人；分區仍需先完成對應主星系。",
+      "landmark": "西南雪地回訪"
+    },
+    {
+      "id": "crash-site-animal-agro",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "bot",
+      "name": "亞格羅／Agro",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 42,
+      "vip": true,
+      "counterClass": "animal",
+      "region": "西北神殿回訪",
+      "prerequisiteText": "此藍標需250人；分區仍需先完成對應主星系。",
+      "landmark": "西北神殿回訪"
+    },
+    {
+      "id": "crash-site-puzzle-1",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "puzzle",
+      "name": "基地拼圖1：犬石下",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 1,
+      "landmark": "犬石下",
+      "prerequisiteText": "2人；對應分區已開放。"
+    },
+    {
+      "id": "crash-site-puzzle-2",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "puzzle",
+      "name": "基地拼圖2：出生點右後壓石",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 2,
+      "landmark": "出生點右後壓石",
+      "prerequisiteText": "10人；對應分區已開放。"
+    },
+    {
+      "id": "crash-site-puzzle-3",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "puzzle",
+      "name": "基地拼圖3：主區西柱",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 3,
+      "landmark": "主區西柱",
+      "prerequisiteText": "10人；對應分區已開放。"
+    },
+    {
+      "id": "crash-site-puzzle-4",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "puzzle",
+      "name": "基地拼圖4：北橋圓台柱",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 4,
+      "landmark": "北橋圓台柱",
+      "prerequisiteText": "10人；對應分區已開放。"
+    },
+    {
+      "id": "crash-site-puzzle-5",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "puzzle",
+      "name": "基地拼圖5：主區東柱",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 5,
+      "landmark": "主區東柱",
+      "prerequisiteText": "10人；對應分區已開放。"
+    },
+    {
+      "id": "crash-site-puzzle-6",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "puzzle",
+      "name": "基地拼圖6：飛鳥攜帶",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 6,
+      "landmark": "飛鳥攜帶",
+      "prerequisiteText": "需先抽出具名道具。"
+    },
+    {
+      "id": "crash-site-puzzle-7",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "puzzle",
+      "name": "基地拼圖7：保齡球",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 7,
+      "landmark": "保齡球",
+      "prerequisiteText": "需先抽出具名道具。"
+    },
+    {
+      "id": "crash-site-puzzle-8",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "puzzle",
+      "name": "基地拼圖8：叢林升降台",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 8,
+      "landmark": "叢林升降台",
+      "prerequisiteText": "100人；對應分區已開放。"
+    },
+    {
+      "id": "crash-site-puzzle-9",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "puzzle",
+      "name": "基地拼圖9：海岸翻龜",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 9,
+      "landmark": "海岸翻龜",
+      "prerequisiteText": "40人；對應分區已開放。"
+    },
+    {
+      "id": "crash-site-puzzle-10",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "puzzle",
+      "name": "基地拼圖10：雪地高台",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 10,
+      "landmark": "雪地高台",
+      "prerequisiteText": "80人；對應分區已開放。"
+    },
+    {
+      "id": "crash-site-puzzle-11",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "puzzle",
+      "name": "基地拼圖11：神殿布棚",
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ],
+      "ordinal": 11,
+      "landmark": "神殿布棚",
+      "prerequisiteText": "120人；對應分區已開放。"
+    },
+    {
+      "id": "safari-park-aibo-old",
+      "scope": "base",
+      "levelId": "safari-park",
+      "kind": "bot",
+      "name": "Aibo舊型／Pup Pal",
+      "sourceIds": [
+        "base-safari",
+        "base-crash-pp"
+      ],
+      "vip": true,
+      "counterClass": "animal",
+      "originalName": "Aibo Old"
+    },
+    {
+      "id": "safari-park-aibo-new",
+      "scope": "base",
+      "levelId": "safari-park",
+      "kind": "bot",
+      "name": "Aibo新型／Pup Pal+",
+      "sourceIds": [
+        "base-safari",
+        "base-crash-pp"
+      ],
+      "vip": true,
+      "counterClass": "animal",
+      "originalName": "Aibo New"
+    },
+    {
+      "id": "gacha-well-stocked-campfire",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "gachaKey",
+      "name": "裝備齊全的營火（參考譯名）",
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ],
+      "originalName": "Well-Stocked Campfire"
+    },
+    {
+      "id": "gacha-rolling-star",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "gachaKey",
+      "name": "滾動之星（參考譯名）",
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ],
+      "originalName": "Rolling Star"
+    },
+    {
+      "id": "gacha-protective-spirit",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "gachaKey",
+      "name": "守護靈（參考譯名）",
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ],
+      "originalName": "Protective Spirit"
+    },
+    {
+      "id": "gacha-iconic-gate",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "gachaKey",
+      "name": "標誌性大門（參考譯名）",
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ],
+      "originalName": "Iconic Gate"
+    },
+    {
+      "id": "gacha-squawky",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "gachaKey",
+      "name": "吵鬧鳥（參考譯名）",
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ],
+      "originalName": "Squawky"
+    },
+    {
+      "id": "gacha-heavy-roller",
+      "scope": "base",
+      "levelId": "crash-site",
+      "kind": "gachaKey",
+      "name": "重量級保齡球（參考譯名）",
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ],
+      "originalName": "Heavy Roller"
+    },
+    {
+      "id": "playsquadron-go-puzzle-1",
+      "scope": "base",
+      "levelId": "playsquadron-go",
+      "kind": "puzzle",
+      "name": "拼圖1：飛行開場",
+      "sourceIds": [
+        "base-playsquadron",
+        "base-dejavu"
+      ]
+    },
+    {
+      "id": "playsquadron-go-puzzle-2",
+      "scope": "base",
+      "levelId": "playsquadron-go",
+      "kind": "puzzle",
+      "name": "拼圖2：PS2記憶卡區",
+      "sourceIds": [
+        "base-playsquadron",
+        "base-dejavu"
+      ]
+    },
+    {
+      "id": "playsquadron-go-puzzle-3",
+      "scope": "base",
+      "levelId": "playsquadron-go",
+      "kind": "puzzle",
+      "name": "拼圖3：PS Move段",
+      "sourceIds": [
+        "base-playsquadron",
+        "base-dejavu"
+      ]
+    },
+    {
+      "id": "playsquadron-go-puzzle-4",
+      "scope": "base",
+      "levelId": "playsquadron-go",
+      "kind": "puzzle",
+      "name": "拼圖4：PS4船內",
+      "sourceIds": [
+        "base-playsquadron",
+        "base-dejavu"
+      ]
+    },
+    {
+      "id": "great-master-challenge-master",
+      "scope": "base",
+      "levelId": "great-master-challenge",
+      "kind": "bot",
+      "name": "洋蔥大師／Chop Chop Master Onion",
+      "sourceIds": [
+        "base-gmc",
+        "base-gmc-ps"
+      ],
+      "vip": true,
+      "counterClass": "master",
+      "originalName": "Chop Chop Master Onion"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-crash-site-bot-central-1",
+      "levelId": "crash-site",
+      "order": 10,
+      "title": "主區北側石下機器人1",
+      "landmark": "中央",
+      "action": "主區北橋圓台前按三角，以10人抬起壓石後救出。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需10人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-central-1"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-central-2",
+      "levelId": "crash-site",
+      "order": 20,
+      "title": "主區北側石下機器人2",
+      "landmark": "中央",
+      "action": "與前一隻同塊壓石，抬起後分別救出兩隻。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需10人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-central-2"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-3",
+      "levelId": "crash-site",
+      "order": 30,
+      "title": "叢林樹上機器人",
+      "landmark": "東北叢林",
+      "action": "東北入口向左清敵，拳擊樹幹讓懸掛Bot落下。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先開放此分區。",
+      "collectibleIds": [
+        "crash-site-bot-3"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-4",
+      "levelId": "crash-site",
+      "order": 40,
+      "title": "叢林岩壁機器人",
+      "landmark": "東北叢林",
+      "action": "沿樹旁外圍岩壁繞行，清敵後跳起拳擊掛在牆面的Bot。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先開放此分區。",
+      "collectibleIds": [
+        "crash-site-bot-4"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-jungle-1",
+      "levelId": "crash-site",
+      "order": 50,
+      "title": "叢林牢籠機器人1",
+      "landmark": "東北叢林",
+      "action": "叢林中央牢籠前以25人抬起鐵欄，確認四隻皆釋放。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需25人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-jungle-1"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-jungle-2",
+      "levelId": "crash-site",
+      "order": 60,
+      "title": "叢林牢籠機器人2",
+      "landmark": "東北叢林",
+      "action": "叢林中央牢籠前以25人抬起鐵欄，確認四隻皆釋放。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需25人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-jungle-2"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-jungle-3",
+      "levelId": "crash-site",
+      "order": 70,
+      "title": "叢林牢籠機器人3",
+      "landmark": "東北叢林",
+      "action": "叢林中央牢籠前以25人抬起鐵欄，確認四隻皆釋放。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需25人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-jungle-3"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-jungle-4",
+      "levelId": "crash-site",
+      "order": 80,
+      "title": "叢林牢籠機器人4",
+      "landmark": "東北叢林",
+      "action": "叢林中央牢籠前以25人抬起鐵欄，確認四隻皆釋放。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需25人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-jungle-4"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-spyro",
+      "levelId": "crash-site",
+      "order": 90,
+      "title": "史派羅／Spyro",
+      "landmark": "東北叢林",
+      "action": "牢籠後以20人舉起彈床，跳上石建築頂打開蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需20人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-spyro"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-amaterasu",
+      "levelId": "crash-site",
+      "order": 100,
+      "title": "天照／Amaterasu",
+      "landmark": "東北叢林",
+      "action": "雙狐猴石盤以50人抬起，再用20人繩梯攀上，打開頂端蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需50人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-amaterasu"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-imp",
+      "levelId": "crash-site",
+      "order": 110,
+      "title": "小惡魔／Imp",
+      "landmark": "東北叢林",
+      "action": "穿石拱門至樹旁，以20人組繩向下滑進洞穴打開蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需20人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-imp"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-12",
+      "levelId": "crash-site",
+      "order": 120,
+      "title": "叢林高崖機器人",
+      "landmark": "東北叢林",
+      "action": "30人組成跑牆後上到高地，向右清敵救援。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需30人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-12"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-13",
+      "levelId": "crash-site",
+      "order": 130,
+      "title": "海岸入口機器人",
+      "landmark": "東南海岸",
+      "action": "東南入口沿左側找被章魚敵人圍住的Bot，清敵救援。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先開放此分區。",
+      "collectibleIds": [
+        "crash-site-bot-13"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-mister-mosquito",
+      "levelId": "crash-site",
+      "order": 140,
+      "title": "蚊先生／Mister Mosquito",
+      "landmark": "東南海岸",
+      "action": "大海龜後以80人轉動木製曲柄，落入低處的蛋內。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-mister-mosquito"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-15",
+      "levelId": "crash-site",
+      "order": 150,
+      "title": "海岸池邊岩壁機器人",
+      "landmark": "東南海岸",
+      "action": "轉曲柄後去下方水池，踩海龜跳向岩壁上的Bot。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先開放此分區。",
+      "collectibleIds": [
+        "crash-site-bot-15"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-16",
+      "levelId": "crash-site",
+      "order": 160,
+      "title": "海岸石台後機器人",
+      "landmark": "東南海岸",
+      "action": "回上層，沿石台後方清敵找貼牆Bot。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先開放此分區。",
+      "collectibleIds": [
+        "crash-site-bot-16"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-coast-1",
+      "levelId": "crash-site",
+      "order": 170,
+      "title": "海岸籠內機器人1",
+      "landmark": "東南海岸",
+      "action": "海岸上層以60人推落鐵籠，落地破籠後確認四隻皆釋放。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需60人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-coast-1"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-coast-2",
+      "levelId": "crash-site",
+      "order": 180,
+      "title": "海岸籠內機器人2",
+      "landmark": "東南海岸",
+      "action": "海岸上層以60人推落鐵籠，落地破籠後確認四隻皆釋放。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需60人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-coast-2"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-coast-3",
+      "levelId": "crash-site",
+      "order": 190,
+      "title": "海岸籠內機器人3",
+      "landmark": "東南海岸",
+      "action": "海岸上層以60人推落鐵籠，落地破籠後確認四隻皆釋放。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需60人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-coast-3"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-coast-4",
+      "levelId": "crash-site",
+      "order": 200,
+      "title": "海岸籠內機器人4",
+      "landmark": "東南海岸",
+      "action": "海岸上層以60人推落鐵籠，落地破籠後確認四隻皆釋放。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需60人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-coast-4"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-shiba-inu",
+      "levelId": "crash-site",
+      "order": 210,
+      "title": "柴犬／Shiba Inu",
+      "landmark": "東南海岸",
+      "action": "60人抬貝殼形成跳台，跨過後用50人踩破地面，打開下層蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需60人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-shiba-inu"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-stray-cat",
+      "levelId": "crash-site",
+      "order": 220,
+      "title": "迷途貓／Stray Cat",
+      "landmark": "東南海岸",
+      "action": "入口旁以100人拉藍線開噴泉，乘水上升到蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需100人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-stray-cat"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-23",
+      "levelId": "crash-site",
+      "order": 230,
+      "title": "雪地入口機器人",
+      "landmark": "西南雪地",
+      "action": "西南入口向左清除金屬鳥，救岩壁Bot。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先開放此分區。",
+      "collectibleIds": [
+        "crash-site-bot-23"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-24",
+      "levelId": "crash-site",
+      "order": 240,
+      "title": "雪地外圍機器人",
+      "landmark": "西南雪地",
+      "action": "繼續沿左外圍走，清除敵人再救牆上Bot。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先開放此分區。",
+      "collectibleIds": [
+        "crash-site-bot-24"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-snow-1",
+      "levelId": "crash-site",
+      "order": 250,
+      "title": "雪地冰封機器人1",
+      "landmark": "西南雪地",
+      "action": "入口右前冰塊處以80人翻碎冰塊，確認四隻皆釋放；下面露出彈床。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-snow-1"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-snow-2",
+      "levelId": "crash-site",
+      "order": 260,
+      "title": "雪地冰封機器人2",
+      "landmark": "西南雪地",
+      "action": "入口右前冰塊處以80人翻碎冰塊，確認四隻皆釋放；下面露出彈床。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-snow-2"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-snow-3",
+      "levelId": "crash-site",
+      "order": 270,
+      "title": "雪地冰封機器人3",
+      "landmark": "西南雪地",
+      "action": "入口右前冰塊處以80人翻碎冰塊，確認四隻皆釋放；下面露出彈床。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-snow-3"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-snow-4",
+      "levelId": "crash-site",
+      "order": 280,
+      "title": "雪地冰封機器人4",
+      "landmark": "西南雪地",
+      "action": "入口右前冰塊處以80人翻碎冰塊，確認四隻皆釋放；下面露出彈床。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-snow-4"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-pomeranian",
+      "levelId": "crash-site",
+      "order": 290,
+      "title": "博美犬／Pomeranian",
+      "landmark": "西南雪地",
+      "action": "冰塊下彈床上高地，80人組繩橋通往左方蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需80人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-pomeranian"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-flower",
+      "levelId": "crash-site",
+      "order": 300,
+      "title": "花朵／Flower",
+      "landmark": "西南雪地",
+      "action": "入口右以100人拉線破冰牆，再以90人搭平台上升到蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需100人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-flower"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-31",
+      "levelId": "crash-site",
+      "order": 310,
+      "title": "雪地衛星旁機器人",
+      "landmark": "西南雪地",
+      "action": "90人抬起彈床與冰台，過河至墜毀衛星平台；右方樹上救援。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需90人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-31"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-32",
+      "levelId": "crash-site",
+      "order": 320,
+      "title": "神殿石柱機器人",
+      "landmark": "西北神殿",
+      "action": "西北入口前循坡上升，跳過石柱到中間柱頂。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先開放此分區。",
+      "collectibleIds": [
+        "crash-site-bot-32"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-33",
+      "levelId": "crash-site",
+      "order": 330,
+      "title": "神殿入口左側機器人",
+      "landmark": "西北神殿",
+      "action": "進神殿向左清敵，救被包圍的Bot。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先開放此分區。",
+      "collectibleIds": [
+        "crash-site-bot-33"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-ferox",
+      "levelId": "crash-site",
+      "order": 340,
+      "title": "費洛克斯／Ferox",
+      "landmark": "西北神殿",
+      "action": "入口右以100人拉藍線拆牆，越過柱台打開蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需100人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-ferox"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-trico",
+      "levelId": "crash-site",
+      "order": 350,
+      "title": "大鷲／Trico",
+      "landmark": "西北神殿",
+      "action": "斜坡右方150人踩破布棚，進洞跨平台到蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需150人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-trico"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-36",
+      "levelId": "crash-site",
+      "order": 360,
+      "title": "小金字塔機器人",
+      "landmark": "西北神殿",
+      "action": "主區繼續往深處，右側小金字塔頂救援。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "先開放此分區。",
+      "collectibleIds": [
+        "crash-site-bot-36"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-temple-1",
+      "levelId": "crash-site",
+      "order": 370,
+      "title": "神殿高台機器人1",
+      "landmark": "西北神殿",
+      "action": "120人推動有圖紋與梯子的牆，爬梯到高台清敵，確認四隻皆救援。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需120人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-temple-1"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-temple-2",
+      "levelId": "crash-site",
+      "order": 380,
+      "title": "神殿高台機器人2",
+      "landmark": "西北神殿",
+      "action": "120人推動有圖紋與梯子的牆，爬梯到高台清敵，確認四隻皆救援。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需120人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-temple-2"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-temple-3",
+      "levelId": "crash-site",
+      "order": 390,
+      "title": "神殿高台機器人3",
+      "landmark": "西北神殿",
+      "action": "120人推動有圖紋與梯子的牆，爬梯到高台清敵，確認四隻皆救援。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需120人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-temple-3"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-bot-temple-4",
+      "levelId": "crash-site",
+      "order": 400,
+      "title": "神殿高台機器人4",
+      "landmark": "西北神殿",
+      "action": "120人推動有圖紋與梯子的牆，爬梯到高台清敵，確認四隻皆救援。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需120人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-bot-temple-4"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-robbit",
+      "levelId": "crash-site",
+      "order": 410,
+      "title": "跳躍機器人／Robbit",
+      "landmark": "西南雪地回訪",
+      "action": "回雪地入口左側圓冰盤，以200人抬冰塔，沿彈床攀頂打開蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需200人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-robbit"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-animal-agro",
+      "levelId": "crash-site",
+      "order": 420,
+      "title": "亞格羅／Agro",
+      "landmark": "西北神殿回訪",
+      "action": "神殿最深處四座小金字塔中央，以250人組大金字塔後救援。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "此藍標需250人；分區仍需先完成對應主星系。",
+      "collectibleIds": [
+        "crash-site-animal-agro"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-puzzle-1",
+      "levelId": "crash-site",
+      "order": 430,
+      "title": "基地拼圖1：犬石下",
+      "landmark": "犬石下",
+      "action": "靠近母艦旁被壓機械犬，以2人抬石取拼圖。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "2人；對應分區已開放。",
+      "collectibleIds": [
+        "crash-site-puzzle-1"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-puzzle-2",
+      "levelId": "crash-site",
+      "order": 440,
+      "title": "基地拼圖2：出生點右後壓石",
+      "landmark": "出生點右後壓石",
+      "action": "以10人搬起出生點右後大石。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "10人；對應分區已開放。",
+      "collectibleIds": [
+        "crash-site-puzzle-2"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-puzzle-3",
+      "levelId": "crash-site",
+      "order": 450,
+      "title": "基地拼圖3：主區西柱",
+      "landmark": "主區西柱",
+      "action": "母艦左方10人舉石台，逐層跳到柱頂。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "10人；對應分區已開放。",
+      "collectibleIds": [
+        "crash-site-puzzle-3"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-puzzle-4",
+      "levelId": "crash-site",
+      "order": 460,
+      "title": "基地拼圖4：北橋圓台柱",
+      "landmark": "北橋圓台柱",
+      "action": "救北側雙Bot後，以10人組攀繩爬同台高柱。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "10人；對應分區已開放。",
+      "collectibleIds": [
+        "crash-site-puzzle-4"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-puzzle-5",
+      "levelId": "crash-site",
+      "order": 470,
+      "title": "基地拼圖5：主區東柱",
+      "landmark": "主區東柱",
+      "action": "以10人組繩，抓住後盪到東側遠柱拼圖。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "10人；對應分區已開放。",
+      "collectibleIds": [
+        "crash-site-puzzle-5"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-puzzle-6",
+      "levelId": "crash-site",
+      "order": 480,
+      "title": "基地拼圖6：飛鳥攜帶",
+      "landmark": "飛鳥攜帶",
+      "action": "先抽Squawky；鳥群會搬拼圖繞主區。登高等靠近，再跳起碰觸。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "需先抽出具名道具。",
+      "collectibleIds": [
+        "crash-site-puzzle-6"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-puzzle-7",
+      "levelId": "crash-site",
+      "order": 490,
+      "title": "基地拼圖7：保齡球",
+      "landmark": "保齡球",
+      "action": "先抽Heavy Roller，回出生點後方對準全部球瓶擊球，打全倒出拼圖。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "需先抽出具名道具。",
+      "collectibleIds": [
+        "crash-site-puzzle-7"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-puzzle-8",
+      "levelId": "crash-site",
+      "order": 500,
+      "title": "基地拼圖8：叢林升降台",
+      "landmark": "叢林升降台",
+      "action": "叢林岩壁Bot附近，以100人拉巨大藍線，升台到牆後取拼圖。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "100人；對應分區已開放。",
+      "collectibleIds": [
+        "crash-site-puzzle-8"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-puzzle-9",
+      "levelId": "crash-site",
+      "order": 510,
+      "title": "基地拼圖9：海岸翻龜",
+      "landmark": "海岸翻龜",
+      "action": "入口左側翻肚海龜前，以40人協助翻回取背上拼圖。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "40人；對應分區已開放。",
+      "collectibleIds": [
+        "crash-site-puzzle-9"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-puzzle-10",
+      "levelId": "crash-site",
+      "order": 520,
+      "title": "基地拼圖10：雪地高台",
+      "landmark": "雪地高台",
+      "action": "80人翻碎冰救四隻後，踩露出的彈床上高台。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "80人；對應分區已開放。",
+      "collectibleIds": [
+        "crash-site-puzzle-10"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-crash-site-puzzle-11",
+      "levelId": "crash-site",
+      "order": 530,
+      "title": "基地拼圖11：神殿布棚",
+      "landmark": "神殿布棚",
+      "action": "120人組跑牆上高地，沿路過巨石到100人布棚；召集踩破落下。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "120人；對應分區已開放。",
+      "collectibleIds": [
+        "crash-site-puzzle-11"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-crash-ps",
+        "base-crash-pp",
+        "base-crash-gp",
+        "base-crash-fb"
+      ]
+    },
+    {
+      "id": "step-safari-park-aibo-old",
+      "levelId": "safari-park",
+      "order": 10,
+      "title": "Aibo舊型／Pup Pal",
+      "landmark": "Aibo舊型／Pup Pal",
+      "action": "前往冰雪角落，沿冰台跳上高處，打開蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "safari-park-aibo-old"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-safari",
+        "base-crash-pp"
+      ]
+    },
+    {
+      "id": "step-safari-park-aibo-new",
+      "levelId": "safari-park",
+      "order": 20,
+      "title": "Aibo新型／Pup Pal+",
+      "landmark": "Aibo新型／Pup Pal+",
+      "action": "到後方草原抓鳥腳懸繩，乘鳥升至樹冠，打開蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "safari-park-aibo-new"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-safari",
+        "base-crash-pp"
+      ]
+    },
+    {
+      "id": "step-gacha-well-stocked-campfire",
+      "levelId": "crash-site",
+      "order": 540,
+      "title": "裝備齊全的營火（參考譯名）",
+      "landmark": "裝備齊全的營火（參考譯名）",
+      "action": "救回對應角色、擴充獎池後在研究所隨機抽到Well-Stocked Campfire；沒有固定抽取順序。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "gacha-well-stocked-campfire"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ]
+    },
+    {
+      "id": "step-gacha-rolling-star",
+      "levelId": "crash-site",
+      "order": 550,
+      "title": "滾動之星（參考譯名）",
+      "landmark": "滾動之星（參考譯名）",
+      "action": "救回對應角色、擴充獎池後在研究所隨機抽到Rolling Star；沒有固定抽取順序。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "gacha-rolling-star"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ]
+    },
+    {
+      "id": "step-gacha-protective-spirit",
+      "levelId": "crash-site",
+      "order": 560,
+      "title": "守護靈（參考譯名）",
+      "landmark": "守護靈（參考譯名）",
+      "action": "救回對應角色、擴充獎池後在研究所隨機抽到Protective Spirit；沒有固定抽取順序。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "gacha-protective-spirit"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ]
+    },
+    {
+      "id": "step-gacha-iconic-gate",
+      "levelId": "crash-site",
+      "order": 570,
+      "title": "標誌性大門（參考譯名）",
+      "landmark": "標誌性大門（參考譯名）",
+      "action": "救回對應角色、擴充獎池後在研究所隨機抽到Iconic Gate；沒有固定抽取順序。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "gacha-iconic-gate"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ]
+    },
+    {
+      "id": "step-gacha-squawky",
+      "levelId": "crash-site",
+      "order": 580,
+      "title": "吵鬧鳥（參考譯名）",
+      "landmark": "吵鬧鳥（參考譯名）",
+      "action": "救回對應角色、擴充獎池後在研究所隨機抽到Squawky；沒有固定抽取順序。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "gacha-squawky"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ]
+    },
+    {
+      "id": "step-gacha-heavy-roller",
+      "levelId": "crash-site",
+      "order": 590,
+      "title": "重量級保齡球（參考譯名）",
+      "landmark": "重量級保齡球（參考譯名）",
+      "action": "救回對應角色、擴充獎池後在研究所隨機抽到Heavy Roller；沒有固定抽取順序。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "gacha-heavy-roller"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-gacha",
+        "base-powerpyx"
+      ]
+    },
+    {
+      "id": "step-playsquadron-go-puzzle-1",
+      "levelId": "playsquadron-go",
+      "order": 10,
+      "title": "拼圖1：飛行開場",
+      "landmark": "拼圖1：飛行開場",
+      "action": "操控Dual Speeder靠向右側紅外星人，接觸上方拼圖。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "playsquadron-go-puzzle-1"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-playsquadron",
+        "base-dejavu"
+      ]
+    },
+    {
+      "id": "step-playsquadron-go-puzzle-2",
+      "levelId": "playsquadron-go",
+      "order": 20,
+      "title": "拼圖2：PS2記憶卡區",
+      "landmark": "拼圖2：PS2記憶卡區",
+      "action": "在綠色背景PS2段射爆大型發光小行星，接住掉出的拼圖。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "playsquadron-go-puzzle-2"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-playsquadron",
+        "base-dejavu"
+      ]
+    },
+    {
+      "id": "step-playsquadron-go-puzzle-3",
+      "levelId": "playsquadron-go",
+      "order": 30,
+      "title": "拼圖3：PS Move段",
+      "landmark": "拼圖3：PS Move段",
+      "action": "進入紫色背景PS3段，擊落追逐Move控制器的敵人，收取控制器上的拼圖。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "playsquadron-go-puzzle-3"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-playsquadron",
+        "base-dejavu"
+      ]
+    },
+    {
+      "id": "step-playsquadron-go-puzzle-4",
+      "levelId": "playsquadron-go",
+      "order": 40,
+      "title": "拼圖4：PS4船內",
+      "landmark": "拼圖4：PS4船內",
+      "action": "進入船艙後靠左沿主路飛行，碰到明顯的拼圖。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "playsquadron-go-puzzle-4"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-playsquadron",
+        "base-dejavu"
+      ]
+    },
+    {
+      "id": "step-playsquadron-finish",
+      "levelId": "playsquadron-go",
+      "order": 50,
+      "title": "突破歷代主機區域",
+      "landmark": "四塊拼圖後",
+      "action": "持續射擊沿路敵人，避開障礙，跟隨支援隊伍完成飛行序列，進入Nebulax決戰。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-playsquadron",
+        "base-nebulax"
+      ]
+    },
+    {
+      "id": "step-nebulax-wheel",
+      "levelId": "space-bully-nebulax",
+      "order": 10,
+      "title": "輪盤決定能力",
+      "landmark": "Boss前輪盤",
+      "action": "投擲發光球打停輪盤；猴子、磁鐵、火箭狗、蛙拳分別對應不同反擊。第三次會比你打中的格子再前進一格。每段破防後跳上飛船，打手部再打紫色鎖。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-nebulax"
+      ]
+    },
+    {
+      "id": "step-nebulax-monkey",
+      "levelId": "space-bully-nebulax",
+      "order": 20,
+      "title": "猴子能力反擊",
+      "landmark": "岩石攻擊",
+      "action": "抓住Boss射來的岩石，反向投回臉部；完成該段破防。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-nebulax"
+      ]
+    },
+    {
+      "id": "step-nebulax-magnet",
+      "levelId": "space-bully-nebulax",
+      "order": 30,
+      "title": "磁鐵能力反擊",
+      "landmark": "金屬散落區",
+      "action": "收集金屬聚成大球，再把大球擲向Boss臉部。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-nebulax"
+      ]
+    },
+    {
+      "id": "step-nebulax-dog",
+      "levelId": "space-bully-nebulax",
+      "order": 40,
+      "title": "火箭狗能力反擊",
+      "landmark": "巨大劍攻擊",
+      "action": "由場邊向對角移動避劍；停砍時衝撞劍刃，兩次破劍後把擲來的金色劍柄撞回。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "不要在揮劍落點停留；不同輪盤次序仍用相同對應能力。",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-a-lot-to-process"
+      ],
+      "sourceIds": [
+        "base-nebulax"
+      ]
+    },
+    {
+      "id": "step-nebulax-frog",
+      "levelId": "space-bully-nebulax",
+      "order": 50,
+      "title": "蛙拳能力反擊",
+      "landmark": "大鎚攻擊",
+      "action": "跳過紫色衝擊波，拳擊大鎚破壞外殼，再抓住鎚子拉回並擲向Boss。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-nebulax"
+      ]
+    },
+    {
+      "id": "step-nebulax-minigun",
+      "levelId": "space-bully-nebulax",
+      "order": 60,
+      "title": "最後機槍戰",
+      "landmark": "Boss遠處投擲物",
+      "action": "傾斜控制器瞄準機槍，擊碎飛來物；最後持續射擊巨大飛船，將它打回Boss完成決戰。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-a-lot-to-process"
+      ],
+      "sourceIds": [
+        "base-nebulax"
+      ]
+    },
+    {
+      "id": "step-credits-end",
+      "levelId": "credits-clash",
+      "order": 10,
+      "title": "完成製作名單",
+      "landmark": "終局字幕段",
+      "action": "修好Astro後沿標有開發者名的PS1記憶卡前進，使用沿路重新提供的能力越過平台，完成互動字幕與結尾。本段沒有Bot、拼圖或秘密出口。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-credits"
+      ]
+    },
+    {
+      "id": "step-gmc-bells",
+      "levelId": "great-master-challenge",
+      "order": 10,
+      "title": "鈴鐺與拉線鳥",
+      "landmark": "開場",
+      "action": "噴射跳越鈴鐺波與揮球敵；避開第二組音波後誘鳥出手，迅速拉掉電線。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "死後由開場重試；先穩定躲完音波再拉線。",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-gmc"
+      ]
+    },
+    {
+      "id": "step-gmc-glass",
+      "levelId": "great-master-challenge",
+      "order": 20,
+      "title": "玻璃台連跳",
+      "landmark": "兩層玻璃",
+      "action": "踩彈床前蓄力方塊，落上玻璃時放開旋轉甩掉黏附爆彈；立刻去下一彈床再做一次，別等玻璃碎。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-gmc"
+      ]
+    },
+    {
+      "id": "step-gmc-metal",
+      "levelId": "great-master-challenge",
+      "order": 30,
+      "title": "冰道、移動金屬塊",
+      "landmark": "玻璃後",
+      "action": "滑過冰道，跳滑越小電敵；在兩個移動方塊上落穩再噴射到下一台。可先清射手，避免站到方塊背面被壓。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-gmc"
+      ]
+    },
+    {
+      "id": "step-gmc-birds",
+      "levelId": "great-master-challenge",
+      "order": 40,
+      "title": "移動按鍵台與鳥陣",
+      "landmark": "末段",
+      "action": "用短噴射逐台定位落點。鳥群依叉、三角、方、圓來襲：叉陣繞側或走下方空隙，後三種對準中空處跳噴穿越；踩金色彈床抵終點。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "不要提前跳高撞鳥；看清本波中空位置再出手。",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-gmc"
+      ]
+    },
+    {
+      "id": "step-great-master-challenge-master",
+      "levelId": "great-master-challenge",
+      "order": 50,
+      "title": "洋蔥大師／Chop Chop Master Onion",
+      "landmark": "洋蔥大師／Chop Chop Master Onion",
+      "action": "通過全部障礙後，拳擊終點等待的特殊大師。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [
+        "great-master-challenge-master"
+      ],
+      "trophyIds": [],
+      "sourceIds": [
+        "base-gmc",
+        "base-gmc-ps"
+      ]
+    },
+    {
+      "id": "reminder-trophy-first-prize",
+      "levelId": "crash-site",
+      "order": 600,
+      "title": "獎盃提醒：第一份獎品",
+      "landmark": "從扭蛋研究所取得第一件獎品。",
+      "action": "16拼圖開門後，進入研究所拉動操縱桿、夾出並打開扭蛋。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-first-prize"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ]
+    },
+    {
+      "id": "reminder-trophy-strike-a-pose",
+      "levelId": "safari-park",
+      "order": 30,
+      "title": "獎盃提醒：擺個姿勢！",
+      "landmark": "64拼圖；已進入Safari Park領相機。",
+      "action": "64拼圖開啟Safari Park，首次入園拿相機。站在藍色拍照點，按方向鍵上進相機，再按R2拍攝。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "64拼圖；已進入Safari Park領相機。",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-strike-a-pose"
+      ],
+      "sourceIds": [
+        "base-photo",
+        "base-powerpyx"
+      ]
+    },
+    {
+      "id": "reminder-trophy-singstars",
+      "levelId": "crash-site",
+      "order": 610,
+      "title": "獎盃提醒：群星合唱",
+      "landmark": "主線通關，母艦零件修復完畢。",
+      "action": "主線完成後爬上母艦左側小梯架，靠近打開的外殼等待零件一起唱歌。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "主線通關，母艦零件修復完畢。",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-singstars"
+      ],
+      "sourceIds": [
+        "base-fuzion",
+        "base-platget"
+      ]
+    },
+    {
+      "id": "reminder-trophy-what-is-he-saying",
+      "levelId": "trunk-of-funk",
+      "order": 0,
+      "title": "入關前提醒：他在唱什麼？",
+      "landmark": "在Papa Tree唱歌時向臉部噴水。",
+      "action": "開場以水柱讓幼苗長成大樹後，繼續把水瞄準樹的嘴臉，直到觸發。",
+      "success": "實際跳盃後手動勾選；這個提醒不代填獎盃。",
+      "risk": "離開操作區前先完成，避免回頭重玩。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-what-is-he-saying"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ]
+    },
+    {
+      "id": "reminder-trophy-um-jammer-slammy",
+      "levelId": "construction-derby",
+      "order": 0,
+      "title": "入關前提醒：灌籃高手",
+      "landmark": "在工地關把籃球打入籃框。",
+      "action": "拿到火箭狗後進入籃球場區，撞碎木箱露出球；面向籃框拳擊一顆球入網。",
+      "success": "實際跳盃後手動勾選；這個提醒不代填獎盃。",
+      "risk": "離開操作區前先完成，避免回頭重玩。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-um-jammer-slammy"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-fuzion"
+      ]
+    },
+    {
+      "id": "reminder-trophy-net-profit",
+      "levelId": "apes-on-the-loose",
+      "order": 0,
+      "title": "入關前提醒：網有所得",
+      "landmark": "捕捉金色蝴蝶。",
+      "action": "捕完第一隻猴、爬牆進廣場後，走到後方樓梯與梯子附近，撞入右草叢放出金蝶；繞中央雕像追趕，靠近按R2揮網。",
+      "success": "實際跳盃後手動勾選；這個提醒不代填獎盃。",
+      "risk": "離開操作區前先完成，避免回頭重玩。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-net-profit"
+      ],
+      "sourceIds": [
+        "base-butterfly",
+        "base-powerpyx"
+      ]
+    },
+    {
+      "id": "reminder-trophy-what-a-trip",
+      "levelId": "machine-learning",
+      "order": 0,
+      "title": "入關前提醒：絆倒好戲",
+      "landmark": "同一條命內完成；電擊敵人不受絆線影響。",
+      "action": "在有三道紫絆線、七個敵人的區域繞行引怪穿線；不要用腳底雷射破壞陷阱，也別先射殺目標。",
+      "success": "實際跳盃後手動勾選；這個提醒不代填獎盃。",
+      "risk": "同一條命內完成，勿用腳底雷射燒毀絆線。",
+      "recovery": "失敗或死亡後重試此關，重新完成同命7個。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "同一條命內完成；電擊敵人不受絆線影響。",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-what-a-trip"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ]
+    },
+    {
+      "id": "reminder-trophy-double-dug-in",
+      "levelId": "wormy-passage",
+      "order": 0,
+      "title": "入關前提醒：雙蟲拔起",
+      "landmark": "同時拔出兩隻Wormy。",
+      "action": "蛙手套左右手各抓住一隻地面蠕蟲，保持兩邊抓握後一齊往後拉。",
+      "success": "實際跳盃後手動勾選；這個提醒不代填獎盃。",
+      "risk": "離開操作區前先完成，避免回頭重玩。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-double-dug-in"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ]
+    },
+    {
+      "id": "reminder-trophy-time-to-cash-in",
+      "levelId": "slo-mo-casino",
+      "order": 0,
+      "title": "入關前提醒：兌現時間！",
+      "landmark": "減速並讓四台吃角子機全中大獎。",
+      "action": "進賭場布簾後，逐台減速觀察轉輪，在三個黃色Astro頭像同列時打停止鍵；失敗可再試，直到四台都中獎。",
+      "success": "實際跳盃後手動勾選；這個提醒不代填獎盃。",
+      "risk": "離開操作區前先完成，避免回頭重玩。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-time-to-cash-in"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ]
+    },
+    {
+      "id": "reminder-trophy-jumping-through-hoops",
+      "levelId": "bubbling-under",
+      "order": 0,
+      "title": "入關前提醒：躍過圓環",
+      "landmark": "在海底關躍過水上圓環。",
+      "action": "到需破壞鎖鏈救海星的開闊海域後浮上水面，找海豚群旁的空中圓環；用企鵝能力加速躍水穿過中央。",
+      "success": "實際跳盃後手動勾選；這個提醒不代填獎盃。",
+      "risk": "離開操作區前先完成，避免回頭重玩。",
+      "recovery": "可從星圖重玩相關關卡，或返回基地補做；不必重開遊戲。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-jumping-through-hoops"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ]
+    },
+    {
+      "id": "reminder-trophy-thick-as-thieves",
+      "levelId": "crash-site",
+      "order": 620,
+      "title": "獎盃提醒：傳奇探險搭檔",
+      "landmark": "Nathan：Lady Venomara後；Lara：Hieroglitch Pyramid第三座壓塊後罐子底下挖沙，慢走穿刺；相機：64拼圖Safari Park。",
+      "action": "救回兩人並領取相機後，在基地按三角召集；將鏡頭對準兩人並拍照。沒跳杯時靠近推攏、換角度再拍。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "Nathan：Lady Venomara後；Lara：Hieroglitch Pyramid第三座壓塊後罐子底下挖沙，慢走穿刺；相機：64拼圖Safari Park。",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-thick-as-thieves"
+      ],
+      "sourceIds": [
+        "base-thieves",
+        "base-powerpyx"
+      ]
+    },
+    {
+      "id": "reminder-trophy-thaw-god-of-thunder",
+      "levelId": "crash-site",
+      "order": 630,
+      "title": "獎盃提醒：雷神凍起來！",
+      "landmark": "Kratos、Thor與Well-Stocked Campfire扭蛋道具。",
+      "action": "拳擊Kratos引他丟斧，立刻躲到Thor另一側，使Thor擋在你與Kratos之間。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "Kratos、Thor與Well-Stocked Campfire扭蛋道具。",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-thaw-god-of-thunder"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ]
+    },
+    {
+      "id": "reminder-trophy-royally-stuck",
+      "levelId": "crash-site",
+      "order": 640,
+      "title": "獎盃提醒：王子黏住你",
+      "landmark": "Downsize Surprise的王子、Rolling Star道具。",
+      "action": "找到王子與塊魂球，拳擊王子讓他滾球，再接觸滾動的球。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "Downsize Surprise的王子、Rolling Star道具。",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-royally-stuck"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ]
+    },
+    {
+      "id": "reminder-trophy-lets-twist-again",
+      "levelId": "crash-site",
+      "order": 650,
+      "title": "獎盃提醒：再跳一支舞",
+      "landmark": "Az-Tech Trail的Crash、Protective Spirit道具。",
+      "action": "靠近已戴上Aku-Aku面具、正在跳舞的Crash，按方向鍵下跳舞。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "Az-Tech Trail的Crash、Protective Spirit道具。",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-lets-twist-again"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ]
+    },
+    {
+      "id": "reminder-trophy-deep-pocket-dragon",
+      "levelId": "crash-site",
+      "order": 660,
+      "title": "獎盃提醒：深口袋之龍",
+      "landmark": "Boing! Bonanza的桐生、Iconic Gate道具。",
+      "action": "找到神室町入口前的桐生，持續拳擊，直到物品掉完並跳盃。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "Boing! Bonanza的桐生、Iconic Gate道具。",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-deep-pocket-dragon"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ]
+    },
+    {
+      "id": "reminder-trophy-ko",
+      "levelId": "crash-site",
+      "order": 670,
+      "title": "獎盃提醒：擊倒！",
+      "landmark": "Retro Rampage 1救Ryu；Retro Rampage 2救Ken。",
+      "action": "拳擊Ryu與Ken後站到兩人中間，讓攻擊打到Astro。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "Retro Rampage 1救Ryu；Retro Rampage 2救Ken。",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-ko"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ]
+    },
+    {
+      "id": "reminder-trophy-wall-buster",
+      "levelId": "crash-site",
+      "order": 680,
+      "title": "獎盃提醒：機器人牆破壞者",
+      "landmark": "打散機器人牆。",
+      "action": "在基地藍標召集夥伴搭成可跑上的牆後，拳擊牆體。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-wall-buster"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ]
+    },
+    {
+      "id": "reminder-trophy-keep-it-together",
+      "levelId": "crash-site",
+      "order": 690,
+      "title": "獎盃提醒：站穩別散！",
+      "landmark": "敲走塔底一隻Bot而不令塔倒塌。",
+      "action": "在主區10人搬石平台處召集，選至少兩層的承重塔，拳擊底層一隻。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-keep-it-together"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ]
+    },
+    {
+      "id": "reminder-trophy-bot-bot-revolution",
+      "levelId": "crash-site",
+      "order": 700,
+      "title": "獎盃提醒：百人舞蹈革命",
+      "landmark": "100救援。",
+      "action": "救援至少100隻後按三角召集，等大家靠近，再按方向鍵下跳舞。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "100救援。",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-bot-bot-revolution"
+      ],
+      "sourceIds": [
+        "base-platget",
+        "base-fuzion"
+      ]
+    },
+    {
+      "id": "reminder-trophy-at-the-top-of-my-game",
+      "levelId": "crash-site",
+      "order": 710,
+      "title": "獎盃提醒：登上母艦頂端",
+      "landmark": "指南對最早時機有GPU後與修復完成兩說；採通關後穩妥補做。",
+      "action": "完成主線修復後，沿母艦右側施工架一路攀上PS5頂端。",
+      "success": "完成操作，核對遊戲顯示後再勾選。",
+      "risk": "",
+      "recovery": "可返回基地或由星圖重玩本關；不要把本站勾選當作遊戲存檔。",
+      "prerequisiteIds": [],
+      "prerequisiteText": "指南對最早時機有GPU後與修復完成兩說；採通關後穩妥補做。",
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-at-the-top-of-my-game"
+      ],
+      "sourceIds": [
+        "base-powerpyx",
+        "base-platget"
+      ]
+    },
+    {
+      "id": "bot-of-war-raven-1",
+      "levelId": "bot-of-war",
+      "order": 0,
+      "title": "烏鴉1／8",
+      "landmark": "戰神關第1隻烏鴉",
+      "action": "飛入關卡時看左側，操控飛船撞到第一隻。",
+      "success": "烏鴉消散；8隻全數完成後確認PS5跳盃。",
+      "recovery": "漏開場飛行鳥時從星圖重玩；其餘依地標回找。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-eyes-of-the-all-father"
+      ],
+      "sourceIds": [
+        "base-ravens"
+      ]
+    },
+    {
+      "id": "bot-of-war-raven-2",
+      "levelId": "bot-of-war",
+      "order": 15,
+      "title": "烏鴉2／8",
+      "landmark": "戰神關第2隻烏鴉",
+      "action": "開場雪地巨型機器人屍體旁登高，左木板上用斧擊落。",
+      "success": "烏鴉消散；8隻全數完成後確認PS5跳盃。",
+      "recovery": "漏開場飛行鳥時從星圖重玩；其餘依地標回找。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-eyes-of-the-all-father"
+      ],
+      "sourceIds": [
+        "base-ravens"
+      ]
+    },
+    {
+      "id": "bot-of-war-raven-3",
+      "levelId": "bot-of-war",
+      "order": 35,
+      "title": "烏鴉3／8",
+      "landmark": "戰神關第3隻烏鴉",
+      "action": "過繩橋後右去巨龜旁，查看左側石柱。",
+      "success": "烏鴉消散；8隻全數完成後確認PS5跳盃。",
+      "recovery": "漏開場飛行鳥時從星圖重玩；其餘依地標回找。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-eyes-of-the-all-father"
+      ],
+      "sourceIds": [
+        "base-ravens"
+      ]
+    },
+    {
+      "id": "bot-of-war-raven-4",
+      "levelId": "bot-of-war",
+      "order": 36,
+      "title": "烏鴉4／8",
+      "landmark": "戰神關第4隻烏鴉",
+      "action": "回主平台看左側冰檐，用斧擊落。",
+      "success": "烏鴉消散；8隻全數完成後確認PS5跳盃。",
+      "recovery": "漏開場飛行鳥時從星圖重玩；其餘依地標回找。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-eyes-of-the-all-father"
+      ],
+      "sourceIds": [
+        "base-ravens"
+      ]
+    },
+    {
+      "id": "bot-of-war-raven-5",
+      "levelId": "bot-of-war",
+      "order": 37,
+      "title": "烏鴉5／8",
+      "landmark": "戰神關第5隻烏鴉",
+      "action": "左前破冰、吹號召喚大蛇；登蛇頭朝對面冰面投斧。",
+      "success": "烏鴉消散；8隻全數完成後確認PS5跳盃。",
+      "recovery": "漏開場飛行鳥時從星圖重玩；其餘依地標回找。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-eyes-of-the-all-father"
+      ],
+      "sourceIds": [
+        "base-ravens"
+      ]
+    },
+    {
+      "id": "bot-of-war-raven-6",
+      "levelId": "bot-of-war",
+      "order": 65,
+      "title": "烏鴉6／8",
+      "landmark": "戰神關第6隻烏鴉",
+      "action": "進下一區打敗大敵後，回看左側冰面。",
+      "success": "烏鴉消散；8隻全數完成後確認PS5跳盃。",
+      "recovery": "漏開場飛行鳥時從星圖重玩；其餘依地標回找。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-eyes-of-the-all-father"
+      ],
+      "sourceIds": [
+        "base-ravens"
+      ]
+    },
+    {
+      "id": "bot-of-war-raven-7",
+      "levelId": "bot-of-war",
+      "order": 66,
+      "title": "烏鴉7／8",
+      "landmark": "戰神關第7隻烏鴉",
+      "action": "右側破冰露彈床，越過可破牆後找到烏鴉樹，瞄準繞樹飛行的鳥。",
+      "success": "烏鴉消散；8隻全數完成後確認PS5跳盃。",
+      "recovery": "漏開場飛行鳥時從星圖重玩；其餘依地標回找。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-eyes-of-the-all-father"
+      ],
+      "sourceIds": [
+        "base-ravens"
+      ]
+    },
+    {
+      "id": "bot-of-war-raven-8",
+      "levelId": "bot-of-war",
+      "order": 85,
+      "title": "烏鴉8／8",
+      "landmark": "戰神關第8隻烏鴉",
+      "action": "推倒巨錘後走到錘根，從另一側看最後一隻。",
+      "success": "烏鴉消散；8隻全數完成後確認PS5跳盃。",
+      "recovery": "漏開場飛行鳥時從星圖重玩；其餘依地標回找。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-eyes-of-the-all-father"
+      ],
+      "sourceIds": [
+        "base-ravens"
+      ]
+    },
+    {
+      "id": "dude-raiding-egg-1",
+      "levelId": "dude-raiding",
+      "order": 35,
+      "title": "蛋文物1／3",
+      "landmark": "墜機下方",
+      "action": "墜機平台最左下跳到低台，將四塊轉石都轉成橫線眼睛，入內取蛋。",
+      "success": "蛋文物入手；3顆後確認PS5跳盃。",
+      "risk": "滑坡前先取；別直接衝下坡。",
+      "recovery": "可由星圖重玩補找。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-the-lost-eggacy"
+      ],
+      "sourceIds": [
+        "base-eggs"
+      ]
+    },
+    {
+      "id": "dude-raiding-egg-2",
+      "levelId": "dude-raiding",
+      "order": 55,
+      "title": "蛋文物2／3",
+      "landmark": "滑坡後水邊",
+      "action": "滑坡結束後右過海龜，沿平台往上找蛋。",
+      "success": "蛋文物入手；3顆後確認PS5跳盃。",
+      "risk": "",
+      "recovery": "可由星圖重玩補找。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-the-lost-eggacy"
+      ],
+      "sourceIds": [
+        "base-eggs"
+      ]
+    },
+    {
+      "id": "dude-raiding-egg-3",
+      "levelId": "dude-raiding",
+      "order": 85,
+      "title": "蛋文物3／3",
+      "landmark": "古廟長繩",
+      "action": "古廟長繩爬到中途回看身後，跳至守衛所在側台取蛋。",
+      "success": "蛋文物入手；3顆後確認PS5跳盃。",
+      "risk": "",
+      "recovery": "可由星圖重玩補找。",
+      "prerequisiteIds": [],
+      "collectibleIds": [],
+      "trophyIds": [
+        "trophy-the-lost-eggacy"
+      ],
+      "sourceIds": [
+        "base-eggs"
+      ]
+    }
+  ],
+  "gaps": [
+    "基地實體救援與星圖Bot分母有口徑差異：本文逐件收錄42個基地救援、Safari2個動物蛋與GMC1；30個一般船員、12個動物蛋分開，不能直接把44相加冒充300分母。動物蛋是否計入當前遊戲總救援需實機核對。",
+    "PowerPyx基地摘要30與正文逐件數量不同；PS5未實機逐點及跳盃驗收。",
+    "官方繁中獎盃名與角色名未逐項對照，中文一律本站參考譯名。",
+    "烏鴉與蛋文物是獎盃操作子項，不混入機器人或拼圖分母。"
+  ],
+  "thresholds": {
+    "baseTrophies": 44,
+    "grades": {
+      "platinum": 1,
+      "gold": 2,
+      "silver": 17,
+      "bronze": 24
+    },
+    "baseCrew": 300,
+    "puzzles": 120,
+    "secretExits": 10,
+    "gachaTrophy": 150,
+    "facilities": {
+      "gacha": 16,
+      "garage": 32,
+      "changingRoom": 48,
+      "safari": 64,
+      "goldenStatue": 120
+    }
+  }
+}

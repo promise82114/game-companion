@@ -26,6 +26,7 @@ assert.ok(modules.length>0);assert.equal(new Set(modules.map(m=>m.gameId)).size,
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let html=await fs.readFile(path.join(root,'portal/index.html'),'utf8');
 const presentation={
+ 'astro-bot':{kind:'roadmap',features:['44 座本體／19 座追加獎盃','300 救援、120 拼圖與10秘密出口','逐關文字路線與獨立追加攻略']},
  'cat-quest-iii':{kind:'roadmap',features:['31 座 PS5 本體獎盃','19 段航海路線','原版96裝備與專項查漏']},
  'cat-quest-ii':{kind:'roadmap',features:['20 座 PS4 本體獎盃','六階段路線與67支線','地城、法術與裝備查漏']},
  'a-little-to-the-left':{kind:'roadmap',features:['48 座 PS5 本體獎盃','五章逐題文字與解法查漏','每日整理與乾淨首輪提醒']},

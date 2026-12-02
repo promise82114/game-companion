@@ -1,5 +1,7 @@
 # Game Companion 目前架構
 
+2026-12-02 ASTRO BOT 本機研究版：`games/astro-bot/`沿用原生ES modules與`shared/roadmap-store.js`，獨立`game-companion.astro-bot.progress.v1`。steps／acquired／trophies／cleared／unlocked／counters／settings分開，普通更新帶欄位預期值，逐鍵撤銷拒絕後續同欄修改；條件匯入保留兩端原文、未知資料及快照。無OAuth／Drive／SW。研究檔離線合併為追蹤的dist/data.json，來源與SHA可重現；本體與追加分母分離。資料清冊完整不等於全路線驗收，4追加關仍缺連續文字，設計技能閘門ERROR但隔離功能／版面測試另通過。使用者已授權本批commit／push及既有main Pages發布，見[研究與驗收](../games/astro-bot/docs/RESEARCH_AND_ACCEPTANCE.md)。
+
 2026-11-27 十款中文優先：新增純顯示／搜尋工具 `shared/chinese-first.js`，七款獨立詞彙由 `research/chinese-first.json` 經 `scripts/prepare-chinese-first.mjs` 產生追蹤的 `dist/chinese-first.js` 與來源hash；root verifier檢查一致與覆蓋。EDF沿用原翻譯表重排，Mycopunk沿用原雙語資料。TGYH使用自身scope內的共用副本與SW預載；沒有新增框架、儲存或同步層。詳見[調整紀錄](reports/CHINESE_FIRST_ALIGNMENT_20261127.md)。
 
 2026-11-27 中文優先試行：Cat Quest II 1.2.0／III 1.3.0 各自維護 research/localization.json，由原 prepare-data 命令透過 scripts/lib/prepare-chinese-glossary.mjs 產生追蹤的 dist/localization.js（含來源hash）。shared/chinese-text.js 是純顯示／搜尋工具，以安全DOM文字節點提供中文主名與原文小字；不存取進度、不改寫原始名稱或已發布ID。原有產生器的 data.json 及schema不變；verifier檢查詞彙覆蓋與產物一致，參考譯名與攻略查證狀態分開。詳見[試行紀錄](reports/CAT_QUEST_CHINESE_FIRST_20261127.md)。
