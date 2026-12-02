@@ -28,7 +28,6 @@ let html=await fs.readFile(path.join(root,'portal/index.html'),'utf8');
 const presentation={
  cocoon:{kind:'roadmap',features:['18座PS5本體獎盃','百分比機關與Boss路線','11位月亮先祖與獨立跳盃追蹤']},
  'astro-bot':{kind:'roadmap',features:['44 座本體／19 座追加獎盃','300 救援、120 拼圖與10秘密出口','逐關文字路線與獨立追加攻略']},
-
  'titanfall-2':{kind:'roadmap',features:['九章首輪戰役路線','46頭盔、8配置與7核心','51盃與個人畢業目標']},
  'cat-quest-iii':{kind:'roadmap',features:['31 座 PS5 本體獎盃','19 段航海路線','原版96裝備與專項查漏']},
  'cat-quest-ii':{kind:'roadmap',features:['20 座 PS4 本體獎盃','六階段路線與67支線','地城、法術與裝備查漏']},

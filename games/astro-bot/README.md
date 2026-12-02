@@ -1,6 +1,6 @@
 # ASTRO BOT 攻略手帳
 
-PS5 本體逐關白金攻略與獨立免費追加內容。原生 ES modules／靜態 JSON，沿用 repo 的 `dist/`、Portal 與 IndexedDB 交易機制，沒有新增產品套件、帳號或雲端同步。使用者已授權本批commit／push及既有GitHub Pages流程發布；結果以對應Actions與正式資源驗證為準。
+PS5 本體逐關白金攻略與獨立免費追加內容。原生 ES modules／靜態 JSON，沿用 repo 的 `dist/`、Portal 與 IndexedDB 交易機制，沒有新增產品套件、帳號或雲端同步。使用者已授權本批 commit／push；main push 會觸發既有 Pages 流程，發布結果以對應 Actions 為準。
 
 目前是可使用的本機研究版，**尚未達成規格的全部內容驗收**：16關追加均有救援與獎盃資料，其中4關缺完整連續障礙路線，另一關完整性仍待逐段驗證。介面直接標明，未以影片取代缺少的文字。完整狀態見 [研究與驗收](docs/RESEARCH_AND_ACCEPTANCE.md)。
 
@@ -49,4 +49,4 @@ ID沿用原文slug，與顯示翻譯、陣列順序分離。本文序號依行�
 
 ## GitHub Pages
 
-沿用 `.github/workflows/deploy.yml`，Pages Source 為 **GitHub Actions**，artifact 為根 `_site/`。模組路徑 `/game-companion/games/astro-bot/`，資源用相對路徑，路由使用hash，例如 `#view=roadmap&level=sky-garden`；深連結重整不要求伺服器rewrite。既有流程main push可觸發部署，**本次已獲使用者明確授權commit、push及既有GitHub Pages發布；未修改遠端設定**。
+沿用 `.github/workflows/deploy.yml`，Pages Source 為 **GitHub Actions**，artifact 為根 `_site/`。模組路徑 `/game-companion/games/astro-bot/`，資源用相對路徑，路由使用hash，例如 `#view=roadmap&level=sky-garden`；深連結重整不要求伺服器rewrite。既有流程main push可觸發部署，**使用者已授權本批 commit／push；main push 自動觸發既有 Pages 流程，未修改遠端設定，發布結果以對應 Actions 為準**。

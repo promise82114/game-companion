@@ -1,8 +1,8 @@
 # Game Companion
 
-2026-12-02 ASTRO BOT 本機研究版：PS5本體44杯、300一般救援、120拼圖、10秘密出口，以及4組19追加杯／16關。已有逐關文字、收藏查漏、獨立DLC、交易保存與保護式匯入；4個追加關卡仍缺完整連續文字路線，不能宣稱全部攻略驗收完成。使用者已授權本批commit／push及既有main Pages發布；結果以對應Actions與正式資源驗證為準。[模組與啟動](games/astro-bot/README.md)、[研究覆蓋與驗收限制](games/astro-bot/docs/RESEARCH_AND_ACCEPTANCE.md)。
-
 2026-12-02 新增《Titanfall 2》首輪戰役手冊：九章81步、46頭盔、8配置／7核心、51盃及個人畢業目標；計時、多人、Master與白金均可依體驗取捨。獨立進度、跨分頁更新、條件撤銷與保護式匯入，首次載入後支援離線閱讀；本批已獲授權提交／推送，沿既有main Pages流程發布；部署結果以GitHub Actions為準。[模組與啟動](games/titanfall-2/README.md)、[研究／驗收限制](games/titanfall-2/docs/IMPLEMENTATION.md)。
+
+2026-12-02 ASTRO BOT 本機研究版：PS5本體44杯、300一般救援、120拼圖、10秘密出口，以及4組19追加杯／16關。已有逐關文字、收藏查漏、獨立DLC、交易保存與保護式匯入；4個追加關卡仍缺完整連續文字路線，不能宣稱全部攻略驗收完成。使用者已授權本批 commit／push；main push 會觸發既有 Pages 流程，發布結果以對應 Actions 為準。[模組與啟動](games/astro-bot/README.md)、[研究覆蓋與驗收限制](games/astro-bot/docs/RESEARCH_AND_ACCEPTANCE.md)。
 
 2026-11-27 本機十款中文優先調整：BALL x PIT、IRON RAIN、靠左一些些、Talos II、Mycopunk、EDF兩代、Thank Goodness You're Here!、DQ3與人中之龍８以中文主名、原文小字對照；保留原名、ID與進度。新增譯名為參考翻譯，未宣稱官方逐項還原。使用者已授權本批 commit／push；main push 會自動觸發既有 Pages 流程，發布結果以對應 Actions 為準。見[調整紀錄](docs/reports/CHINESE_FIRST_ALIGNMENT_20261127.md)。
 

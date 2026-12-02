@@ -1,6 +1,6 @@
 # ASTRO BOT 研究與驗收 · 2026-12-02
 
-本次完整閱讀根規格、repo AGENTS、README、架構、UI偏好及模組契約。使用者明確指示忽略外部磁碟規範，以本repo為主。沿用原生ES模組、緊湊14px正文及獨立交易儲存；保留其他遊戲與同時進行的COCOON／Titanfall 2工作。初次開發未公開部署；使用者後續已明確授權commit、push及既有GitHub Pages發布。
+本次完整閱讀根規格、repo AGENTS、README、架構、UI偏好及模組契約。使用者明確指示忽略外部磁碟規範，以本repo為主。沿用原生ES模組、緊湊14px正文及獨立交易儲存；保留其他遊戲與同時進行的COCOON／Titanfall 2工作。開發階段未公開部署；使用者後續已授權 commit／push，main push 會觸發既有 Pages 流程。
 
 ## 內容覆蓋與驗收結論
 
@@ -60,10 +60,6 @@
 
 ## 交付與公開範圍
 
-本次新增 `games/astro-bot/`、Portal原創文字軌道SVG封面、專屬隔離測試；根build／verify／verify-site僅接入本模組。未改其他遊戲儲存、未讀正式備份、開發階段未commit／push／部署；後續已獲本次發布授權，未修改遠端設定。repo中其他並行變更不屬本次成果。
+本次新增 `games/astro-bot/`、Portal原創文字軌道SVG封面、專屬隔離測試；根build／verify／verify-site僅接入本模組。未改其他遊戲儲存、未讀正式備份、開發階段未 commit／push／部署；後續使用者已授權提交與推送，未修改遠端設定。repo中其他並行變更不屬本次成果。
 
-沿用既有GitHub Pages workflow，Source設GitHub Actions、輸出 `_site/`，相對資源加hash路由。使用者已明確授權本批發布；完整內容驗收尚有上述四關文字缺口及實機限制。
-
-## 本次發布授權
-
-2026-12-02 使用者明確要求「commit push 部屬上線」。發布提交從隔離checkout組成，僅含ASTRO BOT模組及其整合，不包含COCOON／Titanfall 2未提交開發。既有資料缺口保留；正式結果以本批提交的GitHub Actions及線上資源核對為準。
+沿用既有GitHub Pages workflow，Source設GitHub Actions、輸出 `_site/`，相對資源加hash路由。2026-12-02 使用者已授權將剩餘變更 commit／push，方便換電腦接續；main push 會觸發既有 Pages 流程，發布結果以對應 Actions 為準；完整內容驗收尚有上述四關文字缺口及實機限制。
