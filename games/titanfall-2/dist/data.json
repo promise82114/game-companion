@@ -1,0 +1,3364 @@
+{
+  "gameId": "titanfall-2",
+  "dataVersion": "2026-12-02.1",
+  "specHash": "db4cee071b491686ad18d0838328e9bfda70254c6349f35db99ea720f4af3f1f",
+  "translationNotice": "章節、配置與獎盃中文均為本站參考譯名；保留英文辨識，未逐項核對官方中文。",
+  "missions": [
+    {
+      "id": "M01",
+      "order": 1,
+      "title": "鐵馭試煉",
+      "original": "The Pilot's Gauntlet",
+      "parts": [
+        1
+      ]
+    },
+    {
+      "id": "M02",
+      "order": 2,
+      "title": "BT-7274",
+      "original": "BT-7274",
+      "parts": [
+        1
+      ]
+    },
+    {
+      "id": "M03",
+      "order": 3,
+      "title": "鮮血與鏽蝕",
+      "original": "Blood and Rust",
+      "parts": [
+        1
+      ]
+    },
+    {
+      "id": "M04",
+      "order": 4,
+      "title": "深入深淵",
+      "original": "Into the Abyss",
+      "parts": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "M05",
+      "order": 5,
+      "title": "因果效應",
+      "original": "Effect and Cause",
+      "parts": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "M06",
+      "order": 6,
+      "title": "信標",
+      "original": "The Beacon",
+      "parts": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "M07",
+      "order": 7,
+      "title": "烈火試煉",
+      "original": "Trial by Fire",
+      "parts": [
+        1
+      ]
+    },
+    {
+      "id": "M08",
+      "order": 8,
+      "title": "聖櫃",
+      "original": "The Ark",
+      "parts": [
+        1
+      ]
+    },
+    {
+      "id": "M09",
+      "order": 9,
+      "title": "折疊時空武器",
+      "original": "The Fold Weapon",
+      "parts": [
+        1
+      ]
+    }
+  ],
+  "helmets": [
+    {
+      "id": "H01",
+      "missionId": "M01",
+      "part": 1,
+      "title": "鐵馭頭盔 H01",
+      "original": "Pilot Helmet 1",
+      "landmark": "訓練終點左側石柱",
+      "method": "訓練終點左側石柱；從倒數目標平台牆跑跳上",
+      "videoSeconds": 0,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H02",
+      "missionId": "M02",
+      "part": 1,
+      "title": "鐵馭頭盔 H02",
+      "original": "Pilot Helmet 2",
+      "landmark": "找電池路上墜落逃生艙旁地面",
+      "method": "找電池路上墜落逃生艙旁地面",
+      "videoSeconds": 37,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H03",
+      "missionId": "M02",
+      "part": 1,
+      "title": "鐵馭頭盔 H03",
+      "original": "Pilot Helmet 3",
+      "landmark": "最後電池後出船骸，左上懸吊殘片，沿岩壁跳取",
+      "method": "最後電池後出船骸，左上懸吊殘片，沿岩壁跳取",
+      "videoSeconds": 53,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H04",
+      "missionId": "M03",
+      "part": 1,
+      "title": "鐵馭頭盔 H04",
+      "original": "Pilot Helmet 4",
+      "landmark": "圓形污水管左側鐵網內，從上方紅燈旁管道繞入",
+      "method": "圓形污水管左側鐵網內，從上方紅燈旁管道繞入",
+      "videoSeconds": 83,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H05",
+      "missionId": "M03",
+      "part": 1,
+      "title": "鐵馭頭盔 H05",
+      "original": "Pilot Helmet 5",
+      "landmark": "天花板風扇大室，右側階梯走道跳上圓槽",
+      "method": "天花板風扇大室，右側階梯走道跳上圓槽",
+      "videoSeconds": 126,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H06",
+      "missionId": "M03",
+      "part": 1,
+      "title": "鐵馭頭盔 H06",
+      "original": "Pilot Helmet 6",
+      "landmark": "離開BT後遇友軍，跳上入口左上走道",
+      "method": "離開BT後遇友軍，跳上入口左上走道",
+      "videoSeconds": 162,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H07",
+      "missionId": "M03",
+      "part": 1,
+      "title": "鐵馭頭盔 H07",
+      "original": "Pilot Helmet 7",
+      "landmark": "腐蝕液區後左門，左後角高管，沿左牆跳",
+      "method": "腐蝕液區後左門，左後角高管，沿左牆跳",
+      "videoSeconds": 187,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H08",
+      "missionId": "M03",
+      "part": 1,
+      "title": "鐵馭頭盔 H08",
+      "original": "Pilot Helmet 8",
+      "landmark": "Inlet 13雙無人機房，黃管與標牌上方走道",
+      "method": "Inlet 13雙無人機房，黃管與標牌上方走道",
+      "videoSeconds": 212,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H09",
+      "missionId": "M03",
+      "part": 1,
+      "title": "鐵馭頭盔 H09",
+      "original": "Pilot Helmet 9",
+      "landmark": "下一個圓形排水室，沿內環逐層上至頂部排水口",
+      "method": "下一個圓形排水室，沿內環逐層上至頂部排水口",
+      "videoSeconds": 244,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H10",
+      "missionId": "M04",
+      "part": 1,
+      "title": "鐵馭頭盔 H10",
+      "original": "Pilot Helmet 10",
+      "landmark": "首個大洞窟中央島右側暗凹窟",
+      "method": "首個大洞窟中央島右側暗凹窟",
+      "videoSeconds": 284,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H11",
+      "missionId": "M04",
+      "part": 1,
+      "title": "鐵馭頭盔 H11",
+      "original": "Pilot Helmet 11",
+      "landmark": "同洞窟中央島左側裂口內植被岩台",
+      "method": "同洞窟中央島左側裂口內植被岩台",
+      "videoSeconds": 320,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H12",
+      "missionId": "M04",
+      "part": 1,
+      "title": "鐵馭頭盔 H12",
+      "original": "Pilot Helmet 12",
+      "landmark": "運輸軌道走廊末端左窄路，白柱跳上岩壁方管繞角",
+      "method": "運輸軌道走廊末端左窄路，白柱跳上岩壁方管繞角",
+      "videoSeconds": 352,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H13",
+      "missionId": "M04",
+      "part": 1,
+      "title": "鐵馭頭盔 H13",
+      "original": "Pilot Helmet 13",
+      "landmark": "Brute停機坪下方，從飛行器右側落到黑管再跳支柱",
+      "method": "Brute停機坪下方，從飛行器右側落到黑管再跳支柱",
+      "videoSeconds": 393,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H14",
+      "missionId": "M04",
+      "part": 2,
+      "title": "鐵馭頭盔 H14",
+      "original": "Pilot Helmet 14",
+      "landmark": "管橋前右方尖岩，借垂直大管牆跑",
+      "method": "管橋前右方尖岩，借垂直大管牆跑",
+      "videoSeconds": 423,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H15",
+      "missionId": "M04",
+      "part": 2,
+      "title": "鐵馭頭盔 H15",
+      "original": "Pilot Helmet 15",
+      "landmark": "草皮輸送板旁左走道，上藍貨櫃後跳向高管",
+      "method": "草皮輸送板旁左走道，上藍貨櫃後跳向高管",
+      "videoSeconds": 448,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H16",
+      "missionId": "M04",
+      "part": 2,
+      "title": "鐵馭頭盔 H16",
+      "original": "Pilot Helmet 16",
+      "landmark": "橫向城鎮組裝後爬出，沿斜結構與岩壁到走道",
+      "method": "橫向城鎮組裝後爬出，沿斜結構與岩壁到走道",
+      "videoSeconds": 501,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H17",
+      "missionId": "M04",
+      "part": 3,
+      "title": "鐵馭頭盔 H17",
+      "original": "Pilot Helmet 17",
+      "landmark": "模擬場出口三黑柱，開開關伸平台，爬中央柱",
+      "method": "模擬場出口三黑柱，開開關伸平台，爬中央柱",
+      "videoSeconds": 529,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H18",
+      "missionId": "M04",
+      "part": 3,
+      "title": "鐵馭頭盔 H18",
+      "original": "Pilot Helmet 18",
+      "landmark": "移動牆跨谷後，重回BT戰場前右側崖石",
+      "method": "移動牆跨谷後，重回BT戰場前右側崖石",
+      "videoSeconds": 550,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H19",
+      "missionId": "M05",
+      "part": 1,
+      "title": "鐵馭頭盔 H19",
+      "original": "Pilot Helmet 19",
+      "landmark": "重逢BT處往下，街道02標誌附近牆跑",
+      "method": "重逢BT處往下，街道02標誌附近牆跑",
+      "videoSeconds": 576,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H20",
+      "missionId": "M05",
+      "part": 1,
+      "title": "鐵馭頭盔 H20",
+      "original": "Pilot Helmet 20",
+      "landmark": "Reactor Facility門外路燈，借建築牆跳",
+      "method": "Reactor Facility門外路燈，借建築牆跳",
+      "videoSeconds": 596,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H21",
+      "missionId": "M05",
+      "part": 2,
+      "title": "鐵馭頭盔 H21",
+      "original": "Pilot Helmet 21",
+      "landmark": "四電梯大廳左末電梯，切換時空攀井頂",
+      "method": "四電梯大廳左末電梯，切換時空攀井頂",
+      "videoSeconds": 621,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H22",
+      "missionId": "M05",
+      "part": 2,
+      "title": "鐵馭頭盔 H22",
+      "original": "Pilot Helmet 22",
+      "landmark": "Ark模型室後玻璃地板走廊，現代火廊牆跑",
+      "method": "Ark模型室後玻璃地板走廊，現代火廊牆跑",
+      "videoSeconds": 658,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H23",
+      "missionId": "M05",
+      "part": 2,
+      "title": "鐵馭頭盔 H23",
+      "original": "Pilot Helmet 23",
+      "landmark": "地下炮塔後天花板圓槽，跳入並切過去",
+      "method": "地下炮塔後天花板圓槽，跳入並切過去",
+      "videoSeconds": 695,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H24",
+      "missionId": "M05",
+      "part": 2,
+      "title": "鐵馭頭盔 H24",
+      "original": "Pilot Helmet 24",
+      "landmark": "冷凍庫大室現代可見，切時空跳平台",
+      "method": "冷凍庫大室現代可見，切時空跳平台",
+      "videoSeconds": 718,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H25",
+      "missionId": "M05",
+      "part": 2,
+      "title": "鐵馭頭盔 H25",
+      "original": "Pilot Helmet 25",
+      "landmark": "冷凍庫出口懸牆區，中段切過去拾取",
+      "method": "冷凍庫出口懸牆區，中段切過去拾取",
+      "videoSeconds": 735,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H26",
+      "missionId": "M05",
+      "part": 2,
+      "title": "鐵馭頭盔 H26",
+      "original": "Pilot Helmet 26",
+      "landmark": "交替牆跑區末端玻璃牆，切現代跨過",
+      "method": "交替牆跑區末端玻璃牆，切現代跨過",
+      "videoSeconds": 761,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H27",
+      "missionId": "M06",
+      "part": 2,
+      "title": "鐵馭頭盔 H27",
+      "original": "Pilot Helmet 27",
+      "landmark": "變電站雙旋轉圓筒，右筒上",
+      "method": "變電站雙旋轉圓筒，右筒上",
+      "videoSeconds": 776,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H28",
+      "missionId": "M06",
+      "part": 2,
+      "title": "鐵馭頭盔 H28",
+      "original": "Pilot Helmet 28",
+      "landmark": "第二筒倉用電弧啟動升力，往L與3標誌間高梁",
+      "method": "第二筒倉用電弧啟動升力，往L與3標誌間高梁",
+      "videoSeconds": 792,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H29",
+      "missionId": "M06",
+      "part": 3,
+      "title": "鐵馭頭盔 H29",
+      "original": "Pilot Helmet 29",
+      "landmark": "離開變電站，大天線下平台柱旁",
+      "method": "離開變電站，大天線下平台柱旁",
+      "videoSeconds": 834,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H30",
+      "missionId": "M06",
+      "part": 3,
+      "title": "鐵馭頭盔 H30",
+      "original": "Pilot Helmet 30",
+      "landmark": "同平台外白塔，借相連黑筒跳塔頂",
+      "method": "同平台外白塔，借相連黑筒跳塔頂",
+      "videoSeconds": 871,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H31",
+      "missionId": "M06",
+      "part": 3,
+      "title": "鐵馭頭盔 H31",
+      "original": "Pilot Helmet 31",
+      "landmark": "BT首次投擲到塔後，電弧開一樓鎖門",
+      "method": "BT首次投擲到塔後，電弧開一樓鎖門",
+      "videoSeconds": 892,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H32",
+      "missionId": "M06",
+      "part": 3,
+      "title": "鐵馭頭盔 H32",
+      "original": "Pilot Helmet 32",
+      "landmark": "Elevator起重機移牆後開門上樓，左側鄰屋頂",
+      "method": "Elevator起重機移牆後開門上樓，左側鄰屋頂",
+      "videoSeconds": 926,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H33",
+      "missionId": "M06",
+      "part": 3,
+      "title": "鐵馭頭盔 H33",
+      "original": "Pilot Helmet 33",
+      "landmark": "黑黃施工平台最高屋頂，利用起重機通路",
+      "method": "黑黃施工平台最高屋頂，利用起重機通路",
+      "videoSeconds": 961,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H34",
+      "missionId": "M06",
+      "part": 3,
+      "title": "鐵馭頭盔 H34",
+      "original": "Pilot Helmet 34",
+      "landmark": "04建築右門後左側走廊上方，借鷹架牆跑",
+      "method": "04建築右門後左側走廊上方，借鷹架牆跑",
+      "videoSeconds": 1039,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H35",
+      "missionId": "M06",
+      "part": 3,
+      "title": "鐵馭頭盔 H35",
+      "original": "Pilot Helmet 35",
+      "landmark": "04外部Restricted Area標誌右平台，辦公室下方跨至斜梁角",
+      "method": "04外部Restricted Area標誌右平台，辦公室下方跨至斜梁角",
+      "videoSeconds": 1078,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H36",
+      "missionId": "M06",
+      "part": 3,
+      "title": "鐵馭頭盔 H36",
+      "original": "Pilot Helmet 36",
+      "landmark": "BT再投擲至天線，高處對側走道階梯",
+      "method": "BT再投擲至天線，高處對側走道階梯",
+      "videoSeconds": 1118,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H37",
+      "missionId": "M06",
+      "part": 3,
+      "title": "鐵馭頭盔 H37",
+      "original": "Pilot Helmet 37",
+      "landmark": "碟形天線內側白支架，繞行取得",
+      "method": "碟形天線內側白支架，繞行取得",
+      "videoSeconds": 1154,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H38",
+      "missionId": "M07",
+      "part": 1,
+      "title": "鐵馭頭盔 H38",
+      "original": "Pilot Helmet 38",
+      "landmark": "Briggs聯絡的基地，左高台兩風扇之間",
+      "method": "Briggs聯絡的基地，左高台兩風扇之間",
+      "videoSeconds": 1193,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H39",
+      "missionId": "M07",
+      "part": 1,
+      "title": "鐵馭頭盔 H39",
+      "original": "Pilot Helmet 39",
+      "landmark": "升降梯前沿地面黃管進貨櫃間維修孔，爬一層",
+      "method": "升降梯前沿地面黃管進貨櫃間維修孔，爬一層",
+      "videoSeconds": 1217,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H40",
+      "missionId": "M07",
+      "part": 1,
+      "title": "鐵馭頭盔 H40",
+      "original": "Pilot Helmet 40",
+      "landmark": "升降梯出室外道路左彎，右側兩白球後方管",
+      "method": "升降梯出室外道路左彎，右側兩白球後方管",
+      "videoSeconds": 1250,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H41",
+      "missionId": "M08",
+      "part": 1,
+      "title": "鐵馭頭盔 H41",
+      "original": "Pilot Helmet 41",
+      "landmark": "敵艦登陸機庫右後斜窗，牆跑上去",
+      "method": "敵艦登陸機庫右後斜窗，牆跑上去",
+      "videoSeconds": 1289,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H42",
+      "missionId": "M08",
+      "part": 1,
+      "title": "鐵馭頭盔 H42",
+      "original": "Pilot Helmet 42",
+      "landmark": "友軍泰坦運輸機抵達，紅色友軍後方，關門前取",
+      "method": "友軍泰坦運輸機抵達，紅色友軍後方，關門前取",
+      "videoSeconds": 1307,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H43",
+      "missionId": "M08",
+      "part": 1,
+      "title": "鐵馭頭盔 H43",
+      "original": "Pilot Helmet 43",
+      "landmark": "大機庫後壁飛行器連接走道",
+      "method": "大機庫後壁飛行器連接走道",
+      "videoSeconds": 1324,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H44",
+      "missionId": "M09",
+      "part": 1,
+      "title": "鐵馭頭盔 H44",
+      "original": "Pilot Helmet 44",
+      "landmark": "A30屋頂黑線纜接入的高設備頂",
+      "method": "A30屋頂黑線纜接入的高設備頂",
+      "videoSeconds": 1369,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H45",
+      "missionId": "M09",
+      "part": 1,
+      "title": "鐵馭頭盔 H45",
+      "original": "Pilot Helmet 45",
+      "landmark": "B4炮位首室後壁高管，借左標誌及貨櫃跳",
+      "method": "B4炮位首室後壁高管，借左標誌及貨櫃跳",
+      "videoSeconds": 1400,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    },
+    {
+      "id": "H46",
+      "missionId": "M09",
+      "part": 1,
+      "title": "鐵馭頭盔 H46",
+      "original": "Pilot Helmet 46",
+      "landmark": "發光球體室R5辦公室上方黑線纜，攀右上壁",
+      "method": "發光球體室R5辦公室上方黑線纜，攀右上壁",
+      "videoSeconds": 1449,
+      "sourceIds": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "kind": "helmet"
+    }
+  ],
+  "loadouts": [
+    {
+      "id": "L01",
+      "title": "遠征",
+      "original": "Expedition",
+      "missionId": "M02",
+      "part": 1,
+      "trigger": "裝好電池後首次登上 BT",
+      "core": "爆發核心",
+      "coreOriginal": "Burst",
+      "trophyId": "T26",
+      "guide": "先用機槍削弱單一泰坦，再以爆發核心連射收尾。",
+      "kind": "loadout",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "L02",
+      "title": "強力",
+      "original": "Tone",
+      "missionId": "M03",
+      "part": 1,
+      "trigger": "初戰後進入污水道，沿主路取得",
+      "core": "齊射核心",
+      "coreOriginal": "Salvo",
+      "trophyId": "T28",
+      "guide": "用屏障保護自己，鎖定敵泰坦後以追蹤飛彈核心收尾。",
+      "kind": "loadout",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "L03",
+      "title": "烈焰",
+      "original": "Scorch",
+      "missionId": "M04",
+      "part": 1,
+      "trigger": "水池後沿上坡取得",
+      "core": "火焰核心",
+      "coreOriginal": "Flame",
+      "trophyId": "T32",
+      "guide": "保留一台低血敵人，調整到前方地面火浪可命中的距離後啟動。",
+      "kind": "loadout",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "L04",
+      "title": "蠻力",
+      "original": "Brute",
+      "missionId": "M04",
+      "part": 1,
+      "trigger": "三泰坦戰後的停機坪武器架",
+      "core": "飛行核心",
+      "coreOriginal": "Flight",
+      "trophyId": "T27",
+      "guide": "保留低血泰坦；升空後持續把火箭集中在同一目標，確保核心擊殺。",
+      "kind": "loadout",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "L05",
+      "title": "離子",
+      "original": "Ion",
+      "missionId": "M05",
+      "part": 3,
+      "trigger": "後段反應爐控制台房：切到過去，查看泰坦機庫牆面武器架",
+      "core": "雷射核心",
+      "coreOriginal": "Laser",
+      "trophyId": "T30",
+      "guide": "用普通攻擊削血，再保持射線對準單一泰坦直至擊毀。此配置容易走過頭。",
+      "kind": "loadout",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "L06",
+      "title": "浪人",
+      "original": "Ronin",
+      "missionId": "M06",
+      "part": 1,
+      "trigger": "進入毒霧前沿主路取得",
+      "core": "劍核心",
+      "coreOriginal": "Sword",
+      "trophyId": "T29",
+      "guide": "先削血、清理周圍威脅，再開核心貼近揮劍擊毀；危險時以劍格擋／相位脫離。",
+      "kind": "loadout",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "L07",
+      "title": "北極星",
+      "original": "Northstar",
+      "missionId": "M07",
+      "part": 1,
+      "trigger": "升降梯後沿主路取得",
+      "core": "飛行核心",
+      "coreOriginal": "Flight",
+      "trophyId": "T27",
+      "guide": "與蠻力共用 Flight 核心盃，只有一座獎盃；建議先用蠻力確認，不再重複計算。",
+      "kind": "loadout",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "L08",
+      "title": "軍團",
+      "original": "Legion",
+      "missionId": "M09",
+      "part": 1,
+      "trigger": "召喚新 BT 時預設取得",
+      "core": "智慧核心",
+      "coreOriginal": "Smart",
+      "trophyId": "T31",
+      "guide": "泰坦戰先保留低血目標，用智慧核心擊毀。25步兵另需一次兩秒擊殺，不以同一勾選代替。",
+      "kind": "loadout",
+      "sourceIds": [
+        "S1"
+      ]
+    }
+  ],
+  "trophies": [
+    {
+      "id": "T01",
+      "title": "代言人的印記",
+      "name": "Mark of the Advocate",
+      "original": "Mark of the Advocate",
+      "condition": "白金：其餘50杯",
+      "location": "全局",
+      "category": "白金",
+      "missionRefs": [],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": []
+    },
+    {
+      "id": "T02",
+      "title": "學生……",
+      "name": "The Student...",
+      "original": "The Student...",
+      "condition": "擊敗56.65秒紀錄；先練順路線，清15目標",
+      "location": "M01 選做",
+      "category": "計時",
+      "missionRefs": [
+        "M01"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M01-timing"
+      ]
+    },
+    {
+      "id": "T03",
+      "title": "……成為大師",
+      "name": "...Becomes the Master",
+      "original": "...Becomes the Master",
+      "condition": "前三名，低於33.65秒；EVA-8、Arc Grenades，牆間連跳保持速度，漏怪加時",
+      "location": "M01 選做",
+      "category": "計時",
+      "missionRefs": [
+        "M01"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M01-timing"
+      ]
+    },
+    {
+      "id": "T04",
+      "title": "畢業生",
+      "name": "The Graduate",
+      "original": "The Graduate",
+      "condition": "完成訓練",
+      "location": "M01",
+      "category": "故事",
+      "missionRefs": [
+        "M01"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M01-depart"
+      ]
+    },
+    {
+      "id": "T05",
+      "title": "BT 完全供電",
+      "name": "BT Prime",
+      "original": "BT Prime",
+      "condition": "BT完全供電",
+      "location": "M02",
+      "category": "故事",
+      "missionRefs": [
+        "M02"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M02-power"
+      ]
+    },
+    {
+      "id": "T06",
+      "title": "燙手山芋",
+      "name": "Hot Mess",
+      "original": "Hot Mess",
+      "condition": "擊敗Kane",
+      "location": "M03",
+      "category": "故事",
+      "missionRefs": [
+        "M03"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M03-kane"
+      ]
+    },
+    {
+      "id": "T07",
+      "title": "驚險保全",
+      "name": "Close Shave",
+      "original": "Close Shave",
+      "condition": "兩友軍泰坦存活至首戰結束；吸引敵火、迅速清場，死一台則重啟該任務",
+      "location": "M03開頭",
+      "category": "特殊",
+      "missionRefs": [
+        "M03"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M03-allies"
+      ]
+    },
+    {
+      "id": "T08",
+      "title": "這算哪門子捷徑！",
+      "name": "Some Shortcut!",
+      "original": "Some Shortcut!",
+      "condition": "進入工廠",
+      "location": "M04.2",
+      "category": "故事",
+      "missionRefs": [
+        "M04"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M04-foundry"
+      ]
+    },
+    {
+      "id": "T09",
+      "title": "層層攀升",
+      "name": "Incepted",
+      "original": "Incepted",
+      "condition": "攀上橫向城鎮",
+      "location": "M04.2",
+      "category": "故事",
+      "missionRefs": [
+        "M04"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M04-assembly"
+      ]
+    },
+    {
+      "id": "T10",
+      "title": "被困住的可不是我",
+      "name": "I'm Not Locked in Here With You",
+      "original": "I'm Not Locked in Here With You",
+      "condition": "擊敗模擬場Reapers",
+      "location": "M04.2",
+      "category": "故事",
+      "missionRefs": [
+        "M04"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M04-reapers"
+      ]
+    },
+    {
+      "id": "T11",
+      "title": "塵歸塵",
+      "name": "Dust to Dust",
+      "original": "Dust to Dust",
+      "condition": "擊敗Ash",
+      "location": "M04末",
+      "category": "故事",
+      "missionRefs": [
+        "M04"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M04-ash"
+      ]
+    },
+    {
+      "id": "T12",
+      "title": "牠朝我們衝過來了",
+      "name": "It Was Coming Right For Us",
+      "original": "It Was Coming Right For Us",
+      "condition": "時空裝置後第一室，現代進破籠、切過去擊殺Prowler",
+      "location": "M05.2",
+      "category": "特殊",
+      "missionRefs": [
+        "M05"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M05-prowler"
+      ]
+    },
+    {
+      "id": "T13",
+      "title": "追隨足跡",
+      "name": "Following the Footsteps",
+      "original": "Following the Footsteps",
+      "condition": "觀看第一段Anderson全像",
+      "location": "M05.2",
+      "category": "故事",
+      "missionRefs": [
+        "M05"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M05-hologram"
+      ]
+    },
+    {
+      "id": "T14",
+      "title": "秘密計畫",
+      "name": "Secret Plans",
+      "original": "Secret Plans",
+      "condition": "完成217行動",
+      "location": "M05末",
+      "category": "故事",
+      "missionRefs": [
+        "M05"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M05-operation"
+      ]
+    },
+    {
+      "id": "T15",
+      "title": "無照核子加速器",
+      "name": "Unlicensed Nuclear Accelerator",
+      "original": "Unlicensed Nuclear Accelerator",
+      "condition": "取得Arc Tool",
+      "location": "M06.2",
+      "category": "故事",
+      "missionRefs": [
+        "M06"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M06-arc"
+      ]
+    },
+    {
+      "id": "T16",
+      "title": "呼叫 CQ",
+      "name": "Calling CQ",
+      "original": "Calling CQ",
+      "condition": "信標供電",
+      "location": "M06",
+      "category": "故事",
+      "missionRefs": [
+        "M06"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M06-power"
+      ]
+    },
+    {
+      "id": "T17",
+      "title": "訊號滿格",
+      "name": "4 Bars",
+      "original": "4 Bars",
+      "condition": "取可用模組",
+      "location": "M06.3",
+      "category": "故事",
+      "missionRefs": [
+        "M06"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M06-module"
+      ]
+    },
+    {
+      "id": "T18",
+      "title": "派對見",
+      "name": "See You at the Party",
+      "original": "See You at the Party",
+      "condition": "擊敗Richter",
+      "location": "M06末",
+      "category": "故事",
+      "missionRefs": [
+        "M06"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M06-richter"
+      ]
+    },
+    {
+      "id": "T19",
+      "title": "吹笛手",
+      "name": "Pied Piper",
+      "original": "Pied Piper",
+      "condition": "Arc Tool啟動一架Stalker架綠面板",
+      "location": "M06.3",
+      "category": "特殊",
+      "missionRefs": [
+        "M06"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M06-stalkers"
+      ]
+    },
+    {
+      "id": "T20",
+      "title": "珍貴貨物",
+      "name": "Precious Cargo",
+      "original": "Precious Cargo",
+      "condition": "找到Ark",
+      "location": "M07",
+      "category": "故事",
+      "missionRefs": [
+        "M07"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M07-ark"
+      ]
+    },
+    {
+      "id": "T21",
+      "title": "拔除毒牙",
+      "name": "Defanged",
+      "original": "Defanged",
+      "condition": "擊敗Viper",
+      "location": "M08",
+      "category": "故事",
+      "missionRefs": [
+        "M08"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M08-viper"
+      ]
+    },
+    {
+      "id": "T22",
+      "title": "聖櫃",
+      "name": "The Ark",
+      "original": "The Ark",
+      "condition": "取得Ark",
+      "location": "M08",
+      "category": "故事",
+      "missionRefs": [
+        "M08"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M08-secure"
+      ]
+    },
+    {
+      "id": "T23",
+      "title": "泰坦降臨！",
+      "name": "Titanfall!",
+      "original": "Titanfall!",
+      "condition": "召喚新BT",
+      "location": "M09",
+      "category": "故事",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-new-bt"
+      ]
+    },
+    {
+      "id": "T24",
+      "title": "真正的鐵馭試煉",
+      "name": "The Real Pilot's Gauntlet",
+      "original": "The Real Pilot's Gauntlet",
+      "condition": "完成最後逃生跑酷",
+      "location": "M09",
+      "category": "故事",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-escape"
+      ]
+    },
+    {
+      "id": "T25",
+      "title": "不留殘骸",
+      "name": "No Salvage",
+      "original": "No Salvage",
+      "condition": "擊敗Slone",
+      "location": "M09",
+      "category": "故事",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-slone"
+      ]
+    },
+    {
+      "id": "T26",
+      "title": "火力過剩",
+      "name": "Excessive Force",
+      "original": "Excessive Force",
+      "condition": "Burst核心擊毀泰坦",
+      "location": "L01 M03起",
+      "category": "核心",
+      "missionRefs": [
+        "M03"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M03-burst",
+        "M07-advance"
+      ]
+    },
+    {
+      "id": "T27",
+      "title": "死亡天使",
+      "name": "Angel of Death",
+      "original": "Angel of Death",
+      "condition": "Flight核心擊毀泰坦",
+      "location": "L04 M04起",
+      "category": "核心",
+      "missionRefs": [
+        "M04"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M04-flight",
+        "M07-advance"
+      ]
+    },
+    {
+      "id": "T28",
+      "title": "全面開火！",
+      "name": "Fire Everything!",
+      "original": "Fire Everything!",
+      "condition": "Salvo核心擊毀泰坦",
+      "location": "L02 M03起",
+      "category": "核心",
+      "missionRefs": [
+        "M03"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M03-kane",
+        "M07-advance"
+      ]
+    },
+    {
+      "id": "T29",
+      "title": "力量在我手！",
+      "name": "I have the Power!",
+      "original": "I have the Power!",
+      "condition": "Sword核心擊毀泰坦",
+      "location": "L06 M06起",
+      "category": "核心",
+      "missionRefs": [
+        "M06"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M06-cores",
+        "M07-advance"
+      ]
+    },
+    {
+      "id": "T30",
+      "title": "熔面雷射",
+      "name": "Face Melter",
+      "original": "Face Melter",
+      "condition": "Laser核心擊毀泰坦",
+      "location": "L05 M05末起",
+      "category": "核心",
+      "missionRefs": [
+        "M05"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M06-cores",
+        "M07-advance"
+      ]
+    },
+    {
+      "id": "T31",
+      "title": "自動瞄準",
+      "name": "Aim Bot",
+      "original": "Aim Bot",
+      "condition": "Smart核心擊毀泰坦",
+      "location": "L08 M09",
+      "category": "核心",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-smart"
+      ]
+    },
+    {
+      "id": "T32",
+      "title": "烈焰燃起！",
+      "name": "Flame On!",
+      "original": "Flame On!",
+      "condition": "Flame核心擊毀泰坦",
+      "location": "L03 M04起",
+      "category": "核心",
+      "missionRefs": [
+        "M04"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M04-flame",
+        "M07-advance"
+      ]
+    },
+    {
+      "id": "T33",
+      "title": "最後一擊",
+      "name": "Coup de Grace",
+      "original": "Coup de Grace",
+      "condition": "傭兵Boss黃黑處決狀態近戰，勿遠程打爆",
+      "location": "M04 Ash或M09 Slone",
+      "category": "特殊",
+      "missionRefs": [
+        "M04",
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M04-ash",
+        "M09-slone"
+      ]
+    },
+    {
+      "id": "T34",
+      "title": "帽子戲法",
+      "name": "Hat Trick",
+      "original": "Hat Trick",
+      "condition": "同一次核心三殺泰坦；三台都削至極低血，以Burst連續收尾，失敗重讀檢查點",
+      "location": "M04.1三敵出閘；M07備用",
+      "category": "特殊",
+      "missionRefs": [
+        "M04",
+        "M07"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M04-hat-trick",
+        "M07-advance"
+      ]
+    },
+    {
+      "id": "T35",
+      "title": "殲滅",
+      "name": "Annihilation",
+      "original": "Annihilation",
+      "condition": "泰坦兩秒內25步兵；Legion Smart Core，通道另一端等30餘敵聚集再開火，失敗重讀",
+      "location": "M09",
+      "category": "特殊",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-annihilation"
+      ]
+    },
+    {
+      "id": "T36",
+      "title": "隨時當你的僚機",
+      "name": "You can be my Wingman anytime",
+      "original": "You can be my Wingman anytime",
+      "condition": "鐵馭擊毀泰坦；BT先削血，下機反覆騎乘取電池及投擲手雷",
+      "location": "M03初戰 Easy補",
+      "category": "特殊",
+      "missionRefs": [
+        "M03"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M03-rodeo"
+      ]
+    },
+    {
+      "id": "T37",
+      "title": "我懂功夫",
+      "name": "I know Kung Fu",
+      "original": "I know Kung Fu",
+      "condition": "牆跑期間連續射殺3敵；用Smart Pistol鎖住第一批敵人，牆跑時射擊",
+      "location": "M09開頭",
+      "category": "特殊",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-wallrun"
+      ]
+    },
+    {
+      "id": "T38",
+      "title": "動力滑行",
+      "name": "Power Slide",
+      "original": "Power Slide",
+      "condition": "滑行期間連續射殺3敵；Smart Pistol，三敵聚集時滑行射擊",
+      "location": "M09開頭",
+      "category": "特殊",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-slide"
+      ]
+    },
+    {
+      "id": "T39",
+      "title": "牛仔上陣",
+      "name": "Cowboy Up",
+      "original": "Cowboy Up",
+      "condition": "下BT跳上敵泰坦完成騎乘",
+      "location": "M03初戰 Easy補",
+      "category": "特殊",
+      "missionRefs": [
+        "M03"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M03-rodeo"
+      ]
+    },
+    {
+      "id": "T40",
+      "title": "頂級獵食者",
+      "name": "Apex Predator",
+      "original": "Apex Predator",
+      "condition": "隱形期間近戰處決步兵",
+      "location": "M02",
+      "category": "特殊",
+      "missionRefs": [
+        "M02"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M02-cloak"
+      ]
+    },
+    {
+      "id": "T41",
+      "title": "機器人大軍",
+      "name": "Robot Army",
+      "original": "Robot Army",
+      "condition": "同時6友軍Stalker；清敵後開3組綠面板，每組2台；確認6台同時存活",
+      "location": "M06.3 取天線模組目標",
+      "category": "特殊",
+      "missionRefs": [
+        "M06"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M06-stalkers"
+      ]
+    },
+    {
+      "id": "T42",
+      "title": "合格鐵馭",
+      "name": "Certified Pilot",
+      "original": "Certified Pilot",
+      "condition": "Regular通關",
+      "location": "全局",
+      "category": "難度",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-ending"
+      ]
+    },
+    {
+      "id": "T43",
+      "title": "知名鐵馭",
+      "name": "Renowned Pilot",
+      "original": "Renowned Pilot",
+      "condition": "Hard通關",
+      "location": "全局",
+      "category": "難度",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-ending"
+      ]
+    },
+    {
+      "id": "T44",
+      "title": "傳奇鐵馭",
+      "name": "Legendary Pilot",
+      "original": "Legendary Pilot",
+      "condition": "Master通關",
+      "location": "全局",
+      "category": "難度",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-ending"
+      ]
+    },
+    {
+      "id": "T45",
+      "title": "全能好手",
+      "name": "Jack of All Trades",
+      "original": "Jack of All Trades",
+      "condition": "8配置",
+      "location": "全局",
+      "category": "收藏",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-ending"
+      ]
+    },
+    {
+      "id": "T46",
+      "title": "離開常道",
+      "name": "Off the Beaten Path",
+      "original": "Off the Beaten Path",
+      "condition": "10頭盔",
+      "location": "M04起",
+      "category": "收藏",
+      "missionRefs": [
+        "M04"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M04-cave"
+      ]
+    },
+    {
+      "id": "T47",
+      "title": "收藏家",
+      "name": "Collector",
+      "original": "Collector",
+      "condition": "25頭盔",
+      "location": "M05起",
+      "category": "收藏",
+      "missionRefs": [
+        "M05"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M05-freezer"
+      ]
+    },
+    {
+      "id": "T48",
+      "title": "每個角落",
+      "name": "Every Nook and Cranny",
+      "original": "Every Nook and Cranny",
+      "condition": "46頭盔",
+      "location": "全局",
+      "category": "收藏",
+      "missionRefs": [
+        "M09"
+      ],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": [
+        "M09-ending"
+      ]
+    },
+    {
+      "id": "T49",
+      "title": "就此開始……",
+      "name": "So It Begins...",
+      "original": "So It Begins...",
+      "condition": "贏一場公開多人對戰",
+      "location": "多人",
+      "category": "多人",
+      "missionRefs": [],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": []
+    },
+    {
+      "id": "T50",
+      "title": "整裝待發",
+      "name": "Lock and Load",
+      "original": "Lock and Load",
+      "condition": "多人Customize更改預設武器",
+      "location": "多人",
+      "category": "多人",
+      "missionRefs": [],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": []
+    },
+    {
+      "id": "T51",
+      "title": "自由結社",
+      "name": "Free Association",
+      "original": "Free Association",
+      "condition": "Play內加入Network；未跳杯則完成從開場加入的對戰，必要時多打幾場",
+      "location": "多人",
+      "category": "多人",
+      "missionRefs": [],
+      "sourceIds": [
+        "S1",
+        "S5"
+      ],
+      "stepIds": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "M01-difficulty",
+      "missionId": "M01",
+      "part": 1,
+      "order": 1,
+      "title": "決定本輪難度",
+      "trigger": "本章第一段可操作畫面",
+      "instructions": "首個可操作畫面即暫停設定難度。Master 可一次涵蓋三座難度盃，但不是個人畢業強制條件；以遊玩體驗為先，目標可選 Hard／Regular／Easy。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "若以 Master 通關為目標，後續勿為條件盃降難度；失敗項目留到選章補完。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [],
+      "optional": false
+    },
+    {
+      "id": "M01-tutorial",
+      "missionId": "M01",
+      "part": 1,
+      "order": 2,
+      "title": "完成基本教學",
+      "trigger": "決定本輪難度",
+      "instructions": "練習移動、牆跑、二段跳、滑行與射擊；先求順暢，不必在這裡反覆追計時。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [],
+      "optional": false
+    },
+    {
+      "id": "M01-helmet",
+      "missionId": "M01",
+      "part": 1,
+      "order": 3,
+      "title": "練習圈順路取頭盔",
+      "trigger": "完成基本教學",
+      "instructions": "從終點前的平台利用牆跑接近左側石柱；先取收藏再離開。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H01"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M01-timing",
+      "missionId": "M01",
+      "part": 1,
+      "order": 4,
+      "title": "選做：鐵馭計時",
+      "trigger": "練習圈順路取頭盔",
+      "instructions": "先熟記15個目標，再嘗試56.65秒；前三名需低於33.65秒。EVA-8、電弧手榴彈，牆間連跳維持速度。完整分段練習見補完＆挑戰。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "選做；未完成不阻擋主線，也不計入必做路線完成率。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T02",
+        "T03"
+      ],
+      "optional": true
+    },
+    {
+      "id": "M01-depart",
+      "missionId": "M01",
+      "part": 1,
+      "order": 5,
+      "title": "向教官確認離開",
+      "trigger": "選做：鐵馭計時",
+      "instructions": "向 Lastimosa 表示已準備好，確認訓練完成後的實際跳盃。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T04"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M01-review",
+      "missionId": "M01",
+      "part": 1,
+      "order": 6,
+      "title": "離章核對與查漏",
+      "trigger": "向教官確認離開",
+      "instructions": "核對本章頭盔、配置及故事跳盃；缺項可點往收藏或補完，允許繼續主線。未完成選做不阻擋下一章。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [],
+      "optional": false
+    },
+    {
+      "id": "M02-battery-first",
+      "missionId": "M02",
+      "part": 1,
+      "order": 7,
+      "title": "沿電池路線回收第一頭盔",
+      "trigger": "本章第一段可操作畫面",
+      "instructions": "前往電池途中檢查墜落逃生艙附近。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H02"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M02-cloak",
+      "missionId": "M02",
+      "part": 1,
+      "order": 8,
+      "title": "隱形近戰背向步兵",
+      "trigger": "沿電池路線回收第一頭盔",
+      "instructions": "開啟隱形，從背面接近步兵並近戰觸發處決動畫。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T40"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M02-wreck",
+      "missionId": "M02",
+      "part": 1,
+      "order": 9,
+      "title": "船骸出口回收頭盔",
+      "trigger": "隱形近戰背向步兵",
+      "instructions": "最後一顆電池後離開船骸，先抬頭看左側懸吊殘片。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H03"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M02-power",
+      "missionId": "M02",
+      "part": 1,
+      "order": 10,
+      "title": "返回 BT 裝好電池",
+      "trigger": "船骸出口回收頭盔",
+      "instructions": "清掉伏兵、裝回電池並登上 BT；確認配置選單已解鎖遠征。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "L01",
+        "T05"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M02-review",
+      "missionId": "M02",
+      "part": 1,
+      "order": 11,
+      "title": "離章核對與查漏",
+      "trigger": "返回 BT 裝好電池",
+      "instructions": "核對本章頭盔、配置及故事跳盃；缺項可點往收藏或補完，允許繼續主線。未完成選做不阻擋下一章。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [],
+      "optional": false
+    },
+    {
+      "id": "M03-allies",
+      "missionId": "M03",
+      "part": 1,
+      "order": 12,
+      "title": "開場保護兩名友軍泰坦",
+      "trigger": "本章第一段可操作畫面",
+      "instructions": "迅速前壓吸引敵火，清掉步兵與敵泰坦，保持 Shaver 與 Freeborn 兩台友軍存活至首戰結束。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "開打前先看：任一友軍死亡須重啟任務；Master 不順可留到 Easy 補。",
+      "recovery": "重啟整個 M03；Master 首輪勿中途降難度。",
+      "entityRefs": [
+        "T07"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M03-rodeo",
+      "missionId": "M03",
+      "part": 1,
+      "order": 13,
+      "title": "孤立敵泰坦後嘗試騎乘",
+      "trigger": "開場保護兩名友軍泰坦",
+      "instructions": "先在 BT 內削血；安全時下機跳上敵泰坦，第一次取電池，之後反覆騎乘投雷，直到以鐵馭身份擊毀。危險時延後，不必為此反覆中斷首輪。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T39",
+        "T36"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M03-burst",
+      "missionId": "M03",
+      "part": 1,
+      "order": 14,
+      "title": "以爆發核心收尾",
+      "trigger": "孤立敵泰坦後嘗試騎乘",
+      "instructions": "留下低血敵泰坦，切遠征並以 Burst 核心造成最後一擊。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T26"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M03-sewer",
+      "missionId": "M03",
+      "part": 1,
+      "order": 15,
+      "title": "進污水道取得強力",
+      "trigger": "以爆發核心收尾",
+      "instructions": "進下水道沿路確認配置，並回收網內及圓槽頭盔。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "L02",
+        "H04",
+        "H05"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M03-infantry",
+      "missionId": "M03",
+      "part": 1,
+      "order": 16,
+      "title": "離開 BT 後逐室搜集",
+      "trigger": "進污水道取得強力",
+      "instructions": "友軍入口高走道 → 腐蝕液後左門高管 → Inlet 13 標牌 → 圓形排水室頂，依序核對。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H06",
+        "H07",
+        "H08",
+        "H09"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M03-kane",
+      "missionId": "M03",
+      "part": 1,
+      "order": 17,
+      "title": "遠距對付 Kane",
+      "trigger": "離開 BT 後逐室搜集",
+      "instructions": "用強力屏障與遠程火力保持距離；留低血階段以齊射核心收尾，確認 Boss 跳盃。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T28",
+        "T06"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M03-review",
+      "missionId": "M03",
+      "part": 1,
+      "order": 18,
+      "title": "離章核對與查漏",
+      "trigger": "遠距對付 Kane",
+      "instructions": "核對本章頭盔、配置及故事跳盃；缺項可點往收藏或補完，允許繼續主線。未完成選做不阻擋下一章。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [],
+      "optional": false
+    },
+    {
+      "id": "M04-scorch",
+      "missionId": "M04",
+      "part": 1,
+      "order": 19,
+      "title": "水池後上坡取得烈焰",
+      "trigger": "本章第一段可操作畫面",
+      "instructions": "進第一個大洞窟前確認烈焰配置；收藏都要下 BT 拾取。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "L03"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-cave",
+      "missionId": "M04",
+      "part": 1,
+      "order": 20,
+      "title": "搜集洞窟兩側頭盔",
+      "trigger": "水池後上坡取得烈焰",
+      "instructions": "依中央島右側暗凹窟、左側植被岩台檢查。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H10",
+        "H11",
+        "T46"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-transport",
+      "missionId": "M04",
+      "part": 1,
+      "order": 21,
+      "title": "運輸走廊繞上岩壁",
+      "trigger": "搜集洞窟兩側頭盔",
+      "instructions": "到走廊末端先看左窄路，利用白柱與岩壁方管繞角。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H12"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-hat-trick",
+      "missionId": "M04",
+      "part": 1,
+      "order": 22,
+      "title": "三敵出閘前準備一次核心三殺",
+      "trigger": "運輸走廊繞上岩壁",
+      "instructions": "切遠征，以普通攻擊把三台都削到極低血，保持三台存活，再用一次爆發核心連續收尾。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "第一批泰坦後閘門會放出三台；不要先擊毀其中一台。",
+      "recovery": "失敗重讀檢查點；亦可 M07 開場 Easy 補。",
+      "entityRefs": [
+        "T34"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-flame",
+      "missionId": "M04",
+      "part": 1,
+      "order": 23,
+      "title": "以火焰核心完成一殺",
+      "trigger": "三敵出閘前準備一次核心三殺",
+      "instructions": "保留低血敵泰坦，調整到正前方火浪可命中的位置再啟動核心。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T32"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-hangar",
+      "missionId": "M04",
+      "part": 1,
+      "order": 24,
+      "title": "停機坪取得蠻力並下探",
+      "trigger": "以火焰核心完成一殺",
+      "instructions": "戰後看武器架，再從飛行器右側下落到黑管與支柱。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "L04",
+        "H13"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-separated",
+      "missionId": "M04",
+      "part": 2,
+      "order": 25,
+      "title": "失去 BT 後攀右側尖岩",
+      "trigger": "停機坪取得蠻力並下探",
+      "instructions": "到管橋前利用垂直大管牆跑，先拿右方岩石上的收藏。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H14"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-foundry",
+      "missionId": "M04",
+      "part": 2,
+      "order": 26,
+      "title": "進入工廠",
+      "trigger": "失去 BT 後攀右側尖岩",
+      "instructions": "搭平台追蹤 BT，牆跑前進到世界鑄造廠，確認事件跳盃。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T08"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-assembly",
+      "missionId": "M04",
+      "part": 2,
+      "order": 27,
+      "title": "沿組裝線攀橫向城鎮",
+      "trigger": "進入工廠",
+      "instructions": "草皮輸送板旁登藍貨櫃到高管；橫向城鎮組裝後沿斜結構與岩壁爬出。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H15",
+        "H16",
+        "T09"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-reapers",
+      "missionId": "M04",
+      "part": 2,
+      "order": 28,
+      "title": "從屋頂迎擊模擬場 Reaper",
+      "trigger": "沿組裝線攀橫向城鎮",
+      "instructions": "利用屋頂與距離迴避近戰，武器箱可取 L-STAR；持續移動並清掉 Reaper。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T10"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-pillars",
+      "missionId": "M04",
+      "part": 3,
+      "order": 29,
+      "title": "離開模擬場啟動平台",
+      "trigger": "從屋頂迎擊模擬場 Reaper",
+      "instructions": "出口三根黑柱，開開關使平台伸出，再爬中央柱。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H17"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-moving-wall",
+      "missionId": "M04",
+      "part": 3,
+      "order": 30,
+      "title": "跨移動牆前後檢查崖石",
+      "trigger": "離開模擬場啟動平台",
+      "instructions": "跨谷後、回 BT 戰場前，查看右側崖石上的頭盔。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H18"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-flight",
+      "missionId": "M04",
+      "part": 3,
+      "order": 31,
+      "title": "與 BT 會合後補飛行核心",
+      "trigger": "跨移動牆前後檢查崖石",
+      "instructions": "切蠻力，在可用的敵泰坦身上先削血，再用飛行核心收尾。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T27"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-ash",
+      "missionId": "M04",
+      "part": 3,
+      "order": 32,
+      "title": "迎戰 Ash 並留意處決",
+      "trigger": "與 BT 會合後補飛行核心",
+      "instructions": "保持距離，對方相位移動後看身後；有黃黑處決狀態時接近近戰，不要用遠程把她打爆。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "Ash 可作處決機會；不成功仍可在末章 Slone 補。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T33",
+        "T11"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M04-review",
+      "missionId": "M04",
+      "part": 3,
+      "order": 33,
+      "title": "離章核對與查漏",
+      "trigger": "迎戰 Ash 並留意處決",
+      "instructions": "核對本章頭盔、配置及故事跳盃；缺項可點往收藏或補完，允許繼續主線。未完成選做不阻擋下一章。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [],
+      "optional": false
+    },
+    {
+      "id": "M05-reunion",
+      "missionId": "M05",
+      "part": 1,
+      "order": 34,
+      "title": "重逢 BT 後搜街道",
+      "trigger": "本章第一段可操作畫面",
+      "instructions": "檢查02街道牆邊及反應爐門外路燈。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H19",
+        "H20"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M05-prowler",
+      "missionId": "M05",
+      "part": 2,
+      "order": 35,
+      "title": "取得時空裝置後檢查籠子",
+      "trigger": "重逢 BT 後搜街道",
+      "instructions": "第一室切現代走入破籠，再切過去擊殺籠內 Prowler。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "取得裝置後第一室即有機會；不要直接越過。",
+      "recovery": "選 M05 Part 2 可從裝置附近重玩。",
+      "entityRefs": [
+        "T12"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M05-elevator",
+      "missionId": "M05",
+      "part": 2,
+      "order": 36,
+      "title": "沿電梯井攀上頭盔",
+      "trigger": "取得時空裝置後檢查籠子",
+      "instructions": "四電梯大廳走到左末電梯，交替時空攀至井頂。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H21"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M05-hologram",
+      "missionId": "M05",
+      "part": 2,
+      "order": 37,
+      "title": "觀看 Anderson 第一段全像",
+      "trigger": "沿電梯井攀上頭盔",
+      "instructions": "進 Ark 模型室看完整事件，確認實際跳盃。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T13"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M05-firehall",
+      "missionId": "M05",
+      "part": 2,
+      "order": 38,
+      "title": "火廊與地下炮塔區搜集",
+      "trigger": "觀看 Anderson 第一段全像",
+      "instructions": "現代火廊牆跑，再到地下炮塔後的天花板圓槽，按需要切換時空。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H22",
+        "H23"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M05-freezer",
+      "missionId": "M05",
+      "part": 2,
+      "order": 39,
+      "title": "冷凍庫與交替牆跑三收藏",
+      "trigger": "火廊與地下炮塔區搜集",
+      "instructions": "大室平台 → 出口懸牆 → 末端玻璃牆，分別核對時空與頭盔。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H24",
+        "H25",
+        "H26",
+        "T47"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M05-ion",
+      "missionId": "M05",
+      "part": 3,
+      "order": 40,
+      "title": "控制台前取離子配置",
+      "trigger": "冷凍庫與交替牆跑三收藏",
+      "instructions": "回 BT 後進反應爐控制台房，切到過去並看機庫牆上配置架；先確認解鎖再操作控制台離開。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "容易漏掉的配置：只有過去時空可見，不以通關代替取得。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "L05"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M05-operation",
+      "missionId": "M05",
+      "part": 3,
+      "order": 41,
+      "title": "完成217行動",
+      "trigger": "控制台前取離子配置",
+      "instructions": "照目標完成本章，確認 Secret Plans。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T14"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M05-review",
+      "missionId": "M05",
+      "part": 3,
+      "order": 42,
+      "title": "離章核對與查漏",
+      "trigger": "完成217行動",
+      "instructions": "核對本章頭盔、配置及故事跳盃；缺項可點往收藏或補完，允許繼續主線。未完成選做不阻擋下一章。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [],
+      "optional": false
+    },
+    {
+      "id": "M06-ronin",
+      "missionId": "M06",
+      "part": 1,
+      "order": 43,
+      "title": "毒霧前確認浪人配置",
+      "trigger": "本章第一段可操作畫面",
+      "instructions": "沿主線接近毒霧前取得配置，再進入徒步區。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "L06"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-substation",
+      "missionId": "M06",
+      "part": 2,
+      "order": 44,
+      "title": "變電站雙圓筒搜集",
+      "trigger": "毒霧前確認浪人配置",
+      "instructions": "到雙旋轉圓筒區，攀右筒上方取得頭盔。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H27"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-arc",
+      "missionId": "M06",
+      "part": 2,
+      "order": 45,
+      "title": "取得電弧工具",
+      "trigger": "變電站雙圓筒搜集",
+      "instructions": "依主目標取 Arc Tool，確認跳盃；後續綠開關都用此工具啟動。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T15"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-silo",
+      "missionId": "M06",
+      "part": 2,
+      "order": 46,
+      "title": "利用升力攀筒倉高梁",
+      "trigger": "取得電弧工具",
+      "instructions": "第二筒倉啟動升力，升到 L 與3標誌間的高梁。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H28"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-antenna",
+      "missionId": "M06",
+      "part": 3,
+      "order": 47,
+      "title": "返回天線區搜平台與白塔",
+      "trigger": "利用升力攀筒倉高梁",
+      "instructions": "離開變電站後搜天線平台柱旁，再借黑筒跳外側白塔。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H29",
+        "H30"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-power",
+      "missionId": "M06",
+      "part": 3,
+      "order": 48,
+      "title": "回去恢復信標供電",
+      "trigger": "返回天線區搜平台與白塔",
+      "instructions": "回 Cole 處依目標啟動電力，確認 Calling CQ；以遊戲事件為準，不以頭盔勾選代替。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T16"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-throw",
+      "missionId": "M06",
+      "part": 3,
+      "order": 49,
+      "title": "BT 首次投擲後開鎖門",
+      "trigger": "回去恢復信標供電",
+      "instructions": "落到塔後以電弧工具開一樓鎖門。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H31"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-crane",
+      "missionId": "M06",
+      "part": 3,
+      "order": 50,
+      "title": "用起重機鋪牆並搜屋頂",
+      "trigger": "BT 首次投擲後開鎖門",
+      "instructions": "移動 Elevator 起重機後開門上樓，查看左鄰屋頂；再沿施工平台通路到最高屋頂。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H32",
+        "H33"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-building",
+      "missionId": "M06",
+      "part": 3,
+      "order": 51,
+      "title": "04建築前後搜高處",
+      "trigger": "用起重機鋪牆並搜屋頂",
+      "instructions": "沿鷹架牆跑到門後走廊上方；再檢查 Restricted Area 標誌右平台與斜梁角。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H34",
+        "H35"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-stalkers",
+      "missionId": "M06",
+      "part": 3,
+      "order": 52,
+      "title": "取模組前啟動三組 Stalker 架",
+      "trigger": "04建築前後搜高處",
+      "instructions": "目標顯示「Get a working module from the dish」時先清敵。文字補查走法：目標更新的陽台下、通往圓形區的門旁第一架；穿門右轉、跨欄到庭院對面第二架；往04建築內上樓，左側第三架。各綠面板用電弧工具啟動，每架兩台，六台須同時存活。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "從本章 Part 3 開始持續提醒。逐架走法為單一文字來源補查，與H29–37精確交錯未實機確認；勿先取模組離開。",
+      "recovery": "選 M06 Part 3；若機器人已死亡，重讀可回到開架前的檢查點再嘗試。",
+      "entityRefs": [
+        "T19",
+        "T41"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-module",
+      "missionId": "M06",
+      "part": 3,
+      "order": 53,
+      "title": "取得可用天線模組",
+      "trigger": "取模組前啟動三組 Stalker 架",
+      "instructions": "在碟形天線處取模組，確認4 Bars；確定機器人大軍已處理或決定留待補完後再離開。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T17"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-return",
+      "missionId": "M06",
+      "part": 3,
+      "order": 54,
+      "title": "回 BT 後第二次投擲搜天線",
+      "trigger": "取得可用天線模組",
+      "instructions": "看對側高走道階梯，再繞到碟形天線內側白支架。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H36",
+        "H37"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-cores",
+      "missionId": "M06",
+      "part": 3,
+      "order": 55,
+      "title": "敵泰坦戰補離子與浪人核心",
+      "trigger": "回 BT 後第二次投擲搜天線",
+      "instructions": "分兩次選低血敵人，用雷射核心及劍核心各造成最終擊殺。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T30",
+        "T29"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-richter",
+      "missionId": "M06",
+      "part": 3,
+      "order": 56,
+      "title": "以掩體迎戰 Richter",
+      "trigger": "敵泰坦戰補離子與浪人核心",
+      "instructions": "用掩體分隔敵人，迴避齊射核心；擊敗 Richter 後核對實際跳盃。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T18"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M06-review",
+      "missionId": "M06",
+      "part": 3,
+      "order": 57,
+      "title": "離章核對與查漏",
+      "trigger": "以掩體迎戰 Richter",
+      "instructions": "核對本章頭盔、配置及故事跳盃；缺項可點往收藏或補完，允許繼續主線。未完成選做不阻擋下一章。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [],
+      "optional": false
+    },
+    {
+      "id": "M07-advance",
+      "missionId": "M07",
+      "part": 1,
+      "order": 58,
+      "title": "隨友軍推進泰坦戰",
+      "trigger": "本章第一段可操作畫面",
+      "instructions": "大型泰坦戰可補前六配置的核心與一次核心三殺；先削血、留敵，再用核心收尾，不要為條件盃中途降難度。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T32",
+        "T34"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M07-base",
+      "missionId": "M07",
+      "part": 1,
+      "order": 59,
+      "title": "基地風扇與維修孔搜集",
+      "trigger": "隨友軍推進泰坦戰",
+      "instructions": "Briggs 聯絡基地找兩風扇間高台，再沿地面黃管進貨櫃間維修孔爬一層。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H38",
+        "H39"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M07-northstar",
+      "missionId": "M07",
+      "part": 1,
+      "order": 60,
+      "title": "升降梯後取北極星",
+      "trigger": "基地風扇與維修孔搜集",
+      "instructions": "確認配置選單解鎖；飛行核心盃與蠻力共用，並非第八種核心。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "L07"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M07-spheres",
+      "missionId": "M07",
+      "part": 1,
+      "order": 61,
+      "title": "道路左彎搜兩白球後方",
+      "trigger": "升降梯後取北極星",
+      "instructions": "升降梯出室外後到左彎，檢查右側兩白球設備後的管道。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H40"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M07-ark",
+      "missionId": "M07",
+      "part": 1,
+      "order": 62,
+      "title": "推進至聖櫃所在地",
+      "trigger": "道路左彎搜兩白球後方",
+      "instructions": "完成本章主目標，確認 Precious Cargo。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T20"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M07-review",
+      "missionId": "M07",
+      "part": 1,
+      "order": 63,
+      "title": "離章核對與查漏",
+      "trigger": "推進至聖櫃所在地",
+      "instructions": "核對本章頭盔、配置及故事跳盃；缺項可點往收藏或補完，允許繼續主線。未完成選做不阻擋下一章。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [],
+      "optional": false
+    },
+    {
+      "id": "M08-boarding",
+      "missionId": "M08",
+      "part": 1,
+      "order": 64,
+      "title": "登敵艦先看機庫斜窗",
+      "trigger": "本章第一段可操作畫面",
+      "instructions": "跳上敵艦後檢查右後方斜窗，牆跑上去取頭盔。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H41"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M08-door",
+      "missionId": "M08",
+      "part": 1,
+      "order": 65,
+      "title": "友軍抵達後先取門內頭盔",
+      "trigger": "登敵艦先看機庫斜窗",
+      "instructions": "友軍泰坦運輸機抵達時，立刻到紅色友軍泰坦後方拿頭盔。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "艙門會關閉；先取頭盔再推進。",
+      "recovery": "未取可重讀尚在門開啟前的檢查點；否則選 M08 重玩。",
+      "entityRefs": [
+        "H42"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M08-hangar",
+      "missionId": "M08",
+      "part": 1,
+      "order": 66,
+      "title": "大機庫走道搜集",
+      "trigger": "友軍抵達後先取門內頭盔",
+      "instructions": "走到機庫後壁飛行器連接的走道確認。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H43"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M08-viper",
+      "missionId": "M08",
+      "part": 1,
+      "order": 67,
+      "title": "利用掩體迎戰 Viper",
+      "trigger": "大機庫走道搜集",
+      "instructions": "保持遠距輸出、躲開飛彈與核心，等安全窗口反擊。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T21"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M08-secure",
+      "missionId": "M08",
+      "part": 1,
+      "order": 68,
+      "title": "確認取得聖櫃",
+      "trigger": "利用掩體迎戰 Viper",
+      "instructions": "完成本章事件並核對實際跳盃。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T22"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M08-review",
+      "missionId": "M08",
+      "part": 1,
+      "order": 69,
+      "title": "離章核對與查漏",
+      "trigger": "確認取得聖櫃",
+      "instructions": "核對本章頭盔、配置及故事跳盃；缺項可點往收藏或補完，允許繼續主線。未完成選做不阻擋下一章。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [],
+      "optional": false
+    },
+    {
+      "id": "M09-wallrun",
+      "missionId": "M09",
+      "part": 1,
+      "order": 70,
+      "title": "智慧手槍先做牆跑三殺",
+      "trigger": "本章第一段可操作畫面",
+      "instructions": "取得 Smart Pistol 後第一批步兵，牆跑中保持視線並連續射殺三人。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "先處理技巧盃再清完這批敵人；失敗可重讀檢查點。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T37"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M09-slide",
+      "missionId": "M09",
+      "part": 1,
+      "order": 71,
+      "title": "重讀後做滑行三殺",
+      "trigger": "智慧手槍先做牆跑三殺",
+      "instructions": "若尚未跳盃，重讀檢查點，等三名敵人聚集時滑行並用智慧手槍連續射殺。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T38"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M09-new-bt",
+      "missionId": "M09",
+      "part": 1,
+      "order": 72,
+      "title": "召喚新 BT 並確認軍團",
+      "trigger": "重讀後做滑行三殺",
+      "instructions": "依目標呼叫新 BT，檢查預設軍團配置及 Titanfall!。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "L08",
+        "T23"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M09-a30",
+      "missionId": "M09",
+      "part": 1,
+      "order": 73,
+      "title": "A30屋頂回收頭盔",
+      "trigger": "召喚新 BT 並確認軍團",
+      "instructions": "炮塔區登 A30 屋頂，爬上接黑色粗線纜的高設備。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H44"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M09-smart",
+      "missionId": "M09",
+      "part": 1,
+      "order": 74,
+      "title": "敵泰坦戰用智慧核心一殺",
+      "trigger": "A30屋頂回收頭盔",
+      "instructions": "保留低血敵泰坦，以軍團智慧核心造成最終擊殺。與25步兵條件獨立確認。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T31"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M09-b4",
+      "missionId": "M09",
+      "part": 1,
+      "order": 75,
+      "title": "B4炮位首室回收頭盔",
+      "trigger": "敵泰坦戰用智慧核心一殺",
+      "instructions": "看後壁高管，利用左標誌及貨櫃接牆跑攀上。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H45"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M09-annihilation",
+      "missionId": "M09",
+      "part": 1,
+      "order": 76,
+      "title": "大量步兵通道前準備殲滅",
+      "trigger": "B4炮位首室回收頭盔",
+      "instructions": "先別清步兵。站通道另一端，等30餘敵聚集且在視線內，啟動智慧核心在兩秒內擊殺至少25名。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "從新 BT 開始持續提醒；與 A30／B4／R5 精確交錯未證實，看到大量步兵通道就先停。",
+      "recovery": "失敗重讀該檢查點；通關後可 Easy 選章補。",
+      "entityRefs": [
+        "T35"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M09-r5",
+      "missionId": "M09",
+      "part": 1,
+      "order": 77,
+      "title": "發光球體室最後頭盔",
+      "trigger": "大量步兵通道前準備殲滅",
+      "instructions": "在 R5 辦公室附近下 BT，攀辦公室上方黑線纜到右上壁。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "H46"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M09-slone",
+      "missionId": "M09",
+      "part": 1,
+      "order": 78,
+      "title": "Slone 戰保留處決機會",
+      "trigger": "發光球體室最後頭盔",
+      "instructions": "用掩體、迴避核心攻擊；若未取得處決盃，看到黃黑血條時近戰，不要遠程打爆。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T33",
+        "T25"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M09-escape",
+      "missionId": "M09",
+      "part": 1,
+      "order": 79,
+      "title": "完成最後逃生跑酷",
+      "trigger": "Slone 戰保留處決機會",
+      "instructions": "依路線持續牆跑、二段跳到終點；本段不是教學計時排行榜。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T24"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M09-ending",
+      "missionId": "M09",
+      "part": 1,
+      "order": 80,
+      "title": "核對通關難度及收藏",
+      "trigger": "完成最後逃生跑酷",
+      "instructions": "確認遊戲通關、九章難度標記與46頭盔統計；難度盃按實際跳盃逐一勾選。達標推定不代勾。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [
+        "T42",
+        "T43",
+        "T44",
+        "T45",
+        "T48"
+      ],
+      "optional": false
+    },
+    {
+      "id": "M09-review",
+      "missionId": "M09",
+      "part": 1,
+      "order": 81,
+      "title": "離章核對與查漏",
+      "trigger": "核對通關難度及收藏",
+      "instructions": "核對本章頭盔、配置及故事跳盃；缺項可點往收藏或補完，允許繼續主線。未完成選做不阻擋下一章。",
+      "acceptance": "完成上述動作，並以遊戲畫面或暫停／選章統計確認；再勾選此步驟。",
+      "risk": "離開前核對本段收藏與實際跳盃；閱讀不代表完成。",
+      "recovery": "戰役後可用選章補回；條件盃建議通關後 Easy 重玩。",
+      "entityRefs": [],
+      "optional": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "PowerPyx 獎盃攻略",
+      "url": "https://www.powerpyx.com/titanfall-2-trophy-guide-roadmap/",
+      "note": "本次重讀文字；內嵌影片未逐幀觀看。",
+      "checkedAt": "2026-12-02",
+      "confidence": "網頁／規格對照，非實機"
+    },
+    {
+      "id": "S2",
+      "title": "PowerPyx 46 頭盔影片",
+      "url": "https://www.youtube.com/watch?v=xfof8OTG1N4",
+      "note": "時間軸承接使用者規格；本次影片頁無法讀取，未重新逐幀驗證。",
+      "checkedAt": "2026-12-02",
+      "confidence": "網頁／規格對照，非實機"
+    },
+    {
+      "id": "S3",
+      "title": "Gameranx 頭盔攻略",
+      "url": "https://gameranx.com/features/id/80007/article/titanfall-2-all-43-collectible-locations-every-nook-and-cranny-guide/",
+      "note": "規格的逐點文字基準；本次複核末章頁。URL 雖含43，頁面標題與清單為46。",
+      "checkedAt": "2026-12-02",
+      "confidence": "網頁／規格對照，非實機"
+    },
+    {
+      "id": "S4",
+      "title": "randomChievos 頭盔影片",
+      "url": "https://www.youtube.com/watch?v=J0A7GnAnh7E",
+      "note": "子章依使用者已查規格；本次影片頁不可讀，選章名稱待實機。",
+      "checkedAt": "2026-12-02",
+      "confidence": "網頁／規格對照，非實機"
+    },
+    {
+      "id": "S5",
+      "title": "Achievement Guides",
+      "url": "https://achievementguides.com/guides/titanfall-2",
+      "note": "本次補查三組 Stalker 架文字地標；屬次級文字來源，未實機。",
+      "checkedAt": "2026-12-02",
+      "confidence": "網頁／規格對照，非實機"
+    },
+    {
+      "id": "S6",
+      "title": "Robot Army 補充攻略",
+      "url": "https://www.powerpyx.com/titanfall-2-robot-army-pied-piper-trophy-achievement-guide/",
+      "note": "確認 M06.3 取得模組目標期間；影片 U1P9wSErrGA。",
+      "checkedAt": "2026-12-02",
+      "confidence": "網頁／規格對照，非實機"
+    },
+    {
+      "id": "S7",
+      "title": "Titanfall Wiki：Robot Army",
+      "url": "https://titanfall.wiki.gg/wiki/Robot_Army",
+      "note": "交叉確認碟形天線起重機區；無逐架精確座標。",
+      "checkedAt": "2026-12-02",
+      "confidence": "網頁／規格對照，非實機"
+    },
+    {
+      "id": "S8",
+      "title": "Gameranx：末章三頭盔",
+      "url": "https://gameranx.com/features/id/80007/article/titanfall-2-all-43-collectible-locations-every-nook-and-cranny-guide/10/",
+      "note": "確認 A30 → B4 → R5 的頭盔順序；與核心場景精確交錯仍未證實。",
+      "checkedAt": "2026-12-02",
+      "confidence": "網頁／規格對照，非實機"
+    },
+    {
+      "id": "S9",
+      "title": "EA PS4 繁體中文手冊",
+      "url": "https://eaassets-a.akamaihd.net/eahelp/manuals/titanfall-2-ps4-cn.pdf",
+      "note": "官方可核對鐵馭、泰坦、任務選擇、網路、配置等一般用語；不含逐一獎盃／配置名稱，不能據此宣稱全部官方中譯。",
+      "checkedAt": "2026-12-02",
+      "confidence": "網頁／規格對照，非實機"
+    }
+  ],
+  "gaps": [
+    {
+      "title": "Beacon 三組架與頭盔交錯",
+      "status": "部分補查",
+      "body": "S5 提供三架文字地標；S6/S7 確認起重機碟形天線區。逐架相對H29–37順序仍未實機證實，Part 3 持續顯示提示。",
+      "sourceIds": [
+        "S5",
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "title": "末章條件盃與三頭盔交錯",
+      "status": "保留待核",
+      "body": "S8確認A30→B4→R5；S1確認泰坦戰後大量步兵通道。兩組精確交錯未證實，登新BT起持續警示，不能把編輯排列當實測順序。",
+      "sourceIds": [
+        "S1",
+        "S8"
+      ]
+    },
+    {
+      "title": "Beacon 子章命名",
+      "status": "待遊戲選章核對",
+      "body": "採規格S4分組：H27–28 Part 2、H29–37 Part 3；不跟隨S3相異標號。本次影片頁不可讀。",
+      "sourceIds": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "title": "實機與多人",
+      "status": "未驗收",
+      "body": "PS4／PS5逐點操作、跳盃、Master選章異常及即時配對未測試；未確認目前伺服器可用性。",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "title": "影片與譯名",
+      "status": "未逐幀／未官方對照",
+      "body": "46秒數承接規格已查時間軸，未重新播放逐件確認；中文參考翻譯不代表官方名稱。",
+      "sourceIds": [
+        "S2",
+        "S4"
+      ]
+    }
+  ]
+}

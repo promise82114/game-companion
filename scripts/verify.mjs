@@ -70,4 +70,6 @@ const cq2Check=spawnSync(process.execPath,['games/cat-quest-ii/verify.mjs'],{cwd
 results.push({slug:'cat-quest-ii',trophies:20,sideQuests:67,dungeons:73,equipment:'101 reference + 7 update',cloudWrite:'not implemented'});
 const cq3Check=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/cat-quest-iii'),encoding:'utf8'});assert.equal(cq3Check.status,0,cq3Check.stdout+cq3Check.stderr);console.log(cq3Check.stdout.trim());
 results.push({slug:'cat-quest-iii',trophies:31,steps:19,equipment:96,cloudWrite:'not implemented'});
+const tf2Check=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/titanfall-2'),encoding:'utf8'});assert.equal(tf2Check.status,0,tf2Check.stdout+tf2Check.stderr);console.log(tf2Check.stdout.trim());
+results.push({slug:'titanfall-2',missions:9,helmets:46,loadouts:8,trophies:51,cores:7,cloudWrite:'not implemented'});
 console.log(JSON.stringify({passed:true,modules:results}));

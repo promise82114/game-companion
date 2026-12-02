@@ -10,6 +10,13 @@ const astroData=JSON.parse(await fs.readFile(path.join(astro,'data.json'),'utf8'
 assert.equal(astroData.trophies.filter(r=>r.scope==='base').length,44);assert.equal(astroData.collectibles.filter(r=>r.scope==='base'&&r.kind==='puzzle').length,120);
 assert.ok((await fs.readFile(path.join(root,'index.html'),'utf8')).includes('href="games/astro-bot/"'));
 
+const tf2=path.join(root,'games/titanfall-2');
+for(const file of ['index.html','app.js','model.js','store.js','style.css','data.json','sw.js'])await fs.access(path.join(tf2,file));
+for(const file of ['index.html','app.js','model.js','store.js','style.css','data.json','sw.js'])assert.equal(await fs.readFile(path.join(tf2,file),'utf8'),await fs.readFile(new URL('../games/titanfall-2/dist/'+file,import.meta.url),'utf8'),'Titanfall artifact與來源一致：'+file);
+const tf2Data=JSON.parse(await fs.readFile(path.join(tf2,'data.json'),'utf8'));assert.equal(tf2Data.missions.length,9);assert.equal(tf2Data.helmets.length,46);assert.equal(tf2Data.loadouts.length,8);assert.equal(tf2Data.trophies.length,51);
+assert.equal(await fs.readFile(path.join(tf2,'store.js'),'utf8'),await fs.readFile(path.join(root,'shared/roadmap-store.js'),'utf8'));
+assert.ok((await fs.readFile(path.join(root,'index.html'),'utf8')).includes('href="games/titanfall-2/"'));
+
 const cq3=path.join(root,'games/cat-quest-iii');
 for(const file of ['index.html','app.js','model.js','style.css','data.json'])await fs.access(path.join(cq3,file));
 const cq3Data=JSON.parse(await fs.readFile(path.join(cq3,'data.json'),'utf8'));assert.equal(cq3Data.trophies.length,31);assert.equal(cq3Data.steps.length,19);assert.equal(cq3Data.entities.filter(e=>e.kind==='equipment').length,96);

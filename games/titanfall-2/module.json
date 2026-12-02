@@ -1,0 +1,12 @@
+{
+  "gameId": "titanfall-2",
+  "slug": "titanfall-2",
+  "title": "泰坦降臨2／Titanfall 2",
+  "description": "首輪九章戰役路線、46鐵馭頭盔、8配置與51盃查漏；計時與白金自由選做",
+  "moduleVersion": "1.0.0",
+  "progressSchema": 1,
+  "entry": "dist/index.html",
+  "publicPath": "games/titanfall-2/",
+  "storagePrefix": "game-companion.titanfall-2.",
+  "cloudWritesEnabled": false
+}

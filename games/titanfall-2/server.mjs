@@ -1,0 +1,7 @@
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const moduleRoot=fileURLToPath(new URL('./dist/',import.meta.url)),sharedRoot=fileURLToPath(new URL('../../shared/',import.meta.url));
+const base='/game-companion/games/titanfall-2/',port=Number(process.env.PORT||4192),types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8'};
+http.createServer(async(req,res)=>{try{const u=new URL(req.url,'http://localhost');if(!['GET','HEAD'].includes(req.method))throw Error();if(u.pathname==='/'){res.writeHead(302,{Location:base});res.end();return;}const shared=u.pathname.startsWith('/game-companion/shared/'),root=shared?sharedRoot:moduleRoot;if(!shared&&!u.pathname.startsWith(base))throw Error();const name=decodeURIComponent(u.pathname.slice(shared?'/game-companion/shared/'.length:base.length))||'index.html',file=path.resolve(root,name);if(!file.startsWith(path.resolve(root)+path.sep))throw Error();const body=await fs.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:body);}catch{res.writeHead(404);res.end('找不到頁面');}}).listen(port,'127.0.0.1',()=>console.log(`Local: http://127.0.0.1:${port}${base}`));
