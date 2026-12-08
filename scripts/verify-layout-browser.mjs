@@ -36,7 +36,12 @@ try {
         };
         const main = document.querySelector('[data-gc-content]');
         const toolbar = document.querySelector('[data-gc-toolbar]');
-        return {width: innerWidth, sidebar: box(document.querySelector('[data-gc-sidebar]')), content: box(main), toolbar: box(toolbar), overflow: document.documentElement.scrollWidth > innerWidth + 1};
+        const identity = document.querySelector('[data-gc-identity]');
+        const icon = identity.querySelector('svg');
+        return {width: innerWidth, sidebar: box(document.querySelector('[data-gc-sidebar]')), content: box(main), toolbar: box(toolbar), overflow: document.documentElement.scrollWidth > innerWidth + 1,
+          identity: {visible: identity.checkVisibility(), x: identity.getBoundingClientRect().x + parseFloat(getComputedStyle(identity).paddingLeft), icon: box(icon).width, iconHeight: icon.getBoundingClientRect().height,
+            title: getComputedStyle(identity.querySelector('.gc-game-name')).fontSize, subtitle: getComputedStyle(identity.querySelector('.gc-game-subtitle')).fontSize,
+            portal: identity.querySelector('.gc-portal').href, home: identity.querySelector('.gc-game-home').href}};
       });
       const side = width <= 720 ? 0 : width <= 1100 ? 195 : 244;
       const gutter = width <= 720 ? 16 : width <= 1100 ? 26 : width < 1500 ? 46 : 64;
@@ -46,6 +51,14 @@ try {
       near(measured.content.width, expectedWidth, 'content width');
       near(measured.content.left, gutter, 'left gutter');
       near(measured.content.right, gutter, 'right gutter');
+      assert.equal(measured.identity.visible, true, `${slug} identity hidden at ${width}`);
+      near(measured.identity.x, side ? 18 : 16, 'identity x');
+      near(measured.identity.icon, 32, 'identity icon width');
+      near(measured.identity.iconHeight, 32, 'identity icon height');
+      assert.equal(measured.identity.title, '16px');
+      assert.equal(measured.identity.subtitle, '12px');
+      assert.equal(measured.identity.portal, new URL(base).href);
+      assert.equal(measured.identity.home, new URL(`games/${slug}/`, base).href);
       if (side) { near(measured.sidebar.x, 0, 'sidebar x'); near(measured.sidebar.width, side, 'sidebar width'); }
       near(measured.toolbar.x + measured.toolbar.left, side + gutter, 'toolbar left edge');
       near(measured.toolbar.x + measured.toolbar.width - measured.toolbar.right, side + expectedWidth - gutter, 'toolbar right edge');
@@ -118,7 +131,12 @@ try {
       assert.equal(Math.round((await syncDialog.boundingBox()).width), 358);
       assert.equal(await syncDialog.evaluate(element => element.scrollWidth > element.clientWidth + 1), false);
       await page.screenshot({path: `${output}/${slug}-sync-mobile.png`});
+      await page.keyboard.press('Escape');
     }
+    await page.locator('[data-gc-identity] .gc-game-home').click();
+    await page.waitForURL(new URL(`games/${slug}/`, base).href);
+    await page.locator('[data-gc-identity] .gc-portal').click();
+    await page.waitForURL(new URL(base).href);
     assert.deepEqual(errors, [], `${slug} page errors`);
     results.push({slug, measurements, backupCycles: 3, exportedJson: true, cloud: config.cloudWritesEnabled, mobile});
     console.log(`PASS layout and panels ${slug}`);
@@ -141,7 +159,8 @@ try {
     });
     await context.setOffline(true);
     await page.reload();
-    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261209');
+    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261209.2');
+    assert.equal(await page.locator('[data-gc-identity]').isVisible(), true);
     assert.equal(await page.locator('[data-gc-sidebar]').evaluate(element => element.getBoundingClientRect().width), 244);
     assert.equal(await page.locator('[data-gc-content]').evaluate(element => element.getBoundingClientRect().width), 1196);
     await context.close();

@@ -7,6 +7,47 @@
   const cloudEnabled = script.dataset.cloud === 'true';
   const find = selector => document.querySelector(selector);
 
+  function prepareIdentity(sidebar) {
+    // Keep legacy nodes for module-specific decorators; expose one common identity.
+    sidebar.querySelectorAll('.brand, .game-title, .portal').forEach(element => { element.hidden = true; });
+    const header = document.createElement('div');
+    header.dataset.gcIdentity = '';
+    const portal = document.createElement('a');
+    portal.className = 'gc-portal';
+    portal.href = '../../';
+    portal.textContent = '← 遊戲目錄';
+    const home = document.createElement('a');
+    home.className = 'gc-game-home';
+    home.href = './';
+    home.setAttribute('aria-label', gameName + '首頁');
+    const icon = document.createElement('span');
+    icon.className = 'gc-game-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = '<svg viewBox="0 0 32 32" fill="none"><path d="M11 5H5v22h6M21 5h6v22h-6M11 16h10M16 11v10" stroke="currentColor" stroke-width="2.2"/></svg>';
+    const labels = document.createElement('span');
+    labels.className = 'gc-game-labels';
+    const parts = gameName.split(/[｜／]/).map(part => part.trim());
+    if (!/\p{Script=Han}/u.test(parts[0]) && parts.length > 1 && /\p{Script=Han}/u.test(parts[1])) parts.unshift(parts.splice(1, 1)[0]);
+    const [primary, ...secondary] = parts;
+    const title = document.createElement('strong');
+    title.className = 'gc-game-name';
+    title.textContent = primary.trim();
+    const subtitle = document.createElement('small');
+    subtitle.className = 'gc-game-subtitle';
+    subtitle.textContent = secondary.join(' / ').trim() || 'Game Companion';
+    labels.append(title, subtitle);
+    home.append(icon, labels);
+    header.append(portal, home);
+    sidebar.prepend(header);
+    if (slug === 'mycopunk') {
+      // Its mobile navigation lives in a closed dialog; keep the identity visible.
+      const media = matchMedia('(max-width:720px)');
+      const place = () => media.matches ? document.body.insertBefore(header, find('.site-header')) : sidebar.prepend(header);
+      media.addEventListener('change', place);
+      place();
+    }
+  }
+
   function section(title, className) {
     const element = document.createElement('section');
     element.className = className;
@@ -136,10 +177,11 @@
   }
 
   function install() {
-    document.documentElement.dataset.gcLayoutVersion = '20261209';
+    document.documentElement.dataset.gcLayoutVersion = '20261209.2';
     const sidebar = find('aside');
     const main = find('main');
     sidebar.dataset.gcSidebar = '';
+    prepareIdentity(sidebar);
     main.dataset.gcContent = '';
     const workspace = main.closest('div.workspace');
     if (workspace) workspace.dataset.gcFrame = '';
@@ -148,6 +190,7 @@
     const toolbar = find('.workspace-bar, .site-header, .masthead') || workspace?.querySelector('.header-inner') || workspace?.querySelector('header') || main.querySelector('.topbar');
     if (toolbar) {
       toolbar.dataset.gcToolbar = '';
+      toolbar.querySelectorAll('a[href="../../"]').forEach(element => { element.hidden = true; });
       if (!workspace && !main.contains(toolbar)) toolbar.dataset.gcFrame = '';
     }
     const backup = find(slug === 'talos2' ? '#backup-tools-dialog' : '#backup-dialog, #backupDialog');

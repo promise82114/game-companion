@@ -25,6 +25,18 @@ html body [data-gc-sidebar] {
 html body [data-gc-sidebar] .brand,
 html body [data-gc-sidebar] .game-title { min-width: 0; white-space: normal; }
 html body [data-gc-sidebar] .game-title h1 { white-space: normal; }
+html body [data-gc-sidebar] [hidden] { display: none !important; }
+html body [data-gc-identity] { display: block; flex: none; width: 100%; margin: 0 0 24px; padding: 0; min-width: 0; text-align: left; font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; }
+html body [data-gc-identity] a { color: inherit; text-decoration: none; letter-spacing: normal; text-transform: none; }
+html body [data-gc-identity] .gc-portal { display: flex; align-items: center; min-height: 36px; margin: 0 0 12px; padding: 0; font-size: 13px; font-weight: 400; line-height: 1.5; }
+html body [data-gc-toolbar] [hidden] { display: none !important; }
+html body [data-gc-identity] .gc-game-home { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 0; min-width: 0; }
+html body [data-gc-identity] .gc-game-icon { display: block; flex: 0 0 32px; width: 32px; height: 32px; margin: 0; padding: 0; }
+html body [data-gc-identity] svg { display: block; width: 32px; height: 32px; }
+html body [data-gc-identity] .gc-game-labels { display: block; min-width: 0; }
+html body [data-gc-identity] .gc-game-name { display: block; margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+html body [data-gc-identity] .gc-game-subtitle { display: block; margin: 4px 0 0; color: inherit; font-size: 12px; font-weight: 400; line-height: 1.5; opacity: .7; overflow-wrap: anywhere; }
+html body [data-gc-identity] a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 html body [data-gc-frame] {
   box-sizing: border-box !important;
   width: min(var(--gc-workspace), calc(100% - var(--gc-sidebar))) !important;
@@ -102,6 +114,9 @@ html body [data-gc-panel] [hidden] { display: none !important; }
   html body [data-gc-sidebar] #nav-toggle { display: none !important; }
 }
 @media (max-width: 720px) {
+  html body [data-gc-identity] { margin-bottom: 16px; }
+  html body [data-gc-identity] .gc-portal { min-height: 44px; }
+  html body > [data-gc-identity] { padding: 12px 16px 0; }
   html body [data-gc-sidebar] {
     position: relative !important; inset: auto !important;
     width: 100% !important; height: auto !important;
