@@ -37,9 +37,11 @@ try {
         const main = document.querySelector('[data-gc-content]');
         const toolbar = document.querySelector('[data-gc-toolbar]');
         const identity = document.querySelector('[data-gc-identity]');
-        const icon = identity.querySelector('svg');
+        const icon = identity.querySelector('.gc-game-icon');
+        const originalIcon = document.querySelector('aside .brand svg, aside .brand .brand-icon, aside .brand .brand-mark, aside .brand .orb-mark, aside .game-title .mark');
         return {width: innerWidth, sidebar: box(document.querySelector('[data-gc-sidebar]')), content: box(main), toolbar: box(toolbar), overflow: document.documentElement.scrollWidth > innerWidth + 1,
           identity: {visible: identity.checkVisibility(), x: identity.getBoundingClientRect().x + parseFloat(getComputedStyle(identity).paddingLeft), icon: box(icon).width, iconHeight: icon.getBoundingClientRect().height,
+            originalIcon: !!originalIcon, preservedIcon: originalIcon ? originalIcon.isEqualNode(icon.firstElementChild) : icon.hidden,
             title: getComputedStyle(identity.querySelector('.gc-game-name')).fontSize, subtitle: getComputedStyle(identity.querySelector('.gc-game-subtitle')).fontSize,
             portal: identity.querySelector('.gc-portal').href, home: identity.querySelector('.gc-game-home').href}};
       });
@@ -53,8 +55,9 @@ try {
       near(measured.content.right, gutter, 'right gutter');
       assert.equal(measured.identity.visible, true, `${slug} identity hidden at ${width}`);
       near(measured.identity.x, side ? 18 : 16, 'identity x');
-      near(measured.identity.icon, 32, 'identity icon width');
-      near(measured.identity.iconHeight, 32, 'identity icon height');
+      near(measured.identity.icon, measured.identity.originalIcon ? 32 : 0, 'identity icon width');
+      near(measured.identity.iconHeight, measured.identity.originalIcon ? 32 : 0, 'identity icon height');
+      assert.equal(measured.identity.preservedIcon, true, `${slug} original brand artwork changed`);
       assert.equal(measured.identity.title, '16px');
       assert.equal(measured.identity.subtitle, '12px');
       assert.equal(measured.identity.portal, new URL(base).href);
@@ -159,7 +162,7 @@ try {
     });
     await context.setOffline(true);
     await page.reload();
-    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261209.2');
+    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261209.3');
     assert.equal(await page.locator('[data-gc-identity]').isVisible(), true);
     assert.equal(await page.locator('[data-gc-sidebar]').evaluate(element => element.getBoundingClientRect().width), 244);
     assert.equal(await page.locator('[data-gc-content]').evaluate(element => element.getBoundingClientRect().width), 1196);

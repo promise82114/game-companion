@@ -33,6 +33,12 @@ html body [data-gc-toolbar] [hidden] { display: none !important; }
 html body [data-gc-identity] .gc-game-home { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 0; min-width: 0; }
 html body [data-gc-identity] .gc-game-icon { display: block; flex: 0 0 32px; width: 32px; height: 32px; margin: 0; padding: 0; }
 html body [data-gc-identity] svg { display: block; width: 32px; height: 32px; }
+html body [data-gc-identity] .gc-game-icon > :not(svg) { width: 32px !important; height: 32px !important; margin: 0 !important; float: none; }
+html body [data-gc-identity] .gc-game-icon > .brand-icon { font-size: 22px; }
+html body [data-gc-identity] .gc-game-icon > .brand-icon span { font-size: 10px; }
+html body [data-gc-identity] .gc-game-icon > .brand-mark { font-size: 20px; }
+html body [data-gc-identity] .gc-game-icon > .brand-mark span { font-size: 20px; }
+html body [data-gc-identity] [hidden] { display: none !important; }
 html body [data-gc-identity] .gc-game-labels { display: block; min-width: 0; }
 html body [data-gc-identity] .gc-game-name { display: block; margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
 html body [data-gc-identity] .gc-game-subtitle { display: block; margin: 4px 0 0; color: inherit; font-size: 12px; font-weight: 400; line-height: 1.5; opacity: .7; overflow-wrap: anywhere; }

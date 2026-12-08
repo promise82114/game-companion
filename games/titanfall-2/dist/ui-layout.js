@@ -9,6 +9,7 @@
 
   function prepareIdentity(sidebar) {
     // Keep legacy nodes for module-specific decorators; expose one common identity.
+    const originalIcon = sidebar.querySelector('.brand svg, .brand .brand-icon, .brand .brand-mark, .brand .orb-mark, .game-title .mark');
     sidebar.querySelectorAll('.brand, .game-title, .portal').forEach(element => { element.hidden = true; });
     const header = document.createElement('div');
     header.dataset.gcIdentity = '';
@@ -23,7 +24,8 @@
     const icon = document.createElement('span');
     icon.className = 'gc-game-icon';
     icon.setAttribute('aria-hidden', 'true');
-    icon.innerHTML = '<svg viewBox="0 0 32 32" fill="none"><path d="M11 5H5v22h6M21 5h6v22h-6M11 16h10M16 11v10" stroke="currentColor" stroke-width="2.2"/></svg>';
+    if (originalIcon) icon.append(originalIcon.cloneNode(true));
+    else icon.hidden = true; // Text-only brands keep their original identity.
     const labels = document.createElement('span');
     labels.className = 'gc-game-labels';
     const parts = gameName.split(/[｜／]/).map(part => part.trim());
@@ -177,7 +179,7 @@
   }
 
   function install() {
-    document.documentElement.dataset.gcLayoutVersion = '20261209.2';
+    document.documentElement.dataset.gcLayoutVersion = '20261209.3';
     const sidebar = find('aside');
     const main = find('main');
     sidebar.dataset.gcSidebar = '';

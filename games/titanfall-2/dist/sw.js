@@ -1,4 +1,4 @@
-const CACHE='game-companion.titanfall-2.assets.v3';
+const CACHE='game-companion.titanfall-2.assets.v4';
 const prefix='game-companion.titanfall-2.assets.';
 const files=['./ui-layout.css','./ui-layout.js','./','./index.html','./app.js?v=1.0.0','./app.js','./model.js','./store.js','./data.json','./style.css?v=1.0.0-spacing1','./style.css'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(files))));
