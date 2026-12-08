@@ -24,7 +24,7 @@ try{
   const note=text=>page.evaluate(text=>{if(!favorite('M02'))toggleFavorite('M02');state.missionNotes.M02={text,updatedAt:Date.now()};persist();},text);
   const cloud=async()=>{if(!await page.locator('#cloudDialog').isVisible())await page.locator('#cloudQuick').click();};
   const settled=()=>page.waitForFunction(()=>!document.getElementById('cloudConnect').disabled);
-  const synced=()=>page.waitForFunction(()=>document.getElementById('cloudQuick').textContent==='雲端已同步');
+  const synced=()=>page.waitForFunction(()=>document.getElementById('cloudQuick').title==='雲端已同步');
   await edit(0,true);await note('base-note');await cloud();await page.waitForFunction(()=>document.getElementById('cloudConnect').textContent.includes('連接／'));
   await page.locator('#cloudConnect').click();await page.waitForFunction(()=>!document.getElementById('cloudVerify').disabled);
   assert.equal(await page.locator('#cloudUpload').isDisabled(),true);

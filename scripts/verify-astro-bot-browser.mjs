@@ -1,9 +1,8 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import {createRequire} from 'node:module';
-const require=createRequire(process.env.PLAYWRIGHT_REQUIRE_FROM||'C:/Users/jin5001/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/placeholder.js');
-const {chromium}=require('playwright'),url=process.env.ASTRO_TEST_URL||'http://127.0.0.1:4196/game-companion/games/astro-bot/';
-const browser=await chromium.launch({headless:true,channel:process.env.TEST_BROWSER_CHANNEL||'msedge'}),errors=[],checks=[];
+import {chromium} from './browser-runtime.mjs';
+const url=process.env.ASTRO_TEST_URL||new URL('games/astro-bot/',process.env.TEST_BASE_URL||'http://127.0.0.1:4196/game-companion/').href;
+const browser=await chromium.launch({headless:true,channel:process.env.TEST_BROWSER_CHANNEL||process.env.BROWSER_CHANNEL||'msedge'}),errors=[],checks=[];
 const state=p=>p.evaluate(async()=>{const {config,clone}=await import('./model.js');const {createStore}=await import('../../shared/roadmap-store.js');const s=createStore(config,{clone});try{return await s.open();}finally{s.close();}});
 async function visit(p,q=''){await p.goto(url+(q?'#'+new URLSearchParams(q):''));await p.locator('main h1').waitFor();assert.notEqual(await p.locator('main h1').innerText(),'無法載入攻略');}
 async function waitDone(p,g,id,value=true){await p.waitForFunction(async({g,id,value})=>{const {config,clone}=await import('./model.js');const {createStore}=await import('../../shared/roadmap-store.js');const s=createStore(config,{clone});try{const p=await s.open();return p[g][id]?.done===value;}finally{s.close();}},{g,id,value});}

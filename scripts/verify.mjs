@@ -1,4 +1,5 @@
 import {prepareChineseFirst} from './prepare-chinese-first.mjs';
+import {prepareUiLayout} from './prepare-ui-layout.mjs';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -8,6 +9,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const results=[];
+console.log(JSON.stringify({uiLayout:await prepareUiLayout({check:true})}));
 const astroCheck=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/astro-bot'),encoding:'utf8'});
 assert.equal(astroCheck.status,0,astroCheck.stdout+astroCheck.stderr);results.push(JSON.parse(astroCheck.stdout));
 console.log(JSON.stringify({chineseFirst:await prepareChineseFirst({check:true})}));

@@ -15,7 +15,8 @@
  function summary(data){return Object.values(data?.entries||{}).filter(e=>e?.owned===true).length+' 項已取得 · '+Object.values(data?.missionNotes||{}).filter(e=>e?.text).length+' 則筆記';}
  function render(){
   const connected=auth.connected&&!!account;let dirty=true;try{dirty=session?.dirty()??true;}catch{}
-  $('cloudQuick').textContent=!auth.connected?'雲端未連接':busy?'雲端處理中…':!config.writesEnabled?'雲端測試階段':!drive?.verified?'雲端待安全驗證':dirty?'有未同步變更':'雲端已同步';
+  $('cloudQuick').title=!auth.connected?'雲端未連接':busy?'雲端處理中…':!config.writesEnabled?'雲端測試階段':!drive?.verified?'雲端待安全驗證':dirty?'有未同步變更':'雲端已同步';
+  $('cloudQuick').textContent='Google Drive 同步 · '+$('cloudQuick').title;
   $('cloudConnect').disabled=busy;$('cloudConnect').textContent=busy?'處理中…':ready?'連接／切換 Google 帳號':'載入 Google 授權服務';
   $('cloudDisconnect').hidden=!auth.connected;$('cloudDisconnect').disabled=busy;
   $('cloudRead').disabled=busy||!connected;$('cloudVerify').disabled=busy||!connected;

@@ -36,7 +36,7 @@ try{
  await page.reload();await page.locator('#upgrade-list [data-collect]').first().waitFor();await page.locator('#status-filter').selectOption('all');assert.equal(await page.locator(`[data-collect="${sample.id}"]`).isChecked(),true);
  await page.locator('#search').fill(sample.nameZh);assert.ok(await page.locator('#upgrade-list [data-collect]').count()>0);
  await page.locator('#search').fill('synthetic-no-match-7dfe');assert.equal(await page.locator('.empty-state').isVisible(),true);await page.locator('#clear-filters').click();
- const other=await context.newPage();await other.goto(url+'?view=collection');await other.locator(`[data-collect="${second.id}"]`).check();
+ const other=await context.newPage();await other.goto(url+'?view=collection');await other.locator(`[data-collect="${second.id}"]`).click();
  await page.waitForFunction(({key,id})=>JSON.parse(localStorage.getItem(key))?.records[id]?.collected,{key,id:second.id});
  await page.waitForFunction(id=>document.querySelector(`[data-collect="${id}"]`)?.checked,second.id);await other.close();
  await page.evaluate(({key})=>{const data=JSON.parse(localStorage.getItem(key));data.currentOnly={keep:'local'};data.collision='local';localStorage.setItem(key,JSON.stringify(data));}, {key});await page.reload();await page.locator('#upgrade-list [data-collect]').first().waitFor();

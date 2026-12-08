@@ -7,7 +7,15 @@ const errors=[],external=[];await fs.mkdir('outputs/alttl',{recursive:true});
 const state=page=>page.evaluate(async()=>{const {config,clone}=await import('./model.js');const {createStore}=await import('../../shared/roadmap-store.js');const s=createStore(config,{clone});try{return await s.open();}finally{s.close();}});
 async function visit(page,query=''){await page.goto(url+query);await page.locator('h1').waitFor();await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('進度已載入'));}
 const input=(page,g,id)=>page.locator(`[data-group="${g}"][data-id="${id}"]`);
-async function mark(page,g,id,value=true){await input(page,g,id).setChecked(value);await page.waitForFunction(({g,id,value})=>document.querySelector(`[data-group="${g}"][data-id="${id}"]`)?.checked===value||!document.querySelector(`[data-group="${g}"][data-id="${id}"]`),{g,id,value});await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('已保存'));}
+async function mark(page,g,id,value=true){
+ const checkbox=input(page,g,id);
+ // Pending-only rows disappear after a successful save, so check the stored result after clicking.
+ if(await checkbox.isChecked()!==value)await checkbox.click();
+ await page.waitForFunction(({g,id,value})=>document.querySelector(`[data-group="${g}"][data-id="${id}"]`)?.checked===value||!document.querySelector(`[data-group="${g}"][data-id="${id}"]`),{g,id,value});
+ await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('已保存'));
+ const saved=(await state(page))[g][id];
+ assert.equal(saved.done??saved.earned,value);
+}
 async function download(page,id){const event=page.waitForEvent('download');await page.locator(id).click();const file=await event;assert.equal(await file.failure(),null);return JSON.parse(await fs.readFile(await file.path(),'utf8'));}
 async function upload(page,value){await page.locator('#open-backup').click();await page.locator('#import-file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(typeof value==='string'?value:JSON.stringify(value))});}
 const s1='alttl:base:c01-p07:s01',s2='alttl:base:c01-p07:s02';

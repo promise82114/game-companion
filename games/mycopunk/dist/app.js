@@ -230,6 +230,7 @@ function openAbout() {
   chineseView($('#about-content'));$('#about-dialog').showModal();
 }
 async function previewImport(file) {
+  if (!file) return;
   try {if($('#backup-dialog').open)$('#backup-dialog').close();await importReview.preview(file);} catch(error) {showToast(error.message);} finally {renderStorageNotice();$('#import-file').value='';}
 }
 function applyImport() {importReview.apply();}

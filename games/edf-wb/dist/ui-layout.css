@@ -1,0 +1,116 @@
+/* Common geometry. Module colours and content styles remain local. */
+:root {
+  --gc-sidebar: 244px;
+  --gc-gutter: 46px;
+  --gc-workspace: 1620px;
+}
+@media (min-width: 1500px) { :root { --gc-gutter: 64px; } }
+@media (min-width: 721px) and (max-width: 1100px) {
+  :root { --gc-sidebar: 195px; --gc-gutter: 26px; }
+}
+@media (max-width: 720px) { :root { --gc-sidebar: 0px; --gc-gutter: 16px; } }
+
+/* These explicit hooks override historical module geometry at one boundary. */
+html body [data-gc-wrapper] { display: block !important; margin: 0 !important; max-width: none !important; }
+html body [data-gc-sidebar] {
+  box-sizing: border-box !important;
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  width: var(--gc-sidebar) !important;
+  height: 100dvh !important;
+  padding: 24px 18px !important;
+  overflow-y: auto !important;
+  z-index: 5;
+}
+html body [data-gc-sidebar] .brand,
+html body [data-gc-sidebar] .game-title { min-width: 0; white-space: normal; }
+html body [data-gc-sidebar] .game-title h1 { white-space: normal; }
+html body [data-gc-frame] {
+  box-sizing: border-box !important;
+  width: min(var(--gc-workspace), calc(100% - var(--gc-sidebar))) !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin-left: var(--gc-sidebar) !important;
+  margin-right: 0 !important;
+  padding: 0;
+}
+html body [data-gc-content] {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  padding: 24px var(--gc-gutter) 60px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+html body [data-gc-frame] [data-gc-content] {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+html body [data-gc-frame]:not([data-gc-content]):not([data-gc-toolbar]) { padding: 0 !important; }
+html body [data-gc-toolbar] {
+  box-sizing: border-box !important;
+  position: relative !important;
+  inset: auto !important;
+  min-height: 64px;
+  padding: 12px var(--gc-gutter) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+html body [data-gc-toolbar]:not([data-gc-frame]) { width: 100% !important; max-width: none !important; margin-inline: 0 !important; }
+html body [data-gc-content] [data-gc-toolbar] { padding-inline: 0 !important; }
+html body [data-gc-toolbar] > :last-child { margin-left: auto; }
+.gc-data-tools { display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+
+html body dialog[data-gc-panel] {
+  box-sizing: border-box !important;
+  width: min(850px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+  max-height: 85dvh !important;
+  padding: 24px !important;
+  overflow: auto !important;
+  border-radius: 8px;
+  font-size: 14px !important;
+  line-height: 1.65;
+}
+html body dialog[data-gc-panel] .gc-dialog-heading {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 16px; margin: 0 0 20px; padding: 0;
+}
+html body dialog[data-gc-panel] .gc-dialog-heading h2 { margin: 0; font-size: 18px !important; line-height: 1.5; }
+html body dialog[data-gc-panel] .gc-dialog-heading button { position: static; flex: none; margin: 0; min-width: 56px; min-height: 38px; font-size: 14px; }
+.gc-backup-scope { font-size: 13px; margin: 0 0 16px; }
+.gc-backup-label { font-size: 16px; margin: 16px 0 12px; }
+.gc-backup-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 16px 0; }
+.gc-advanced { margin-top: 20px; }
+.gc-advanced > h3 { font-size: 16px; margin: 0 0 12px; }
+.gc-sync-section { margin: 20px 0; }
+.gc-sync-section > h3 { font-size: 16px; margin: 0 0 12px; }
+.gc-sync-section .gc-sync-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+html body [data-gc-panel] :is(.actions, .cloud-actions, .dialog-heading, .dialog-header, .dialog-head, .sync-review):empty { display: none; }
+html body [data-gc-panel] table th { position: sticky; top: 0; z-index: 1; }
+html body [data-gc-panel] .migration-scroll { max-height: 40dvh; overflow: auto; }
+html body [data-gc-panel] [hidden] { display: none !important; }
+
+@media (min-width: 721px) {
+  html body [data-gc-sidebar] details > summary { display: none !important; }
+  html body [data-gc-sidebar] #nav-toggle { display: none !important; }
+}
+@media (max-width: 720px) {
+  html body [data-gc-sidebar] {
+    position: relative !important; inset: auto !important;
+    width: 100% !important; height: auto !important;
+    min-height: 0 !important;
+    padding: 12px 16px !important; overflow: visible !important;
+  }
+  html body #nav-dialog [data-gc-sidebar] { padding: 16px !important; }
+  html body [data-gc-content] { padding-top: 16px !important; }
+  html body [data-gc-toolbar] { min-height: 56px; }
+  html body dialog[data-gc-panel] { padding: 16px !important; }
+  html body [data-gc-panel] button { min-height: 44px; }
+}

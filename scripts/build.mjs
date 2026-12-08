@@ -2,6 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {prepareUiLayout} from './prepare-ui-layout.mjs';
+await prepareUiLayout();
 const root=fileURLToPath(new URL('../',import.meta.url));
 const output=path.join(root,'_site');
 // 唯一可清除的產物為 repo 內 _site；不接受外部傳入的刪除路徑。

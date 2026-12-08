@@ -50,9 +50,9 @@ const upload = async (p, data) => {
   const buffer = Buffer.from(typeof data === 'string' ? data : JSON.stringify(data));
   await p.locator('#import-file').setInputFiles({name: 'synthetic.json', mimeType: 'application/json', buffer});
 };
-const stat = (p, label) => p.locator('#stats > div').filter({has: p.getByText(label, {exact: true})});
+const stat = (p, label) => p.locator('#stats > [data-stat-label]').filter({has: p.getByText(label, {exact: true})});
 const expectStat = async (p, label, value) => {
-  await p.waitForFunction(({label, value}) => [...document.querySelectorAll('#stats > div')].some(row =>
+  await p.waitForFunction(({label, value}) => [...document.querySelectorAll('#stats > [data-stat-label]')].some(row =>
     row.querySelector('span').textContent === label && row.querySelector('strong').textContent === value), {label, value});
   const item = stat(p, label);
   assert.equal(await item.locator('strong').textContent(), value);
