@@ -12,6 +12,8 @@ export const acts=[
 export const sources=[
  ['spec','使用者研究規格','../../../tin-hearts_GAME_COMPANION_SPEC.md','研究交接；未實機；影片時間為進關索引'],
  ['ps5','Exophase PS5 獎盃','https://www.exophase.com/game/tin-hearts-psn-2/trophies/','PS5 清單；不能證明台灣目前 build 已修復'],
+ ['twstore','台灣 PlayStation Store・PS5 商品辨識','https://store.playstation.com/zh-hant-tw/product/HP5249-PPSA15719_00-0942113618876530','官方商品頁：PS5 Standard Edition，發行商 GAME SOURCE ENTERTAINMENT，發售日2023-09-27；支援繁中等五種螢幕語言。商品ID HP5249-PPSA15719_00-0942113618876530（PPSA15719）不是安裝build，也不能證明Enlightened已修復或對應哪一套獎盃清單。','2026-12-16'],
+ ['garden23','L23 花園・獨立回程畫面','https://www.youtube.com/watch?v=Bm1bTskkszk&t=3120s','TurnBuster65，52:00–52:05風磨回程；直接檢視52:02畫面，最高720p仍無法可靠辨識出口分母。平台／build未確認，只補場景交叉核對，不作PS5數字或跳盃證據。','2026-12-16'],
  ['psguide','PS 獎盃攻略','https://www.playstationtrophies.org/game/tin-hearts/guide/','條件與關號；本次全文存取失敗，依交接規格保留'],
  ['wired44','Wired 官方 L44 補救','https://support.wiredproductions.com/knowledgebase.php?article=1','2025-04-01；確認 PS5/PC 故障及 Restart 補救，沒有兩配置詳細解答'],
  ['variant','L44 配置辨識・社群回報','https://trophieshunter.com/games/tin-hearts-pc-xbox/achievements/well-oiled-machine','2025-02-22 回報的自動翻譯；紅走廊／半高白磚、一兵／六兵差異，非官方驗證'],
@@ -24,7 +26,7 @@ export const sources=[
  ['stairs','走樓梯・地標操作','https://www.trueachievements.com/a392022/ill-take-the-stairs-achievement','音樂室鋼琴→欄杆→琴凳→地板→樓梯'],
  ['death','死亡方式・社群差異','https://www.trueachievements.com/a392021/instruments-of-death-achievement','事件計數持久性仍須遊戲驗證，不承諾倒帶一定保留'],
  ['chickens','開發者與玩家雞分布討論','https://steamcommunity.com/app/1831700/discussions/0/3825289852123127533/','L44 有三雞；其餘逐位置仍須交叉驗證']
-].map(([id,title,url,limitation])=>({id,title,url,limitation,accessedAt:'2026-12-15'}));
+].map(([id,title,url,limitation,accessedAt='2026-12-15'])=>({id,title,url,limitation,accessedAt}));
 const times=['1:30','9:35','11:45','14:35','16:25','16:25','19:50','22:50','29:20','32:45','37:45','40:20','44:30','47:00','50:30','53:20','56:25','1:03:45','1:09:20','1:16:55','1:26:30','1:30:50','1:33:00','1:55:45','2:06:25','2:15:30','2:23:05','2:26:20','2:28:00','2:38:45','2:46:35','2:50:30','3:02:05','3:19:15','3:26:55','3:29:25','3:46:10','3:58:45','3:59:30','4:02:35','4:18:00','4:33:35','4:44:35','5:06:05','5:46:35','5:46:35','5:46:35','5:46:35','5:46:35','5:49:35','5:58:05','6:20:10'];
 export const seconds=t=>t.split(':').reduce((a,v)=>a*60+Number(v),0);
 export const videoUrl=l=>'https://www.youtube.com/watch?v=h1Vh9Iw8rwI&t='+seconds(l.videoTime)+'s';
@@ -232,7 +234,7 @@ enrichGuide(levels,checks,trophies,sources);
 export const gaps=[
  'L23來源明示全隊與自由兵都進風磨；參考畫面未取得可辨識分母，本站用完整回程要求驗收，不猜數字。',
  'L44新版單雞與舊三雞的內部旗標對應未證明。來源有19個實體位置，獎盃要求18；滿18後舊底層第三雞可能不再出現。',
- '台灣PS5安裝build、Enlightened當代修復與實際跳盃未實機驗收；法國PS5 build1.001.002不能代證台灣版本。',
+ '台灣PS5商品頁已核對PPSA15719／GSE；安裝build、獎盃清單區域對應及Enlightened當代修復仍未確認，實際跳盃未實機驗收。商品ID不等於build；法國PS5 build1.001.002與外國解鎖紀錄不能代證台灣版本。',
  '倒帶後雞／死亡歷史的持久性未跨版本實測。每次先看收集／存檔反應與PSN，再決定是否倒帶；提示推薦零次，不承諾重播清零。',
  '52為保留來源別名的導航單元，包含過場及L49／50兩房分組；非宣稱52個獨立謎題。影片僅查核相關片段與公開字幕，沒有宣稱全片連續觀看。'
 ];

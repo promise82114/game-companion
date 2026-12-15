@@ -34,7 +34,7 @@
 |L20 第一次控制自由兵|5|1|6|ta5、iig19、video、backup-video|
 |L21 禮物堆與兩段炮擊|3|1|6|ta5、iig21、video、backup-video|
 |L22 臥室對話過場|1|0|N/A・敘事|ta5、iig21、video|
-|L23 花園風車與鳥屋|10|4|全隊＋自由兵回風磨；數字分母未讀取|ta5、iig21、video|
+|L23 花園風車與鳥屋|10|4|全隊＋自由兵回風磨；數字分母未讀取|ta5、iig21、video、garden23|
 |L24 餐廳花瓶裡的木塊|6|2|6|ta5、iig24、video|
 |L25 音樂室與遮住出口的畫|6|1|6|ta5、iig24、video、backup-video|
 |L26 飛船舵位|6|1|6|ta5、iig26、video|

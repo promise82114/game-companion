@@ -10,8 +10,9 @@ export function reviewContent(levels,operations){
  garden.exitRule='普通隊伍及自由兵全部返回起點風磨';
  garden.exitEvidence='source-instruction';
  garden.exitNote='風磨出口要求普通隊伍與自由兵全部返回；沒有供能犧牲或複製。回程是玩偶小凳→紅白花床→獨輪車→起點工作臺。來源明示自由兵也要進入；參考畫面未提供可辨識的出口分母，因此本站不填推測數字，實機若顯示計數，仍須分子達分母。';
- garden.exitEvidenceNote='Into Indie Games L23末段明示所有士兵回風磨、自由兵亦需入洞；主影片1:53:55–1:54:40展示最後回程。數字分母保留研究限制。';
+ garden.exitEvidenceNote='Into Indie Games L23末段明示所有士兵回風磨、自由兵亦需入洞；主影片1:53:55–1:54:40展示最後回程。2026-12-16另查TurnBuster65 52:02風磨畫面，最高720p仍無法可靠辨識分母；不推填數字。';
  garden.exitEvidenceUrl='https://www.youtube.com/watch?v=h1Vh9Iw8rwI&t=6835s';
+ garden.sourceIds.push('garden23');
  for(const l of levels){
   l.sourceIds=[...new Set([...l.sourceIds,...l.phases.flatMap(p=>(p.operations||[]).flatMap(op=>op.sourceIds))])];
   l.coverage='source-checked';

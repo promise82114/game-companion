@@ -1,5 +1,14 @@
 > 歷史研究流水，保留當時缺口與修正；目前交付、來源限制及計數請以 [IMPLEMENTATION.md](IMPLEMENTATION.md) 和 [COVERAGE.md](COVERAGE.md) 為準。
 
+## 2026-12-16：L23 與台灣 PS5／Enlightened 補查
+
+- **可確認的台灣商品身分**：[台灣 PlayStation Store](https://store.playstation.com/zh-hant-tw/product/HP5249-PPSA15719_00-0942113618876530) 明列 PS5 Standard Edition、GAME SOURCE ENTERTAINMENT、2023-09-27 發售；螢幕語言含繁中、簡中、英文、日文、韓文。URL 商品 ID 為 `HP5249-PPSA15719_00-0942113618876530`，其中應用程式識別碼為 `PPSA15719`。這項已加入攻略來源頁。
+- **不能由商品身分推定的事**：商店沒有提供目前安裝 build、該商品與各公開獎盃清單的對應，或 Enlightened 修復公告。不同區域的發售日、更新日期、獎盃網站「Version 01.00」均不能充當本機遊戲 build。保留法國 PS5 `1.001.002` 及近期解鎖紀錄的區域／版本限制。
+- **Enlightened**：[PlayStationTrophies 攻略](https://www.playstationtrophies.org/game/tin-hearts/guide/) 仍有 Winter Update 2023 故障及 January 2024 開發者知悉的歷史警示。此次搜尋發行商、PPSA15719 與修復相關資料，未找到能明確證明台灣 PS5 當前 build 已修復的正式公告；這是研究缺口，不能反過來宣稱台灣目前必定壞盃。近期其他玩家有解鎖也不足以判定區域與安裝版本。未跳時維持保留存檔、記錄 build／區域及實際提示次數的流程，不加刪檔或降版建議。
+- **L23 新交叉畫面**：[TurnBuster65 花園 L23，52:00](https://www.youtube.com/watch?v=Bm1bTskkszk&t=3120s)。直接查看 51:01 回程花床及 52:02 隊伍返回風磨；影片可選最高畫質為 720p，放大播放器後仍無法可靠辨識出口分母。此片平台／build 未確認，不用來推定台灣配置。維持 `exitTarget: null`、普通隊伍及自由兵全回風磨、若實機有計數則分子須達分母；來源數字覆蓋仍是 41/42，沒有憑模糊畫面補數字。
+
+此輪只修改 Tin Hearts 的來源文字與限制說明；Tails Noir 三輪側欄要求已由使用者撤回本聊天，不在此處處理。沒有新增 PS5 實玩驗收。
+
 # 2026-12-15 持續補查紀錄
 
 本文件記錄本次新增證據，尚不能把個別觀察提升成全關驗收。
