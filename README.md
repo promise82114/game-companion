@@ -1,5 +1,7 @@
 # Game Companion
 
+2026-12-15 新增《Tails Noir／Backbone》PS5 本機研究版：27盃、三輪獨立路線與54組同輪條件，依實際True connection調整後續方案；第二輪至Belle、第三輪至Samson。獨立IndexedDB、跨頁更新、精準撤銷及保護式JSON匯入。工程回歸不代表PS5逐選項／實際跳盃驗收，已補35張對話卡與93個核對項，文字／影片／PS5證據分列，尚無本次PS5跑通證據；使用者已授權本批commit／push；main觸發既有Pages流程，但本模組仍保留研究發布門檻。[模組與啟動](games/tails-noir/README.md)、[研究與驗收](games/tails-noir/docs/RESEARCH_AND_ACCEPTANCE.md)。
+
 2026-12-15《英雄不再3／No More Heroes 3》1.0.0：十章普通路線、八研磨階段、264項核心收藏、52份配方、57防衛、44指定戰與51盃。植樹100、具名扭蛋67、公廁10及外帶6均已逐項收錄；8／10號用量與40號效果保留具體來源分歧，沒有冒稱PS5實測。舊進度及ID保留，一般build納入；已授權commit與push，沿既有main Pages流程發布，結果以對應Actions為準。[模組與啟動](games/no-more-heroes-3/README.md)、[來源差異與驗收](games/no-more-heroes-3/docs/IMPLEMENTATION.md)。
 
 2026-12-09 統一 17 款遊戲的側欄、1620px 靠左工作區、右上資料工具及 850px 備份／同步面板。共用呈現來源與四款 SW 的產生副本由既有 build／verify 維護；啟動本機 server 後可執行 `node scripts/verify-layout-browser.mjs` 檢查各尺寸、面板、下載與離線載入。使用者已授權本批 commit／push，沿既有 main GitHub Pages 流程部署；發布結果以對應提交的 Actions 與正式資源核對為準。見[共通規範](docs/UI_LAYOUT_STANDARD.md)及[實作紀錄](docs/reports/LAYOUT_ALIGNMENT_20261209.md)。

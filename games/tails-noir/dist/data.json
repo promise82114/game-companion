@@ -1,0 +1,2241 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2026-12-15.2",
+  "specHash": "5f6e3d29ea78e774dc8ce263796b8be90f98e4c963ccbc02dd2917849437dd3d",
+  "acts": [
+    "序章",
+    "連結",
+    "異物",
+    "凋亡",
+    "尾聲"
+  ],
+  "steps": [
+    {
+      "id": "tn.r1.a1.01",
+      "act": 1,
+      "number": "01",
+      "title": "辦公室桌取碗",
+      "location": "辦公室桌取碗",
+      "actions": [
+        "辦公室桌取碗",
+        "左邊取顯影化學品、碗放水槽",
+        "進廁所閱讀全部書",
+        "化學品放回牆架，接待 Odette、問案出門"
+      ],
+      "success": "Books 1/6，離開前確認",
+      "sourceIds": [
+        "SPEC",
+        "TA3"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a1.02",
+      "act": 1,
+      "number": "02",
+      "title": "Granville 電影院附近 Anatoly、銀行門口 Banker",
+      "location": "Granville 電影院附近 Anatoly、銀行門口 Banker",
+      "actions": [
+        "Granville 電影院附近 Anatoly、銀行門口 Banker，向 Banker 報 Howard"
+      ],
+      "success": "Identity 1/8；不漏銀行家",
+      "sourceIds": [
+        "SPEC",
+        "TA3"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a1.03",
+      "act": 1,
+      "number": "03",
+      "title": "The Bite 門衛 Hank 拒絕",
+      "location": "The Bite 門衛 Hank 拒絕",
+      "actions": [
+        "The Bite 門衛 Hank 拒絕",
+        "右巷找 Larry，問戴綠帽胖男子及進店方法",
+        "回 Furman & Sons 找 Johnny，報 Howard，談交易及讓他幫忙"
+      ],
+      "success": "2/8；Hank 放行",
+      "sourceIds": [
+        "SPEC",
+        "TA3"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a1.04",
+      "act": 1,
+      "number": "04",
+      "title": "進 club 先與綠衣狐狸 Renee 交談",
+      "location": "進 club 先與綠衣狐狸 Renee 交談",
+      "actions": [
+        "進 club 先與綠衣狐狸 Renee 交談，確實使用 Howard 及確認身份",
+        "通常選接納稱讚、給真名、確認今晚也是 Howard、詢問記者工作、禮貌告別（TC 首段備選見 §7）"
+      ],
+      "success": "3/8 + TC01；名稱達成與 TC 證據衝突，提醒勿自動跳對話",
+      "sourceIds": [
+        "SPEC",
+        "TA3"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a1.05",
+      "act": 1,
+      "number": "05",
+      "title": "與吧台前 Ingrid 談攝影",
+      "location": "與吧台前 Ingrid 談攝影",
+      "actions": [
+        "與吧台前 Ingrid 談攝影，使她問姓名，答 Howard",
+        "向吧台熊 Clarissa 報 Howard，繼續對話至被趕出"
+      ],
+      "success": "4、5/8，五位齊全",
+      "sourceIds": [
+        "SPEC",
+        "TA3"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a1.06",
+      "act": 1,
+      "number": "06",
+      "title": "再找 Larry",
+      "location": "再找 Larry",
+      "actions": [
+        "再找 Larry，往右蹲過警察",
+        "垃圾桶找票，與 Sid、Bo 交涉使攤販離開（以不合法販售刊物為切入）",
+        "回 Sid 再爬攤上屋頂向左入 club"
+      ],
+      "success": "路線通暢",
+      "sourceIds": [
+        "SPEC",
+        "TA3"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a1.07",
+      "act": 1,
+      "number": "07",
+      "title": "更衣室左側陰影蹲過守衛",
+      "location": "更衣室左側陰影蹲過守衛",
+      "actions": [
+        "更衣室左側陰影蹲過守衛",
+        "進私人房查看畫與領帶機關",
+        "必要時右側取草藥",
+        "搭隱藏電梯"
+      ],
+      "success": "通過潛行，失敗依現場重試",
+      "sourceIds": [
+        "SPEC",
+        "TA3"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a1.08",
+      "act": 1,
+      "number": "08",
+      "title": "廚房對講機點餐作干擾",
+      "location": "廚房對講機點餐作干擾",
+      "actions": [
+        "廚房對講機點餐作干擾，蹲行向右，啟動攪拌設備吸引另一人",
+        "置物櫃圖案紙條得密碼 0451，輸入門鎖"
+      ],
+      "success": "密碼門開",
+      "sourceIds": [
+        "SPEC",
+        "TA3"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a1.09",
+      "act": 1,
+      "number": "09",
+      "title": "地下室向左開燈",
+      "location": "地下室向左開燈",
+      "actions": [
+        "地下室向左開燈，檢查 Jeremy 屍身，包含嗅聞",
+        "退回遇守衛時藏入右側容器",
+        "守衛離開，取開關附近的鑰匙，原路往右上樓，搭電梯到洗衣房從右門離開"
+      ],
+      "success": "Smell 1/6、Act 1 跳盃；離章檢查姓名 5/8、書1、嗅1、TC01",
+      "sourceIds": [
+        "SPEC",
+        "TA3"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.01",
+      "act": 2,
+      "number": "01",
+      "title": "公園醒來向右",
+      "location": "公園醒來向右",
+      "actions": [
+        "公園醒來向右，劇情後到 Renee 公寓。坦白調查、表達信任與合作",
+        "泡她喜歡的洛神花茶，正面評價 Renee",
+        "不要先走懷疑分支"
+      ],
+      "success": "First trust，TC02",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.02",
+      "act": 2,
+      "number": "02",
+      "title": "等水開拿水壺",
+      "location": "等水開拿水壺",
+      "actions": [
+        "等水開拿水壺，討論肉貨車、明日 Gastown 蹲點，支持合作",
+        "打電話給母親/Odette/Anatoly，說明 Odette 是委託人，再告別"
+      ],
+      "success": "TC03，離公寓",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.03",
+      "act": 2,
+      "number": "03",
+      "title": "Gastown 開始優先右側電話亭打給 Renee",
+      "location": "Gastown 開始優先右側電話亭打給 Renee",
+      "actions": [
+        "Gastown 開始優先右側電話亭打給 Renee，表達只想聽她聲音",
+        "去電器行旁書店找 Poochie，詢問 Renee 著作、書名與評價、其他推薦，購買 Kill Me If You Can"
+      ],
+      "success": "限時：貨車到前完成 TC04/05、Books 2/6",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.04",
+      "act": 2,
+      "number": "04",
+      "title": "熟食店 Delta 購買 Red Apple 煙",
+      "location": "熟食店 Delta 購買 Red Apple 煙",
+      "actions": [
+        "熟食店 Delta 購買 Red Apple 煙，右去 Davian Den 門外兩名孩子交付"
+      ],
+      "success": "Enabler 當場確認；貨車前優先，不要先耗時閒聊",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.05",
+      "act": 2,
+      "number": "05",
+      "title": "酒鋪與櫃檯右側魚標本反覆交談約 20–25 次直到爆開",
+      "location": "酒鋪與櫃檯右側魚標本反覆交談約 20–25 次直到爆開",
+      "actions": [
+        "酒鋪與櫃檯右側魚標本反覆交談約 20–25 次直到爆開，先與 Louis 探聽，必要時出門等待 Starling Cider 貨車抵達"
+      ],
+      "success": "Trout talker；不是精確次數保證",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.06",
+      "act": 2,
+      "number": "06",
+      "title": "貨車到後返回店",
+      "location": "貨車到後返回店",
+      "actions": [
+        "貨車到後返回店。對 Louis 安撫、表明可協助、避免威脅",
+        "取得庫房入口。查看箱子，嗅包裝與肉",
+        "回店再安慰、聆聽苦衷、承諾保密、安全離開，接替送雪茄"
+      ],
+      "success": "Tonic、Smell 2/6；第二輪才威脅",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.07",
+      "act": 2,
+      "number": "07",
+      "title": "離店去電話亭向 Renee 報告 Bajwa、350 W Georgia St.、雪茄運送計畫",
+      "location": "離店去電話亭向 Renee 報告 Bajwa、350 W Georgia St.、雪茄運送計畫",
+      "actions": [
+        "離店去電話亭向 Renee 報告 Bajwa、350 W Georgia St.、雪茄運送計畫，回 Anatoly 前往目的地"
+      ],
+      "success": "TC06",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.08",
+      "act": 2,
+      "number": "08",
+      "title": "Blue Falls Building：找接待員、電梯上樓（2F）",
+      "location": "Blue Falls Building",
+      "actions": [
+        "Blue Falls Building：找接待員、電梯上樓（2F），敲 Bajwa 門",
+        "出左窗沿消防梯，取陽傘勾梯，往屋頂並友善撫摸 Geezer",
+        "向左下梯取油灰刀，與鄰居 Circe 保持任務導向不調情，撬窗入部長居所"
+      ],
+      "success": "Geezer 1/3",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.09",
+      "act": 2,
+      "number": "09",
+      "title": "壁爐兩側書櫃都讀",
+      "location": "壁爐兩側書櫃都讀",
+      "actions": [
+        "壁爐兩側書櫃都讀，調查桌面及孩子",
+        "看左側門孔後回頭告訴孩子父母正在吃人的肉",
+        "嗅部長桌面，收集調查文件"
+      ],
+      "success": "Books 3/6、Smell 3/6、Sins；離房前確認三項",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.10",
+      "act": 2,
+      "number": "10",
+      "title": "Renee 公寓讀文件、分析 Tanner、命令權限與生化研究",
+      "location": "Renee 公寓讀文件、分析 Tanner、命令權限與生化研究",
+      "actions": [
+        "Renee 公寓讀文件、分析 Tanner、命令權限與生化研究",
+        "結論 Science Minister、新生命、機密研究和權力動機",
+        "支持共同調查"
+      ],
+      "success": "TC07；錯選後先看能否修正，不假設可回檔",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.11",
+      "act": 2,
+      "number": "11",
+      "title": "Geezer 送餐時付小費 1 loon",
+      "location": "Geezer 送餐時付小費 1 loon",
+      "actions": [
+        "Geezer 送餐時付小費 1 loon",
+        "與 Renee 喝酒、傾聽往事、同理創傷、支持兩人、談夢與家人，肯定連結",
+        "睡前替她蓋被再睡沙發"
+      ],
+      "success": "Geezer 2/3、TC08/09",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.12",
+      "act": 2,
+      "number": "12",
+      "title": "West End 開場電話保持合作",
+      "location": "West End 開場電話保持合作",
+      "actions": [
+        "West End 開場電話保持合作",
+        "左側長椅 Superintendent 報 Howie/Howard，詢問 Beverly"
+      ],
+      "success": "TC10、Identity 6/8",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.13",
+      "act": 2,
+      "number": "13",
+      "title": "入公寓電梯到 5F",
+      "location": "入公寓電梯到 5F",
+      "actions": [
+        "入公寓電梯到 5F，讀門間書籍，敲門",
+        "必要時 8F 詢問 Luxie，回 5F 找 Beverly 並報 Howard",
+        "電梯至 1F 與 Beverly 對話，再回 5F 問 Henry（順序依現場演出）"
+      ],
+      "success": "Books 4/6、Identity 7/8；實際見到 Beverly 為準",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.14",
+      "act": 2,
+      "number": "14",
+      "title": "Henry 談保母 Mai、耐心追問水果謎題線索",
+      "location": "Henry 談保母 Mai、耐心追問水果謎題線索",
+      "actions": [
+        "Henry 談保母 Mai、耐心追問水果謎題線索，讓他看並持有徽章，善意告別"
+      ],
+      "success": "Badge；不可在選項出現前結束",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.15",
+      "act": 2,
+      "number": "15",
+      "title": "出樓到電話亭回報 Beverly/Henry/Mai",
+      "location": "出樓到電話亭回報 Beverly/Henry/Mai",
+      "actions": [
+        "出樓到電話亭回報 Beverly/Henry/Mai",
+        "右側車庫旁紅門找 Samson，報 Howard"
+      ],
+      "success": "TC11、Identity 8/8，當場確認 Howard Lotor",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.16",
+      "act": 2,
+      "number": "16",
+      "title": "進 Samson 家問 Mai",
+      "location": "進 Samson 家問 Mai",
+      "actions": [
+        "進 Samson 家問 Mai，查看照片、劍、魚缸，平息對話後離開",
+        "回電話亭告訴 Renee Samson 線索、Rose 母親"
+      ],
+      "success": "TC12",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.17",
+      "act": 2,
+      "number": "17",
+      "title": "問 Gabriela Florence 去向",
+      "location": "問 Gabriela Florence 去向",
+      "actions": [
+        "問 Gabriela Florence 去向",
+        "Samson 屋左巷通工廠，蹲下，操作閥門引開守衛，往右找 Florence"
+      ],
+      "success": "進 Rose 公寓",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.18",
+      "act": 2,
+      "number": "18",
+      "title": "檢查花朵飾品、照片、瓶、浴室植物、花卉書（讀三筆）",
+      "location": "檢查花朵飾品、照片、瓶、浴室植物、花卉書（讀三筆）",
+      "actions": [
+        "檢查花朵飾品、照片、瓶、浴室植物、花卉書（讀三筆），房間海報和鳥",
+        "電腦先輸錯兩次觸發重設",
+        "依序 Daisy / Catieri / Ignus（注意遊戲拼字）",
+        "密碼重設若沒有 Ignus 選項：先離開電腦再與鳥交談，關心牠、提牠思念主人，說知道牠名字有助找人；得知 Ignus 後返回電腦作答。"
+      ],
+      "success": "Books 5/6；重設成功",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.19",
+      "act": 2,
+      "number": "19",
+      "title": "打開所有資料夾、逐一讀全部工作及私密檔案",
+      "location": "打開所有資料夾、逐一讀全部工作及私密檔案",
+      "actions": [
+        "打開所有資料夾、逐一讀全部工作及私密檔案",
+        "退出電腦後安慰 Florence、說仍有希望不要斷言死亡"
+      ],
+      "success": "Snoopy snooper、Keep the hope alive",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.20",
+      "act": 2,
+      "number": "20",
+      "title": "回 Renee 公寓分析：女性皆在 The Bite 工作、Rose 招募及情報、富人被勒索、窮人遭屠宰",
+      "location": "回 Renee 公寓分析",
+      "actions": [
+        "回 Renee 公寓分析：女性皆在 The Bite 工作、Rose 招募及情報、富人被勒索、窮人遭屠宰，Eddie Hung、Project Artefact、Deo",
+        "選非 Renee 馬克杯（Ape of the Year 或簡單紅杯），保持鎮定",
+        "Clarissa 問合作對象選 Ellen Abramson，不出賣 Renee"
+      ],
+      "success": "TC13/14",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a2.21",
+      "act": 2,
+      "number": "21",
+      "title": "脫身後用電話找 Anatoly",
+      "location": "脫身後用電話找 Anatoly",
+      "actions": [
+        "脫身後用電話找 Anatoly，完成 Act II"
+      ],
+      "success": "Act 2；姓名杯、Books 5/6、Smell 3/6、Geezer 2/3、TC14/19，章節查漏",
+      "sourceIds": [
+        "SPEC",
+        "TA4"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a3.01",
+      "act": 3,
+      "number": "01",
+      "title": "Science City 跟團導覽到廁所",
+      "location": "Science City 跟團導覽到廁所",
+      "actions": [
+        "Science City 跟團導覽到廁所，互動讓團走掉",
+        "右側電梯，上樓拿沙發間報紙，右進花園"
+      ],
+      "success": "採集前停留",
+      "sourceIds": [
+        "SPEC",
+        "TA5"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a3.02",
+      "act": 3,
+      "number": "02",
+      "title": "園丁左側嗅花",
+      "location": "園丁左側嗅花",
+      "actions": [
+        "園丁左側嗅花，找白袍 Eddie，回室內檢查三間 lab，在 Lab3 附近沙發等待"
+      ],
+      "success": "Smell 4/6",
+      "sourceIds": [
+        "SPEC",
+        "TA5"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a3.03",
+      "act": 3,
+      "number": "03",
+      "title": "Eddie 出現後交談進實驗室",
+      "location": "Eddie 出現後交談進實驗室",
+      "actions": [
+        "Eddie 出現後交談進實驗室，拿電線束縛，檢查設備/顯微鏡/植物，問 Artefact、Clarissa、部長、其個人處境，表達理解",
+        "不能以酸液威脅"
+      ],
+      "success": "Affirm 1/2；結束 Eddie 面帶笑容（來源觀察，非內部旗標）",
+      "sourceIds": [
+        "SPEC",
+        "TA5"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a3.04",
+      "act": 3,
+      "number": "04",
+      "title": "進左側秘密 lab",
+      "location": "進左側秘密 lab",
+      "actions": [
+        "進左側秘密 lab，看蜥蜴、頭骨、蜥蜴人、隔離罩",
+        "採取好奇/同理的反應，接觸物件進劇情",
+        "之後一路右找 Anatoly"
+      ],
+      "success": "Act 3；確認嗅4、友善 Eddie",
+      "sourceIds": [
+        "SPEC",
+        "TA5"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a4.01",
+      "act": 4,
+      "number": "01",
+      "title": "Artefact 內心對話選在公寓、不想孤單、想被觸摸、尋她、不想改變",
+      "location": "Artefact 內心對話選在公寓、不想孤單、想被觸摸、尋她、不想改變",
+      "actions": [
+        "Artefact 內心對話選在公寓、不想孤單、想被觸摸、尋她、不想改變",
+        "帳篷鏡面查看身體，嗅空氣/腫瘤相關選項"
+      ],
+      "success": "TC15、Smell 5/6",
+      "sourceIds": [
+        "SPEC",
+        "TA6"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a4.02",
+      "act": 4,
+      "number": "02",
+      "title": "Larry 初次對話",
+      "location": "Larry 初次對話",
+      "actions": [
+        "Larry 初次對話，表達 Renee 是要保護的人",
+        "出帳篷左側樹拿柴，路過任何其他 NPC 都不要搭話，回 Larry 說只有他和 Renee 可信、她是搭檔"
+      ],
+      "success": "TC16/17；防止 Me time 失效",
+      "sourceIds": [
+        "SPEC",
+        "TA6"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a4.03",
+      "act": 4,
+      "number": "03",
+      "title": "睡醒叫 Larry",
+      "location": "睡醒叫 Larry",
+      "actions": [
+        "睡醒叫 Larry，讓他找 Renee",
+        "出門右端水邊坐、腳泡水、放空",
+        "左端樹邊靜坐、與森林合一",
+        "回帳篷睡"
+      ],
+      "success": "TC18、Me time 路線",
+      "sourceIds": [
+        "SPEC",
+        "TA6"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a4.04",
+      "act": 4,
+      "number": "04",
+      "title": "天色轉暗後找音樂家 Casey、同理對方",
+      "location": "天色轉暗後找音樂家 Casey、同理對方",
+      "actions": [
+        "天色轉暗後找音樂家 Casey、同理對方",
+        "向右找 Geezer 耐心接近、表達友善、撫摸",
+        "回 Casey 再邀一起待著"
+      ],
+      "success": "Geezer 3/3（跳盃）、Me time（可能較早跳）；不要額外與其他居民交流",
+      "sourceIds": [
+        "SPEC",
+        "TA6"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a4.05",
+      "act": 4,
+      "number": "05",
+      "title": "Roger 到來",
+      "location": "Roger 到來",
+      "actions": [
+        "Roger 到來，沿劇情選協助 Larry",
+        "不要在本輪為告發杯繞路",
+        "追逐進容器。互動各物、Clarissa、窗戶偷聽兩次接 Belle"
+      ],
+      "success": "進入不可逆容器階段",
+      "sourceIds": [
+        "SPEC",
+        "TA6"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a4.06",
+      "act": 4,
+      "number": "06",
+      "title": "善待 Belle",
+      "location": "善待 Belle",
+      "actions": [
+        "麻醉後在實驗台醒來，Belle 靠近時交談；筆掉落推床，立即拾取後再推進檢驗。",
+        "回容器互動書本，讀封面、打開中間取空白紙、讀封底與其餘內容。"
+      ],
+      "success": "TC必需筆/紙、Books 6/6（確認跳盃）",
+      "sourceIds": [
+        "SPEC",
+        "TA6"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a4.07",
+      "act": 4,
+      "number": "07",
+      "title": "檢查自己",
+      "location": "檢查自己",
+      "actions": [
+        "檢查自己，拆繃帶並嗅聞、收入口袋",
+        "向 Belle 表達理解、爭取空氣"
+      ],
+      "success": "Smell 6/6（跳盃）",
+      "sourceIds": [
+        "SPEC",
+        "TA6"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a4.08",
+      "act": 4,
+      "number": "08",
+      "title": "Geezer 帶 Renee 信出現",
+      "location": "Geezer 帶 Renee 信出現",
+      "actions": [
+        "Geezer 帶 Renee 信出現，閱讀全部",
+        "用筆與空白紙回信，感謝、不後悔並表達愛意，讓 Geezer 帶回"
+      ],
+      "success": "TC19/19；確認 True connection 是否實際跳，未跳記錄為缺杯",
+      "sourceIds": [
+        "SPEC",
+        "TA6"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a4.09",
+      "act": 4,
+      "number": "09",
+      "title": "取羽毛、用餐",
+      "location": "取羽毛、用餐",
+      "actions": [
+        "取羽毛；第一餐先保存奶油，再吃其餘，繼續與 Belle 交談及檢驗至最後逃離日。",
+        "最後敲門保持同理，等魚飯送來，強行吃下、留魚骨並拿空餐盤；水槽浸濕保存的繃帶。",
+        "濕繃帶堵通風口防麻醉，互動門及床，確認假昏迷；Belle 入內後溫和交談、不攻擊。"
+      ],
+      "success": "Affirm 2/2；必查 Affirming flame，別把濕繃帶塞通風口走強硬分支",
+      "sourceIds": [
+        "SPEC",
+        "TA6"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a4.10",
+      "act": 4,
+      "number": "10",
+      "title": "離開容器",
+      "location": "離開容器",
+      "actions": [
+        "離開容器，左側 terminal 可看世界觀，再向左離場"
+      ],
+      "success": "Act 4；回顧所有跨章條件",
+      "sourceIds": [
+        "SPEC",
+        "TA6"
+      ],
+      "warning": "",
+      "confidence": "spec-route"
+    },
+    {
+      "id": "tn.r1.a5.01",
+      "act": 5,
+      "number": "01",
+      "title": "故事尾聲與片尾",
+      "location": "尾聲",
+      "actions": [
+        "操作 Clarissa 完成與部長、Renee 的對話。",
+        "操作 Renee：查看公寓，泡茶、讀 Howard 的信、打電話給他的母親。",
+        "最後操作 Howard 持續向左，直至片尾；劇情選項自由選。"
+      ],
+      "success": "確認 PS5 Act 5 已跳；完整故事結束。",
+      "sourceIds": [
+        "SPEC",
+        "TA6"
+      ],
+      "warning": "本輪結束前核對實際獎盃；沒有跳盃就保留缺項。",
+      "confidence": "spec-route"
+    }
+  ],
+  "trophies": [
+    {
+      "id": "tn.t.platinum",
+      "key": "platinum",
+      "nameEn": "Completed All",
+      "nameZh": "全部完成",
+      "condition": "取得其餘26座",
+      "baseStep": "a2.15",
+      "act": 2,
+      "category": "platinum",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.act1",
+      "key": "act1",
+      "nameEn": "Act 1",
+      "nameZh": "第一章",
+      "condition": "完成第一章",
+      "baseStep": "a1.09",
+      "act": 1,
+      "category": "story",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.act2",
+      "key": "act2",
+      "nameEn": "Act 2",
+      "nameZh": "第二章",
+      "condition": "完成第二章",
+      "baseStep": "a2.21",
+      "act": 2,
+      "category": "story",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.act3",
+      "key": "act3",
+      "nameEn": "Act 3",
+      "nameZh": "第三章",
+      "condition": "完成第三章",
+      "baseStep": "a3.04",
+      "act": 3,
+      "category": "story",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.act4",
+      "key": "act4",
+      "nameEn": "Act 4",
+      "nameZh": "第四章",
+      "condition": "完成第四章",
+      "baseStep": "a4.10",
+      "act": 4,
+      "category": "story",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.act5",
+      "key": "act5",
+      "nameEn": "Act 5",
+      "nameZh": "第五章",
+      "condition": "完成結局",
+      "baseStep": "a5.01",
+      "act": 5,
+      "category": "story",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.howard",
+      "key": "howard",
+      "nameEn": "Howard Lotor",
+      "nameZh": "霍華德・洛托",
+      "condition": "使用真名完成身份介紹",
+      "baseStep": "a2.15",
+      "act": 2,
+      "category": "missable",
+      "exclusive": true,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.wallace",
+      "key": "wallace",
+      "nameEn": "Wallace Brotor",
+      "nameZh": "華萊士・布洛托",
+      "condition": "一致假名",
+      "baseStep": "a2.15",
+      "act": 2,
+      "category": "missable",
+      "exclusive": true,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.mixed",
+      "key": "mixed",
+      "nameEn": "Brollace Howtor",
+      "nameZh": "混合身分",
+      "condition": "混用真名假名",
+      "baseStep": "a2.15",
+      "act": 2,
+      "category": "missable",
+      "exclusive": true,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.trust",
+      "key": "trust",
+      "nameEn": "First trust",
+      "nameZh": "初次信任",
+      "condition": "信任 Renee",
+      "baseStep": "a2.01",
+      "act": 2,
+      "category": "missable",
+      "exclusive": true,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.distrust",
+      "key": "distrust",
+      "nameEn": "Not born yesterday",
+      "nameZh": "不再輕信",
+      "condition": "不信任 Renee",
+      "baseStep": "a2.01",
+      "act": 2,
+      "category": "missable",
+      "exclusive": true,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.connection",
+      "key": "connection",
+      "nameEn": "True connection",
+      "nameZh": "心靈相通",
+      "condition": "感情跨章累積及回信表白",
+      "baseStep": "a4.08",
+      "act": 4,
+      "category": "missable",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.tonic",
+      "key": "tonic",
+      "nameEn": "Tonic for the soul",
+      "nameZh": "心靈良藥",
+      "condition": "安撫 Louis 兩段對話",
+      "baseStep": "a2.06",
+      "act": 2,
+      "category": "missable",
+      "exclusive": true,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.badmed",
+      "key": "badmed",
+      "nameEn": "Bad medicine",
+      "nameZh": "苦口之藥",
+      "condition": "強硬對待 Louis 兩段",
+      "baseStep": "a2.06",
+      "act": 2,
+      "category": "missable",
+      "exclusive": true,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.enabler",
+      "key": "enabler",
+      "nameEn": "Enabler",
+      "nameZh": "縱容者",
+      "condition": "買煙給孩子",
+      "baseStep": "a2.04",
+      "act": 2,
+      "category": "missable",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.trout",
+      "key": "trout",
+      "nameEn": "Trout talker",
+      "nameZh": "與魚對話",
+      "condition": "重複互動魚標本直到爆開",
+      "baseStep": "a2.05",
+      "act": 2,
+      "category": "missable",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.sins",
+      "key": "sins",
+      "nameEn": "Sins of our fathers",
+      "nameZh": "父輩之罪",
+      "condition": "透過門孔確認後告知孩子父母吃人肉",
+      "baseStep": "a2.09",
+      "act": 2,
+      "category": "missable",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.badge",
+      "key": "badge",
+      "nameEn": "Badge of honour",
+      "nameZh": "榮譽徽章",
+      "condition": "讓 Henry 持有偵探證章",
+      "baseStep": "a2.14",
+      "act": 2,
+      "category": "missable",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.snoop",
+      "key": "snoop",
+      "nameEn": "Snoopy snooper",
+      "nameZh": "徹底窺探",
+      "condition": "閱讀 Rose 電腦所有檔案",
+      "baseStep": "a2.19",
+      "act": 2,
+      "category": "missable",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.hope",
+      "key": "hope",
+      "nameEn": "Keep the hope alive",
+      "nameZh": "保留希望",
+      "condition": "安慰 Florence、不要澆熄希望",
+      "baseStep": "a2.19",
+      "act": 2,
+      "category": "missable",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.geezer",
+      "key": "geezer",
+      "nameEn": "Geezer pleaser",
+      "nameZh": "討好吉澤",
+      "condition": "善待三次 Geezer",
+      "baseStep": "a4.04",
+      "act": 4,
+      "category": "missable",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.me",
+      "key": "me",
+      "nameEn": "Me time",
+      "nameZh": "獨處時光",
+      "condition": "橋下依指定獨處路線",
+      "baseStep": "a4.04",
+      "act": 4,
+      "category": "missable",
+      "exclusive": true,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.smell",
+      "key": "smell",
+      "nameEn": "Smell-o-vision",
+      "nameZh": "嗅覺視界",
+      "condition": "六段嗅聞",
+      "baseStep": "a4.07",
+      "act": 4,
+      "category": "missable",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.books",
+      "key": "books",
+      "nameEn": "Blurb herder",
+      "nameZh": "書介達人",
+      "condition": "六段閱讀",
+      "baseStep": "a4.06",
+      "act": 4,
+      "category": "missable",
+      "exclusive": false,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.affirm",
+      "key": "affirm",
+      "nameEn": "Affirming flame",
+      "nameZh": "肯定之火",
+      "condition": "對 Eddie 和 Belle 友善、和平逃離",
+      "baseStep": "a4.09",
+      "act": 4,
+      "category": "missable",
+      "exclusive": true,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.cruel",
+      "key": "cruel",
+      "nameEn": "Cruel to be kind",
+      "nameZh": "嚴厲的善意",
+      "condition": "對 Eddie 威脅酸液、擊昏 Belle",
+      "baseStep": "a4.09",
+      "act": 4,
+      "category": "missable",
+      "exclusive": true,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    },
+    {
+      "id": "tn.t.habits",
+      "key": "habits",
+      "nameEn": "New habits die easy",
+      "nameZh": "新習慣易改",
+      "condition": "向 Roger 告發 Joshua 抽煙",
+      "baseStep": "a4.03",
+      "act": 4,
+      "category": "missable",
+      "exclusive": true,
+      "sourceIds": [
+        "SPEC",
+        "S1"
+      ]
+    }
+  ],
+  "trackers": [
+    {
+      "id": "tn.id.01",
+      "category": "id",
+      "label": "姓名介紹 · Banker",
+      "baseStep": "a1.02",
+      "children": [
+        {
+          "id": "01",
+          "label": "姓名介紹 · Banker"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.id.02",
+      "category": "id",
+      "label": "姓名介紹 · Johnny",
+      "baseStep": "a1.03",
+      "children": [
+        {
+          "id": "01",
+          "label": "姓名介紹 · Johnny"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.id.03",
+      "category": "id",
+      "label": "姓名介紹 · Renee",
+      "baseStep": "a1.04",
+      "children": [
+        {
+          "id": "01",
+          "label": "姓名介紹 · Renee"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.id.04",
+      "category": "id",
+      "label": "姓名介紹 · Ingrid",
+      "baseStep": "a1.05",
+      "children": [
+        {
+          "id": "01",
+          "label": "姓名介紹 · Ingrid"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.id.05",
+      "category": "id",
+      "label": "姓名介紹 · Clarissa",
+      "baseStep": "a1.05",
+      "children": [
+        {
+          "id": "01",
+          "label": "姓名介紹 · Clarissa"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.id.06",
+      "category": "id",
+      "label": "姓名介紹 · Superintendent",
+      "baseStep": "a2.12",
+      "children": [
+        {
+          "id": "01",
+          "label": "姓名介紹 · Superintendent"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.id.07",
+      "category": "id",
+      "label": "姓名介紹 · Beverly",
+      "baseStep": "a2.13",
+      "children": [
+        {
+          "id": "01",
+          "label": "姓名介紹 · Beverly"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.id.08",
+      "category": "id",
+      "label": "姓名介紹 · Samson",
+      "baseStep": "a2.15",
+      "children": [
+        {
+          "id": "01",
+          "label": "姓名介紹 · Samson"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.book.01",
+      "category": "book",
+      "label": "辦公室廁所全部書",
+      "baseStep": "a1.01",
+      "children": [
+        {
+          "id": "01",
+          "label": "閱讀廁所所有書籍"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.book.02",
+      "category": "book",
+      "label": "加斯鎮書店",
+      "baseStep": "a2.03",
+      "children": [
+        {
+          "id": "01",
+          "label": "詢問 Renee 著作"
+        },
+        {
+          "id": "02",
+          "label": "詢問書名與評價"
+        },
+        {
+          "id": "03",
+          "label": "購買 Kill Me If You Can"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.book.03",
+      "category": "book",
+      "label": "部長書櫃",
+      "baseStep": "a2.09",
+      "children": [
+        {
+          "id": "01",
+          "label": "閱讀壁爐左側書櫃"
+        },
+        {
+          "id": "02",
+          "label": "閱讀壁爐右側書櫃"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.book.04",
+      "category": "book",
+      "label": "西區五樓書籍",
+      "baseStep": "a2.13",
+      "children": [
+        {
+          "id": "01",
+          "label": "閱讀兩門之間書籍"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.book.05",
+      "category": "book",
+      "label": "Rose 花卉書",
+      "baseStep": "a2.18",
+      "children": [
+        {
+          "id": "01",
+          "label": "閱讀第一筆"
+        },
+        {
+          "id": "02",
+          "label": "閱讀第二筆"
+        },
+        {
+          "id": "03",
+          "label": "閱讀第三筆"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.book.06",
+      "category": "book",
+      "label": "容器書籍",
+      "baseStep": "a4.06",
+      "children": [
+        {
+          "id": "01",
+          "label": "閱讀封面"
+        },
+        {
+          "id": "02",
+          "label": "閱讀內頁（首輪取空白紙）"
+        },
+        {
+          "id": "03",
+          "label": "閱讀封底"
+        },
+        {
+          "id": "04",
+          "label": "繼續閱讀直到放下"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.smell.01",
+      "category": "smell",
+      "label": "Jeremy 屍身",
+      "baseStep": "a1.09",
+      "children": [
+        {
+          "id": "01",
+          "label": "檢查屍身並嗅聞"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.smell.02",
+      "category": "smell",
+      "label": "酒舖庫房",
+      "baseStep": "a2.06",
+      "children": [
+        {
+          "id": "01",
+          "label": "嗅聞包裝"
+        },
+        {
+          "id": "02",
+          "label": "嗅聞肉"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.smell.03",
+      "category": "smell",
+      "label": "部長桌面",
+      "baseStep": "a2.09",
+      "children": [
+        {
+          "id": "01",
+          "label": "嗅聞桌面"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.smell.04",
+      "category": "smell",
+      "label": "科學城花園",
+      "baseStep": "a3.02",
+      "children": [
+        {
+          "id": "01",
+          "label": "嗅聞園丁左邊的花"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.smell.05",
+      "category": "smell",
+      "label": "帳篷鏡面",
+      "baseStep": "a4.01",
+      "children": [
+        {
+          "id": "01",
+          "label": "嗅聞空氣"
+        },
+        {
+          "id": "02",
+          "label": "嗅聞腫瘤相關選項"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.smell.06",
+      "category": "smell",
+      "label": "容器繃帶",
+      "baseStep": "a4.07",
+      "children": [
+        {
+          "id": "01",
+          "label": "拆下繃帶"
+        },
+        {
+          "id": "02",
+          "label": "嗅聞繃帶"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.geezer.01",
+      "category": "geezer",
+      "label": "屋頂撫摸",
+      "baseStep": "a2.08",
+      "children": [
+        {
+          "id": "01",
+          "label": "屋頂撫摸"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.geezer.02",
+      "category": "geezer",
+      "label": "外送給 1 loon 小費",
+      "baseStep": "a2.11",
+      "children": [
+        {
+          "id": "01",
+          "label": "外送給 1 loon 小費"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.geezer.03",
+      "category": "geezer",
+      "label": "橋下尊重並撫摸",
+      "baseStep": "a4.04",
+      "children": [
+        {
+          "id": "01",
+          "label": "橋下尊重並撫摸"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.01",
+      "category": "tc",
+      "label": "初遇真名與友善告別",
+      "baseStep": "a1.04",
+      "children": [
+        {
+          "id": "01",
+          "label": "初遇真名與友善告別"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.02",
+      "category": "tc",
+      "label": "信任、合作、洛神花茶",
+      "baseStep": "a2.01",
+      "children": [
+        {
+          "id": "01",
+          "label": "信任、合作、洛神花茶"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.03",
+      "category": "tc",
+      "label": "茶煮好後坦白及電話回報",
+      "baseStep": "a2.02",
+      "children": [
+        {
+          "id": "01",
+          "label": "茶煮好後坦白及電話回報"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.04",
+      "category": "tc",
+      "label": "貨車前打給 Renee 聽聲音",
+      "baseStep": "a2.03",
+      "children": [
+        {
+          "id": "01",
+          "label": "貨車前打給 Renee 聽聲音"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.05",
+      "category": "tc",
+      "label": "詢問 Poochie 她的著作",
+      "baseStep": "a2.03",
+      "children": [
+        {
+          "id": "01",
+          "label": "詢問 Poochie 她的著作"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.06",
+      "category": "tc",
+      "label": "酒舖後回報地址與送貨計畫",
+      "baseStep": "a2.07",
+      "children": [
+        {
+          "id": "01",
+          "label": "酒舖後回報地址與送貨計畫"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.07",
+      "category": "tc",
+      "label": "分析部長與新生命研究",
+      "baseStep": "a2.10",
+      "children": [
+        {
+          "id": "01",
+          "label": "分析部長與新生命研究"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.08",
+      "category": "tc",
+      "label": "飲酒：同理往事、工作、夢、家人與關係",
+      "baseStep": "a2.11",
+      "children": [
+        {
+          "id": "01",
+          "label": "飲酒：同理往事、工作、夢、家人與關係"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.09",
+      "category": "tc",
+      "label": "睡前替 Renee 蓋被",
+      "baseStep": "a2.11",
+      "children": [
+        {
+          "id": "01",
+          "label": "睡前替 Renee 蓋被"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.10",
+      "category": "tc",
+      "label": "西區起始電話",
+      "baseStep": "a2.12",
+      "children": [
+        {
+          "id": "01",
+          "label": "西區起始電話"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.11",
+      "category": "tc",
+      "label": "Henry 後回報 Mai",
+      "baseStep": "a2.15",
+      "children": [
+        {
+          "id": "01",
+          "label": "Henry 後回報 Mai"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.12",
+      "category": "tc",
+      "label": "Samson 後回報 Rose 母親",
+      "baseStep": "a2.16",
+      "children": [
+        {
+          "id": "01",
+          "label": "Samson 後回報 Rose 母親"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.13",
+      "category": "tc",
+      "label": "分析 The Bite、Eddie、Artefact 與 Deo",
+      "baseStep": "a2.20",
+      "children": [
+        {
+          "id": "01",
+          "label": "分析 The Bite、Eddie、Artefact 與 Deo"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.14",
+      "category": "tc",
+      "label": "杯子分支與供詞保護 Renee",
+      "baseStep": "a2.20",
+      "children": [
+        {
+          "id": "01",
+          "label": "杯子分支與供詞保護 Renee"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.15",
+      "category": "tc",
+      "label": "異物內心想著她、不想改變",
+      "baseStep": "a4.01",
+      "children": [
+        {
+          "id": "01",
+          "label": "異物內心想著她、不想改變"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.16",
+      "category": "tc",
+      "label": "告訴 Larry 需要保護她",
+      "baseStep": "a4.02",
+      "children": [
+        {
+          "id": "01",
+          "label": "告訴 Larry 需要保護她"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.17",
+      "category": "tc",
+      "label": "取柴後說她是搭檔、有危險",
+      "baseStep": "a4.02",
+      "children": [
+        {
+          "id": "01",
+          "label": "取柴後說她是搭檔、有危險"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.18",
+      "category": "tc",
+      "label": "拜託 Larry 找 Renee",
+      "baseStep": "a4.03",
+      "children": [
+        {
+          "id": "01",
+          "label": "拜託 Larry 找 Renee"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.tc.19",
+      "category": "tc",
+      "label": "容器讀信與表白回信",
+      "baseStep": "a4.08",
+      "children": [
+        {
+          "id": "01",
+          "label": "麻醉醒來立即取筆"
+        },
+        {
+          "id": "02",
+          "label": "讀完 Renee 來信"
+        },
+        {
+          "id": "03",
+          "label": "確認本輪紙張方案"
+        },
+        {
+          "id": "04",
+          "label": "回信感謝、不後悔"
+        },
+        {
+          "id": "05",
+          "label": "回信表白並交回"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.affirm.01",
+      "category": "affirm",
+      "label": "友善 · Eddie",
+      "baseStep": "a3.03",
+      "children": [
+        {
+          "id": "01",
+          "label": "友善 · Eddie"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.affirm.02",
+      "category": "affirm",
+      "label": "友善 · Belle",
+      "baseStep": "a4.09",
+      "children": [
+        {
+          "id": "01",
+          "label": "友善 · Belle"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.cruel.01",
+      "category": "cruel",
+      "label": "強硬 · Eddie",
+      "baseStep": "a3.03",
+      "children": [
+        {
+          "id": "01",
+          "label": "強硬 · Eddie"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.cruel.02",
+      "category": "cruel",
+      "label": "強硬 · Belle",
+      "baseStep": "a4.09",
+      "children": [
+        {
+          "id": "01",
+          "label": "強硬 · Belle"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.special.01",
+      "category": "special",
+      "label": "縱容者",
+      "baseStep": "a2.04",
+      "children": [
+        {
+          "id": "01",
+          "label": "縱容者"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.special.02",
+      "category": "special",
+      "label": "與魚對話",
+      "baseStep": "a2.05",
+      "children": [
+        {
+          "id": "01",
+          "label": "與魚對話"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.special.03",
+      "category": "special",
+      "label": "父輩之罪",
+      "baseStep": "a2.09",
+      "children": [
+        {
+          "id": "01",
+          "label": "父輩之罪"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.special.04",
+      "category": "special",
+      "label": "榮譽徽章",
+      "baseStep": "a2.14",
+      "children": [
+        {
+          "id": "01",
+          "label": "榮譽徽章"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.special.05",
+      "category": "special",
+      "label": "徹底窺探",
+      "baseStep": "a2.19",
+      "children": [
+        {
+          "id": "01",
+          "label": "徹底窺探"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.special.06",
+      "category": "special",
+      "label": "保留希望",
+      "baseStep": "a2.19",
+      "children": [
+        {
+          "id": "01",
+          "label": "保留希望"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.special.07",
+      "category": "special",
+      "label": "獨處時光",
+      "baseStep": "a4.04",
+      "children": [
+        {
+          "id": "01",
+          "label": "獨處時光"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    },
+    {
+      "id": "tn.special.08",
+      "category": "special",
+      "label": "新習慣易改",
+      "baseStep": "a4.03",
+      "children": [
+        {
+          "id": "01",
+          "label": "新習慣易改"
+        }
+      ],
+      "sourceIds": [
+        "SPEC"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "SPEC",
+      "title": "使用者提供規格",
+      "url": "",
+      "platform": "PS5 研究規格",
+      "detail": "本機 TAILS_NOIR_GAME_COMPANION_SPEC.md；本版路線基準，非遊戲實測。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "S1",
+      "title": "Exophase PS5 獎盃",
+      "url": "https://www.exophase.com/game/backbone-psn/trophies/",
+      "platform": "PS5",
+      "detail": "清單平台與27座原名；不支持隱藏條件算法。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "TA3",
+      "title": "TrueAchievements 第3頁",
+      "url": "https://www.trueachievements.com/game/backbone/walkthrough/3",
+      "platform": "Xbox",
+      "detail": "直接頁面讀取失敗；部分段落由搜尋索引補查。未將清除Xbox雲端存檔納入操作。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "TA4",
+      "title": "TrueAchievements 第4頁",
+      "url": "https://www.trueachievements.com/game/backbone/walkthrough/4",
+      "platform": "Xbox",
+      "detail": "直接頁面讀取失敗；部分段落由搜尋索引補查。未將清除Xbox雲端存檔納入操作。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "TA5",
+      "title": "TrueAchievements 第5頁",
+      "url": "https://www.trueachievements.com/game/backbone/walkthrough/5",
+      "platform": "Xbox",
+      "detail": "直接頁面讀取失敗；部分段落由搜尋索引補查。未將清除Xbox雲端存檔納入操作。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "TA6",
+      "title": "TrueAchievements 第6頁",
+      "url": "https://www.trueachievements.com/game/backbone/walkthrough/6",
+      "platform": "Xbox",
+      "detail": "直接頁面讀取失敗；部分段落由搜尋索引補查。未將清除Xbox雲端存檔納入操作。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "TA7",
+      "title": "TrueAchievements 第7頁",
+      "url": "https://www.trueachievements.com/game/backbone/walkthrough/7",
+      "platform": "Xbox",
+      "detail": "直接頁面讀取失敗；部分段落由搜尋索引補查。未將清除Xbox雲端存檔納入操作。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "TA8",
+      "title": "TrueAchievements 第8頁",
+      "url": "https://www.trueachievements.com/game/backbone/walkthrough/8",
+      "platform": "Xbox",
+      "detail": "直接頁面讀取失敗；部分段落由搜尋索引補查。未將清除Xbox雲端存檔納入操作。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "TA9",
+      "title": "TrueAchievements 第9頁",
+      "url": "https://www.trueachievements.com/game/backbone/walkthrough/9",
+      "platform": "Xbox",
+      "detail": "直接頁面讀取失敗；部分段落由搜尋索引補查。未將清除Xbox雲端存檔納入操作。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "S4",
+      "title": "True connection 多版本回報",
+      "url": "https://trophieshunter.com/games/tails-noir-ps5/achievements/true-connection",
+      "platform": "PS5 分類／跨平台轉載",
+      "detail": "本次讀取成功；杯子與紙張成功回報互相矛盾，非官方條件。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "S5",
+      "title": "Vulgar Knight 流程交叉核對",
+      "url": "https://vulgarknight.com/backbone-tails-noir-walkthrough/",
+      "platform": "跨平台",
+      "detail": "讀取成功；核對Blue Falls與Beverly電梯，未當成PS5逐句選項證據。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "S6",
+      "title": "PSNProfiles PS 專用指南",
+      "url": "https://psnprofiles.com/guide/18059-tails-noir-trophy-guide",
+      "platform": "PlayStation",
+      "detail": "本次直接存取仍受阻；未聲稱讀過。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "S8",
+      "title": "True connection 社群補救",
+      "url": "https://www.trueachievements.com/a329853/true-connection-achievement",
+      "platform": "Xbox／PC",
+      "detail": "2024回報經S4轉載核對；Renee杯與來信背面方案不是保證。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "V1",
+      "title": "The Welsh Hunter 影片",
+      "url": "https://www.youtube.com/watch?v=SYXpjCopjN0",
+      "platform": "跨平台影片",
+      "detail": "已讀作者章節時碼並抽查容器餐點、兩種逃離與第三輪姓名；已見2:26:20友善杯、4:10:40感情杯、4:41:50假名杯通知（Xbox），不是PS5實測或全片逐句觀看。TA文字攻略以此影片為基礎，不能算獨立成功樣本。R1約2:19回信，R2約4:10回信；1:18:40杯子時碼屬V2。",
+      "accessDate": "2026-12-15"
+    },
+    {
+      "id": "V2",
+      "title": "身分與感情專用影片",
+      "url": "https://www.youtube.com/watch?v=OvA2-wukA_Q",
+      "platform": "跨平台影片",
+      "detail": "已讀完整作者說明及更正、抽查公寓／Henry／Rose分析畫面。1:18:40為杯子、1:50:50起容器筆紙信；Henry 14步為作者更正，與原片徽章長線不同。抽查不等於逐句或PS5實測。",
+      "accessDate": "2026-12-15"
+    }
+  ]
+}

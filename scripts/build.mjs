@@ -16,6 +16,8 @@ for(const item of await fs.readdir(path.join(root,'games'),{withFileTypes:true})
  if(!item.isDirectory())continue;
  const moduleRoot=path.join(root,'games',item.name);
  const config=JSON.parse(await fs.readFile(path.join(moduleRoot,'module.json'),'utf8'));
+ // 研究稿只供明確指定的本機預覽；正式 Pages artifact 不包含未驗收攻略。
+ if(config.publicationStatus==='research'&&!process.argv.includes('--include-research'))continue;
  assert.equal(config.slug,item.name);assert.match(config.slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
  assert.equal(config.publicPath,'games/'+config.slug+'/');assert.equal(config.entry,'dist/index.html');
  if(config.cloudWritesEnabled)assert.equal(config.cloudSafety,'per-grant-conditional-probe','寫入必須有逐次授權條件驗證閘門');
@@ -30,6 +32,7 @@ assert.ok(modules.length>0);assert.equal(new Set(modules.map(m=>m.gameId)).size,
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let html=await fs.readFile(path.join(root,'portal/index.html'),'utf8');
 const presentation={
+ 'tails-noir':{kind:'roadmap',features:['27座PS5本體獎盃','三輪章節路線與TC動態分流','獨立條件核對與安全備份（研究版）']},
  'no-more-heroes-3':{kind:'roadmap',features:['普通十章與八階段研磨路線','100植樹、67扭蛋與52配方','故事SS、時光機Death與57防衛']},
  cocoon:{kind:'roadmap',features:['18座PS5本體獎盃','百分比機關與Boss路線','11位月亮先祖與獨立跳盃追蹤']},
  'astro-bot':{kind:'roadmap',features:['44 座本體／19 座追加獎盃','300 救援、120 拼圖與10秘密出口','逐關文字路線與獨立追加攻略']},

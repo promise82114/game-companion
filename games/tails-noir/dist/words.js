@@ -1,0 +1,4 @@
+// 本站參考譯名；保留原文以對照遊戲。不宣稱官方繁中。
+const words={'Project Artefact':'異物計畫','Artefact':'異物','Artifact':'異物','Burning Park':'燃燒公園','Science Minister':'科學部長','The Bite':'噬咬夜店','Granville':'格蘭維爾街','Gastown':'加斯鎮','Blue Falls Building':'藍瀑大樓','West End':'西區','Science City':'科學城','Furman & Sons':'弗曼父子商號','Superintendent':'管理員','Banker':'銀行家','Anatoly':'安納托利','Odette':'奧黛特','Johnny':'強尼','Renee':'芮妮','Ingrid':'英格麗','Clarissa':'克拉麗莎','Larry':'賴瑞','Hank':'漢克','Louis':'路易','Poochie':'普奇','Delta':'黛爾塔','Bajwa':'巴吉瓦','Geezer':'吉澤','Circe':'瑟西','Beverly':'貝芙莉','Luxie':'露西','Henry':'亨利','Samson':'山姆森','Mai':'梅','Gabriela':'加布里艾拉','Florence':'芙蘿倫絲','Rose':'蘿絲','Eddie':'艾迪','Belle':'貝兒','Casey':'凱西','Roger':'羅傑','Joshua':'約書亞','Deo':'迪歐','Jeremy':'傑瑞米'};
+const pattern=new RegExp('\\b('+Object.keys(words).sort((a,b)=>b.length-a.length).join('|')+')\\b','g');
+export function zh(text){return String(text??'').replace(pattern,en=>`${words[en]}（${en}）`);}
