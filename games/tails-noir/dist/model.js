@@ -4,7 +4,7 @@ export const groups=['steps','operations','trackers','trophies','settings'];
 export const clone=v=>v===undefined?undefined:structuredClone(v);
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const safe=k=>!['__proto__','prototype','constructor'].includes(k);
-export function fresh(){return {gameId,platform:'ps5',schema:1,schemaVersion:1,moduleVersion:'1.1.0',dataVersion:'2026-12-15.2',revision:0,updatedAt:Date.now(),steps:{},operations:{},trackers:{},trophies:{},settings:{}};}
+export function fresh(){return {gameId,platform:'ps5',schema:1,schemaVersion:1,moduleVersion:'1.1.1',dataVersion:'2026-12-15.2',revision:0,updatedAt:Date.now(),steps:{},operations:{},trackers:{},trophies:{},settings:{}};}
 const validId=(g,id)=>g==='trophies'?trophies.some(t=>t.id===id):g==='settings'?/^(activeRun|attempts|version|readingStageId|readingStepId|plan\.r[1-9]\d*)$/.test(id):g==='steps'?/^tn\.r[1-9]\d*\.a[1-5]\.\d{2}$/.test(id):g==='operations'?/^tn\.r[1-9]\d*\.a[1-5]\.\d{2}\.op\.[AB]\.(?:\d{2}|d\.[a-z][a-z-]+\.\d{2})$/.test(id):/^r[1-9]\d*\.tn\.(id|book|smell|geezer|tc|affirm|cruel|special)\.\d{2}\.\d{2}$/.test(id);
 export const known=Object.fromEntries(groups.map(g=>[g,{has:id=>validId(g,id)}]));
 function safeTree(v,depth=0){if(depth>40)throw Error('資料巢狀過深');if(!v||typeof v!=='object')return;for(const [k,x] of Object.entries(v)){if(!safe(k))throw Error('不安全的資料鍵');safeTree(x,depth+1);}}
@@ -26,7 +26,7 @@ export function validateProgress(p){
   if(r.updatedAt!==undefined&&(!Number.isFinite(r.updatedAt)||r.updatedAt<0))throw Error('項目時間無效');
  }}if(Number(p.settings.activeRun?.value||1)>Number(p.settings.attempts?.value||3))throw Error('遊玩輪次超出既有嘗試');return p;
 }
-export const config={gameId,moduleVersion:'1.1.0',storagePrefix,exportSyncState:false,fresh,validateProgress};
+export const config={gameId,moduleVersion:'1.1.1',storagePrefix,exportSyncState:false,fresh,validateProgress};
 export const isDone=(p,g,id)=>p[g]?.[id]?.done===true;
 export const count=(p,g,rows)=>rows.filter(r=>isDone(p,g,r.id)).length;
 export const nextStep=findNext;

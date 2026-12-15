@@ -1,6 +1,6 @@
 # Tails Noir 公開來源與驗收紀錄
 
-2026-12-15 · module 1.1.0 · data 2026-12-15.2 · schema 1
+2026-12-15 · module 1.1.1 · data 2026-12-15.2 · schema 1
 
 ## 本次實作結果
 
@@ -8,7 +8,7 @@
 
 三輪仍為 R1 45、R2 43、R3 24 段獨立路線；27 座獎盃、54 組條件、實際 TC 跳盃分流、固定輪次方案及額外補漏輪保留。R2 最短止於 Belle，R3 最短止於 Samson 姓名杯。漏杯保留缺項，不能為湊三輪自行判定取得。
 
-**公開來源導航已實作並完成網站回歸；本次 PS5 實機遊玩與跳盃未驗收。** 這兩項不是同一種證據，不能用工程測試或 Xbox 影片宣稱 PS5 三輪保證白金。manifest 保留 `publicationStatus: research` 的既有正式發布門檻，另記 `contentStatus: public-source-navigation`、`ps5ValidationStatus: not-tested`。使用者已授權本批 commit／push；推送 main 觸發既有 Pages 流程，本模組仍保留研究發布門檻，結果以對應 Actions 為準。
+**公開來源導航已實作並完成網站回歸；本次 PS5 實機遊玩與跳盃未驗收。** 這兩項不是同一種證據，不能用工程測試或 Xbox 影片宣稱 PS5 三輪保證白金。依使用者要求，manifest 改為 `publicationStatus: published`，一般建置及正式目錄納入；另記 `contentStatus: public-source-navigation`、`ps5ValidationStatus: not-tested`。使用者已授權本批 commit／push；推送 main 觸發既有 Pages 流程，本模組納入正式目錄，PS5實測狀態另行標示，結果以對應 Actions 為準。
 
 ## 查證方式
 
@@ -50,4 +50,4 @@ PS5 目前遊戲版本、每段實際選單、跨輪旗標／New Game 殘留與2
 - 11種寬度320–2560px、七個功能／路線狀態，檢查水平溢出、850px備份面板、Escape回焦及工具列對齊。無第三方自動請求；截圖與結果在忽略追蹤的 `outputs/tails-noir/`。
 - sandbox內Edge啟動失敗；使用經允許的sandbox外新context重跑，未使用個人profile。工程與瀏覽器結果不能替代PS5遊玩。
 
-本次沒有執行會重寫其他遊戲的全站prepare程序；部署來源的子路徑以本模組只讀preview驗證。正式建置與發佈未執行。
+本次發布以獨立暫存目錄執行一般建置、全站資料／同步及產物檢查，再用全新合成瀏覽器context檢查部署產物。只提交Tails Noir及其必要整合段落，不修改其他遊戲模組；main推送後追蹤Actions並核對正式目錄與資源。

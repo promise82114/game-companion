@@ -1,6 +1,6 @@
 # Game Companion 目前架構
 
-2026-12-15 Tails Noir研究版：`games/tails-noir/`以原生ES modules沿用共用交易store及版面呈現層，`game-companion.tails-noir.progress.v1`獨立保存steps／operations／trackers／trophies／settings。三輪與額外嘗試各有穩定ID；實際獎盃共用，TC19不代勾跳盃，開始輪次固定方案，讀章與activeRun分開。匯入封存兩端原文、差異預覽、復原下載及stamp交易保護；未知資料保留。無Drive／SW／第三方素材，未發布。1.1.0以dialogues.js提供35張來源分層對話卡、93個新操作ID，保留舊ID與schema1；PS5仍未實測，不視為實機白金驗收。[研究與驗收](../games/tails-noir/docs/RESEARCH_AND_ACCEPTANCE.md)。
+2026-12-15 Tails Noir 1.1.1：`games/tails-noir/`以原生ES modules沿用共用交易store及版面呈現層，`game-companion.tails-noir.progress.v1`獨立保存steps／operations／trackers／trophies／settings。三輪與額外嘗試各有穩定ID；實際獎盃共用，TC19不代勾跳盃，開始輪次固定方案，讀章與activeRun分開。匯入封存兩端原文、差異預覽、復原下載及stamp交易保護；未知資料保留。無Drive／SW／第三方素材；已授權一般建置與正式目錄公開。1.1.0以dialogues.js提供35張來源分層對話卡、93個新操作ID，保留舊ID與schema1；PS5仍未實測，不視為實機白金驗收。[研究與驗收](../games/tails-noir/docs/RESEARCH_AND_ACCEPTANCE.md)。
 
 2026-12-15 NMH3 1.0.0：`games/no-more-heroes-3/`沿用原生ES modules與共用交易store，獨立`game-companion.no-more-heroes-3.progress.v1`，schema1及舊ID不變。275實體／264核心收藏、52配方、44指定戰、57防衛；配方來源版本與六場機車評價放獨立settings鍵。故事、時光機、防衛分開；匯入封存雙端原文及條件交易，製作確認亦拒絕過期修訂。只快取自己的scope；無OAuth／Drive。一般build納入；本批已授權commit／push，發布結果以Actions為準；三項來源分歧與PS5證據界線見[驗收紀錄](../games/no-more-heroes-3/docs/IMPLEMENTATION.md)。
 

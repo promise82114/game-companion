@@ -6,10 +6,12 @@ const root=fileURLToPath(new URL('../_site/',import.meta.url));
 let files=0,links=0;
 const tailsConfig=JSON.parse(await fs.readFile(new URL('../games/tails-noir/module.json',import.meta.url),'utf8'));
 const tailsPublished=await fs.access(path.join(root,'games/tails-noir/index.html')).then(()=>true,()=>false);
-if(tailsPublished){
+assert.equal(tailsConfig.publicationStatus,'published');
+assert.ok(tailsPublished,'正式建置必須包含Tails Noir');
+{
  for(const file of ['index.html','app.js','model.js','data.js','data.json','dialogues.js','words.js','style.css'])assert.equal(await fs.readFile(path.join(root,'games/tails-noir',file),'utf8'),await fs.readFile(new URL('../games/tails-noir/dist/'+file,import.meta.url),'utf8'),'Tails Noir來源與產物一致：'+file);
  assert.ok((await fs.readFile(path.join(root,'index.html'),'utf8')).includes('href="games/tails-noir/"'));
-}else assert.equal(tailsConfig.publicationStatus,'research');
+}
 const nmh3=path.join(root,'games/no-more-heroes-3');
 const nmh3Published=await fs.access(path.join(nmh3,'index.html')).then(()=>true,()=>false);
 if(nmh3Published){

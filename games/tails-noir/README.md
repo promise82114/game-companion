@@ -1,8 +1,8 @@
 # Tails Noir（Backbone）白金手冊
 
-PS5 本體、繁體中文、完整劇透的 GitHub Pages 靜態模組。**1.1.0 已補公開來源對話導航：35 張卡、93 個獨立核對項**；公開文字、影片作者說明、畫面抽查及 PS5 未實測分開記錄，見 [研究與驗收](docs/RESEARCH_AND_ACCEPTANCE.md)。
+PS5 本體、繁體中文、完整劇透的 GitHub Pages 靜態模組。**1.1.1 已補公開來源對話導航：35 張卡、93 個獨立核對項**；公開文字、影片作者說明、畫面抽查及 PS5 未實測分開記錄，見 [研究與驗收](docs/RESEARCH_AND_ACCEPTANCE.md)。
 
-筆的實驗台拾取窗口、取藥後製茶、夢境兩分支、Henry 徽章告別與 Belle 兩種脫困均有當下導航。公開來源支持路線不等於本次 PS5 跑通；True connection 隱藏算法仍有矛盾回報，保留正式發布門檻。
+筆的實驗台拾取窗口、取藥後製茶、夢境兩分支、Henry 徽章告別與 Belle 兩種脫困均有當下導航。公開來源支持路線不等於本次 PS5 跑通；True connection 隱藏算法仍有矛盾回報，網站照一般模組公開，PS5實測狀態另行標示。
 
 提供 27 座共用獎盃紀錄、三輪獨立章節路線、54 組同輪條件（含 19 段感情核對）、實際跳盃分流與額外補漏輪。第二輪止於 Act IV Belle，第三輪止於 Act II Samson；有漏杯時不宣稱三輪必定白金。
 
@@ -15,12 +15,12 @@ PS5 本體、繁體中文、完整劇透的 GitHub Pages 靜態模組。**1.1.0 
 ```powershell
 node games/tails-noir/prepare-data.mjs
 node games/tails-noir/verify.mjs
-node scripts/build.mjs --include-research
+node scripts/build.mjs
 node scripts/verify-site.mjs
 node server.mjs
 ```
 
-開啟 `/game-companion/games/tails-noir/`。若工作區有人並行重建 `_site`，可另外執行 `node games/tails-noir/preview.mjs`，使用 `http://127.0.0.1:4199/game-companion/games/tails-noir/` 的只讀模組預覽；此入口不提供遊戲目錄。根規格 `TAILS_NOIR_GAME_COMPANION_SPEC.md` 是使用者提供的資料產生來源，不應刪除；`prepare-data.mjs` 僅離線讀取規格，輸出追蹤的 `dist/data.json` 與規格 SHA256。分支行為在 `dist/data.js`，原創短選項與證據在 `dist/dialogues.js`，`dist/app.js` 負責呈現，參考譯名在 `dist/words.js`。根 build 直接複製可維護的 dist，不呼叫外部來源。module標為research，沿用工作區既有publicationStatus門檻，預設正式建置排除；本機須明確加 --include-research。
+開啟 `/game-companion/games/tails-noir/`。若工作區有人並行重建 `_site`，可另外執行 `node games/tails-noir/preview.mjs`，使用 `http://127.0.0.1:4199/game-companion/games/tails-noir/` 的只讀模組預覽；此入口不提供遊戲目錄。根規格 `TAILS_NOIR_GAME_COMPANION_SPEC.md` 是使用者提供的資料產生來源，不應刪除；`prepare-data.mjs` 僅離線讀取規格，輸出追蹤的 `dist/data.json` 與規格 SHA256。分支行為在 `dist/data.js`，原創短選項與證據在 `dist/dialogues.js`，`dist/app.js` 負責呈現，參考譯名在 `dist/words.js`。根 build 直接複製可維護的 dist，不呼叫外部來源。module標為published，一般建置納入正式目錄，不需 --include-research。
 
 隔離合成資料驗收：
 
@@ -42,4 +42,4 @@ node scripts/verify-tails-noir-browser.mjs
 - JSON 匯入先封存兩端原文、比較差異、下載復原包並確認；交易檢查原始進度 stamp，過期停止。未知ID／欄位保留並可再匯出，不計入完成率。不支援其他遊戲、平台或schema版本。
 - 不提供刪除PS5存檔或自動清理網站紀錄；以新補漏輪取代覆寫舊嘗試。網站JSON不是主機存檔。
 
-使用者已授權本批 commit／push；推送 main 觸發既有 Pages 流程，本模組仍保留研究發布門檻，結果以對應 Actions 為準。其他遊戲模組未修改。
+使用者已授權本批 commit／push；推送 main 觸發既有 Pages 流程，本模組已納入一般建置與正式目錄，結果以對應 Actions 為準。其他遊戲模組未修改。
