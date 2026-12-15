@@ -4,6 +4,12 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../_site/',import.meta.url));
 let files=0,links=0;
+const nmh3=path.join(root,'games/no-more-heroes-3');
+const nmh3Published=await fs.access(path.join(nmh3,'index.html')).then(()=>true,()=>false);
+if(nmh3Published){
+ for(const file of ['index.html','app.js','model.js','store.js','style.css','data.json','sw.js','ui-layout.css','ui-layout.js'])assert.equal(await fs.readFile(path.join(nmh3,file),'utf8'),await fs.readFile(new URL('../games/no-more-heroes-3/dist/'+file,import.meta.url),'utf8'),'NMH3來源與產物一致：'+file);
+ assert.ok((await fs.readFile(path.join(root,'index.html'),'utf8')).includes('href="games/no-more-heroes-3/"'));
+}else assert.equal(JSON.parse(await fs.readFile(new URL('../games/no-more-heroes-3/module.json',import.meta.url),'utf8')).publicationStatus,'research');
 const cocoon=path.join(root,'games/cocoon');
 for(const file of ['index.html','app.js','data.js','model.js','style.css'])assert.equal(await fs.readFile(path.join(cocoon,file),'utf8'),await fs.readFile(new URL('../games/cocoon/dist/'+file,import.meta.url),'utf8'),'COCOON來源與產物一致：'+file);
 assert.ok((await fs.readFile(path.join(root,'index.html'),'utf8')).includes('href="games/cocoon/"'));

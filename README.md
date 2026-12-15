@@ -1,5 +1,7 @@
 # Game Companion
 
+2026-12-15《英雄不再3／No More Heroes 3》1.0.0：十章普通路線、八研磨階段、264項核心收藏、52份配方、57防衛、44指定戰與51盃。植樹100、具名扭蛋67、公廁10及外帶6均已逐項收錄；8／10號用量與40號效果保留具體來源分歧，沒有冒稱PS5實測。舊進度及ID保留，一般build納入；已授權commit與push，沿既有main Pages流程發布，結果以對應Actions為準。[模組與啟動](games/no-more-heroes-3/README.md)、[來源差異與驗收](games/no-more-heroes-3/docs/IMPLEMENTATION.md)。
+
 2026-12-09 統一 17 款遊戲的側欄、1620px 靠左工作區、右上資料工具及 850px 備份／同步面板。共用呈現來源與四款 SW 的產生副本由既有 build／verify 維護；啟動本機 server 後可執行 `node scripts/verify-layout-browser.mjs` 檢查各尺寸、面板、下載與離線載入。使用者已授權本批 commit／push，沿既有 main GitHub Pages 流程部署；發布結果以對應提交的 Actions 與正式資源核對為準。見[共通規範](docs/UI_LAYOUT_STANDARD.md)及[實作紀錄](docs/reports/LAYOUT_ALIGNMENT_20261209.md)。
 
 2026-12-02 新增《Titanfall 2》首輪戰役手冊：九章81步、46頭盔、8配置／7核心、51盃及個人畢業目標；計時、多人、Master與白金均可依體驗取捨。獨立進度、跨分頁更新、條件撤銷與保護式匯入，首次載入後支援離線閱讀；本批已獲授權提交／推送，沿既有main Pages流程發布；部署結果以GitHub Actions為準。[模組與啟動](games/titanfall-2/README.md)、[研究／驗收限制](games/titanfall-2/docs/IMPLEMENTATION.md)。

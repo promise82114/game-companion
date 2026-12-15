@@ -1,5 +1,7 @@
 # Game Companion 目前架構
 
+2026-12-15 NMH3 1.0.0：`games/no-more-heroes-3/`沿用原生ES modules與共用交易store，獨立`game-companion.no-more-heroes-3.progress.v1`，schema1及舊ID不變。275實體／264核心收藏、52配方、44指定戰、57防衛；配方來源版本與六場機車評價放獨立settings鍵。故事、時光機、防衛分開；匯入封存雙端原文及條件交易，製作確認亦拒絕過期修訂。只快取自己的scope；無OAuth／Drive。一般build納入；本批已授權commit／push，發布結果以Actions為準；三項來源分歧與PS5證據界線見[驗收紀錄](../games/no-more-heroes-3/docs/IMPLEMENTATION.md)。
+
 2026-12-09 全部 17 款接入 `shared/ui-layout.css`／`ui-layout.js` 的共同外框與資料面板呈現層，沿用獨立頁面、主題及原有保存／同步事件。四款 SW 模組由根 build 產生同來源 scope 內副本，verify 檢查一致；共用呈現版本 `20261209.3` 可由 HTML 根節點核對。幾何、面板與離線回歸入口為 `scripts/verify-layout-browser.mjs`。見[實作與驗證紀錄](reports/LAYOUT_ALIGNMENT_20261209.md)。
 
 2026-12-02 Titanfall 2：`games/titanfall-2/`為獨立原生ES模組，根規格加離線產生器輸出九章81步、46頭盔、8配置與51盃。schema1獨立IndexedDB的steps／helmets／loadouts／trophies／settings／missions分開記錄，個人目標與達標提示不代填PSN。共用交易store原樣產生至本模組dist並逐字驗證，供scope內SW離線載入；快取、原文、快照皆限本遊戲前綴。無Drive；未操作其他遊戲進度；本批已獲授權提交／推送，沿既有main Pages流程發布。[模組](../games/titanfall-2/README.md)。

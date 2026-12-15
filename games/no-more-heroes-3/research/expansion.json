@@ -1,0 +1,4732 @@
+{
+  "version": "2026-12-15.2",
+  "sources": [
+    {
+      "id": "g8-chips",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/340773",
+      "title": "完整52晶片表",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-trees",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341214",
+      "title": "100植樹點及逐點外部現場圖",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-capsules",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341266",
+      "title": "三機台67具名扭蛋",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-junk",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341440",
+      "title": "材料分級與Boss掉落",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-sushi",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341023",
+      "title": "壽司品名、效果與分店價格",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-save",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341387",
+      "title": "手動存檔與公廁解鎖",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-matches",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341090",
+      "title": "各章指定戰入口／敵人",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-defense",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341024",
+      "title": "57防衛任務表",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-ngplus",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341796",
+      "title": "NG+繼承及清關檔選擇",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-difficulty",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341160",
+      "title": "四難度差異",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-rank",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341573",
+      "title": "結算評價機制",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-dragon",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341780",
+      "title": "龍一與六場競速前置",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-bosses",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/340393",
+      "title": "11個戰鬥Boss及音樂椅事件",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-area-sd",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/340793",
+      "title": "聖塔毀滅市地圖／存檔點圖示",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-area-pw",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341035",
+      "title": "完美世界地圖／存檔點圖示",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-area-td",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341179",
+      "title": "雷霆巨蛋地圖／存檔點圖示",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-area-cb",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341216",
+      "title": "戰鬥呼喚地圖／存檔點圖示",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "g8-area-nb",
+      "url": "https://game8.co/games/NoMoreHeroes3/archives/341277",
+      "title": "新巴西地圖／存檔點圖示",
+      "platform": "Switch／跨平台參考",
+      "confidence": "cross-platform",
+      "accessDate": "2026-12-15",
+      "notes": "以公開攻略的事實表建立原創摘要；不表示PS5實機驗收。"
+    },
+    {
+      "id": "sheet-full",
+      "url": "https://docs.google.com/spreadsheets/d/13tgw3se4TVAsE_dHSXvf7ajhMiIFXx2yaT2EmBJZVtY/edit",
+      "title": "Rynoweiss 52晶片材料試算表",
+      "platform": "Switch／社群",
+      "confidence": "community-report",
+      "accessDate": "2026-12-15",
+      "notes": "CSV已成功讀取；作者表示材料出自Game8，不能視為獨立第二實測。49誤列遙控器、50漏冰刨核心的差異已記錄。"
+    }
+  ],
+  "chips": [
+    {
+      "number": 1,
+      "nameEn": "Great Chip",
+      "costUc": 500,
+      "effect": "武器攻擊提高10%；承受傷害提高5%。",
+      "ingredients": [
+        {
+          "name": "Radio",
+          "qty": 3
+        },
+        {
+          "name": "Tape Deck",
+          "qty": 3
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 2,
+      "nameEn": "Great Chip-EX",
+      "costUc": 2000,
+      "effect": "武器攻擊提高15%；承受傷害提高10%。",
+      "ingredients": [
+        {
+          "name": "Silver Ore",
+          "qty": 6
+        },
+        {
+          "name": "Vinyl Doll",
+          "qty": 6
+        },
+        {
+          "name": "Chicken Feather",
+          "qty": 6
+        },
+        {
+          "name": "Minoru's Drive Gear",
+          "qty": 2
+        },
+        {
+          "name": "Baseball Bat",
+          "qty": 2
+        },
+        {
+          "name": "Diamond",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 3,
+      "nameEn": "Powered Chip",
+      "costUc": 500,
+      "effect": "摔技攻擊提高20%；承受傷害提高5%。",
+      "ingredients": [
+        {
+          "name": "TV Remote",
+          "qty": 3
+        },
+        {
+          "name": "World Literature Collection",
+          "qty": 3
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 4,
+      "nameEn": "Powered Chip-EX",
+      "costUc": 2000,
+      "effect": "摔技攻擊提高40%；承受傷害提高10%。",
+      "ingredients": [
+        {
+          "name": "Radio",
+          "qty": 3
+        },
+        {
+          "name": "Coconut",
+          "qty": 6
+        },
+        {
+          "name": "Moon Dust",
+          "qty": 6
+        },
+        {
+          "name": "Leopardium Alloy",
+          "qty": 2
+        },
+        {
+          "name": "Alligator Scale",
+          "qty": 2
+        },
+        {
+          "name": "Space Peacock Monster Core",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 5,
+      "nameEn": "Trigger Chip",
+      "costUc": 800,
+      "effect": "重攻擊提高10%；普通攻擊降低5%。",
+      "ingredients": [
+        {
+          "name": "Tape Deck",
+          "qty": 4
+        },
+        {
+          "name": "Satellite Fragment",
+          "qty": 4
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 6,
+      "nameEn": "Trigger Chip-EX",
+      "costUc": 2500,
+      "effect": "重攻擊提高15%；普通攻擊降低10%。",
+      "ingredients": [
+        {
+          "name": "Tape Deck",
+          "qty": 7
+        },
+        {
+          "name": "Satellite Fragment",
+          "qty": 7
+        },
+        {
+          "name": "Crystal",
+          "qty": 4
+        },
+        {
+          "name": "Rocket Fuel",
+          "qty": 4
+        },
+        {
+          "name": "Destroy Engine",
+          "qty": 1
+        },
+        {
+          "name": "Singularity Generation Device",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 7,
+      "nameEn": "Dyna Chip",
+      "costUc": 800,
+      "effect": "普通攻擊提高10%；重攻擊降低5%。",
+      "ingredients": [
+        {
+          "name": "Copper Ore",
+          "qty": 4
+        },
+        {
+          "name": "Moon Dust",
+          "qty": 4
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 8,
+      "nameEn": "Dyna Chip-EX",
+      "costUc": 2500,
+      "effect": "普通攻擊提高15%；重攻擊降低10%。",
+      "ingredients": [
+        {
+          "name": "Copper Ore",
+          "qty": 7
+        },
+        {
+          "name": "Moon Dust",
+          "qty": 4
+        },
+        {
+          "name": "Baseball Bat",
+          "qty": 4
+        },
+        {
+          "name": "Indecipherable Stone Tablet",
+          "qty": 4
+        },
+        {
+          "name": "Destroy Engine",
+          "qty": 1
+        },
+        {
+          "name": "Death Drive Mk-I",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": [
+        {
+          "id": "pc-guide",
+          "label": "2022 PC玩家指南用量",
+          "sourceIds": [
+            "farm"
+          ],
+          "ingredients": [
+            {
+              "name": "Copper Ore",
+              "qty": 7
+            },
+            {
+              "name": "Moon Dust",
+              "qty": 7
+            },
+            {
+              "name": "Baseball Bat",
+              "qty": 4
+            },
+            {
+              "name": "Indecipherable Stone Tablet",
+              "qty": 2
+            },
+            {
+              "name": "Destroy Engine",
+              "qty": 2
+            },
+            {
+              "name": "Death Drive Mk-I",
+              "qty": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "nameEn": "Death Kick Chip",
+      "costUc": 2000,
+      "effect": "死亡踢擊傷害提高10%。",
+      "ingredients": [
+        {
+          "name": "Radio",
+          "qty": 6
+        },
+        {
+          "name": "TV Remote",
+          "qty": 6
+        },
+        {
+          "name": "World Literature Collection",
+          "qty": 6
+        },
+        {
+          "name": "Minoru's Drive Gear",
+          "qty": 3
+        },
+        {
+          "name": "Lucky Cosmic Stone (Fake)",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 10,
+      "nameEn": "Death Kick Chip-EX",
+      "costUc": 3000,
+      "effect": "死亡踢擊傷害提高15%。",
+      "ingredients": [
+        {
+          "name": "World Literature Collection",
+          "qty": 8
+        },
+        {
+          "name": "Satellite Dish",
+          "qty": 7
+        },
+        {
+          "name": "Space Peacock Monster Core",
+          "qty": 2
+        },
+        {
+          "name": "DeathMan Strategy Guide",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": [
+        {
+          "id": "pc-guide",
+          "label": "2022 PC玩家指南用量",
+          "sourceIds": [
+            "farm"
+          ],
+          "ingredients": [
+            {
+              "name": "World Literature Collection",
+              "qty": 8
+            },
+            {
+              "name": "Satellite Dish",
+              "qty": 7
+            },
+            {
+              "name": "Space Peacock Monster Core",
+              "qty": 1
+            },
+            {
+              "name": "DeathMan Strategy Guide",
+              "qty": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "nameEn": "Death Force Chip",
+      "costUc": 2000,
+      "effect": "死亡念力傷害提高10%。",
+      "ingredients": [
+        {
+          "name": "Radio",
+          "qty": 6
+        },
+        {
+          "name": "Tape Deck",
+          "qty": 6
+        },
+        {
+          "name": "Moon Dust",
+          "qty": 6
+        },
+        {
+          "name": "Opal",
+          "qty": 3
+        },
+        {
+          "name": "Gold Magnet",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 12,
+      "nameEn": "Death Force Chip-EX",
+      "costUc": 3000,
+      "effect": "死亡念力傷害提高15%。",
+      "ingredients": [
+        {
+          "name": "Radio",
+          "qty": 8
+        },
+        {
+          "name": "Opal",
+          "qty": 7
+        },
+        {
+          "name": "Gold Magnet",
+          "qty": 2
+        },
+        {
+          "name": "Ohma Tears",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 13,
+      "nameEn": "Death Slow Chip",
+      "costUc": 2000,
+      "effect": "死亡緩速持續時間延長10%。",
+      "ingredients": [
+        {
+          "name": "Silver Ore",
+          "qty": 6
+        },
+        {
+          "name": "Nickel",
+          "qty": 6
+        },
+        {
+          "name": "Satellite Fragment",
+          "qty": 6
+        },
+        {
+          "name": "Hockey Stick",
+          "qty": 3
+        },
+        {
+          "name": "Ninja Armor Kevlar",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 14,
+      "nameEn": "Death Slow Chip-EX",
+      "costUc": 3000,
+      "effect": "死亡緩速持續時間延長15%。",
+      "ingredients": [
+        {
+          "name": "Silver Ore",
+          "qty": 8
+        },
+        {
+          "name": "Hockey Stick",
+          "qty": 7
+        },
+        {
+          "name": "Ninja Armor Kevlar",
+          "qty": 2
+        },
+        {
+          "name": "Taxidermy Chupacabra",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 15,
+      "nameEn": "Death Rain Chip",
+      "costUc": 2000,
+      "effect": "死亡雨傷害提高15%。",
+      "ingredients": [
+        {
+          "name": "Silver Ore",
+          "qty": 6
+        },
+        {
+          "name": "Nickel",
+          "qty": 6
+        },
+        {
+          "name": "Chicken Feather",
+          "qty": 6
+        },
+        {
+          "name": "Jackal Fang",
+          "qty": 3
+        },
+        {
+          "name": "Arcade Circuit Board",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 16,
+      "nameEn": "Death Rain Chip-EX",
+      "costUc": 3000,
+      "effect": "死亡雨傷害提高30%。",
+      "ingredients": [
+        {
+          "name": "Chicken Feather",
+          "qty": 8
+        },
+        {
+          "name": "Jackal Fang",
+          "qty": 7
+        },
+        {
+          "name": "Kimmy's 2nd Single",
+          "qty": 2
+        },
+        {
+          "name": "Twin Fist Beast Blood Crystal",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 17,
+      "nameEn": "Jack Chip",
+      "costUc": 1200,
+      "effect": "生命值20%以下，武器攻擊提高15%。",
+      "ingredients": [
+        {
+          "name": "Silver Ore",
+          "qty": 5
+        },
+        {
+          "name": "Satellite Fragment",
+          "qty": 5
+        },
+        {
+          "name": "Watch",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 18,
+      "nameEn": "Jack Chip-EX",
+      "costUc": 3500,
+      "effect": "生命值20%以下，武器攻擊提高20%。",
+      "ingredients": [
+        {
+          "name": "Watch",
+          "qty": 6
+        },
+        {
+          "name": "Leopardium Alloy",
+          "qty": 6
+        },
+        {
+          "name": "Ice Shaver Monster Core",
+          "qty": 6
+        },
+        {
+          "name": "Black Hole Egg",
+          "qty": 1
+        },
+        {
+          "name": "Mark of a Goddamn Superhero",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 19,
+      "nameEn": "Ace Chip",
+      "costUc": 800,
+      "effect": "生命值80%以上，武器攻擊提高8%。",
+      "ingredients": [
+        {
+          "name": "TV Remote",
+          "qty": 4
+        },
+        {
+          "name": "Coconut",
+          "qty": 4
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 20,
+      "nameEn": "Ace Chip-EX",
+      "costUc": 2500,
+      "effect": "生命值80%以上，武器攻擊提高14%。",
+      "ingredients": [
+        {
+          "name": "TV Remote",
+          "qty": 7
+        },
+        {
+          "name": "Coconut",
+          "qty": 7
+        },
+        {
+          "name": "Opal",
+          "qty": 4
+        },
+        {
+          "name": "Alligator Scale",
+          "qty": 4
+        },
+        {
+          "name": "Bizarre Jelly Dojin Comic",
+          "qty": 1
+        },
+        {
+          "name": "Galactic Rolling Thunder Rainbow",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 21,
+      "nameEn": "Leo Chip",
+      "costUc": 1600,
+      "effect": "倒地起身後10秒，武器攻擊提高20%。",
+      "ingredients": [
+        {
+          "name": "World Literature Collection",
+          "qty": 6
+        },
+        {
+          "name": "Movie Flyer",
+          "qty": 6
+        },
+        {
+          "name": "Shredded Snake Skin",
+          "qty": 6
+        },
+        {
+          "name": "Rhino Horn",
+          "qty": 3
+        },
+        {
+          "name": "Ohma Mucus",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 22,
+      "nameEn": "Leo Chip-EX",
+      "costUc": 3000,
+      "effect": "倒地起身後10秒，武器攻擊提高30%。",
+      "ingredients": [
+        {
+          "name": "Shredded Snake Skin",
+          "qty": 8
+        },
+        {
+          "name": "Rhino Horn",
+          "qty": 7
+        },
+        {
+          "name": "Ohma Mucus",
+          "qty": 1
+        },
+        {
+          "name": "True Lucky Cosmic Stone",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 23,
+      "nameEn": "Gaia Chip",
+      "costUc": 1200,
+      "effect": "完美閃避後的慢動作期間，武器攻擊提高10%。",
+      "ingredients": [
+        {
+          "name": "World Literature Collection",
+          "qty": 5
+        },
+        {
+          "name": "Movie Flyer",
+          "qty": 5
+        },
+        {
+          "name": "Crystal",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 24,
+      "nameEn": "Gaia Chip-EX",
+      "costUc": 3000,
+      "effect": "完美閃避後的慢動作期間，武器攻擊提高20%。",
+      "ingredients": [
+        {
+          "name": "Movie Flyer",
+          "qty": 8
+        },
+        {
+          "name": "Crystal",
+          "qty": 7
+        },
+        {
+          "name": "Lucky Cosmic Stone (Fake)",
+          "qty": 2
+        },
+        {
+          "name": "Destroy Brain",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 25,
+      "nameEn": "Taro Chip",
+      "costUc": 1600,
+      "effect": "完美閃避後的慢動作期間，摔技攻擊提高20%。",
+      "ingredients": [
+        {
+          "name": "TV Remote",
+          "qty": 6
+        },
+        {
+          "name": "Copper Ore",
+          "qty": 6
+        },
+        {
+          "name": "World Literature Collection",
+          "qty": 6
+        },
+        {
+          "name": "Rocket Fuel",
+          "qty": 3
+        },
+        {
+          "name": "Twin Fist Beast Mane",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 26,
+      "nameEn": "Taro Chip-EX",
+      "costUc": 3500,
+      "effect": "完美閃避後的慢動作期間，摔技攻擊提高40%。",
+      "ingredients": [
+        {
+          "name": "Opal",
+          "qty": 6
+        },
+        {
+          "name": "Alien Hair Conditioner",
+          "qty": 6
+        },
+        {
+          "name": "Rocket Fuel",
+          "qty": 6
+        },
+        {
+          "name": "Twin Fist Beast Mane",
+          "qty": 1
+        },
+        {
+          "name": "Grape Juice",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 27,
+      "nameEn": "Taiga Chip",
+      "costUc": 500,
+      "effect": "承受傷害降低10%；武器攻擊降低5%。",
+      "ingredients": [
+        {
+          "name": "Nickel",
+          "qty": 3
+        },
+        {
+          "name": "Copper Ore",
+          "qty": 3
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 28,
+      "nameEn": "Taiga Chip-EX",
+      "costUc": 2000,
+      "effect": "承受傷害降低15%；武器攻擊降低10%。",
+      "ingredients": [
+        {
+          "name": "Tape Deck",
+          "qty": 6
+        },
+        {
+          "name": "Copper Ore",
+          "qty": 6
+        },
+        {
+          "name": "Satellite Fragment",
+          "qty": 6
+        },
+        {
+          "name": "Alien Hair Conditioner",
+          "qty": 2
+        },
+        {
+          "name": "Indecipherable Stone Tablet",
+          "qty": 2
+        },
+        {
+          "name": "Brown Bear Gallbladder",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 29,
+      "nameEn": "Reiga Chip",
+      "costUc": 500,
+      "effect": "成功格擋後的電力消耗減少20%。",
+      "ingredients": [
+        {
+          "name": "World Literature Collection",
+          "qty": 3
+        },
+        {
+          "name": "Coconut",
+          "qty": 3
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 30,
+      "nameEn": "Reiga Chip-EX",
+      "costUc": 2000,
+      "effect": "成功格擋後的電力消耗減少30%。",
+      "ingredients": [
+        {
+          "name": "Nickel",
+          "qty": 6
+        },
+        {
+          "name": "Movie Flyer",
+          "qty": 6
+        },
+        {
+          "name": "Shredded Snake Skin",
+          "qty": 6
+        },
+        {
+          "name": "Crystal",
+          "qty": 2
+        },
+        {
+          "name": "Ice Shaver Monster Core",
+          "qty": 2
+        },
+        {
+          "name": "Bizarre Jelly Dojin Comic",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 31,
+      "nameEn": "Cosmos Chip",
+      "costUc": 800,
+      "effect": "激情量表流失速度降低30%。",
+      "ingredients": [
+        {
+          "name": "Nickel",
+          "qty": 4
+        },
+        {
+          "name": "Shredded Snake Skin",
+          "qty": 4
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 32,
+      "nameEn": "Cosmos Chip-EX",
+      "costUc": 2500,
+      "effect": "激情量表流失速度降低50%。",
+      "ingredients": [
+        {
+          "name": "Nickel",
+          "qty": 7
+        },
+        {
+          "name": "Shredded Snake Skin",
+          "qty": 7
+        },
+        {
+          "name": "Watch",
+          "qty": 4
+        },
+        {
+          "name": "Jackal Fang",
+          "qty": 4
+        },
+        {
+          "name": "Muscat Juice",
+          "qty": 1
+        },
+        {
+          "name": "Brown Bear Gallbladder",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 33,
+      "nameEn": "Nexus Chip",
+      "costUc": 1200,
+      "effect": "生命值20%以下，承受傷害降低10%。",
+      "ingredients": [
+        {
+          "name": "Chicken Feather",
+          "qty": 5
+        },
+        {
+          "name": "Moon Dust",
+          "qty": 5
+        },
+        {
+          "name": "Baseball Bat",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 34,
+      "nameEn": "Nexus Chip-EX",
+      "costUc": 3500,
+      "effect": "生命值20%以下，承受傷害降低20%。",
+      "ingredients": [
+        {
+          "name": "Minoru's Drive Gear",
+          "qty": 6
+        },
+        {
+          "name": "Baseball Bat",
+          "qty": 6
+        },
+        {
+          "name": "Jackal Fang",
+          "qty": 6
+        },
+        {
+          "name": "Emerald Knight Mask",
+          "qty": 1
+        },
+        {
+          "name": "Nova Rocket Fragment",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 35,
+      "nameEn": "Noa Chip",
+      "costUc": 800,
+      "effect": "生命值80%以上，承受傷害降低7%。",
+      "ingredients": [
+        {
+          "name": "Radio",
+          "qty": 4
+        },
+        {
+          "name": "Vinyl Doll",
+          "qty": 4
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 36,
+      "nameEn": "Noa Chip-EX",
+      "costUc": 2500,
+      "effect": "生命值80%以上，承受傷害降低14%。",
+      "ingredients": [
+        {
+          "name": "Radio",
+          "qty": 7
+        },
+        {
+          "name": "Vinyl Doll",
+          "qty": 7
+        },
+        {
+          "name": "Satellite Dish",
+          "qty": 4
+        },
+        {
+          "name": "Rhino Horn",
+          "qty": 4
+        },
+        {
+          "name": "Arcade Circuit Board",
+          "qty": 1
+        },
+        {
+          "name": "Nightreaper Blade",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 37,
+      "nameEn": "Justice Chip",
+      "costUc": 1600,
+      "effect": "倒地起身後10秒，承受傷害降低20%。",
+      "ingredients": [
+        {
+          "name": "Tape Deck",
+          "qty": 6
+        },
+        {
+          "name": "Vinyl Doll",
+          "qty": 6
+        },
+        {
+          "name": "Shredded Snake Skin",
+          "qty": 6
+        },
+        {
+          "name": "Watch",
+          "qty": 3
+        },
+        {
+          "name": "Arcade Circuit Board",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 38,
+      "nameEn": "Justice Chip-EX",
+      "costUc": 3000,
+      "effect": "倒地起身後10秒，承受傷害降低30%。",
+      "ingredients": [
+        {
+          "name": "Tape Deck",
+          "qty": 8
+        },
+        {
+          "name": "Watch",
+          "qty": 7
+        },
+        {
+          "name": "Arcade Circuit Board",
+          "qty": 2
+        },
+        {
+          "name": "Singularity Generation Device",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 39,
+      "nameEn": "Ginga Chip",
+      "costUc": 500,
+      "effect": "完美閃避的慢動作延長50%。",
+      "ingredients": [
+        {
+          "name": "Movie Flyer",
+          "qty": 3
+        },
+        {
+          "name": "Vinyl Doll",
+          "qty": 3
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 40,
+      "nameEn": "Ginga Chip-EX",
+      "costUc": 2000,
+      "effect": "完美閃避的慢動作延長50%（來源表與普通版同值，保留來源原有數值）。",
+      "ingredients": [
+        {
+          "name": "TV Remote",
+          "qty": 6
+        },
+        {
+          "name": "Silver Ore",
+          "qty": 6
+        },
+        {
+          "name": "Vinyl Doll",
+          "qty": 6
+        },
+        {
+          "name": "Satellite Dish",
+          "qty": 2
+        },
+        {
+          "name": "Space Sheath Monster Core",
+          "qty": 2
+        },
+        {
+          "name": "Amethyst",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 41,
+      "nameEn": "Victory Chip",
+      "costUc": 500,
+      "effect": "激情量表增加量提高50%。",
+      "ingredients": [
+        {
+          "name": "Shredded Snake Skin",
+          "qty": 3
+        },
+        {
+          "name": "Chicken Feather",
+          "qty": 3
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 42,
+      "nameEn": "Victory Chip-EX",
+      "costUc": 2000,
+      "effect": "激情量表增加量提高100%。",
+      "ingredients": [
+        {
+          "name": "Chicken Feather",
+          "qty": 6
+        },
+        {
+          "name": "Coconut",
+          "qty": 6
+        },
+        {
+          "name": "Moon Dust",
+          "qty": 6
+        },
+        {
+          "name": "Hockey Stick",
+          "qty": 2
+        },
+        {
+          "name": "Rhino Horn",
+          "qty": 2
+        },
+        {
+          "name": "Kimmy's 2nd Single",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 43,
+      "nameEn": "Orb Chip",
+      "costUc": 1200,
+      "effect": "手動充電的回復量提高50%。",
+      "ingredients": [
+        {
+          "name": "Coconut",
+          "qty": 5
+        },
+        {
+          "name": "Satellite Fragment",
+          "qty": 5
+        },
+        {
+          "name": "Alligator Scale",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 44,
+      "nameEn": "Orb Chip-EX",
+      "costUc": 3000,
+      "effect": "手動充電的回復量提高100%。",
+      "ingredients": [
+        {
+          "name": "Coconut",
+          "qty": 8
+        },
+        {
+          "name": "Alligator Scale",
+          "qty": 7
+        },
+        {
+          "name": "Amethyst",
+          "qty": 2
+        },
+        {
+          "name": "Cross Sword",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 45,
+      "nameEn": "Tiga Chip",
+      "costUc": 5000,
+      "effect": "電力消耗降低100%，對付電量瓶頸；仍須處理Boss特殊機制。",
+      "ingredients": [
+        {
+          "name": "Utopiland Blueprints",
+          "qty": 2
+        },
+        {
+          "name": "Nova Rocket Fragment",
+          "qty": 1
+        },
+        {
+          "name": "Kimmy's Recorder",
+          "qty": 1
+        },
+        {
+          "name": "Grape Juice",
+          "qty": 1
+        },
+        {
+          "name": "Cross Sword",
+          "qty": 1
+        },
+        {
+          "name": "Mark of a Goddamn Superhero",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 46,
+      "nameEn": "Z Chip",
+      "costUc": 5000,
+      "effect": "死亡手套技能冷卻歸零；同一技能須等本次效果結束才能重放。",
+      "ingredients": [
+        {
+          "name": "Baptiste Family Secret Treasure",
+          "qty": 2
+        },
+        {
+          "name": "Destroy Brain",
+          "qty": 1
+        },
+        {
+          "name": "Galactic Rolling Thunder Rainbow",
+          "qty": 1
+        },
+        {
+          "name": "Nightreaper Blade",
+          "qty": 1
+        },
+        {
+          "name": "Twin Fist Beast Blood Crystal",
+          "qty": 1
+        },
+        {
+          "name": "Grape Juice",
+          "qty": 1
+        },
+        {
+          "name": "Singularity Generation Device",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 47,
+      "nameEn": "Mebius Chip",
+      "costUc": 2500,
+      "effect": "生命值10%以下：武器攻擊＋10%、摔技＋20%、承受傷害－10%、耗電－10%。",
+      "ingredients": [
+        {
+          "name": "Movie Flyer",
+          "qty": 7
+        },
+        {
+          "name": "Chicken Feather",
+          "qty": 7
+        },
+        {
+          "name": "Leopardium Alloy",
+          "qty": 4
+        },
+        {
+          "name": "Crystal",
+          "qty": 4
+        },
+        {
+          "name": "Bizarre Jelly Dojin Comic",
+          "qty": 1
+        },
+        {
+          "name": "DeathMan Strategy Guide",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 48,
+      "nameEn": "Mebius Chip-EX",
+      "costUc": 3500,
+      "effect": "生命值10%以下：武器攻擊＋20%、摔技＋30%、承受傷害－20%、耗電－20%。",
+      "ingredients": [
+        {
+          "name": "Leopardium Alloy",
+          "qty": 6
+        },
+        {
+          "name": "Crystal",
+          "qty": 6
+        },
+        {
+          "name": "Space Sheath Monster Core",
+          "qty": 6
+        },
+        {
+          "name": "Black Hole Egg",
+          "qty": 1
+        },
+        {
+          "name": "Nightreaper Blade",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 49,
+      "nameEn": "80 Chip",
+      "costUc": 1200,
+      "effect": "步行接近探索物件時，以音效與震動提示。",
+      "ingredients": [
+        {
+          "name": "Copper Ore",
+          "qty": 5
+        },
+        {
+          "name": "Vinyl Doll",
+          "qty": 5
+        },
+        {
+          "name": "Indecipherable Stone Tablet",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": [],
+      "correction": "試算表列TV Remote×5；Game8與2022玩家指南一致為Vinyl Doll×5，本表採後者。"
+    },
+    {
+      "number": 50,
+      "nameEn": "80 Chip-EX",
+      "costUc": 3500,
+      "effect": "步行或騎車接近探索物件時，以音效與震動提示。",
+      "ingredients": [
+        {
+          "name": "Alien Hair Conditioner",
+          "qty": 6
+        },
+        {
+          "name": "Indecipherable Stone Tablet",
+          "qty": 6
+        },
+        {
+          "name": "Ice Shaver Monster Core",
+          "qty": 6
+        },
+        {
+          "name": "Muscat Juice",
+          "qty": 1
+        },
+        {
+          "name": "Cross Sword",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": [],
+      "correction": "試算表漏Ice Shaver Monster Core；完整表列核心×6，本表保留此需求。"
+    },
+    {
+      "number": 51,
+      "nameEn": "Xenon Chip",
+      "costUc": 3500,
+      "effect": "武器造成傷害的5%回復為生命。",
+      "ingredients": [
+        {
+          "name": "Minoru's Drive Gear",
+          "qty": 6
+        },
+        {
+          "name": "Hockey Stick",
+          "qty": 6
+        },
+        {
+          "name": "Rocket Fuel",
+          "qty": 6
+        },
+        {
+          "name": "Emerald Knight Mask",
+          "qty": 1
+        },
+        {
+          "name": "Twin Fist Beast Blood Crystal",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    },
+    {
+      "number": 52,
+      "nameEn": "Legend Chip",
+      "costUc": 3500,
+      "effect": "光束刀第一擊發出遠距斬擊。",
+      "ingredients": [
+        {
+          "name": "Baseball Bat",
+          "qty": 6
+        },
+        {
+          "name": "Rhino Horn",
+          "qty": 6
+        },
+        {
+          "name": "Space Sheath Monster Core",
+          "qty": 6
+        },
+        {
+          "name": "Utopiland Blueprints",
+          "qty": 1
+        },
+        {
+          "name": "Singularity Generation Device",
+          "qty": 1
+        }
+      ],
+      "sourceIds": [
+        "g8-chips",
+        "sheet-full"
+      ],
+      "variants": []
+    }
+  ],
+  "trees": [
+    {
+      "number": 1,
+      "areaId": "sd",
+      "position": "委託人正前方的植樹圈",
+      "imageUrl": "https://img.game8.co/3411255/fb228dd3cdf38d88fb63c99ba9a7a93d.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 2,
+      "areaId": "sd",
+      "position": "兩條道路交會的人行道",
+      "imageUrl": "https://img.game8.co/3411231/4b7b32048588dc7f58cb68307f14305f.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 3,
+      "areaId": "sd",
+      "position": "建物內凹處，與4號相鄰",
+      "imageUrl": "https://img.game8.co/3411232/c9a99215019d5d9a8fb15c93ca87badd.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 4,
+      "areaId": "sd",
+      "position": "同一內凹處的另一圈，與3號相鄰",
+      "imageUrl": "https://img.game8.co/3411233/488587ce25513622928cb441977c508b.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 5,
+      "areaId": "sd",
+      "position": "建物背後棚架旁",
+      "imageUrl": "https://img.game8.co/3411234/eed2b98a742b2bdfdb0b7958edd3f4b6.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 6,
+      "areaId": "sd",
+      "position": "後院未整理側的棚架旁",
+      "imageUrl": "https://img.game8.co/3411256/c556d8625812e8f74411e0a9de4a0ec0.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 7,
+      "areaId": "sd",
+      "position": "空地側邊，與8號相鄰",
+      "imageUrl": "https://img.game8.co/3411254/947e62fb0bf04adf6c93112c42f001d7.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 8,
+      "areaId": "sd",
+      "position": "同一空地角落，與7號相鄰",
+      "imageUrl": "https://img.game8.co/3411237/598102b8e93daba72af55cacfc075351.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 9,
+      "areaId": "sd",
+      "position": "WESN採礦兼職入口附近",
+      "imageUrl": "https://img.game8.co/3411252/ff3b0328ae6e4450773f04e06128cd57.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 10,
+      "areaId": "sd",
+      "position": "毀滅球場旁草地，與11號相鄰",
+      "imageUrl": "https://img.game8.co/3411253/85eabf7c67c707983f966d79b7b9a9e5.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 11,
+      "areaId": "sd",
+      "position": "同片球場草地的另一圈，與10號相鄰",
+      "imageUrl": "https://img.game8.co/3411238/49b470e0dcaab71a08aecb008021590c.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 12,
+      "areaId": "sd",
+      "position": "三個植栽槽之間",
+      "imageUrl": "https://img.game8.co/3411257/0a7347269ce232822e4d7de1677a7904.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 13,
+      "areaId": "sd",
+      "position": "Amy服飾店建物轉角",
+      "imageUrl": "https://img.game8.co/3411240/b81bf33ebb5ff4bcc5db02cd08a1d845.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 14,
+      "areaId": "sd",
+      "position": "Amy服飾店的Coffee Break招牌前",
+      "imageUrl": "https://img.game8.co/3411235/81a5877b8830e962d3019ea1b645309d.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 15,
+      "areaId": "sd",
+      "position": "爵士俱樂部西側轉角",
+      "imageUrl": "https://img.game8.co/3411239/af02e0f70dd852cf55a6a89d59fd10af.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 16,
+      "areaId": "sd",
+      "position": "爵士俱樂部南側轉角",
+      "imageUrl": "https://img.game8.co/3411241/e14bc1c5bcc1254646bbdaa9175dd57e.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 17,
+      "areaId": "sd",
+      "position": "爵士俱樂部北側轉角",
+      "imageUrl": "https://img.game8.co/3411242/cd190f8dd65789a5731bf0bd830ca1e2.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 18,
+      "areaId": "sd",
+      "position": "Tyrannomarket Rex建物旁",
+      "imageUrl": "https://img.game8.co/3411243/e7f2c6c732d40dd976a2403233fad85c.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 19,
+      "areaId": "sd",
+      "position": "跳台旁草地",
+      "imageUrl": "https://img.game8.co/3411244/38865adb7b347b379a97f6badaf16143.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 20,
+      "areaId": "sd",
+      "position": "四棟建物圍出的中央",
+      "imageUrl": "https://img.game8.co/3411247/e63a3b042be161d0e368ced7b504728e.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 21,
+      "areaId": "sd",
+      "position": "碼頭上的一圈，與22、23號同區",
+      "imageUrl": "https://img.game8.co/3411246/b0f3736555f083ad364042c6c0f3681c.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 22,
+      "areaId": "sd",
+      "position": "同一碼頭的第二圈，與21、23號同區",
+      "imageUrl": "https://img.game8.co/3411236/61bb8d297750141ee327fddbd48f8392.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 23,
+      "areaId": "sd",
+      "position": "同一碼頭的第三圈，與21、22號同區",
+      "imageUrl": "https://img.game8.co/3411245/1c46435c91d7e00f98ff1849e47ae0bf.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 24,
+      "areaId": "sd",
+      "position": "Blue Face Jeans Co.建物前",
+      "imageUrl": "https://img.game8.co/3411248/99895e66dd73fa16c1ef942ced3c87a0.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 25,
+      "areaId": "sd",
+      "position": "窗戶貼SALE的建物旁",
+      "imageUrl": "https://img.game8.co/3411249/72c482719210908c18ba2703c5bd1916.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 26,
+      "areaId": "sd",
+      "position": "倉庫之間藏起的小空間",
+      "imageUrl": "https://img.game8.co/3411250/2c6979c80ff732a1fb5d41971b2d4da6.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 27,
+      "areaId": "sd",
+      "position": "墓園內",
+      "imageUrl": "https://img.game8.co/3411259/ee986e0a2cd23c7ee50bae27542cce84.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 28,
+      "areaId": "sd",
+      "position": "旅館後方、Beef Head旁巷子",
+      "imageUrl": "https://img.game8.co/3411251/a1a04100e34e7645f2be73b69eec5bf0.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 29,
+      "areaId": "sd",
+      "position": "交流道旁草地",
+      "imageUrl": "https://img.game8.co/3411258/3b03d47e813721eecaf67e7fff03605e.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 30,
+      "areaId": "pw",
+      "position": "高速道路旁植栽槽",
+      "imageUrl": "https://img.game8.co/3411386/6bb6c1a79ab6cc6c5a44323c3f1f7d31.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 31,
+      "areaId": "pw",
+      "position": "東北角草地",
+      "imageUrl": "https://img.game8.co/3411362/f0bec05596d8bf14b18de545bf5c839b.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 32,
+      "areaId": "pw",
+      "position": "高速公路北側長條草地，與33、34號同列",
+      "imageUrl": "https://img.game8.co/3411363/738636d0baa1d6312c8812d98c3de516.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 33,
+      "areaId": "pw",
+      "position": "同一長條草地中段，與32、34號同列",
+      "imageUrl": "https://img.game8.co/3411364/249750c4d6d41d3c2887c5145d0ad950.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 34,
+      "areaId": "pw",
+      "position": "同一長條草地另一端，與32、33號同列",
+      "imageUrl": "https://img.game8.co/3411367/fd7a1bc865c3f45ab0f007b52957cc1b.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 35,
+      "areaId": "pw",
+      "position": "Dead Food Market後方停車場",
+      "imageUrl": "https://img.game8.co/3411368/e253dc38e9a95219ae5f02cc87fb1e43.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 36,
+      "areaId": "pw",
+      "position": "南側公廁後方空地",
+      "imageUrl": "https://img.game8.co/3411387/e667a3bc0a38fce6fcc0a7ab7107ad00.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 37,
+      "areaId": "pw",
+      "position": "磚造建物旁",
+      "imageUrl": "https://img.game8.co/3411369/7d2487bc68217a8ae291b491e31cd1b5.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 38,
+      "areaId": "pw",
+      "position": "有磚圍牆的灰色房屋旁",
+      "imageUrl": "https://img.game8.co/3411370/b076df13175a545a7e8301a2b8e32529.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 39,
+      "areaId": "pw",
+      "position": "磚路兩張長椅之間",
+      "imageUrl": "https://img.game8.co/3411388/448e459499dce224c8e68e3407e06e42.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 40,
+      "areaId": "pw",
+      "position": "教堂旁",
+      "imageUrl": "https://img.game8.co/3411371/54d15d374a64bd415e2d9f1fed9266c4.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 41,
+      "areaId": "pw",
+      "position": "餐館旁三角草地",
+      "imageUrl": "https://img.game8.co/3411389/a50d73a56f66bc97831dd9fa72be362b.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 42,
+      "areaId": "pw",
+      "position": "加油站後方第一圈，與43、44號同組",
+      "imageUrl": "https://img.game8.co/3411365/a3e291099f745c77b6b151cf19681ff2.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 43,
+      "areaId": "pw",
+      "position": "加油站後方第二圈，與42、44號同組",
+      "imageUrl": "https://img.game8.co/3411372/b0af6ddd8e4709b6c5800b34fbc261d0.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 44,
+      "areaId": "pw",
+      "position": "加油站後方第三圈，與42、43號同組",
+      "imageUrl": "https://img.game8.co/3411373/5d484e7774fb9eca1edd03c88b69cbae.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 45,
+      "areaId": "pw",
+      "position": "輸電塔旁一圈，與46號相鄰",
+      "imageUrl": "https://img.game8.co/3411391/29c996408e2804181533a229967f0c63.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 46,
+      "areaId": "pw",
+      "position": "同一輸電塔旁另一圈，與45號相鄰",
+      "imageUrl": "https://img.game8.co/3411393/9d8c833ee73db555c6ac08148d6f0f84.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 47,
+      "areaId": "pw",
+      "position": "三角草地第一圈，與48、49號同組",
+      "imageUrl": "https://img.game8.co/3411390/0cdbfc7daff27354bf6d0eecf61655fa.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 48,
+      "areaId": "pw",
+      "position": "三角草地第二圈，與47、49號同組",
+      "imageUrl": "https://img.game8.co/3411374/fb66c76cb149aeb9f915b8829af259ad.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 49,
+      "areaId": "pw",
+      "position": "三角草地第三圈，與47、48號同組",
+      "imageUrl": "https://img.game8.co/3411375/599579db8e5ee3b6d490a1431113c752.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 50,
+      "areaId": "pw",
+      "position": "石圍牆民宅旁",
+      "imageUrl": "https://img.game8.co/3411392/931388673a751948d7d455ac31015902.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 51,
+      "areaId": "pw",
+      "position": "磚圍牆的米色民宅旁",
+      "imageUrl": "https://img.game8.co/3411376/21ab399817c57ddaa7e4f5eee8819e74.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 52,
+      "areaId": "pw",
+      "position": "高木圍牆民宅旁",
+      "imageUrl": "https://img.game8.co/3411377/0abd74bec5a3ac6b61ace0d92d7ea54b.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 53,
+      "areaId": "pw",
+      "position": "藍屋頂的米色民宅旁",
+      "imageUrl": "https://img.game8.co/3411378/2a7781218f7490616983f185b30315da.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 54,
+      "areaId": "pw",
+      "position": "街角未上漆尖木柵民宅旁",
+      "imageUrl": "https://img.game8.co/3411379/fc3d5c086941d79d869c136931835a02.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 55,
+      "areaId": "pw",
+      "position": "民宅與小屋之間",
+      "imageUrl": "https://img.game8.co/3411366/fcd852bba14919404267ca9106183657.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 56,
+      "areaId": "pw",
+      "position": "附小屋民宅的前院",
+      "imageUrl": "https://img.game8.co/3411380/474736b62fcd91a8fdcda92f6865ba42.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 57,
+      "areaId": "pw",
+      "position": "石圍牆民宅正前方",
+      "imageUrl": "https://img.game8.co/3411381/8f9c4b0ea0f09b312b58144e23d750fd.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 58,
+      "areaId": "pw",
+      "position": "袋狀路末端的米色民宅旁",
+      "imageUrl": "https://img.game8.co/3411382/bb52109018477904ad8ea245100140c2.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 59,
+      "areaId": "pw",
+      "position": "無草皮地塊上的民宅旁",
+      "imageUrl": "https://img.game8.co/3411383/60c72fd8bd7172efb58f5f9e0678f206.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 60,
+      "areaId": "pw",
+      "position": "袋狀路的中央草地",
+      "imageUrl": "https://img.game8.co/3411385/d6173fe2cec27ad4281671e1b689688c.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 61,
+      "areaId": "pw",
+      "position": "袋狀路內兩棟民宅之間",
+      "imageUrl": "https://img.game8.co/3411384/8206b55a7a363c7aaae789c9c5ca59ea.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 62,
+      "areaId": "td",
+      "position": "交流道東側",
+      "imageUrl": "https://img.game8.co/3411451/c12d29091518dfd3a9eb2c7f42554948.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 63,
+      "areaId": "td",
+      "position": "交流道附近中央道路西側",
+      "imageUrl": "https://img.game8.co/3411452/62b5a02fd40d43efd0a39d2e8be5f52c.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 64,
+      "areaId": "td",
+      "position": "交流道附近中央道路東側",
+      "imageUrl": "https://img.game8.co/3411434/7fdc1da693fc778ccfe88a4785562fa5.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 65,
+      "areaId": "td",
+      "position": "向西支路以南，中央道路西側",
+      "imageUrl": "https://img.game8.co/3411435/1b19fbc09af5fbc23e936409cf6d887c.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 66,
+      "areaId": "td",
+      "position": "中央道路東側，正對向西支路",
+      "imageUrl": "https://img.game8.co/3411436/e7073eb1b24faec97e608dc83ec70dac.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 67,
+      "areaId": "td",
+      "position": "地圖西南空曠區",
+      "imageUrl": "https://img.game8.co/3411439/30c2c517869c1df249015d965399a44a.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 68,
+      "areaId": "td",
+      "position": "地圖東南空曠區",
+      "imageUrl": "https://img.game8.co/3411441/c2479677d6f668210126ee381e6fe56c.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 69,
+      "areaId": "td",
+      "position": "雷霆巨蛋ATM旁",
+      "imageUrl": "https://img.game8.co/3411440/e283598b860fd4efbb6c54032cceac85.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 70,
+      "areaId": "td",
+      "position": "向西支路以北，中央道路西側",
+      "imageUrl": "https://img.game8.co/3411437/7e2dc60588deb8c6e629caa00e509b89.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 71,
+      "areaId": "td",
+      "position": "防衛33以北、中央道路東側",
+      "imageUrl": "https://img.game8.co/3411448/32b8b7f29d2f794b8a655c6fcd768c14.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 72,
+      "areaId": "td",
+      "position": "地圖中央，道路西側",
+      "imageUrl": "https://img.game8.co/3411438/dd1bd3002a75c0a0b4f67acd3b0f1f16.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 73,
+      "areaId": "td",
+      "position": "地圖中央，道路東側",
+      "imageUrl": "https://img.game8.co/3411445/b0c6b349f443995b5916675a6327e000.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 74,
+      "areaId": "td",
+      "position": "地圖西側草地",
+      "imageUrl": "https://img.game8.co/3411442/e136c7ea13317591e71f36db5b6c9b94.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 75,
+      "areaId": "td",
+      "position": "地圖東側草地",
+      "imageUrl": "https://img.game8.co/3411443/1f706b8b1bd26efa7a786a4b5fe54448.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 76,
+      "areaId": "td",
+      "position": "Donmai壽司店旁，道路西側",
+      "imageUrl": "https://img.game8.co/3411444/47b6a3a0bd2b5fb79b6fb06c4298a299.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 77,
+      "areaId": "td",
+      "position": "正對Donmai壽司店，道路東側",
+      "imageUrl": "https://img.game8.co/3411446/f9a25fb3435ef8b0ae4a4b757007baa6.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 78,
+      "areaId": "td",
+      "position": "通往新大阪道路前的西側",
+      "imageUrl": "https://img.game8.co/3411449/0c0a93d1c1310d28dc188ebe0e75f2f2.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 79,
+      "areaId": "td",
+      "position": "通往新大阪道路前的東側",
+      "imageUrl": "https://img.game8.co/3411447/8666dda5ae13bcc308d285a3eb4dda77.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 80,
+      "areaId": "td",
+      "position": "海岸防衛兼職南方，與81號相鄰",
+      "imageUrl": "https://img.game8.co/3411450/fe4a65a8c42395fd9b63f08a4cc43eaa.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 81,
+      "areaId": "td",
+      "position": "同一海岸防衛南方的另一圈，與80號相鄰",
+      "imageUrl": "https://img.game8.co/3411453/7fe2af807a8b8feee6d1902006709c4f.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 82,
+      "areaId": "cb",
+      "position": "廢墟建物群西側",
+      "imageUrl": "https://img.game8.co/3411486/3af1111dcb2679dde2e483d73509d2ee.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 83,
+      "areaId": "cb",
+      "position": "廢墟中央磚牆旁，對照本點現場圖區分83～86",
+      "imageUrl": "https://img.game8.co/3411475/e0d48df3ab6f66d16d7acbdc6a62343a.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 84,
+      "areaId": "cb",
+      "position": "同組磚牆第二圈，對照84號現場圖",
+      "imageUrl": "https://img.game8.co/3411474/084f1e25f88dd8768be60bb9a064553f.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 85,
+      "areaId": "cb",
+      "position": "同組磚牆第三圈，對照85號現場圖",
+      "imageUrl": "https://img.game8.co/3411476/ea25ba8ccb9089bc481b53c42bc7a579.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 86,
+      "areaId": "cb",
+      "position": "同組磚牆第四圈，對照86號現場圖",
+      "imageUrl": "https://img.game8.co/3411478/0aefaac0f67b9c6273afdc61ce1f4f0f.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 87,
+      "areaId": "cb",
+      "position": "Donmai壽司與T恤外星人附近，與88號同區",
+      "imageUrl": "https://img.game8.co/3411484/49a0d4fd775b1a5593dd26f4a494676b.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 88,
+      "areaId": "cb",
+      "position": "同一商店區另一圈，與87號同區",
+      "imageUrl": "https://img.game8.co/3411479/d0c15e45caeb8af06624511110590afd.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 89,
+      "areaId": "cb",
+      "position": "第一條通往沙灘道路的盡頭",
+      "imageUrl": "https://img.game8.co/3411480/98da2bcc06c26ea7bc5f0687e6aa9015.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 90,
+      "areaId": "cb",
+      "position": "海灘混凝土構造正前方",
+      "imageUrl": "https://img.game8.co/3411477/7efe031ec39f9b1ce5d3edaa643cd7e1.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 91,
+      "areaId": "cb",
+      "position": "海灘Donmai壽司店前",
+      "imageUrl": "https://img.game8.co/3411483/876eb17b991f25a5d3af5b279e9f764c.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 92,
+      "areaId": "cb",
+      "position": "海灘戰壕旁",
+      "imageUrl": "https://img.game8.co/3411482/b6c2c115af3d1f6d93296df69fc1b3de.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 93,
+      "areaId": "cb",
+      "position": "海灘混凝土構造後面",
+      "imageUrl": "https://img.game8.co/3411485/45cecc2fc003ecea9f3e2b0d59a42af7.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 94,
+      "areaId": "cb",
+      "position": "沙灘東側",
+      "imageUrl": "https://img.game8.co/3411481/76310267884dd0333f97eac4986980c2.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 5
+    },
+    {
+      "number": 95,
+      "areaId": "nb",
+      "position": "交流道附近、機車任務入口對面",
+      "imageUrl": "https://img.game8.co/3411504/48d0b0f45c2c76bfbe1507bc4366e5d3.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 6
+    },
+    {
+      "number": 96,
+      "areaId": "nb",
+      "position": "新巴西公廁附近",
+      "imageUrl": "https://img.game8.co/3411505/b9e05363508d66718b4b3b424470aa8a.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 6
+    },
+    {
+      "number": 97,
+      "areaId": "nb",
+      "position": "東北方建物旁",
+      "imageUrl": "https://img.game8.co/3411500/669560de090605b956751dc059157577.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 6
+    },
+    {
+      "number": 98,
+      "areaId": "nb",
+      "position": "白色與灰色建物之間",
+      "imageUrl": "https://img.game8.co/3411501/a18643fb05a8213d54b15061efa92e37.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 6
+    },
+    {
+      "number": 99,
+      "areaId": "nb",
+      "position": "白色建物西北草地",
+      "imageUrl": "https://img.game8.co/3411502/fa917296871c346585b65ea202a0eb69.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 6
+    },
+    {
+      "number": 100,
+      "areaId": "nb",
+      "position": "半島最尖端",
+      "imageUrl": "https://img.game8.co/3411503/28117eb62f907e600588b1c5d2883251.jpeg/show",
+      "sourceIds": [
+        "g8-trees"
+      ],
+      "availableFrom": 6
+    }
+  ],
+  "capsules": [
+    {
+      "machine": "assassin",
+      "number": 1,
+      "nameEn": "Death Metal",
+      "nameZh": "死亡金屬",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 2,
+      "nameEn": "Dr. Peace",
+      "nameZh": "和平博士",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 3,
+      "nameEn": "Shinobu",
+      "nameZh": "忍",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 4,
+      "nameEn": "Destroyman",
+      "nameZh": "毀滅人",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 5,
+      "nameEn": "Holly Summers",
+      "nameZh": "荷莉・薩默斯",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 6,
+      "nameEn": "Harvey Volodarskii",
+      "nameZh": "哈維・沃洛達爾斯基",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 7,
+      "nameEn": "Letz shake",
+      "nameZh": "雷茲・謝克",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 8,
+      "nameEn": "Speed Buster",
+      "nameZh": "速度破壞者",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 9,
+      "nameEn": "Bad Girl",
+      "nameZh": "壞女孩",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 10,
+      "nameEn": "Dark Star",
+      "nameZh": "暗星",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 11,
+      "nameEn": "Jeane",
+      "nameZh": "珍",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 12,
+      "nameEn": "Henry Cooldown",
+      "nameZh": "亨利・冷卻",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 13,
+      "nameEn": "Skelter Helter",
+      "nameZh": "斯凱爾特・赫爾特",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 14,
+      "nameEn": "Nathan Copeland",
+      "nameZh": "內森・科普蘭",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 15,
+      "nameEn": "Charlie MacDonald",
+      "nameZh": "查理・麥克唐納",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 16,
+      "nameEn": "Kimmy Howell",
+      "nameZh": "金米・豪威爾",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 17,
+      "nameEn": "Matt Helms",
+      "nameZh": "麥特・赫爾姆斯",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 18,
+      "nameEn": "Cloe Walsh",
+      "nameZh": "克蘿伊・沃爾許",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 19,
+      "nameEn": "Dr. Letz shake",
+      "nameZh": "雷茲・謝克博士",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 20,
+      "nameEn": "Million Gunman",
+      "nameZh": "百萬槍手",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 21,
+      "nameEn": "New Destroyman",
+      "nameZh": "新毀滅人",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 22,
+      "nameEn": "Ryuji",
+      "nameZh": "龍司",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 23,
+      "nameEn": "Mimmy",
+      "nameZh": "米米",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 24,
+      "nameEn": "Margaret Moonlight",
+      "nameZh": "瑪格麗特・月光",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 25,
+      "nameEn": "Captain Vladimir",
+      "nameZh": "弗拉迪米爾艦長",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 26,
+      "nameEn": "Alice Twilight",
+      "nameZh": "愛麗絲・暮光",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 27,
+      "nameEn": "Jasper Batt Jr.",
+      "nameZh": "小賈斯珀・巴特",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 28,
+      "nameEn": "Electro Triple Star",
+      "nameZh": "電光三星",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 29,
+      "nameEn": "Doppelganger",
+      "nameZh": "分身",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 30,
+      "nameEn": "Brian Buster Jr.",
+      "nameZh": "小布萊恩・巴斯特",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 31,
+      "nameEn": "Smoking King",
+      "nameZh": "煙霧之王",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 32,
+      "nameEn": "Eight Hearts",
+      "nameZh": "八心",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "assassin",
+      "number": 33,
+      "nameEn": "Silver Face",
+      "nameZh": "銀面",
+      "cost": 300,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "battle",
+      "number": 1,
+      "nameEn": "Travis vs. Shinobu",
+      "nameZh": "特拉維斯對忍",
+      "cost": 1000,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "battle",
+      "number": 2,
+      "nameEn": "Travis vs. Bad Girl",
+      "nameZh": "特拉維斯對壞女孩",
+      "cost": 1000,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "battle",
+      "number": 3,
+      "nameEn": "Travis vs. Henry",
+      "nameZh": "特拉維斯對亨利",
+      "cost": 1000,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "battle",
+      "number": 4,
+      "nameEn": "Shinobu vs. New Destroyman",
+      "nameZh": "忍對新毀滅人",
+      "cost": 1000,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "battle",
+      "number": 5,
+      "nameEn": "Glastonbury vs. Santa Death Parade",
+      "nameZh": "格拉斯頓伯里對聖塔死亡遊行",
+      "cost": 1000,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "battle",
+      "number": 6,
+      "nameEn": "Henry vs. Mimmy",
+      "nameZh": "亨利對米米",
+      "cost": 1000,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "battle",
+      "number": 7,
+      "nameEn": "Travis vs. Margaret",
+      "nameZh": "特拉維斯對瑪格麗特",
+      "cost": 1000,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "battle",
+      "number": 8,
+      "nameEn": "Travis vs. Brian Buster Jr.",
+      "nameZh": "特拉維斯對小布萊恩・巴斯特",
+      "cost": 1000,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "battle",
+      "number": 9,
+      "nameEn": "Travis vs. Smoking King",
+      "nameZh": "特拉維斯對煙霧之王",
+      "cost": 1000,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "battle",
+      "number": 10,
+      "nameEn": "Travis vs. Badman",
+      "nameZh": "特拉維斯對壞男人",
+      "cost": 1000,
+      "currency": "Uc",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 1,
+      "nameEn": "BONE",
+      "nameZh": "骨兵",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 2,
+      "nameEn": "Chesthole",
+      "nameZh": "胸洞",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 3,
+      "nameEn": "Fullface",
+      "nameZh": "全面具",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 4,
+      "nameEn": "Tripleput",
+      "nameZh": "三重投手",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 5,
+      "nameEn": "Diversity",
+      "nameZh": "多樣體",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 6,
+      "nameEn": "Captain Treatment",
+      "nameZh": "治療隊長",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 7,
+      "nameEn": "Minoru",
+      "nameZh": "米諾魯",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 8,
+      "nameEn": "Leopardon",
+      "nameZh": "豹怪",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 9,
+      "nameEn": "Mr. Blackhole",
+      "nameZh": "黑洞先生",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 10,
+      "nameEn": "Gold Joe",
+      "nameZh": "黃金喬",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 11,
+      "nameEn": "Black Night Direction",
+      "nameZh": "黑夜方向",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 12,
+      "nameEn": "Vanishing Point",
+      "nameZh": "消失點",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 13,
+      "nameEn": "Velvet Chair Girl & Ohma",
+      "nameZh": "絨椅女孩與歐瑪",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 14,
+      "nameEn": "Sniping Lee",
+      "nameZh": "狙擊李",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 15,
+      "nameEn": "Sonic Juice",
+      "nameZh": "索尼克果汁",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 16,
+      "nameEn": "Paradox Bandit",
+      "nameZh": "悖論匪徒",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 17,
+      "nameEn": "Jess-Baptiste VI",
+      "nameZh": "傑斯・巴普提斯六世",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 18,
+      "nameEn": "Ice Shaver",
+      "nameZh": "冰刨",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 19,
+      "nameEn": "Space Sheath",
+      "nameZh": "太空鞘",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 20,
+      "nameEn": "Space Peacock",
+      "nameZh": "太空孔雀",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 21,
+      "nameEn": "Kimmy Love",
+      "nameZh": "金米・洛芙",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 22,
+      "nameEn": "Native Dancer",
+      "nameZh": "原生舞者",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 23,
+      "nameEn": "Midori Midorikawa",
+      "nameZh": "綠川翠",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    },
+    {
+      "machine": "alien",
+      "number": 24,
+      "nameEn": "Henry Cooldown",
+      "nameZh": "亨利・冷卻",
+      "cost": 200,
+      "currency": "WESN",
+      "sourceIds": [
+        "g8-capsules"
+      ]
+    }
+  ],
+  "sushi": [
+    {
+      "number": 1,
+      "nameEn": "Maguro",
+      "nameZh": "鮪魚壽司",
+      "effect": "回復生命。",
+      "costUc": 350,
+      "position": "UFO DonMai壽司店；地下實驗室亦有外帶櫃台，各店售價不同。",
+      "sourceIds": [
+        "g8-sushi"
+      ]
+    },
+    {
+      "number": 2,
+      "nameEn": "Kappa-maki",
+      "nameZh": "小黃瓜卷",
+      "effect": "回復電量。",
+      "costUc": 210,
+      "position": "UFO DonMai壽司店；地下實驗室亦有外帶櫃台，各店售價不同。",
+      "sourceIds": [
+        "g8-sushi"
+      ]
+    },
+    {
+      "number": 3,
+      "nameEn": "Tamago",
+      "nameZh": "玉子壽司",
+      "effect": "補充激情量表。",
+      "costUc": 280,
+      "position": "UFO DonMai壽司店；地下實驗室亦有外帶櫃台，各店售價不同。",
+      "sourceIds": [
+        "g8-sushi"
+      ]
+    },
+    {
+      "number": 4,
+      "nameEn": "Ikura",
+      "nameZh": "鮭魚卵壽司",
+      "effect": "暫時提高攻擊力。",
+      "costUc": 350,
+      "position": "UFO DonMai壽司店；地下實驗室亦有外帶櫃台，各店售價不同。",
+      "sourceIds": [
+        "g8-sushi"
+      ]
+    },
+    {
+      "number": 5,
+      "nameEn": "Ebi",
+      "nameZh": "蝦壽司",
+      "effect": "回復死亡手套技能的冷卻量表。",
+      "costUc": 280,
+      "position": "UFO DonMai壽司店；地下實驗室亦有外帶櫃台，各店售價不同。",
+      "sourceIds": [
+        "g8-sushi"
+      ]
+    },
+    {
+      "number": 6,
+      "nameEn": "Futomaki",
+      "nameZh": "太卷壽司",
+      "effect": "提高拉霸匹配機會。",
+      "costUc": 210,
+      "position": "UFO DonMai壽司店；地下實驗室亦有外帶櫃台，各店售價不同。",
+      "sourceIds": [
+        "g8-sushi"
+      ]
+    }
+  ],
+  "toilets": [
+    {
+      "number": 1,
+      "areaId": "sd",
+      "nameZh": "北部大土場西側公廁",
+      "position": "大土場西側、Amy服飾／爵士俱樂部街廓附近；植樹15號北邊。",
+      "availableFrom": 2,
+      "imageUrl": "https://img.game8.co/3411602/5062ff5eedd0b88f8839fc70d5a15cc1.jpeg/original",
+      "sourceIds": [
+        "g8-area-sd",
+        "g8-save"
+      ],
+      "confidence": "map-reviewed",
+      "countScope": "public-rescue"
+    },
+    {
+      "number": 2,
+      "areaId": "sd",
+      "nameZh": "旅館南方公廁",
+      "position": "旅館／Beef Head街廓往南，位於大土場東側道路旁；植樹24、25號一帶。",
+      "availableFrom": 2,
+      "imageUrl": "https://img.game8.co/3411602/5062ff5eedd0b88f8839fc70d5a15cc1.jpeg/original",
+      "sourceIds": [
+        "g8-area-sd",
+        "g8-save"
+      ],
+      "confidence": "map-reviewed",
+      "countScope": "public-rescue"
+    },
+    {
+      "number": 3,
+      "areaId": "sd",
+      "nameZh": "南部網球場公廁",
+      "position": "球場以東的南部街廓，靠網球場及蛻殼4號；植樹6號附近。",
+      "availableFrom": 2,
+      "imageUrl": "https://img.game8.co/3411602/5062ff5eedd0b88f8839fc70d5a15cc1.jpeg/original",
+      "sourceIds": [
+        "g8-area-sd",
+        "g8-save"
+      ],
+      "confidence": "map-reviewed",
+      "countScope": "public-rescue"
+    },
+    {
+      "number": 4,
+      "areaId": "pw",
+      "nameZh": "超市公廁",
+      "position": "西北Dead Food Market前，壽司、ATM與T恤外星人同一小區；植樹35、42號附近。",
+      "availableFrom": 2,
+      "imageUrl": "https://img.game8.co/3411601/cdf949a2bb3543fa3494b15f271fb76e.jpeg/original",
+      "sourceIds": [
+        "g8-area-pw",
+        "g8-save"
+      ],
+      "confidence": "map-reviewed",
+      "countScope": "public-rescue"
+    },
+    {
+      "number": 5,
+      "areaId": "pw",
+      "nameZh": "住宅南側公廁",
+      "position": "住宅區東南道路邊、靠水側；植樹36號就在廁所後面。",
+      "availableFrom": 2,
+      "imageUrl": "https://img.game8.co/3411601/cdf949a2bb3543fa3494b15f271fb76e.jpeg/original",
+      "sourceIds": [
+        "g8-area-pw",
+        "g8-save"
+      ],
+      "confidence": "map-reviewed",
+      "countScope": "public-rescue"
+    },
+    {
+      "number": 6,
+      "areaId": "td",
+      "nameZh": "荒漠公廁",
+      "position": "中央道路南段西側的Donmai壽司旁，靠道路向西的分支。",
+      "availableFrom": 3,
+      "imageUrl": "https://img.game8.co/3410004/17aad84ac59e09fbe2820ebad489d4e7.jpeg/original",
+      "sourceIds": [
+        "g8-area-td",
+        "g8-save"
+      ],
+      "confidence": "map-reviewed",
+      "countScope": "public-rescue"
+    },
+    {
+      "number": 7,
+      "areaId": "td",
+      "nameZh": "新大阪公廁",
+      "position": "進新大阪大門後，沿中央通道往廣場；T恤外星人與ATM附近的小馬桶標記。",
+      "availableFrom": 3,
+      "imageUrl": "https://img.game8.co/3410004/17aad84ac59e09fbe2820ebad489d4e7.jpeg/original",
+      "sourceIds": [
+        "g8-area-td",
+        "g8-save"
+      ],
+      "confidence": "map-reviewed",
+      "countScope": "public-rescue"
+    },
+    {
+      "number": 8,
+      "areaId": "cb",
+      "nameZh": "北側商店區公廁",
+      "position": "北側道路、壽司／T恤外星人／ATM／寶石拋光委託同一區。",
+      "availableFrom": 5,
+      "imageUrl": "https://img.game8.co/3410589/75b39840e096893334fa4742c96a1550.png/original",
+      "sourceIds": [
+        "g8-area-cb",
+        "g8-save"
+      ],
+      "confidence": "map-reviewed",
+      "countScope": "public-rescue"
+    },
+    {
+      "number": 9,
+      "areaId": "cb",
+      "nameZh": "海灘西側公廁",
+      "position": "西側沙灘後方道路，沿T恤外星人向東北找；靠防空洞／蛻殼20號方向。",
+      "availableFrom": 5,
+      "imageUrl": "https://img.game8.co/3410589/75b39840e096893334fa4742c96a1550.png/original",
+      "sourceIds": [
+        "g8-area-cb",
+        "g8-save"
+      ],
+      "confidence": "map-reviewed",
+      "countScope": "public-rescue"
+    },
+    {
+      "number": 10,
+      "areaId": "nb",
+      "nameZh": "公園西側公廁",
+      "position": "交流道向南進城後，公園西北側、T恤外星人旁的小馬桶標記；植樹96號附近。",
+      "availableFrom": 6,
+      "imageUrl": "https://img.game8.co/3410222/d1119074a1da09e9fe9c1f5f85721458.jpeg/original",
+      "sourceIds": [
+        "g8-area-nb",
+        "g8-save"
+      ],
+      "confidence": "map-reviewed",
+      "countScope": "public-rescue"
+    }
+  ],
+  "matches": [
+    {
+      "episode": 2,
+      "areaId": "pw",
+      "number": 1,
+      "nameEn": "Perfect World 1",
+      "positionEn": "Beside the freeway to the interchange",
+      "enemies": [
+        {
+          "name": "Diversity",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410504/b60b3b165a2fc76b1521154363c0c0cd.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 2,
+      "areaId": "pw",
+      "number": 2,
+      "nameEn": "Perfect World 2",
+      "positionEn": "Middle penisula behind semi truck",
+      "enemies": [
+        {
+          "name": "Tripleput",
+          "qty": 1
+        },
+        {
+          "name": "BONE",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410505/62f14fe1d48a879234288eb185ab19b6.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 2,
+      "areaId": "pw",
+      "number": 3,
+      "nameEn": "Perfect World 3",
+      "positionEn": "Front yard of one story house",
+      "enemies": [
+        {
+          "name": "Fullface",
+          "qty": 1
+        },
+        {
+          "name": "BONE",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410506/51c2cb1d2767611d95b6dad30b0b5616.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 2,
+      "areaId": "pw",
+      "number": 4,
+      "nameEn": "Perfect World 4",
+      "positionEn": "Driveway of two story house",
+      "enemies": [
+        {
+          "name": "Leopardon",
+          "qty": 1
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410507/116e7a41e64cab117726ad733e88ab5b.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 2,
+      "areaId": "pw",
+      "number": 5,
+      "nameEn": "Perfect World 5",
+      "positionEn": "South, near waterfront",
+      "enemies": [
+        {
+          "name": "Chesthole",
+          "qty": 1
+        },
+        {
+          "name": "BONE",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410503/c0d17aecd75a162210c4edce0527318d.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 3,
+      "areaId": "td",
+      "number": 1,
+      "nameEn": "Thunderdome 1",
+      "positionEn": "Near branch in main road",
+      "enemies": [
+        {
+          "name": "Ice Shaver",
+          "qty": 1
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410067/af79b1b3bc711006dad5688d31a1cbef.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 3,
+      "areaId": "td",
+      "number": 2,
+      "nameEn": "Thunderdome 2",
+      "positionEn": "South of T-shirt Alien",
+      "enemies": [
+        {
+          "name": "Tripleput",
+          "qty": 1
+        },
+        {
+          "name": "Chesthole",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410510/bdd0ac0d2883c75e4c55e87444337e1e.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 3,
+      "areaId": "td",
+      "number": 3,
+      "nameEn": "Thunderdome 3",
+      "positionEn": "South east, above WESN Mining",
+      "enemies": [
+        {
+          "name": "Minoru",
+          "qty": 1
+        },
+        {
+          "name": "BONE",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410509/b5667c8b579889b3f4a7c415d2a73a33.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 3,
+      "areaId": "td",
+      "number": 4,
+      "nameEn": "Thunderdome 4",
+      "positionEn": "East, on grassy area",
+      "enemies": [
+        {
+          "name": "Tripleput",
+          "qty": 1
+        },
+        {
+          "name": "Fullface",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410068/2d0e2178964acea894a73c97f7aefc59.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 3,
+      "areaId": "td",
+      "number": 5,
+      "nameEn": "Thunderdome 5",
+      "positionEn": "Northwest area",
+      "enemies": [
+        {
+          "name": "BONE",
+          "qty": 4
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410066/60083b60529b183f5e2d28de27a0d735.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 3,
+      "areaId": "td",
+      "number": 6,
+      "nameEn": "Thunderdome 6",
+      "positionEn": "In front of Neo Osaka",
+      "enemies": [
+        {
+          "name": "Diversity",
+          "qty": 2
+        },
+        {
+          "name": "Chesthole",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410511/4a3fab4eabf89b08e89ae7cc27db48c4.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 4,
+      "areaId": "pw",
+      "number": 1,
+      "nameEn": "Perfect World 1",
+      "positionEn": "On top of No Parking zone",
+      "enemies": [
+        {
+          "name": "Captain Treatment",
+          "qty": 1
+        },
+        {
+          "name": "BONE",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410072/c50a24fa5d140353ce0d120d895b073b.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 4,
+      "areaId": "pw",
+      "number": 2,
+      "nameEn": "Perfect World 2",
+      "positionEn": "In alleyway near Keep Clear zone",
+      "enemies": [
+        {
+          "name": "Chesthole",
+          "qty": 4
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410070/a064cd3e4e28ebe308e3e1a5a5d647fd.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 4,
+      "areaId": "pw",
+      "number": 3,
+      "nameEn": "Perfect World 3",
+      "positionEn": "Southeast corner of building lot near waterfront",
+      "enemies": [
+        {
+          "name": "Diversity",
+          "qty": 1
+        },
+        {
+          "name": "Chesthole",
+          "qty": 1
+        },
+        {
+          "name": "Tripleput",
+          "qty": 1
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410073/cdef4c025cc35fef6c3bccca0d2d9ba7.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 4,
+      "areaId": "pw",
+      "number": 4,
+      "nameEn": "Perfect World 4",
+      "positionEn": "Behind the drive-in",
+      "enemies": [
+        {
+          "name": "Chesthole",
+          "qty": 1
+        },
+        {
+          "name": "BONE",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410071/ac99fe7b051b9234f4ff897f645ef090.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 4,
+      "areaId": "pw",
+      "number": 5,
+      "nameEn": "Perfect World 5",
+      "positionEn": "Beside the house with the brick fence by the cul de sac",
+      "enemies": [
+        {
+          "name": "Diversity",
+          "qty": 1
+        },
+        {
+          "name": "Fullface",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410069/2a237c993b114f5768a30c824840ad93.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 5,
+      "areaId": "cb",
+      "number": 1,
+      "nameEn": "Call of Battle 1",
+      "positionEn": "Northwest area, by the road",
+      "enemies": [
+        {
+          "name": "Leopardon",
+          "qty": 1
+        },
+        {
+          "name": "Fullface",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410129/78c7276b04c84b3152c4416423c62513.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 5,
+      "areaId": "cb",
+      "number": 2,
+      "nameEn": "Call of Battle 2",
+      "positionEn": "In the middle of the ruined buildings to the west",
+      "enemies": [
+        {
+          "name": "Fullface",
+          "qty": 1
+        },
+        {
+          "name": "Diversity",
+          "qty": 4
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410281/22bd272f419a2942da732e91aa3e386f.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 5,
+      "areaId": "cb",
+      "number": 3,
+      "nameEn": "Call of Battle 3",
+      "positionEn": "In the middle of the ruined buildings to the east",
+      "enemies": [
+        {
+          "name": "Tripleput",
+          "qty": 1
+        },
+        {
+          "name": "Chesthole",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410130/6b09e4b8ee231af6ac0bdced0f229feb.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 5,
+      "areaId": "cb",
+      "number": 4,
+      "nameEn": "Call of Battle 4",
+      "positionEn": "West side of the shore",
+      "enemies": [
+        {
+          "name": "Fullface",
+          "qty": 1
+        },
+        {
+          "name": "Chesthole",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410132/8c07fcaea3f6b6799f94315b0f49b712.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 5,
+      "areaId": "cb",
+      "number": 5,
+      "nameEn": "Call of Battle 5",
+      "positionEn": "East side of the shore",
+      "enemies": [
+        {
+          "name": "Space Sheath",
+          "qty": 1
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410133/8caeb702bbb86c8c05db826d13500c1b.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 5,
+      "areaId": "cb",
+      "number": 6,
+      "nameEn": "Call of Battle 6",
+      "positionEn": "Near the blocked off area of road",
+      "enemies": [
+        {
+          "name": "Tripleput",
+          "qty": 1
+        },
+        {
+          "name": "BONE",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410131/68b61751d5c2d871e8a046f43c960ee6.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 6,
+      "areaId": "nb",
+      "number": 1,
+      "nameEn": "Neo Brazil 1",
+      "positionEn": "Beside the fountain near the interchange",
+      "enemies": [
+        {
+          "name": "Diversity",
+          "qty": 1
+        },
+        {
+          "name": "Fullface",
+          "qty": 2
+        },
+        {
+          "name": "BONE",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410199/ae6cf0f4f2f3f28eb9d4b07dc7812bf7.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 6,
+      "areaId": "nb",
+      "number": 2,
+      "nameEn": "Neo Brazil 2",
+      "positionEn": "Near the building to the northeast",
+      "enemies": [
+        {
+          "name": "Chesthole",
+          "qty": 1
+        },
+        {
+          "name": "Tripleput",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410201/226b1e198005b4479900161ffceb1aa7.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 6,
+      "areaId": "nb",
+      "number": 3,
+      "nameEn": "Neo Brazil 3",
+      "positionEn": "In the middle of the three stone tablets to the west",
+      "enemies": [
+        {
+          "name": "Diversity",
+          "qty": 1
+        },
+        {
+          "name": "BONE",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410202/5e125fa6e2a7b57a7d4a306c6e2ad04b.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 6,
+      "areaId": "nb",
+      "number": 4,
+      "nameEn": "Neo Brazil 4",
+      "positionEn": "In the middle of the four stone tablets to the east",
+      "enemies": [
+        {
+          "name": "Tripleput",
+          "qty": 1
+        },
+        {
+          "name": "Fullface",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410200/5b07f862e3198a6ebd0a762f0034e205.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 6,
+      "areaId": "nb",
+      "number": 5,
+      "nameEn": "Neo Brazil 5",
+      "positionEn": "At the tip of the peninsula",
+      "enemies": [
+        {
+          "name": "Minoru",
+          "qty": 1
+        },
+        {
+          "name": "Tripleput",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410203/54e0936eb1e3b31bf67d9c75b8bac925.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 7,
+      "areaId": "cb",
+      "number": 1,
+      "nameEn": "Call of Battle 1",
+      "positionEn": "Beside the first road heading to the beach",
+      "enemies": [
+        {
+          "name": "Minoru",
+          "qty": 1
+        },
+        {
+          "name": "Leopardon",
+          "qty": 1
+        },
+        {
+          "name": "BONE",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410290/731e5b27d596b638418bbfd0ac8e389f.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 7,
+      "areaId": "cb",
+      "number": 2,
+      "nameEn": "Call of Battle 2",
+      "positionEn": "In the middle of the ruined buildings area",
+      "enemies": [
+        {
+          "name": "Chesthole",
+          "qty": 3
+        },
+        {
+          "name": "BONE",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410291/2fdf00fb2b795eb8d50bb44727ec2723.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 7,
+      "areaId": "cb",
+      "number": 3,
+      "nameEn": "Call of Battle 3",
+      "positionEn": "Beside the brick fence by the ruins",
+      "enemies": [
+        {
+          "name": "Fullface",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410287/247bc1d2da42c6485058f7320a20b402.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 7,
+      "areaId": "cb",
+      "number": 4,
+      "nameEn": "Call of Battle 4",
+      "positionEn": "In the middle of the ruined buildings to the far east",
+      "enemies": [
+        {
+          "name": "Captain Treatment",
+          "qty": 1
+        },
+        {
+          "name": "Fullface",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410288/798aa8924796b85b8b9aa742898c7767.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 7,
+      "areaId": "cb",
+      "number": 5,
+      "nameEn": "Call of Battle 5",
+      "positionEn": "On the west side of the beach by the cliff",
+      "enemies": [
+        {
+          "name": "Space Peacock",
+          "qty": 1
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410289/73594fbb100cc951164cac98fcde5cb2.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 8,
+      "areaId": "td",
+      "number": 1,
+      "nameEn": "Thunderdome 1",
+      "positionEn": "By the edge of the water near the interchange",
+      "enemies": [
+        {
+          "name": "Tripleput",
+          "qty": 1
+        },
+        {
+          "name": "BONE",
+          "qty": 2
+        },
+        {
+          "name": "Chesthole",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410339/97fa2d147c710112e12977730de780d5.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 8,
+      "areaId": "td",
+      "number": 2,
+      "nameEn": "Thunderdome 2",
+      "positionEn": "Southeast, near WESN Mining",
+      "enemies": [
+        {
+          "name": "Leopardon",
+          "qty": 1
+        },
+        {
+          "name": "Tripleput",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410340/66218641d443911654db179ead72f7b6.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 8,
+      "areaId": "td",
+      "number": 3,
+      "nameEn": "Thunderdome 3",
+      "positionEn": "Southwest, beside the black metal fence by the edge of the water",
+      "enemies": [
+        {
+          "name": "Diversity",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410341/558bd75709b4fd027c83b2baffbc84a2.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 8,
+      "areaId": "td",
+      "number": 4,
+      "nameEn": "Thunderdome 4",
+      "positionEn": "South of Coast Guard",
+      "enemies": [
+        {
+          "name": "Chesthole",
+          "qty": 1
+        },
+        {
+          "name": "Fullface",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410342/5c9c4142c9f68072243a8422a8cd56f9.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 8,
+      "areaId": "td",
+      "number": 5,
+      "nameEn": "Thunderdome 5",
+      "positionEn": "Northeast area",
+      "enemies": [
+        {
+          "name": "Tripleput",
+          "qty": 1
+        },
+        {
+          "name": "Diversity",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410338/94ec5d9299c18211b1038d645509bfdc.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 10,
+      "areaId": "sd",
+      "number": 1,
+      "nameEn": "Santa Destroy 1",
+      "positionEn": "North, in front of the night club",
+      "enemies": [
+        {
+          "name": "Captain Treatment",
+          "qty": 1
+        },
+        {
+          "name": "Minoru",
+          "qty": 1
+        },
+        {
+          "name": "Leopardon",
+          "qty": 1
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410435/5055895deb1f4dfcfb2d3d1521a110e6.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 10,
+      "areaId": "sd",
+      "number": 2,
+      "nameEn": "Santa Destroy 2",
+      "positionEn": "South, in front of the billboard near the highway",
+      "enemies": [
+        {
+          "name": "Captain Treatment",
+          "qty": 1
+        },
+        {
+          "name": "Chesthole",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410434/bf926588f4d6670b07085d31ae7aef22.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 10,
+      "areaId": "pw",
+      "number": 1,
+      "nameEn": "Perfect World",
+      "positionEn": "Between the two buildings with fire escapes",
+      "enemies": [
+        {
+          "name": "Minoru",
+          "qty": 1
+        },
+        {
+          "name": "Diversity",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410431/88c1c04cf6045426cbf6d6b4e3c498a0.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 10,
+      "areaId": "td",
+      "number": 1,
+      "nameEn": "Thunderdome",
+      "positionEn": "On the road approaching Neo Osaka",
+      "enemies": [
+        {
+          "name": "Diversity",
+          "qty": 2
+        },
+        {
+          "name": "BONE",
+          "qty": 3
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410433/76ff914f0720ccb98bebe66c928ff2a6.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 10,
+      "areaId": "cb",
+      "number": 1,
+      "nameEn": "Call of Battle 1",
+      "positionEn": "Beside the brick fence by the ruins",
+      "enemies": [
+        {
+          "name": "Diversity",
+          "qty": 1
+        },
+        {
+          "name": "Fullface",
+          "qty": 1
+        },
+        {
+          "name": "BONE",
+          "qty": 1
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410429/402283dbe53f4af5240fa63f5507eb23.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 10,
+      "areaId": "cb",
+      "number": 2,
+      "nameEn": "Call of Battle 2",
+      "positionEn": "Near the last right turn",
+      "enemies": [
+        {
+          "name": "Chesthole",
+          "qty": 2
+        },
+        {
+          "name": "Fullface",
+          "qty": 2
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410430/342af681679761c5e7c1a7bb1c3b639e.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    },
+    {
+      "episode": 10,
+      "areaId": "nb",
+      "number": 1,
+      "nameEn": "Neo Brazil",
+      "positionEn": "At the center grass patch in the middle of the three stone tablets",
+      "enemies": [
+        {
+          "name": "Tripleput",
+          "qty": 4
+        }
+      ],
+      "imageUrl": "https://img.game8.co/3410432/c4c365695b2b601ce60562df60a3f810.jpeg/show",
+      "sourceIds": [
+        "g8-matches"
+      ]
+    }
+  ],
+  "races": [],
+  "mechanics": [],
+  "evidence": {
+    "chips": {
+      "sha256": "b1c89b0f0baf5b25d37a90aae65833f682b93910a690a0510610d6b958dfc94c",
+      "checkedAt": "2026-12-15",
+      "mediaDownloaded": false
+    },
+    "trees": {
+      "sha256": "ba91e9eb50dcb9aa32e6e38d6b248e4364544c6c1ed62ad1b5aa2f3c7c3ae9ef",
+      "checkedAt": "2026-12-15",
+      "mediaDownloaded": false
+    },
+    "capsules": {
+      "sha256": "6551721fd3ab533aaa3dce397cbc11e8f85e5a51130283711e19f8c7f943d295",
+      "checkedAt": "2026-12-15",
+      "mediaDownloaded": false
+    },
+    "junk": {
+      "sha256": "157e4e35f481b069cbf01ff723b41a6893fcabbe49b25ed46268a1bde66bc0e1",
+      "checkedAt": "2026-12-15",
+      "mediaDownloaded": false
+    },
+    "defense": {
+      "sha256": "5f340d4bed916f52c3d84237758a605dd5040507eabe57b3ebadf01092cf4273",
+      "checkedAt": "2026-12-15",
+      "mediaDownloaded": false
+    },
+    "matches": {
+      "sha256": "74690927dd30dae3b5ccaada26b1c292352e34259f84496c1d272baa1245398b",
+      "checkedAt": "2026-12-15",
+      "mediaDownloaded": false
+    },
+    "sushiList": {
+      "sha256": "3b2269a2ed19faa58de47222a0ac8a273cf3a3ef1ca728523442269cd237da76",
+      "checkedAt": "2026-12-15",
+      "mediaDownloaded": false
+    },
+    "ps5": {
+      "sha256": "bc699715aec2db29bae69c8e4d6d3cdea38775ff3a13df8ee5c614724edb3196",
+      "checkedAt": "2026-12-15",
+      "mediaDownloaded": false
+    },
+    "ngplus": {
+      "sha256": "e49064d3a8f946f63a67b7b0314c0e30c0c3d4ea4d7655ae816e265ed2380c8d",
+      "checkedAt": "2026-12-15",
+      "mediaDownloaded": false
+    },
+    "difficulty": {
+      "sha256": "370c7e933d64bc9a5b040f8cb4acfae249bd7b8b7f35cebf9eaeb75ac9eebe2f",
+      "checkedAt": "2026-12-15",
+      "mediaDownloaded": false
+    },
+    "rank": {
+      "sha256": "7ccbcea1d44c1e409ba07b6bd1cc67e57f166639c063d6ccf245f3dfc6d37cba",
+      "checkedAt": "2026-12-15",
+      "mediaDownloaded": false
+    }
+  }
+}

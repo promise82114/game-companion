@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 const root = new URL('../', import.meta.url);
 export async function prepareUiLayout({check = false} = {}) {
-  const scopedModules = ['edf-wb', 'edf-wb2', 'thank-goodness-youre-here', 'titanfall-2'];
+  const scopedModules = ['edf-wb', 'edf-wb2', 'thank-goodness-youre-here', 'titanfall-2', 'no-more-heroes-3'];
   if (check) {
     for (const slug of await fs.readdir(new URL('games/', root))) {
       const html = await fs.readFile(new URL(`games/${slug}/dist/index.html`, root), 'utf8');
@@ -23,7 +23,7 @@ export async function prepareUiLayout({check = false} = {}) {
       else await fs.writeFile(target, source);
     }
   }
-  return {scopedModules, files: 8};
+  return {scopedModules, files: scopedModules.length * 2};
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   console.log(JSON.stringify(await prepareUiLayout({check: process.argv.includes('--check')})));

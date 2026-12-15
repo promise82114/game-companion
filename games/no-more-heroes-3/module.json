@@ -1,0 +1,13 @@
+{
+  "gameId": "no-more-heroes-3",
+  "slug": "no-more-heroes-3",
+  "title": "英雄不再3／No More Heroes 3",
+  "description": "PS5白金攻略：普通十章、八研磨階段、100植樹與67具名扭蛋、52配方計算及三套戰鬥紀錄",
+  "moduleVersion": "1.0.0",
+  "publicationStatus": "ready",
+  "progressSchema": 1,
+  "entry": "dist/index.html",
+  "publicPath": "games/no-more-heroes-3/",
+  "storagePrefix": "game-companion.no-more-heroes-3.",
+  "cloudWritesEnabled": false
+}
