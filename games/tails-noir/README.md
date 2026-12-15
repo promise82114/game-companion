@@ -1,6 +1,6 @@
 # Tails Noir（Backbone）白金手冊
 
-PS5 本體、繁體中文、完整劇透的 GitHub Pages 靜態模組。**1.1.1 已補公開來源對話導航：35 張卡、93 個獨立核對項**；公開文字、影片作者說明、畫面抽查及 PS5 未實測分開記錄，見 [研究與驗收](docs/RESEARCH_AND_ACCEPTANCE.md)。
+PS5 本體、繁體中文、完整劇透的 GitHub Pages 靜態模組。**1.2.0 已補公開來源對話導航：35 張卡、93 個獨立核對項**；公開文字、影片作者說明、畫面抽查及 PS5 未實測分開記錄，見 [研究與驗收](docs/RESEARCH_AND_ACCEPTANCE.md)。
 
 筆的實驗台拾取窗口、取藥後製茶、夢境兩分支、Henry 徽章告別與 Belle 兩種脫困均有當下導航。公開來源支持路線不等於本次 PS5 跑通；True connection 隱藏算法仍有矛盾回報，網站照一般模組公開，PS5實測狀態另行標示。
 
@@ -30,6 +30,10 @@ node scripts/verify-tails-noir-browser.mjs
 ```
 
 沿用既有 Playwright／Microsoft Edge，支援 `PLAYWRIGHT_REQUIRE_FROM`、`TEST_BASE_URL`。截圖及結果放在忽略追蹤的 `outputs/tails-noir/`；不測試個人瀏覽器 profile 或正式備份。
+
+## 路線導覽
+
+左側常駐第1輪、第2輪、第3輪與各自章節，依遊玩順序由上往下排列；章末的上一章／下一章可直接跨到下一輪，不需輪次下拉。額外補漏輪建立後列於第三輪後。閱讀其他輪次不修改遊玩輪次或既有方案；開始下一輪仍由章末獎盃核對與備份入口處理。
 
 ## 資料與操作
 
