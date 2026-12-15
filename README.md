@@ -1,6 +1,6 @@
 # Game Companion
 
-2026-12-15《錫之心／Tin Hearts》完成逐關模組：52個導航單元、264步、83張原創SVG、L44兩配置及三雞／補救、L51跨房27步、30盃與獨立本機進度。一般build可納入GitHub Pages；已授權本批commit／push及沿main Pages發布，結果以對應Actions與正式資源核對為準。來源覆核非PS5實玩驗收（0關）；L23數字分母、台灣build及Enlightened現況仍有明列限制。[啟動與部署](games/tin-hearts/README.md)、[逐關覆蓋](games/tin-hearts/docs/COVERAGE.md)、[實作與測試](games/tin-hearts/docs/IMPLEMENTATION.md)。
+2026-12-15《錫之心／Tin Hearts》完成逐關模組：52個導航單元、264步、83張原創SVG、L44兩配置及三雞／補救、L51跨房23步、30盃與獨立本機進度。一般build可納入GitHub Pages；已授權本批commit／push及沿main Pages發布，結果以對應Actions與正式資源核對為準。來源覆核非PS5實玩驗收（0關）；L23數字分母、台灣build及Enlightened現況仍有明列限制。[啟動與部署](games/tin-hearts/README.md)、[逐關覆蓋](games/tin-hearts/docs/COVERAGE.md)、[實作與測試](games/tin-hearts/docs/IMPLEMENTATION.md)。
 
 2026-12-15 新增《Tails Noir／Backbone》PS5 白金手冊1.1.1：27盃、三輪獨立路線與54組同輪條件，依實際True connection調整後續方案；第二輪至Belle、第三輪至Samson。獨立IndexedDB、跨頁更新、精準撤銷及保護式JSON匯入。工程回歸不代表PS5逐選項／實際跳盃驗收，已補35張對話卡與93個核對項，文字／影片／PS5證據分列，尚無本次PS5跑通證據；使用者已授權本批commit／push；已授權納入一般建置及正式目錄，沿main Pages流程發布，結果以Actions與正式資源核對為準。[模組與啟動](games/tails-noir/README.md)、[研究與驗收](games/tails-noir/docs/RESEARCH_AND_ACCEPTANCE.md)。
 
