@@ -11,6 +11,8 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const results=[];
 const tailsNoirCheck=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/tails-noir'),encoding:'utf8'});
 assert.equal(tailsNoirCheck.status,0,tailsNoirCheck.stdout+tailsNoirCheck.stderr);results.push(JSON.parse(tailsNoirCheck.stdout));
+const tinHeartsCheck=spawnSync(process.execPath,['verify.mjs','--release'],{cwd:path.join(root,'games/tin-hearts'),encoding:'utf8'});
+assert.equal(tinHeartsCheck.status,0,tinHeartsCheck.stdout+tinHeartsCheck.stderr);results.push(JSON.parse(tinHeartsCheck.stdout));
 const nmh3Check=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/no-more-heroes-3'),encoding:'utf8'});
 assert.equal(nmh3Check.status,0,nmh3Check.stdout+nmh3Check.stderr);results.push(JSON.parse(nmh3Check.stdout));
 console.log(JSON.stringify({uiLayout:await prepareUiLayout({check:true})}));

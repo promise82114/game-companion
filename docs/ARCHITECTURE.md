@@ -126,3 +126,7 @@ Mycopunk 的五項主功能移入固定左側欄；裝備分類仍沿用原 dire
 `games/ball-x-pit/` 模組1.0.0，原生ES modules／JSON，獨立 `game-companion.ball-x-pit.progress.v1` IndexedDB，schema1的七個布林map分開保存通關、路線檢查、藍圖、建造、配方、圖鑑及PSN手動獎盃。衍生計數不存檔、不自動授予獎盃。16×8本體格與6更新角色的48格隔離；圖鑑只計已收錄球／Passive，不以119本體項目推導Scholar。
 
 沿用根 `shared/roadmap-store.js` 與既有純合併core，沒有載入Drive或SW。store補上缺省Drive ID不拆封裝的判斷，以及可選 `exportSyncState:false` 供純本機模組不讀localStorage；既有預設不變。匯入先archive兩端原文，單端未知資料保留、兩端差異確認、下載備份、expected原文交易阻擋過期預覽。研究JSON與根規格離線產生catalog；78建築／6資源地塊、90球、71Passive、86配方、22角色推論配裝及資料限制見模組README／docs。根build自動加入Portal，verify與verify-site明列必要檢查。2026-11-10 依授權沿 main 的 Pages 流程發布，結果以對應提交的 Actions 為準。
+
+## Tin Hearts · 2026-12-15 逐關攻略模組
+
+`games/tin-hearts/` 1.0.0採原生ES modules及shared/roadmap-store.js，獨立IndexedDB game-companion.tin-hearts.progress.v1／schema1；原ID及進度相容，父段落不代勾新操作。52導航單元／264步／83圖，L44新舊路線各自顯示，L51拆分房間與供能時機；通關、全員、事件、PSN及設定分開。沒有Drive／SW，不讀其他遊戲。ready模組可被一般build納入，使用者已授權本批commit／push與main Pages發布；結果以對應Actions及正式資源核對為準。來源覆核與PS5實玩0關分開；L23無可讀分母採來源全隊返回規則，其餘限制見模組docs/IMPLEMENTATION.md。

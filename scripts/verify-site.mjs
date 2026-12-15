@@ -12,6 +12,12 @@ assert.ok(tailsPublished,'正式建置必須包含Tails Noir');
  for(const file of ['index.html','app.js','model.js','data.js','data.json','dialogues.js','words.js','style.css'])assert.equal(await fs.readFile(path.join(root,'games/tails-noir',file),'utf8'),await fs.readFile(new URL('../games/tails-noir/dist/'+file,import.meta.url),'utf8'),'Tails Noir來源與產物一致：'+file);
  assert.ok((await fs.readFile(path.join(root,'index.html'),'utf8')).includes('href="games/tails-noir/"'));
 }
+const tinConfig=JSON.parse(await fs.readFile(new URL('../games/tin-hearts/module.json',import.meta.url),'utf8'));
+const tinPublished=await fs.access(path.join(root,'games/tin-hearts/index.html')).then(()=>true,()=>false);
+if(tinPublished){
+ for(const name of (await fs.readdir(new URL('../games/tin-hearts/dist/',import.meta.url))).filter(name=>/\.(html|css|js)$/.test(name)))assert.equal(await fs.readFile(path.join(root,'games/tin-hearts',name),'utf8'),await fs.readFile(new URL('../games/tin-hearts/dist/'+name,import.meta.url),'utf8'));
+ assert.ok((await fs.readFile(path.join(root,'index.html'),'utf8')).includes('href="games/tin-hearts/"'));
+}else assert.equal(tinConfig.publicationStatus,'research');
 const nmh3=path.join(root,'games/no-more-heroes-3');
 const nmh3Published=await fs.access(path.join(nmh3,'index.html')).then(()=>true,()=>false);
 if(nmh3Published){

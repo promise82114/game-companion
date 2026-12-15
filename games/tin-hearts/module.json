@@ -1,0 +1,13 @@
+{
+  "gameId": "tin-hearts",
+  "slug": "tin-hearts",
+  "title": "錫之心｜Tin Hearts",
+  "description": "PS5 逐關白金攻略：分步解謎與SVG、兩配置L44補救、全員與雞查漏、獨立本機進度",
+  "moduleVersion": "1.0.0",
+  "progressSchema": 1,
+  "entry": "dist/index.html",
+  "publicPath": "games/tin-hearts/",
+  "storagePrefix": "game-companion.tin-hearts.",
+  "cloudWritesEnabled": false,
+  "publicationStatus": "ready"
+}
