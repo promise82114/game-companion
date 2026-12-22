@@ -10,3 +10,39 @@ aside{background:var(--bg)}nav>a[aria-current=page]{background:#28251f;color:var
 
 .operation{padding:16px 0;border-top:1px dashed var(--line)}.operation>.check{margin-bottom:8px}.operation>.check:has(input:checked)+p{color:var(--muted)}.operation .diagram{max-width:540px}.operation .check strong{font-size:14px}
 #zoom-dialog .step-head{align-items:center}#zoom-dialog .step-head h2{margin:0}#zoom-dialog .zoom-scroll{overflow:auto;max-height:65vh}#zoom-dialog .zoom-scroll .diagram{min-width:540px;max-width:650px}#zoom-dialog .zoom-scroll svg{max-height:none}
+
+.level-navigation {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.level-navigation > a {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 240px;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid #726452;
+  border-radius: 5px;
+  background: #24211c;
+  color: var(--ink);
+}
+.level-navigation > a:hover { background: #343028; }
+.level-navigation > a[rel="next"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: #19150f;
+}
+.level-navigation > a[rel="next"]:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+}
+.level-navigation > a > span { font-size: 13px; }
