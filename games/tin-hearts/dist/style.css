@@ -46,3 +46,36 @@ aside{background:var(--bg)}nav>a[aria-current=page]{background:#28251f;color:var
   background: var(--orange);
 }
 .level-navigation > a > span { font-size: 13px; }
+
+.next-instruction {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid #726452;
+  border-left: 3px solid var(--green);
+  border-radius: 5px;
+  background: var(--panel);
+}
+.next-instruction h2 { margin: 0 0 4px; }
+.next-instruction h3 { margin: 0 0 8px; }
+.next-instruction .meta { margin-bottom: 8px; }
+.next-instruction > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: 5px;
+  background: var(--green);
+  color: #19150f;
+  font-weight: 600;
+  text-decoration: none;
+}
+.next-instruction > a:hover { background: var(--orange); }
+.instruction-text { white-space: pre-line; }
+.instruction-body > .instruction-text {
+  padding: 10px 12px;
+  border-left: 2px solid var(--green);
+  background: var(--bg);
+}
+.instruction-body > .instruction-text > strong,
+.instruction-body > .success > strong { display: block; }
+.operation { scroll-margin-top: 16px; }
