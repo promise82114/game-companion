@@ -179,7 +179,7 @@
   }
 
   function install() {
-    document.documentElement.dataset.gcLayoutVersion = '20261209.3';
+    document.documentElement.dataset.gcLayoutVersion = '20261227.1';
     const sidebar = find('aside');
     const main = find('main');
     sidebar.dataset.gcSidebar = '';

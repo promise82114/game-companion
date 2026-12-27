@@ -7,6 +7,12 @@ const output = 'outputs/layout-alignment';
 const browser = await chromium.launch({headless: true, channel: process.env.BROWSER_CHANNEL || 'msedge'});
 const results = [];
 const widths = [390, 720, 721, 768, 1100, 1101, 1440, 1500, 1920, 2560];
+const readingSamples = {
+  'a-little-to-the-left': ['?view=roadmap', '.completion-check'],
+  'cat-quest-iii': ['?view=roadmap', '.entity-line .compact-location'],
+  talos2: ['?view=roadmap', '.instructions > li'],
+  'tin-hearts': ['#/roadmap/l01', '.instruction-text'],
+};
 await fs.mkdir(output, {recursive: true});
 try {
   for (const slug of await fs.readdir(new URL('../games/', import.meta.url))) {
@@ -39,7 +45,10 @@ try {
         const identity = document.querySelector('[data-gc-identity]');
         const icon = identity.querySelector('.gc-game-icon');
         const originalIcon = document.querySelector('aside .brand svg, aside .brand .brand-icon, aside .brand .brand-mark, aside .brand .orb-mark, aside .game-title .mark');
-        return {width: innerWidth, sidebar: box(document.querySelector('[data-gc-sidebar]')), content: box(main), toolbar: box(toolbar), overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        const textSizes = Object.fromEntries(['reading', 'ui', 'page'].map(role => [
+          role, getComputedStyle(main).getPropertyValue(`--gc-type-${role}`).trim()
+        ]));
+        return {width: innerWidth, sidebar: box(document.querySelector('[data-gc-sidebar]')), content: box(main), toolbar: box(toolbar), overflow: document.documentElement.scrollWidth > innerWidth + 1, textSizes,
           identity: {visible: identity.checkVisibility(), x: identity.getBoundingClientRect().x + parseFloat(getComputedStyle(identity).paddingLeft), icon: box(icon).width, iconHeight: icon.getBoundingClientRect().height,
             originalIcon: !!originalIcon, preservedIcon: originalIcon ? originalIcon.isEqualNode(icon.firstElementChild) : icon.hidden,
             title: getComputedStyle(identity.querySelector('.gc-game-name')).fontSize, subtitle: getComputedStyle(identity.querySelector('.gc-game-subtitle')).fontSize,
@@ -60,6 +69,7 @@ try {
       assert.equal(measured.identity.preservedIcon, true, `${slug} original brand artwork changed`);
       assert.equal(measured.identity.title, '16px');
       assert.equal(measured.identity.subtitle, '12px');
+      assert.deepEqual(measured.textSizes, {reading: '16px', ui: '14px', page: side ? '24px' : '22px'}, `${slug} at ${width}: typography scale`);
       assert.equal(measured.identity.portal, new URL(base).href);
       assert.equal(measured.identity.home, new URL(`games/${slug}/`, base).href);
       if (side) { near(measured.sidebar.x, 0, 'sidebar x'); near(measured.sidebar.width, side, 'sidebar width'); }
@@ -140,13 +150,33 @@ try {
     await page.waitForURL(new URL(`games/${slug}/`, base).href);
     await page.locator('[data-gc-identity] .gc-portal').click();
     await page.waitForURL(new URL(base).href);
+    const portalIntro = page.locator('.intro p');
+    assert.equal(await portalIntro.evaluate(element => getComputedStyle(element).fontSize), '16px');
+    const sample = readingSamples[slug];
+    if (sample) {
+      const [route, selector] = sample;
+      await page.goto(new URL(`games/${slug}/${route}`, base).href);
+      const prose = page.locator(selector).first();
+      await prose.waitFor();
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({width, height: 1000});
+        const style = await prose.evaluate(element => ({
+          size: getComputedStyle(element).fontSize,
+          lineHeight: Number.parseFloat(getComputedStyle(element).lineHeight),
+          overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        }));
+        assert.equal(style.size, '16px', `${slug} reading size at ${width}`);
+        assert.ok(Math.abs(style.lineHeight - 26.4) < 0.1, `${slug} reading line height at ${width}`);
+        assert.equal(style.overflow, false, `${slug} reading overflow at ${width}`);
+      }
+    }
     assert.deepEqual(errors, [], `${slug} page errors`);
     results.push({slug, measurements, backupCycles: 3, exportedJson: true, cloud: config.cloudWritesEnabled, mobile});
     console.log(`PASS layout and panels ${slug}`);
     await context.close();
   }
-  // The four offline modules must load the generated common assets from their own SW scope.
-  for (const slug of ['edf-wb', 'edf-wb2', 'thank-goodness-youre-here', 'titanfall-2']) {
+  // Offline modules must load the generated common assets from their own SW scope.
+  for (const slug of ['edf-wb', 'edf-wb2', 'thank-goodness-youre-here', 'titanfall-2', 'no-more-heroes-3']) {
     const context = await browser.newContext({viewport: {width: 1440, height: 1000}});
     const page = await context.newPage();
     await page.goto(new URL(`games/${slug}/`, base).href);
@@ -162,7 +192,8 @@ try {
     });
     await context.setOffline(true);
     await page.reload();
-    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261209.3');
+    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261227.1');
+    assert.equal(await page.locator('[data-gc-content]').evaluate(element => getComputedStyle(element).getPropertyValue('--gc-type-reading').trim()), '16px');
     assert.equal(await page.locator('[data-gc-identity]').isVisible(), true);
     assert.equal(await page.locator('[data-gc-sidebar]').evaluate(element => element.getBoundingClientRect().width), 244);
     assert.equal(await page.locator('[data-gc-content]').evaluate(element => element.getBoundingClientRect().width), 1196);

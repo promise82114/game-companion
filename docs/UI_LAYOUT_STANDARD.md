@@ -98,7 +98,7 @@
 
 ## 共用實作與本機驗證入口
 
-- 共用來源為 `shared/ui-layout.css` 與 `shared/ui-layout.js`，17 款 HTML 都直接載入共用呈現層。既有遊戲按鈕與事件沿用，呈現層只處理幾何、命名、排列與視窗動線。
-- EDF WB、EDF WB2、Thank Goodness 與 Titanfall 2 有 SW；建置時由 `scripts/prepare-ui-layout.mjs` 將相同來源產生至各自 `dist/`，供自己的 scope 離線載入。修改共用來源後執行 `node scripts/build.mjs` 會自動更新副本；`node scripts/verify.mjs` 檢查副本一致與所有模組入口。
-- 新增隔離幾何／面板回歸 `node scripts/verify-layout-browser.mjs`。先啟動本機 server，依既有方式使用 `TEST_BASE_URL` 指定驗證網址。該檢查包含 17 款 × 10 尺寸、反覆開關、真實 JSON 下載、5 款面板與 4 款 SW 離線載入。
-- 瀏覽器的 `document.documentElement.dataset.gcLayoutVersion` 顯示共用呈現版本 `20261209.3`，供換電腦時核對實際載入的版本。遊戲進度版本及儲存識別沿用各模組契約。
+- 目前 21 款遊戲載入 `shared/ui-layout.css` 與 `shared/ui-layout.js` 的共用呈現層。字級變數與共通閱讀樣式由同一份 CSS 維護，遊戲目錄也載入這份 CSS 供自己的版型使用。
+- EDF WB、EDF WB2、Thank Goodness、Titanfall 2 與 No More Heroes 3 有 SW。建置時由 `scripts/prepare-ui-layout.mjs` 將相同來源產生至各自 `dist/`，供自己的 scope 離線載入。修改共用來源後執行 `node scripts/build.mjs` 會自動更新副本，`node scripts/verify.mjs` 檢查副本一致與所有模組入口。
+- 隔離幾何、字級與面板回歸使用 `node scripts/verify-layout-browser.mjs`。先啟動本機 server，依既有方式使用 `TEST_BASE_URL` 指定驗證網址。該檢查涵蓋各模組的 10 種尺寸、面板開關、JSON 下載及 5 款 SW 的離線載入。
+- 瀏覽器的 `document.documentElement.dataset.gcLayoutVersion` 顯示共用呈現版本 `20261227.1`，供換電腦時核對實際載入的版本。遊戲進度版本及儲存識別沿用各模組契約。

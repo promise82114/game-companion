@@ -1,14 +1,67 @@
-/* Common geometry. Module colours and content styles remain local. */
+/* Common geometry and typography. Module colours and components remain local. */
 :root {
   --gc-sidebar: 244px;
   --gc-gutter: 46px;
   --gc-workspace: 1620px;
+  --gc-type-reading: 16px;
+  --gc-type-ui: 14px;
+  --gc-type-meta: 13px;
+  --gc-type-caption: 12px;
+  --gc-type-subheading: 16px;
+  --gc-type-section: 18px;
+  --gc-type-page: 24px;
+  --gc-type-progress: 22px;
+  --gc-reading-leading: 1.65;
 }
 @media (min-width: 1500px) { :root { --gc-gutter: 64px; } }
 @media (min-width: 721px) and (max-width: 1100px) {
   :root { --gc-sidebar: 195px; --gc-gutter: 26px; }
 }
-@media (max-width: 720px) { :root { --gc-sidebar: 0px; --gc-gutter: 16px; } }
+@media (max-width: 720px) {
+  :root { --gc-sidebar: 0px; --gc-gutter: 16px; --gc-type-page: 22px; --gc-type-progress: 20px; }
+}
+
+html body [data-gc-content] { font-size: var(--gc-type-ui); }
+html body :is([data-gc-content], [data-gc-toolbar]) h1 {
+  font-size: var(--gc-type-page);
+  overflow-wrap: anywhere;
+}
+html body [data-gc-content] h2 { font-size: var(--gc-type-section); }
+html body [data-gc-content] h3 { font-size: var(--gc-type-subheading); }
+html body [data-gc-content] :where(.stat strong, .stat b, .stat-card strong, .summary > b, .stat-number) {
+  font-size: var(--gc-type-progress);
+}
+html body [data-gc-sidebar] nav > :is(a, button),
+html body [data-gc-sidebar] #tabs > button,
+html body [data-gc-content] :where(th, td, .toolbar input, .toolbar select, .toolbar button) {
+  font-size: var(--gc-type-ui);
+}
+
+/* Unlabelled prose and ordered instructions follow the reading scale.
+   Explicit component hooks cover instructions rendered with legacy markup. */
+html body [data-gc-content] :where(
+  p:not([class]),
+  .lead, .prose > p, .prose li,
+  .action-list > li, .instructions > li, .before-leaving > li, .tactics > li,
+  .instruction-text, .instruction-location, .instruction-success,
+  .step-action, .step-trigger, .step-prerequisites, .task-brief,
+  .completion-primary, .collection-action, .milestone-recovery,
+  .compact-location, .stage-description, .route-lead, .recovery, .success,
+  .route-reminder, .resource-advice, .completion-check, .layout-guide > p.muted,
+  .step-body > .identity-card, .puzzle-route,
+  .step-body ol > li, .step-body dl > dd, .instruction-body > dd,
+  .weapon-detail p, .mission-summary > p
+):not(:where(
+  nav *, header *, footer *, [data-gc-toolbar] *, .toolbar *, .stat *, .stat-card *,
+  .meta, .sources, .source-links, .source-refs, td *, th *
+)),
+html body [data-gc-content] :where(ol:not([class]) > li:not(:has(> label, > .check))):not(:where(nav *, .toolbar *, td *, th *)),
+html body [data-gc-content] :is(.warning, .persistent-warning, .risk),
+html body [data-gc-content] :is(.rec-route .bilingual-copy p:not(:where([lang="en"], .cf-original)), .path-instructions .cf-primary, .gear-summary .zh-copy) {
+  font-size: var(--gc-type-reading);
+  line-height: var(--gc-reading-leading);
+  overflow-wrap: anywhere;
+}
 
 /* These explicit hooks override historical module geometry at one boundary. */
 html body [data-gc-wrapper] { display: block !important; margin: 0 !important; max-width: none !important; }
@@ -28,7 +81,7 @@ html body [data-gc-sidebar] .game-title h1 { white-space: normal; }
 html body [data-gc-sidebar] [hidden] { display: none !important; }
 html body [data-gc-identity] { display: block; flex: none; width: 100%; margin: 0 0 24px; padding: 0; min-width: 0; text-align: left; font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; }
 html body [data-gc-identity] a { color: inherit; text-decoration: none; letter-spacing: normal; text-transform: none; }
-html body [data-gc-identity] .gc-portal { display: flex; align-items: center; min-height: 36px; margin: 0 0 12px; padding: 0; font-size: 13px; font-weight: 400; line-height: 1.5; }
+html body [data-gc-identity] .gc-portal { display: flex; align-items: center; min-height: 36px; margin: 0 0 12px; padding: 0; font-size: var(--gc-type-meta); font-weight: 400; line-height: 1.5; }
 html body [data-gc-toolbar] [hidden] { display: none !important; }
 html body [data-gc-identity] .gc-game-home { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 0; min-width: 0; }
 html body [data-gc-identity] .gc-game-icon { display: block; flex: 0 0 32px; width: 32px; height: 32px; margin: 0; padding: 0; }
@@ -40,8 +93,8 @@ html body [data-gc-identity] .gc-game-icon > .brand-mark { font-size: 20px; }
 html body [data-gc-identity] .gc-game-icon > .brand-mark span { font-size: 20px; }
 html body [data-gc-identity] [hidden] { display: none !important; }
 html body [data-gc-identity] .gc-game-labels { display: block; min-width: 0; }
-html body [data-gc-identity] .gc-game-name { display: block; margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
-html body [data-gc-identity] .gc-game-subtitle { display: block; margin: 4px 0 0; color: inherit; font-size: 12px; font-weight: 400; line-height: 1.5; opacity: .7; overflow-wrap: anywhere; }
+html body [data-gc-identity] .gc-game-name { display: block; margin: 0; font-size: var(--gc-type-subheading); font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+html body [data-gc-identity] .gc-game-subtitle { display: block; margin: 4px 0 0; color: inherit; font-size: var(--gc-type-caption); font-weight: 400; line-height: 1.5; opacity: .7; overflow-wrap: anywhere; }
 html body [data-gc-identity] a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 html body [data-gc-frame] {
   box-sizing: border-box !important;
@@ -93,22 +146,22 @@ html body dialog[data-gc-panel] {
   padding: 24px !important;
   overflow: auto !important;
   border-radius: 8px;
-  font-size: 14px !important;
-  line-height: 1.65;
+  font-size: var(--gc-type-ui) !important;
+  line-height: var(--gc-reading-leading);
 }
 html body dialog[data-gc-panel] .gc-dialog-heading {
   display: flex; justify-content: space-between; align-items: flex-start;
   gap: 16px; margin: 0 0 20px; padding: 0;
 }
-html body dialog[data-gc-panel] .gc-dialog-heading h2 { margin: 0; font-size: 18px !important; line-height: 1.5; }
-html body dialog[data-gc-panel] .gc-dialog-heading button { position: static; flex: none; margin: 0; min-width: 56px; min-height: 38px; font-size: 14px; }
-.gc-backup-scope { font-size: 13px; margin: 0 0 16px; }
-.gc-backup-label { font-size: 16px; margin: 16px 0 12px; }
+html body dialog[data-gc-panel] .gc-dialog-heading h2 { margin: 0; font-size: var(--gc-type-section) !important; line-height: 1.5; }
+html body dialog[data-gc-panel] .gc-dialog-heading button { position: static; flex: none; margin: 0; min-width: 56px; min-height: 38px; font-size: var(--gc-type-ui); }
+.gc-backup-scope { font-size: var(--gc-type-meta); margin: 0 0 16px; }
+.gc-backup-label { font-size: var(--gc-type-subheading); margin: 16px 0 12px; }
 .gc-backup-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 16px 0; }
 .gc-advanced { margin-top: 20px; }
-.gc-advanced > h3 { font-size: 16px; margin: 0 0 12px; }
+.gc-advanced > h3 { font-size: var(--gc-type-subheading); margin: 0 0 12px; }
 .gc-sync-section { margin: 20px 0; }
-.gc-sync-section > h3 { font-size: 16px; margin: 0 0 12px; }
+.gc-sync-section > h3 { font-size: var(--gc-type-subheading); margin: 0 0 12px; }
 .gc-sync-section .gc-sync-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 html body [data-gc-panel] :is(.actions, .cloud-actions, .dialog-heading, .dialog-header, .dialog-head, .sync-review):empty { display: none; }
 html body [data-gc-panel] table th { position: sticky; top: 0; z-index: 1; }

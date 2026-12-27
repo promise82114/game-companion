@@ -1,4 +1,4 @@
-const prefix='game-companion.no-more-heroes-3.assets.',cache=prefix+'v2';
+const prefix='game-companion.no-more-heroes-3.assets.',cache=prefix+'v3';
 const files=['./','./index.html','./app.js','./model.js','./store.js','./style.css','./data.json','./ui-layout.css','./ui-layout.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cache).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cache).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
