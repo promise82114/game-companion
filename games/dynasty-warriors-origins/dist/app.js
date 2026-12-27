@@ -1,0 +1,391 @@
+import {byId,byStage,categories,scopeNames,stageOf} from './data.js';
+import {applyDifferences,config,currentRun,dataVersion,differences,edit,endingChanges,envelope,fateChanges,fresh,gameId,
+  incomingProgress,read,revert,routeChanges,runBattles,runStepChanges,startRunChanges} from './model.js';
+import {esc,navLinks,page} from './view.js';
+
+const {createStore}=await import('../../shared/roadmap-store.js');
+const $=id=>document.getElementById(id);
+const media=matchMedia('(max-width:720px)');
+const views=new Set(['home','roadmap','dlc','trophies','collections','ultimate','tips','recovery','data']);
+const listViews=new Set(['trophies','collections','ultimate','recovery']);
+const filterFields={'state':'state','category':'category','scope':'scope','optional':'optional',
+  'track':'track','region':'region','route-filter':'route','chapter-filter':'chapter'};
+let progress=fresh(), ready=false, blocked=false, pending=false, refreshNeeded=false, undo=null, retry=null, review=null;
+let route=readRoute(), filters=defaultFilters(route);
+const store=createStore(config,{clone:value=>structuredClone(value)},()=> {
+  if (pending||!ready) refreshNeeded=true;
+  else refresh().catch(error=>feedback(error.message,true));
+});
+
+function readRoute() {
+  const [raw='home',unit='',target='']=location.hash.replace(/^#\/?/,'').split('/');
+  const view=views.has(raw)?raw:'home';
+  return {view,unit:/^[a-z0-9-]+$/.test(unit)?unit:'',target:/^[a-z0-9-]+$/.test(target)?target:''};
+}
+function defaultFilters(address) {
+  return {
+    search:'', state:listViews.has(address.view)?'pending':'all', category:address.view==='collections'&&Object.hasOwn(categories,address.unit)?address.unit:'all',
+    scope:Object.hasOwn(scopeNames,address.unit)?address.unit:'all',optional:'default',track:'done',
+    region:'all',route:'all',chapter:'all',showChallenges:false,peek:new Set()
+  };
+}
+function feedback(message,error=false) {
+  $('feedback').textContent=message;
+  $('feedback').classList.toggle('error',error);
+}
+function navigation() {
+  $('stage-nav').innerHTML=navLinks('base');
+  $('dlc-nav').innerHTML=navLinks('visions');
+  for (const node of $('navigation').querySelectorAll('a')) {
+    const [view='',unit]=node.hash.slice(2).split('/');
+    const current=(view||'home')===route.view;
+    const exact=unit&&unit===route.unit;
+    const lead=node.parentElement.id==='navigation';
+    if (current&&(exact||lead&&!unit)) node.setAttribute('aria-current','page');
+    else if (current&&lead) node.setAttribute('aria-current','location');
+    else node.removeAttribute('aria-current');
+  }
+}
+function focusKey(element) {
+  if (element?.dataset?.group) return '[data-group="'+element.dataset.group+'"][data-id="'+CSS.escape(element.dataset.id)+'"]';
+  if (element?.dataset?.counter) return '[data-counter="'+element.dataset.counter+'"]';
+  if (element?.dataset?.peek) return '[data-peek="'+CSS.escape(element.dataset.peek)+'"]';
+  return element?.id?'#'+CSS.escape(element.id):'';
+}
+function render(preserve=false) {
+  const main=$('main');
+  const active=document.activeElement;
+  const keepsFocus=preserve&&main.contains(active);
+  const selector=keepsFocus?focusKey(active):'';
+  const selection=active?.type==='search'?[active.selectionStart,active.selectionEnd]:null;
+  const oldRows=[...main.querySelectorAll('article')];
+  const rowIndex=oldRows.findIndex(row=>row.contains(active));
+  const frame=main.querySelector('.long-list');
+  const frameTop=frame?.scrollTop;
+  const windowTop=scrollY;
+  const open=[...main.querySelectorAll('article[id] > details[open]')].map(x=>x.parentElement.id);
+  const calculator=preserve?Object.fromEntries([...main.querySelectorAll('.estimate')].map(el=>[el.id,el.value])):{};
+  main.innerHTML=page(progress,route,filters);
+  if (blocked) for(const node of main.querySelectorAll('[data-group], [data-counter], [data-bump], #first-route, #mode, #start-run button, #active-run')) node.disabled=true;
+  navigation();
+  if (!preserve) return;
+  for (const id of open) {
+    const detail=$(id)?.querySelector(':scope > details');
+    if (detail) detail.open=true;
+  }
+  for (const [id,value] of Object.entries(calculator)) if ($(id)) $(id).value=value;
+  estimate();
+  const newFrame=main.querySelector('.long-list');
+  if (newFrame&&frameTop!==undefined) newFrame.scrollTop=frameTop;
+  scrollTo(0,windowTop);
+  if (keepsFocus) {
+    const rows=[...main.querySelectorAll('article')];
+    const following=rows[Math.min(rowIndex,rows.length-1)];
+    const target=(selector&&main.querySelector(selector))||following?.querySelector('input, a, summary')||main.querySelector('.empty')||main;
+    target.focus({preventScroll:true});
+    if (selection&&target.type==='search') target.setSelectionRange(...selection);
+  }
+}
+function locate() {
+  const target=route.target&&$('entry-'+route.target);
+  if (target) {
+    target.scrollIntoView({block:'center'});
+    target.focus({preventScroll:true});
+  } else {
+    scrollTo(0,0);
+    $('main').focus({preventScroll:true});
+  }
+}
+function navigate() {
+  const next=readRoute();
+  if (route.view!==next.view || route.unit!==next.unit) filters=defaultFilters(next);
+  route=next;
+  render();
+  if (media.matches) $('menu').open=false;
+  locate();
+}
+function updateMenu() { $('menu').open=!media.matches; }
+media.addEventListener('change',updateMenu);
+updateMenu();
+addEventListener('hashchange',navigate);
+$('skip').onclick=event=>{event.preventDefault();$('main').focus();};
+
+async function refresh() {
+  const next=await store.get();
+  if (next.revision<progress.revision) return;
+  if (review&&next.revision!==review.revision) expireReview();
+  progress=next;
+  render(true);
+}
+function drain() {
+  if (!refreshNeeded) return;
+  refreshNeeded=false;
+  refresh().catch(error=>feedback(error.message,true));
+}
+function busyState(saving) {
+  pending=saving;
+  $('undo').disabled=saving;
+  $('retry').disabled=saving;
+}
+async function change(callback) {
+  if (pending||blocked) {render(true);return;}
+  busyState(true);
+  try {
+    const result=await edit(store,callback);
+    progress=result.progress;undo=result.undo;retry=null;
+    if (review) expireReview();
+    feedback('已保存於本機。');
+  } catch(error) {
+    retry=callback;
+    feedback('未保存：'+error.message+' 原有紀錄仍保留。',true);
+  } finally {
+    busyState(false);
+    $('undo').hidden=!undo;
+    $('retry').hidden=!retry;
+    render(true);
+    drain();
+  }
+}
+function toggleInput(node) {
+  const group=node.dataset.group,id=node.dataset.id,value=node.checked;
+  const [runId,target]=id.split('~');
+  if (!group.startsWith('run')) return change(()=>[{group,id,value}]);
+  return change(current=>{
+    if (currentRun(current).id!==runId) throw Error('目前周目已有變更，請重新核對。');
+    if (group==='runFates') return fateChanges(current,target,value);
+    if (group==='runSteps') return runStepChanges(current,target,value);
+    const result=/^record-(wei|wu|shu)-(normal|true)$/.exec(target||'');
+    if (!result) throw Error('未知的結局紀錄。');
+    return endingChanges(current,result[1],result[2],value);
+  });
+}
+function counterValue(node) {
+  if (!node.validity.valid||!Number.isSafeInteger(Number(node.value))) {
+    feedback('計數須為非負整數。',true); render(true); return;
+  }
+  const id=node.dataset.counter;
+  const value=node.value===''?null:Number(node.value);
+  if (read(progress,'counters',id)!==value) change(()=>[{group:'counters',id,value}]);
+}
+function estimate() {
+  if (!$('estimate-result')) return;
+  const inputs=['current','goal','gain','minutes'].map(key=>$('estimate-'+key).value);
+  const [current,goal,gain,minutes]=inputs.map(Number);
+  if (inputs.some(value=>value==='')||current<0||goal<0||gain<=0||minutes<0) {
+    $('estimate-result').textContent='缺少數值或每場增量為零，無法估算。';
+  } else {
+    const games=Math.ceil(Math.max(0,goal-current)/gain);
+    $('estimate-result').textContent='約剩 '+games+' 場，'+Math.round(games*minutes)+' 分鐘。';
+  }
+}
+$('main').addEventListener('input',event=>{
+  const {target}=event;
+  if (target.id==='search') {filters.search=target.value;render(true);}
+  if (target.classList.contains('estimate')) estimate();
+});
+$('main').addEventListener('change',event=>{
+  const node=event.target;
+  if (node.dataset.group) return toggleInput(node);
+  if (node.dataset.counter) return counterValue(node);
+  if (Object.hasOwn(filterFields,node.id)) {
+    filters[filterFields[node.id]]=node.value;
+    if (node.id==='category') { filters.track='done'; filters.region='all'; }
+    route={...route,target:''};
+    render(true); return;
+  }
+  if (node.id==='first-route') {const value=node.value;return change(p=>routeChanges(p,value));}
+  if (node.id==='mode'||node.id==='active-run') {
+    const id=node.id==='mode'?'mode':'activeRun',value=node.value;
+    return change(()=>[{group:'settings',id,value}]);
+  }
+  if (node.id==='chapter-jump') {
+    location.hash=node.value==='fates'?'#/roadmap/fates':'#/'+(byStage.get(node.value).scope==='base'?'roadmap':'dlc')+'/'+node.value;
+  }
+  if (node.id==='show-high') {filters.showChallenges=node.checked;render(true);}
+  if (node.id==='replay-route') {
+    const options=runBattles({route:node.value,start:'ch01-village'}).filter(row=>stageOf(row).chapter>=3);
+    $('start-battle').replaceChildren(...options.map(row=>new Option('第 '+stageOf(row).chapter+' 章 '+row.nameZh,row.id)));
+  }
+});
+$('main').addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.action==='reset') {
+    route={...route,target:''};
+    filters=defaultFilters({...route,unit:listViews.has(route.view)?'':route.unit});
+    render(true);
+  }
+  if (button.dataset.bump) {
+    const id=button.dataset.bump,by=Number(button.dataset.by);
+    change(current=>[{group:'counters',id,value:(read(current,'counters',id)||0)+by}]);
+  }
+  if (button.dataset.peek) {
+    const id=button.dataset.peek;
+    if (filters.peek.has(id)) filters.peek.delete(id);
+    else filters.peek.add(id);
+    render(true);
+  }
+});
+$('main').addEventListener('submit',event=>{
+  if (event.target.id!=='start-run') return;
+  event.preventDefault();
+  const routeId=$('replay-route').value,start=$('start-battle').value;
+  change(()=>startRunChanges(routeId,start));
+});
+$('retry').onclick=()=>{if(retry) change(retry);};
+$('undo').onclick=async()=>{
+  if (!undo||pending||blocked) return;
+  busyState(true);
+  try {
+    progress=await revert(store,undo);undo=null;retry=null;
+    $('undo').hidden=true;$('retry').hidden=true;
+    feedback('已撤銷上次變更。');
+  } catch(error){feedback(error.message,true);}
+  finally {busyState(false);render(true);drain();}
+};
+
+function download(value,name) {
+  const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.href=url;a.download=gameId+'-'+name+'-'+Date.now()+'.json';
+  document.body.append(a);
+  try {a.click();}
+  finally {a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}
+const backupStatus=message=>{$('backup-status').textContent=message;};
+async function snapshots() {
+  const data=await store.exportAll();
+  const rows=data.records.filter(row=>row.key.startsWith(config.storagePrefix+'snapshot.'));
+  $('snapshot').replaceChildren(...rows.reverse().map(row=>new Option(row.value.label+' · '+row.value.at,row.key)));
+  $('review-snapshot').disabled=blocked||!rows.length;
+  return rows;
+}
+function openBackup() {
+  backupStatus(blocked?'進度庫無法驗證。可嘗試匯出完整復原備份。':'');
+  $('export-progress').disabled=blocked;
+  $('import-open').disabled=blocked;
+  $('create-snapshot').disabled=blocked;
+  if (!$('backup-dialog').open) $('backup-dialog').showModal();
+  snapshots().catch(error=>backupStatus(error.message));
+}
+$('open-backup').onclick=openBackup;
+$('export-progress').onclick=async()=>{
+  try {download(envelope(await store.get()),'progress');backupStatus('已開始下載進度 JSON。');}
+  catch(error){backupStatus('匯出失敗：'+error.message);}
+};
+$('export-all').onclick=async()=>{
+  try {download(await store.exportAll(),'recovery');backupStatus('已開始下載完整復原備份。');}
+  catch(error){backupStatus('匯出失敗：'+error.message);}
+};
+$('create-snapshot').onclick=async()=>{
+  try {await store.checkpoint('手動快照');await snapshots();backupStatus('已建立本機快照。');}
+  catch(error){backupStatus('快照失敗：'+error.message);}
+};
+$('review-snapshot').onclick=async()=>{
+  try {
+    const selected=$('snapshot').value;
+    const row=(await snapshots()).find(item=>item.key===selected);
+    if (!row) throw Error('快照已無法讀取。');
+    await preview(JSON.stringify(row.value.raw));
+  } catch(error){backupStatus(error.message);}
+};
+$('import-open').onclick=()=>$('import-file').click();
+$('import-file').onchange=async()=>{
+  const file=$('import-file').files[0];
+  try{
+    if(!file)return;
+    if(file.size>8*1024*1024)throw Error('檔案超過 8 MiB，匯入已停止。');
+    await preview(await file.text());
+  }catch(error){backupStatus(error.message);}
+  finally{$('import-file').value='';}
+};
+
+const compareText=value=>value===undefined?'—':esc(JSON.stringify(value?.value??value));
+async function preview(sourceRaw) {
+  const local=await store.raw(),localRaw=JSON.stringify(local);
+  await store.archive({at:new Date().toISOString(),gameId,localRaw,sourceRaw});
+  let incoming;
+  try {incoming=incomingProgress(JSON.parse(sourceRaw));}
+  catch(error){throw Error('匯入驗證失敗。原文已封存。'+error.message);}
+  const rows=differences(local,incoming);
+  review={rows,localRaw,sourceRaw,revision:local.revision,expired:false,downloaded:false};
+  $('diff-rows').innerHTML='<table><thead><tr><th>採用</th><th>項目</th><th>本機</th><th>來源</th></tr></thead><tbody>'+
+    rows.map((row,i)=>'<tr><td><input type="checkbox" data-diff="'+i+'" aria-label="採用 '+esc(row.id)+'" '+(row.missing?'disabled':'')+'></td><td>'+
+      esc(byId.get(row.id)?.nameZh||row.id)+'<small>'+esc(row.group+(row.unknown?' · 未知資料':'')+(row.older?' · 來源較舊':''))+
+      '</small></td><td>'+compareText(row.local)+'</td><td>'+compareText(row.incoming)+'</td></tr>').join('')+'</tbody></table>';
+  $('backup-ack').checked=false;$('backup-ack').disabled=true;$('older-ack').checked=false;
+  $('import-status').textContent='差異 '+rows.length+' 筆。資料版本 '+incoming.dataVersion+' → '+dataVersion+'。兩端原文已保護。';
+  $('backup-dialog').close();
+  $('import-dialog').showModal();
+  if (await store.stamp()!==localRaw) expireReview();
+  gate();
+}
+function expireReview() {
+  if (!review) return;
+  review.expired=true;
+  $('import-status').textContent='本機紀錄已變更，請返回後重新比較。';
+  gate();
+}
+const selectedRows=()=>[...$('diff-rows').querySelectorAll('[data-diff]:checked')].map(node=>Number(node.dataset.diff));
+function gate() {
+  const selected=selectedRows();
+  $('apply-import').disabled=!review||review.expired||!review.downloaded||!$('backup-ack').checked||
+    selected.length===0||(!$('older-ack').checked&&selected.some(index=>review.rows[index]?.older));
+  $('download-before').disabled=!review||review.expired;
+}
+$('diff-rows').onchange=gate;
+$('backup-ack').onchange=gate;
+$('older-ack').onchange=gate;
+$('select-differences').onclick=()=>{
+  for (const node of $('diff-rows').querySelectorAll('[data-diff]:enabled')) node.checked=true;
+  gate();
+};
+$('clear-differences').onclick=()=>{
+  for (const node of $('diff-rows').querySelectorAll('[data-diff]:checked')) node.checked=false;
+  gate();
+};
+$('download-before').onclick=()=>{
+  if (!review||review.expired) return;
+  try {
+    download({gameId,recoveryBundle:{localRaw:review.localRaw,sourceRaw:review.sourceRaw}},'before-import');
+    review.downloaded=true;
+    $('backup-ack').disabled=false;
+    $('import-status').textContent='已開始下載，確認檔案保存後勾選。';
+  } catch(error) {
+    review.downloaded=false;$('backup-ack').disabled=true;$('backup-ack').checked=false;
+    $('import-status').textContent='備份下載失敗：'+error.message;
+  }
+  gate();
+};
+$('apply-import').onclick=async()=>{
+  if (!review||$('apply-import').disabled||pending) return;
+  const current=review,selected=new Set(selectedRows()),allowOlder=$('older-ack').checked;
+  busyState(true);
+  $('apply-import').disabled=true;
+  try {
+    await store.checkpoint('匯入套用前');
+    progress=await store.update(p=>applyDifferences(p,current.rows,selected,allowOlder),current.localRaw);
+    undo=null;retry=null;$('undo').hidden=true;$('retry').hidden=true;
+    $('import-dialog').close();
+    feedback('已套用所選差異，匯入前快照及兩端原文已保存。');
+  } catch(error) {
+    $('import-status').textContent=error.message;
+    if (error.message.includes('過期')) expireReview();
+    gate();
+  } finally {busyState(false);render(true);drain();}
+};
+$('cancel-import').onclick=()=>$('import-dialog').close();
+$('import-dialog').addEventListener('close',()=>{review=null;openBackup();$('import-open').focus();});
+
+try {
+  progress=await store.open();
+  feedback('進度儲存在此瀏覽器。');
+} catch(error) {
+  blocked=true;
+  feedback('進度無法開啟：'+error.message+' 攻略可閱讀，可嘗試匯出原始紀錄。',true);
+} finally {
+  ready=true;
+  render();
+  if (route.target) locate();
+  if (!blocked) drain();
+}

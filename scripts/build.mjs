@@ -16,8 +16,7 @@ for(const item of await fs.readdir(path.join(root,'games'),{withFileTypes:true})
  if(!item.isDirectory())continue;
  const moduleRoot=path.join(root,'games',item.name);
  const config=JSON.parse(await fs.readFile(path.join(moduleRoot,'module.json'),'utf8'));
- // 研究稿只供明確指定的本機預覽；正式 Pages artifact 不包含未驗收攻略。
- if(config.publicationStatus==='research'&&!process.argv.includes('--include-research'))continue;
+ if(config.publicationStatus==='research'&&config.publishResearchPreview!==true&&!process.argv.includes('--include-research'))continue;
  assert.equal(config.slug,item.name);assert.match(config.slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
  assert.equal(config.publicPath,'games/'+config.slug+'/');assert.equal(config.entry,'dist/index.html');
  if(config.cloudWritesEnabled)assert.equal(config.cloudSafety,'per-grant-conditional-probe','寫入必須有逐次授權條件驗證閘門');
@@ -32,6 +31,7 @@ assert.ok(modules.length>0);assert.equal(new Set(modules.map(m=>m.gameId)).size,
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let html=await fs.readFile(path.join(root,'portal/index.html'),'utf8');
 const presentation={
+ 'dynasty-warriors-origins':{kind:'roadmap',features:['PS5 本篇 44 座與 DLC 12 座','逐章攻略、改命與收藏查漏','研究預覽，逐項標記資料缺口']},
  'tails-noir':{kind:'roadmap',features:['27座PS5本體獎盃','三輪章節路線與TC動態分流','35張對話卡與獨立條件核對']},
  'tin-hearts':{kind:'roadmap',features:['逐關文字解答與原創SVG','L44兩配置／L51跨房路線','30盃、全員及雞查漏']},
  'no-more-heroes-3':{kind:'roadmap',features:['普通十章與八階段研磨路線','100植樹、67扭蛋與52配方','故事SS、時光機Death與57防衛']},
@@ -55,7 +55,8 @@ const presentation={
 };
 html=html.replace('<!--GAME_COUNT-->',String(modules.length)).replace('<!--GAME_LIST-->',modules.map(m=>{
  const info=presentation[m.slug]||{kind:'checklist',features:[]};
- return `<article class="game" data-kind="${info.kind}"><a class="game-cover" href="${m.publicPath}" tabindex="-1" aria-hidden="true"><img src="covers/${m.slug}.svg" alt="" width="600" height="360"></a><div class="game-body"><h3>${escape(m.title)}</h3><p>${escape(m.description||'武器、角色、配件與關卡收集手帳')}</p><ul class="game-features">${info.features.map(label=>`<li>${escape(label)}</li>`).join('')}</ul><div class="game-footer"><a class="open-game" href="${m.publicPath}">${info.kind==='roadmap'?'開啟白金攻略':'開啟收集手帳'} <span aria-hidden="true">→</span></a>${m.legacyUrl?`<a class="original" href="${escape(m.legacyUrl)}">舊站 ↗</a>`:''}</div></div></article>`;
+ const openLabel=m.slug==='dynasty-warriors-origins'&&m.publicationStatus==='research'?'開啟研究預覽':info.kind==='roadmap'?'開啟白金攻略':'開啟收集手帳';
+ return `<article class="game" data-kind="${info.kind}"><a class="game-cover" href="${m.publicPath}" tabindex="-1" aria-hidden="true"><img src="covers/${m.slug}.svg" alt="" width="600" height="360"></a><div class="game-body"><h3>${escape(m.title)}</h3><p>${escape(m.description||'武器、角色、配件與關卡收集手帳')}</p><ul class="game-features">${info.features.map(label=>`<li>${escape(label)}</li>`).join('')}</ul><div class="game-footer"><a class="open-game" href="${m.publicPath}">${openLabel} <span aria-hidden="true">→</span></a>${m.legacyUrl?`<a class="original" href="${escape(m.legacyUrl)}">舊站 ↗</a>`:''}</div></div></article>`;
 }).join('\n'));
 await fs.cp(path.join(root,'portal/covers'),path.join(output,'covers'),{recursive:true});
 await fs.copyFile(path.join(root,'portal/catalogue.js'),path.join(output,'catalogue.js'));

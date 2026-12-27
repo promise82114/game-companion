@@ -4,6 +4,18 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../_site/',import.meta.url));
 let files=0,links=0;
+const originsConfig=JSON.parse(await fs.readFile(new URL('../games/dynasty-warriors-origins/module.json',import.meta.url),'utf8'));
+const originsDir=path.join(root,originsConfig.publicPath);
+const originsExpected=originsConfig.publicationStatus!=='research'||originsConfig.publishResearchPreview===true||process.argv.includes('--include-research');
+const originsPortal=await fs.readFile(path.join(root,'index.html'),'utf8');
+assert.equal(originsPortal.includes('href="'+originsConfig.publicPath+'"'),originsExpected);
+assert.equal(await fs.access(originsDir).then(()=>true,()=>false),originsExpected);
+if(originsExpected){
+ assert.match(originsPortal,/href="games\/dynasty-warriors-origins\/"[^>]*>開啟研究預覽/);
+ for(const file of await fs.readdir(new URL('../games/dynasty-warriors-origins/dist/',import.meta.url))){
+  assert.equal(await fs.readFile(path.join(originsDir,file),'utf8'),await fs.readFile(new URL('../games/dynasty-warriors-origins/dist/'+file,import.meta.url),'utf8'));
+ }
+}
 const tailsConfig=JSON.parse(await fs.readFile(new URL('../games/tails-noir/module.json',import.meta.url),'utf8'));
 const tailsPublished=await fs.access(path.join(root,'games/tails-noir/index.html')).then(()=>true,()=>false);
 assert.equal(tailsConfig.publicationStatus,'published');

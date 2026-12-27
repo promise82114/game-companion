@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="真・三國無雙 起源 PS5 攻略研究預覽。逐章路線、夢幻四英傑、改命與本機進度。">
+  <title>真・三國無雙 起源｜PS5 攻略</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../../shared/ui-layout.css">
+  <script defer src="../../shared/ui-layout.js" data-gc-layout-loader data-game="dynasty-warriors-origins" data-title="真・三國無雙 起源｜DYNASTY WARRIORS: ORIGINS" data-cloud="false"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip" id="skip">跳至攻略內容</a>
+  <aside>
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 27 17-17m-1 1 3 3 5-11-11 5 3 3Zm-6 6-5-5m4 6-6 2 2-6M5 27l2 2"/><path d="M11 25c5 2 11 1 15-5M5 15c0-5 4-9 9-10"/></svg>
+      真・三國無雙 起源
+    </a>
+    <details id="menu" open>
+      <summary>功能選單</summary>
+      <nav aria-label="攻略功能" id="navigation">
+        <a href="#/">繼續遊玩</a>
+        <a href="#/roadmap/ch01">本篇 Roadmap</a>
+        <div id="stage-nav" class="shortcuts"></div>
+        <a href="#/dlc/dlc-zhang">夢幻四英傑</a>
+        <div id="dlc-nav" class="shortcuts"></div>
+        <a href="#/trophies">PS5 獎盃</a>
+        <a href="#/collections">收藏清單</a>
+        <a href="#/ultimate">究極挑戰</a>
+        <a href="#/tips">攻略與刷取</a>
+        <a href="#/recovery">回溯查漏</a>
+        <a href="#/data">來源與覆蓋</a>
+      </nav>
+    </details>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <p id="feedback" role="status" aria-live="polite">正在讀取本機進度</p>
+      <div class="actions">
+        <button id="undo" type="button" hidden>撤銷上次變更</button>
+        <button id="retry" type="button" hidden>重試保存</button>
+        <button id="open-backup" type="button">備份與還原</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1>真・三國無雙 起源</h1>
+      <p>正在讀取攻略與本機進度。</p>
+    </main>
+  </div>
+  <dialog id="backup-dialog" aria-labelledby="backup-title">
+    <h2 id="backup-title">備份與還原</h2>
+    <button type="button">關閉</button>
+    <p>JSON 保存這款遊戲的網站勾選、周目和計數。遊戲主機存檔由 PS5 管理。</p>
+    <p>一般備份含進度。完整復原備份另含匯入兩端原文及匯入前快照。可匯入同遊戲 schema 1 的 JSON，最多 8 MiB。</p>
+    <div class="actions">
+      <button id="export-progress" type="button">匯出進度 JSON</button>
+      <button id="import-open" type="button">匯入 JSON</button>
+      <button id="export-all" type="button">匯出完整復原備份</button>
+    </div>
+    <input id="import-file" type="file" accept=".json,application/json" hidden>
+    <div class="snapshot"><button id="create-snapshot" type="button">建立本機快照</button><select id="snapshot" aria-label="復原快照"></select><button id="review-snapshot" type="button">比較快照</button></div>
+    <p id="backup-status" role="status"></p>
+  </dialog>
+  <dialog id="import-dialog" data-gc-panel aria-labelledby="import-title">
+    <div class="gc-dialog-heading"><h2 id="import-title">比較匯入差異</h2><button id="cancel-import" type="button">返回備份與還原</button></div>
+    <p>從表格選擇要採用的來源資料。來源缺少的紀錄會保留本機值。未知項目保留在原文，選取後也可存入進度供後續版本識別。</p>
+    <div class="actions">
+      <button id="select-differences" type="button">選取可套用差異</button>
+      <button id="clear-differences" type="button">全部保留本機</button>
+    </div>
+    <div id="diff-rows" class="table-frame"></div>
+    <p id="import-status" role="status"></p>
+    <button id="download-before" type="button">下載兩端原文與現況備份</button>
+    <label class="check"><input type="checkbox" id="backup-ack" disabled>我已確認備份檔案保存完成</label>
+    <label class="check"><input type="checkbox" id="older-ack">我已核對所選的較舊來源紀錄</label>
+    <button id="apply-import" type="button" disabled>確認套用選定差異</button>
+  </dialog>
+</body>
+</html>

@@ -9,6 +9,8 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const results=[];
+const originsCheck=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/dynasty-warriors-origins'),encoding:'utf8'});
+assert.equal(originsCheck.status,0,originsCheck.stdout+originsCheck.stderr);results.push(JSON.parse(originsCheck.stdout));
 const tailsNoirCheck=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/tails-noir'),encoding:'utf8'});
 assert.equal(tailsNoirCheck.status,0,tailsNoirCheck.stdout+tailsNoirCheck.stderr);results.push(JSON.parse(tailsNoirCheck.stdout));
 const tinHeartsCheck=spawnSync(process.execPath,['verify.mjs','--release'],{cwd:path.join(root,'games/tin-hearts'),encoding:'utf8'});

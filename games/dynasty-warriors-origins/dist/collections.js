@@ -1,0 +1,200 @@
+import {weaponTypes, weaponRows, artRows} from './catalog-rows.js';
+import {englishNames} from './catalog-names.js';
+import {people, events, train, request} from './bond-rows.js';
+import {supplementalTraining} from './training-extra.js';
+
+const checkedOn = '2026-12-27';
+export function evidence(sourceId, confidence = 'community', fields = {}) {
+  return [{sourceId, checkedOn, confidence, version: '來源未逐筆標記 PS5 版本', ...fields}];
+}
+
+const record = (id, kind, nameZh, action, source, extra = {}) => ({
+  id, scope: 'base', kind, nameZh, action, evidence: evidence(source), ...extra
+});
+
+export const regions = [
+  ['you', '幽州', ['粕毛', '共鳴耳墜', '仙丹']], ['ji', '冀州', ['蘆毛', '武藝書・鼓哮', '武藝書・明月陣']],
+  ['yan', '兗州', ['活力香', '武藝書・奮迅', '玄武甲']], ['yu', '豫州', ['回生環', '武藝書・把雲連斬', '駿足香']],
+  ['jing', '荊州', ['黑鹿毛', '武藝書・伏虎擊', '白虎牙']], ['liang', '涼州', ['武藝書・千龍亂突', '栗毛', '30,000 金']],
+  ['sili', '司隸', ['勇往戰鼓', '吳子兵法', '無雙紐帶']], ['qing', '青州', ['剛力束帶', '武藝書・虎亂擊', '練氣丸']],
+  ['xu', '徐州', ['武藝書・虎口', '武藝書・流形', '鬥神杯']], ['yang', '揚州', ['虎韜兵法', '孫子兵法', '50,000 金']]
+];
+
+const groundPoints = [
+  ['you', [[1,'幽州道標旁','ch01-zhang-fei'],[16,'白狼山南側','ch02-you']]],
+  ['ji', [[2,'黎陽港北邊','ch01-guangyang'],[3,'黎陽港西北側','ch01-guangyang'],[4,'黎陽港西邊','ch01-guangyang']]],
+  ['yan', [[5,'濮陽西側','ch01-yingchuan'],[6,'濮陽東側','ch01-yingchuan'],[7,'兗州道標以東','ch01-yingchuan'],[15,'虎牢關東南','ch02-hulao'],[30,'小沛北邊','wei-ch03-xu']]],
+  ['yu', [[8,'兗州道標以南','ch01-yingchuan'],[9,'豫州道標以東（圖示 09）','ch01-yingchuan'],[10,'豫州道標以東（圖示 10）','ch01-yingchuan'],[46,'汝南西北','shu-ch05-runan'],[47,'汝南南面','shu-ch05-runan']]],
+  ['jing', [[11,'宛城東北','ch01-wan'],[12,'宛城正面（圖示 12）','ch01-wan'],[13,'宛城正面（圖示 13）','ch01-wan'],[14,'宛城側面','ch01-wan'],[20,'江夏西面','ch02-jing'],[21,'長沙西邊','ch02-jing'],[22,'長沙東邊','ch02-jing'],[44,'襄陽西邊','wu-ch03-xiangyang'],[45,'襄陽東南','wu-ch03-xiangyang']]],
+  ['liang', [[48,'涼州道標以西空地','ch02-liang']]],
+  ['sili', [[17,'安邑北面','ch02-white-wave'],[18,'長安南邊','ch02-assassination'],[19,'虎牢關西邊','ch02-hulao'],[23,'洛陽以東','ch02-assassination']]],
+  ['qing', [[24,'平原東邊','shu-ch03-jieqiao'],[25,'北海西南','shu-ch03-beihai'],[26,'青州道標以東','shu-ch03-beihai']]],
+  ['xu', [[27,'下邳城以東','wei-ch03-xu'],[28,'下邳城邊（圖示 28）','wei-ch03-xu'],[29,'小沛以南','shu-ch03-xiaopei'],[34,'下邳城南面','shu-ch04-interception'],[35,'下邳東南','shu-ch04-interception']]],
+  ['yang', [[31,'壽春西北','wu-ch03-lujiang'],[32,'壽春東南','wu-ch03-lujiang'],[33,'濡須港以北','wu-ch03-lujiang'],[36,'柴桑西北','wu-ch04-niuzhu'],[37,'柴桑西南','wu-ch04-niuzhu'],[38,'虎林港以南（圖示 38）','wu-ch04-niuzhu'],[39,'虎林港以南（圖示 39）','wu-ch04-niuzhu'],[40,'虎林港東南','wu-ch04-niuzhu'],[41,'吳城南面（圖示 41）','wu-ch04-conquest-wu'],[42,'吳城南面（圖示 42）','wu-ch04-conquest-wu'],[43,'吳城西面','wu-ch04-conquest-wu']]]
+];
+
+export const groundCoins = groundPoints.flatMap(([region, points]) => points.map(([number, position, battleId]) => {
+  const ref = String(number).padStart(2, '0');
+  const area = regions.find(([id]) => id === region)[1];
+  return record('coin-ground-' + region + '-' + ref, 'coin', area + '古錢幣 ' + ref,
+    position + '。到近處用靈鳥之眼掃地面金光；沒開路時回頭補。所列戰役是順路提醒。',
+    number === 48 ? 'coins-early' : 'coins', {
+      region, battleId, coins: 1, aliases: ['古錢', '古幣', 'old coin', '#' + number, '古钱币'], replay: 'map-revisit',
+      evidence: number === 48?evidence('coins-early','community',{sourceLocator:'32'}):
+        [...evidence('coins','community',{sourceLocator:ref}),...evidence('coins-jp','community',{sourceLocator:ref})]
+    });
+}));
+
+export const peace = regions.flatMap(([region, name, rewards]) => [
+  record('waymark-' + region, 'waymark', name + '道標', '到州內道標互動並確認大地圖已解鎖。', 'coins', {region, replay:'map-revisit'}),
+  ...rewards.flatMap((reward, i) => {
+    const tier = i + 1;
+    return [
+      record('peace-level-' + region + '-' + tier, 'peace-level', name + '太平 ' + tier + ' 級',
+        '完成本州的戰役、任務或突發戰。以地圖顯示的太平階級確認。', 'coins', {region, replay:'map-revisit'}),
+      record('peace-' + region + '-tier-' + tier, 'peace-reward', name + '太平 ' + tier + ' 級領獎',
+        '地圖道標顯示禮盒後，到當地領取 ' + reward + '、古錢 3、輝石 5。', 'coins',
+        {region, coins:3, reward, requires:['peace-level-' + region + '-' + tier], replay:'map-revisit'})
+    ];
+  })
+]);
+
+export const exchanges = [
+  [5,'1,000 金'], [10,'吸生護符'], [20,'輝石 10'], [40,'10,000 金'],
+  [70,'輝石 20'], [100,'求錢咒符'], [140,'30,000 金'], [180,'求功咒符'],
+  [230,'輝石 50'], [280,'求器咒符'], [350,'輝石 100'], [400,'無雙紐帶'], [450,'仙丹'], [500,'武神帶鈎']
+].map(([threshold, reward]) => record('coin-reward-' + threshold, 'exchange', reward + ' · ' + threshold + ' 古錢',
+  '累計古錢達 ' + threshold + '，到薊附近的水鏡庵找司馬徽領取 ' + reward + '。', 'retreat',
+  {threshold, reward, replay:'map-revisit'}));
+
+const baseAccessories = [
+  ['ziluan','紫鸞帶鈎','初始裝備','ch01-village'],['bird','大鳥翼','潁川後讀旅店信','ch01-yingchuan'],
+  ['divine-bird','神鳥翼','宛城後讀旅店信','ch01-wan'],['turtle','古龜甲','宛城後讀旅店信','ch01-wan'],
+  ['vermillion','朱雀翼','孫尚香情誼滿後讀來信'],['tiger','猛虎牙','完成平定豫州之任'],
+  ['spirit-tiger','靈虎牙','完成平定徐州之任'],['white-tiger','白虎牙','荊州太平第三級領獎'],
+  ['divine-turtle','神龜甲','虎牢關後讀旅店信','ch02-hulao'],['xuanwu','玄武甲','兗州太平第三級領獎'],
+  ['armor','金剛鎧','完成平定冀州黃巾之任'],['qilin','麒麟角','完成平定冀州之任'],
+  ['bracers','化勁手甲','完成救援討伐軍之任'],['advance','勇往戰鼓','司隸太平第一級領獎'],
+  ['siege','破城戰鼓','完成冀州討伐賊寇之任'],['healing','吸生護符','水鏡庵累計 10 枚領獎'],
+  ['iron','鐵甲手','完成平定荊州反賊之任'],['physician','神醫青囊','完成操練袁紹軍之任'],
+  ['revival','回生環','豫州太平第一級領獎'],['cup','鬥神杯','徐州太平第三級領獎'],
+  ['might','剛力束帶','青州太平第一級領獎'],['tiger-strategy','虎韜兵法','揚州太平第一級領獎'],
+  ['wuzi','吳子兵法','司隸太平第二級領獎'],['sunzi','孫子兵法','揚州太平第二級領獎'],
+  ['jade-blade','戰神玉刀','完成章 5 任一路線勢力演習'],
+  ['fortune','求錢咒符','水鏡庵累計 100 枚領獎'],['merit','求功咒符','水鏡庵累計 180 枚領獎'],
+  ['equipment','求器咒符','水鏡庵累計 280 枚領獎'],['resonance','共鳴耳墜','幽州太平第二級領獎'],
+  ['seven-stars','七星廓落帶','完成甄姬委託'],['red-dragon','赤龍爪','完成任一勢力的比武大賽'],
+  ['blue-dragon','青龍膽','魏章 5 村落救援青州，或吳、蜀完成徐州義勇之任'],
+  ['war-god','武神帶鈎','水鏡庵累計 500 枚領獎'],
+  ['zhuhe','朱和帶鈎','先補孫堅、孫策滿情誼，從吳真線赤壁開始續打片尾。回村核對後日談；全太平與夢幻激鬥是否前置仍有分歧。','wu-ch05-chibi'],
+  ['huanglong','黃龍玉璧','全州太平滿後，讀旅店白鸞來信並完成夢幻激鬥。']
+];
+export const accessories = baseAccessories.map(([slug, name, action, battleId]) =>
+  record('accessory-' + slug, 'accessory', name, action, 'items', {
+    battleId, ...(slug === 'zhuhe' ? {evidence:evidence('records','conflict')} : {})
+  }));
+
+export const mounts = [
+  ['bay','鹿毛','宛城之戰後，討伐軍營地以西找馬商。','ch01-wan'],
+  ['dapple','粕毛','領幽州太平一級獎。'],['chestnut','栗毛','領涼州太平二級獎。'],
+  ['gray','蘆毛','領冀州太平一級獎。'],['black','黑鹿毛','領荊州太平一級獎。'],
+  ['dilu','的盧','蜀赤壁究極通關，保至少六名友將。','shu-ch05-chibi'],
+  ['lightning','爪黃飛電','走魏普通線華容道究極，保至少七名友將。','wei-ch05-huarong'],
+  ['shadow','絕影','魏宛城逃脫戰究極；依挑戰提示守南據點，阻止投石。','wei-ch04-wan'],
+  ['red-hare','赤兔馬','魏或蜀章 4 下邳對呂布，選究極，避開肉包且全程不用攜帶品。','wei-ch04-lu-bu']
+].map(([slug,name,action,battleId]) => record('mount-' + slug,'mount',name,action,'items',{battleId}));
+
+export const weapons = weaponRows.map(([id, name, type, rank, unlock, place]) => {
+  const scope = type >= 10 ? 'visions' : id.endsWith('-gold') ? 'free-update' : 'base';
+  return record(id,'weapon',name,[unlock,place].filter(Boolean).join(' · '),'weapons',{
+    scope, nameEn:englishNames[id], type:weaponTypes[type][1], rank, optional:scope === 'free-update',
+    evidence:scope === 'free-update' ? evidence('updates','official',{version:'PS5 1.003.000'}) : evidence('weapons')
+  });
+});
+
+export const arts = artRows.map(([id,name,type,scope,bravery,mastery,action]) => record(id,'art',name,action,'arts',{
+  scope, type:weaponTypes[type]?.[1] || '通用', bravery, mastery, nameEn:englishNames[id]
+}));
+
+export const tactics = [
+  ['突擊','Charge'],['齊射','Volley'],['防衛命令','Order to Defend'],['鼓舞','Encouragement'],
+  ['防禦陣形','Defensive'],['火箭齊射','Flaming Volley'],['騎馬突擊','Mounted Charge'],
+  ['護衛命令','Order to Protect'],['槍壁陣形','Spear Wall'],['激勵','Invigoration'],
+  ['投石','Stone Throw'],['包圍陣形','Encirclement'],['進軍命令','Order to March'],
+  ['威喝','Battle Roar'],['猛擊陣形','Ceaseless Fury'],['粉碎岩彈','Catapult Barrage'],['戰車突擊','Chariot Charge']
+].map(([name, nameEn], i) => record('tactic-' + (i+1),'tactic',name,
+  i < 2 ? '初期可用。編入部隊之後，進戰實際發動一次。' : '增加護衛兵上限後到部隊編成核查；達門檻再編入戰鬥實際發動。',
+  'tactics',{nameEn}));
+
+export const officers = people.filter(([slug]) => slug !== 'yuanhua').map(([slug,name,nameEn,chapter,route]) =>
+  record('officer-' + slug,'officer',name,'在水鏡庵查看情誼，完成交流、修練及相關委託，再確認是否已到上限。',
+    'bonds',{nameEn,chapter,route,officer:slug,replay:'story-start',sourcePath:'officers/'+slug+'/'}));
+const personName = id => people.find(([slug]) => slug === id)[1];
+const linkOfficer = officer => ({officer, replay:'story-start', sourcePath:'officers/'+officer+'/'});
+
+const bondCoinLocations = {
+  'xiahou-yuan-1':'第一章後期討伐軍營地旁','zhang-fei-2':'第二章初北平附近',
+  'xiahou-dun-3':'第二章後期聯合軍營地旁','yue-jin-1':'第三章初濮陽南側',
+  'zhou-cang-1':'第三章初鄴附近',
+  'han-dang-1':'第一章末濮陽附近','li-dian-1':'第二章末濮陽附近','chen-gong-1':'第二章末長安附近',
+  'gan-ning-1':'第二章後期長沙附近','gan-ning-2':'第三章初長沙附近','cheng-pu-1':'第二章後期江夏附近',
+  'jia-xu-1':'第三章初徐城附近','zhang-liao-1':'第三章初濮陽東側','zhenji-1':'第三章初平原附近'
+};
+export const bondEvents = events.map(([slug,officer,label,window]) => {
+  const location=bondCoinLocations[slug];
+  const coinBattle={
+    'xiahou-yuan-1':'ch01-guangzong','zhang-fei-2':'ch02-you',
+    'xiahou-dun-3':'ch02-sishui','yue-jin-1':'ch02-hulao','zhou-cang-1':'ch02-hulao'
+  }[slug];
+  return record('bond-event-' + slug,'bond',personName(officer) + '・' + label + ' ' + slug.split('-').at(-1),
+    '出現窗口：' + window + '。在地圖或旅店查握手／來信並實際互動。'+(location?'在'+location+'核對古錢 1 枚。':''),
+    'bonds',{window,...linkOfficer(officer),battleId:coinBattle,...(location?{
+      coins:1,evidence:[...evidence('coins-early'),...evidence('bonds')]
+    }:{})});
+});
+
+export const coinLetters = [
+  ['ch01','ch01-yellow-turbans','第一章末'],['ch02','ch02-hulao','第二章末']
+].map(([chapter,battleId,name])=>record('coin-letter-'+chapter,'coin',name+'旅店來信・古錢',
+  '於'+name+'查旅店來信，有一封記錄夾帶古錢 3 枚。寄件人與精確發送節點待核，依實際領取確認。','coins-early',
+  {coins:3,battleId,replay:'story-start',evidence:evidence('coins-early','community-partial')}));
+
+const conflictingTraining = {
+  'xu-shu-2-3':'另一份表為矛強化蓄力 200，繁中表列魏第 4 章，另有蜀下邳迎擊前的窗口。請先看本人遊戲的修練欄。',
+  'zhang-jiao-1-1':'另一份表寫收擊 10 次，繁中表寫 20。此項用同一紀錄，請依 PS5 委託面板確認。'
+};
+export const baseTraining = [
+  ...train.map(([slug,officer,target,count,window]) =>
+    record('training-' + slug,'training',personName(officer) + '・' + target + ' ' + count,
+      '先受注，再依遊戲完成指定動作。回旅店或對話確認登錄。'+(conflictingTraining[slug]||''),'bonds',{
+        window,...linkOfficer(officer),...(conflictingTraining[slug]?{evidence:[...evidence('bonds','conflict'), ...evidence('training-guide','conflict')]}:{})})),
+  ...supplementalTraining.map(([officer,rank,target,count,beforeId,window,locator,uncertainty])=>
+    record('training-supplement-'+officer+'-'+locator,'training',personName(officer)+'・'+target+' '+count,
+      '接受後完成指定動作 '+count+' 次並核對登錄。來源列於情誼第 '+rank+' 階的目標。'+uncertainty,'training-guide',{
+        ...linkOfficer(officer),sourcePath:undefined,beforeId,window:window||'依來源的情誼階段及連結戰役前檢查；最晚節點待核。',
+        evidence:evidence('training-guide',uncertainty?'conflict':'community',{sourceLocator:locator})}))
+];
+
+export const requests = request.map(([slug,officer,name,windows,location,rewards,coins]) =>
+  record('request-' + slug,'request',name,
+    [personName(officer) + '發出',location, '交付後確認實際記錄',rewards.length ? '已知報酬 ' + rewards.join('、') : '報酬待核'].filter(Boolean).join(' · '),
+    'bonds',{window:[...new Set(windows)].join(' ／ '),region:regions.find(([,label])=>label===location)?.[0],
+      reward:rewards.find(r=>!/古錢/.test(r)),coins,...linkOfficer(officer)}));
+
+export const companionWins = [
+  ['xiahou-dun','夏侯惇','wei-ch03-puyang-2'],['guo-jia','郭嘉','wei-ch03-puyang-2'],['zhang-liao','張遼','wei-ch04-assault-xiapi'],
+  ['huang-gai','黃蓋','wu-ch03-xiangyang'],['zhou-yu','周瑜','wu-ch03-danyang'],['sun-shangxiang','孫尚香','wu-ch05-lujiang'],
+  ['guan-yu','關羽','shu-ch03-jieqiao'],['zhang-fei','張飛','shu-ch05-changban'],['zhao-yun','趙雲','shu-ch05-changban']
+].map(([id,name,battleId]) => record('companion-win-' + id,'companion',name,'出戰前選為同行武將，完成一場勝利。','routes',{battleId}));
+
+export const weaponWins = weaponTypes.slice(0,9).map(([id,name]) => record('weapon-win-' + id,
+  'weapon-win',name + '勝利一次','以這類武器帶入一場戰鬥並取得勝利，再用不同武器補下一場。','psn'));
+
+export const updates = [
+  record('mount-gold-hare','mount','金兔','坐騎功能開放後讀旅店來信。','updates',{
+    scope:'free-update', optional:true, nameEn:'Gold Hare', evidence:evidence('updates','official',{version:'PS5 1.008.000'})}),
+  record('outfit-lion-dragon','outfit','獅龍鎧','於據點更換服裝選擇；官方英語名 Lion Dragon Armor。','updates',{
+    scope:'free-update', optional:true, nameEn:'Lion Dragon Armor', evidence:evidence('updates','official',{version:'PS5 1.005.000'})}),
+  record('outfit-yellow-turban','outfit','黃巾裝束','更新後於據點更換服裝查看。','updates',{
+    scope:'free-update', optional:true, nameEn:'Yellow Turban Attire', evidence:evidence('updates','official',{version:'PS5 1.007.000'})})
+];
