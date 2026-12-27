@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {allRows,battles,byId,byStage,challenges,entries,fates,sources,sourceURL,trophies} from './dist/data.js';
+import {coinChecks} from './dist/bond-windows.js';
 import {applyDifferences,coinTotal,currentRun,differences,done,edit,endingChanges,fateChanges,fresh,
   incomingProgress,nextBattle,revert,runStepChanges,trophyStats,validateProgress,visionPrerequisite} from './dist/model.js';
 
@@ -41,7 +42,21 @@ assert.equal(count('peace-reward'),30);assert.equal(count('waymark'),10);
 assert.equal(challenges.filter(row=>row.coins).length,15);
 assert.equal(challenges.reduce((sum,row)=>sum+(row.coins||0),0),160);
 const identifiedCoins=allRows.reduce((sum,row)=>sum+(row.coins||0),0);
-assert.equal(identifiedCoins,372);
+assert.equal(identifiedCoins,390);
+for (const id of ['xiahou-dun-5','li-dian-4','li-dian-5','xun-yu-4','zhenji-4','pang-tong-4']) {
+  const row=byId.get('request-'+id);
+  assert.equal(row.coins,3,id);
+  assert.equal(row.evidence[0].sourceId,'request-coins',id);
+  assert.ok(row.battleId||row.stageId,id);
+}
+for (const row of coinChecks) {
+  assert.equal(byId.get(row.battleId)?.kind,'battle',row.title);
+  assert.ok(sources[row.source],row.title);
+  assert.equal(row.coins,undefined,row.title);
+}
+const officerLetters=entries.filter(row=>row.kind==='letter');
+assert.equal(officerLetters.length,8);
+assert.ok(officerLetters.every(row=>row.officer&&row.battleId&&row.coins===undefined));
 for(const [kind,scope,total] of [['weapon','base',88],['weapon','visions',18],['art','base',109],['art','visions',33],
   ['mount','base',9],['accessory','base',35],['officer','base',45],['secret','visions',14],['training','visions',38],
   ['training','base',162],['training-ground','visions',26],['tactic','base',17],['companion','base',9],
@@ -89,12 +104,17 @@ const baseline=structuredClone(progress);
 const preview=structuredClone(progress);
 preview.dataVersion='2026-12-27.1';
 preview.moduleVersion='0.1.0';
+preview.runFates['first~fate-shu-ch05-changban']={value:true,note:'舊版故事改命'};
 for(const id of ['mission-ji-yellow','record-wu-chibi-music','training-ground-weapon-10','bond-event-xiahou-yuan-1']){
   preview.done[id]={value:true,note:'研究預覽舊資料'};
 }
 const restored=incomingProgress(preview);
 for(const id of Object.keys(preview.done))assert.equal(done(restored,id),true,id);
 assert.equal(coinTotal(restored),5);
+assert.equal(done(restored,'fate-shu-ch05-changban'),true);
+restored.done['fate-shu-ch05-changban']={value:false};
+assert.equal(done(restored,'fate-shu-ch05-changban'),false);
+assert.equal(restored.runFates['first~fate-shu-ch05-changban'].note,'舊版故事改命');
 const incoming=structuredClone(progress);
 incoming.done['retired-id']={value:true,note:'合成舊版欄位'};
 incoming.metadata={localTest:true};

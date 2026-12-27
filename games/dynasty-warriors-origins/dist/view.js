@@ -1,13 +1,18 @@
-import {allRows,awardItems,battles,byId,byStage,categories,challenges,counters,entries,fates,gaps,ps5Checks,replayNames,routeNames,
+import {allRows,awardItems,battles,byId,byStage,categories,challenges,counters,entries,fates,gaps,identifiedCoinTotal,ps5Checks,replayNames,routeNames,
   scopeNames,sources,sourceURL,stageOf,stages,trophies} from './data.js';
-import {clearedBase,coinTotal,currentRun,dataVersion,done,fatesFor,isChecked,nextBattle,read,runBattles,tally,trophyStats,visionPrerequisite} from './model.js';
+import {clearedBase,coinTotal,dataVersion,done,isChecked,read,tally,trophyStats,visionPrerequisite} from './model.js';
 import {regions} from './collections.js';
 import {tips} from './tips.js';
+import {people} from './bond-rows.js';
+import {coinChecks} from './bond-windows.js';
 
 export const esc = value => String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 export const external = (url,label) => url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'';
 const optionList = (options, selected) => Object.entries(options).map(([id,label])=>'<option value="'+esc(id)+'" '+(id===selected?'selected':'')+'>'+esc(label)+'</option>').join('');
 const link = (href,label) => '<a href="'+esc(href)+'">'+esc(label)+'</a>';
+const pageTabs=(name,options,active,href)=>'<nav class="page-tabs" aria-label="'+esc(name)+'">'+
+  Object.entries(options).map(([key,label])=>'<a href="'+esc(href(key))+'"'+
+    (key===active?' aria-current="page"':'')+'>'+esc(label)+'</a>').join('')+'</nav>';
 const title = (a,b='') => '<h1>'+esc(a)+'</h1>'+(b?'<p class="muted">'+esc(b)+'</p>':'');
 const sub = row => row.nameEn?'<small>'+esc(row.nameEn)+'</small>':'';
 const wrapper = (id,html,cl='row') => '<article class="'+cl+'" id="entry-'+esc(id)+'" tabindex="-1">'+html+'</article>';
@@ -21,6 +26,7 @@ export function rowHref(row) {
   if (row.kind==='trophy') return '#/trophies/'+row.scope+'/'+row.id;
   if (row.kind==='challenge') return '#/ultimate/'+row.scope+'/'+row.id;
   if (row.kind==='battle'||row.kind==='fate') return roadLink(stageOf(row),row.id);
+  if (row.kind==='officer') return '#/officers/'+row.officer;
   return '#/collections/'+(row.coins?'coin':row.kind)+'/'+row.id;
 }
 const go = (id,label) => link(rowHref(byId.get(id)),label||byId.get(id)?.nameZh||id);
@@ -46,7 +52,8 @@ const searchable = new Map();
 function searchHit(row,term) {
   if (!term) return true;
   if (!searchable.has(row.id)) searchable.set(row.id,normalize([row.id,row.nameZh,row.nameEn,row.action,
-    row.objective,row.type,row.after,row.reward,row.aliases?.join(' '),routeNames[stageOf(row)?.route],row.kind==='challenge'?'Ultimate Warrior 勇戰無雙之人':'',row.kind==='coin'?'old coin 古錢':''].join(' ')));
+    row.objective,row.type,row.after,row.reward,row.window,row.eventType,row.aliases?.join(' '),
+    routeNames[stageOf(row)?.route],row.kind==='challenge'?'Ultimate Warrior 勇戰無雙之人':'',row.coins?'old coin 古錢':''].join(' ')));
   return normalize(term).split(' ').every(word=>searchable.get(row.id).includes(word));
 }
 
@@ -58,7 +65,7 @@ function rowControls(progress,row,single=false) {
   if (row.kind==='trophy') return control(progress,'trophies',row.id,'實際跳盃・'+row.nameZh,'primary');
   if (single) return control(progress,'done',row.id,row.nameZh,'primary');
   const label=({battle:'曾完成',challenge:'挑戰結算確認',coin:'已拾取','peace-reward':'已領取',exchange:'已領取',
-    officer:'情誼已滿',request:'完成並確認交付',training:'完成修練','training-ground':'首勝確認',
+    officer:'情誼已滿',bond:'已確認交流',letter:'已讀書信',request:'完成並確認交付',training:'完成修練','training-ground':'首勝確認',
     music:'目錄已解鎖',waymark:'已解鎖'})[row.kind]||
     (['art','secret','tactic','weapon','mount','accessory','outfit'].includes(row.kind)?'已取得':'已完成');
   const controls=[control(progress,'done',row.id,label)];
@@ -67,32 +74,33 @@ function rowControls(progress,row,single=false) {
   if (['request','training'].includes(row.kind)) controls.unshift(control(progress,'accepted',row.id,'已接受'));
   return '<div class="checks">'+controls.join('')+'</div>';
 }
-const directLinks=row=>{
+const directLinks=(row,showPerson)=>{
   const battle=byId.get(row.battleId);
-  const returns=battle?link(rowHref(battle),stageOf(battle).title+'・'+battle.nameZh):'';
+  const returns=battle?link(row.officer?roadLink(stageOf(battle),row.id):rowHref(battle),battle.nameZh+' · Roadmap'):'';
   return '<div class="links">'+returns+
-    (row.stageId?link(roadLink(byStage.get(row.stageId)),'前往章節'):'')+
+    (!battle&&!row.beforeId&&row.stageId?link(roadLink(byStage.get(row.stageId),row.id),'前往章節'):'')+
     (row.postgame?link('#/roadmap/fates','改命與通關後'):'')+
     (row.beforeId?go(row.beforeId,'出戰前查 '+byId.get(row.beforeId)?.nameZh):'')+
     (row.extraWindows||[]).map(id=>{
       const battle=byId.get(id.replace(/^!/,''));
       return go(battle.id,routeNames[stageOf(battle).route]+'・'+battle.nameZh);
     }).join('')+
-    (row.officer&&row.kind!=='officer'&&byId.has('officer-'+row.officer)?go('officer-'+row.officer,'人物情誼'):'')+
+    (showPerson&&row.officer&&row.kind!=='officer'?link('#/officers/'+row.officer+'/'+row.id,'人物情誼'):'')+
     awardItems(row).map(item=>go(item.id,'確認取得 '+item.nameZh)).join('')+
     (row.requires||[]).filter(id=>byId.has(id)).map(id=>go(id,'前置 '+byId.get(id).nameZh)).join('')+'</div>';
 };
-function rowDetail(row) {
-  return para(row.action)+para(row.window)+para(row.replay?replayNames[row.replay]:'')+directLinks(row)+
+function rowDetail(row,showPerson=true) {
+  return para(row.action)+para(row.window)+para(row.replay?replayNames[row.replay]:'')+directLinks(row,showPerson)+
     '<div class="links">'+source(row)+row.evidence.slice(1).map(ref=>external(sources[ref.sourceId]?.[1],sources[ref.sourceId]?.[0])).join('')+'</div>';
 }
-function itemRow(progress,row,target) {
+function itemRow(progress,row,target,expanded=false) {
   const ref=row.evidence[0];
   return wrapper(row.id,'<h3>'+esc(row.nameZh)+'</h3>'+sub(row)+'<p class="muted">'+esc([
-    labelFor(row),row.type,row.rank?'品 '+row.rank:'',row.bravery?'鬥氣 '+row.bravery:'',
+    row.eventType||labelFor(row),row.type,row.rank?'品 '+row.rank:'',row.bravery?'鬥氣 '+row.bravery:'',
     row.mastery?'精通 '+row.mastery+' 次':'',row.coins?row.coins+' 枚':'',
     row.optional?'選配':'',ref.confidence==='conflict'?'來源有差異':ref.confidence.endsWith('partial')?'部分待核':''].filter(Boolean).join(' · '))+'</p>'+
-    rowControls(progress,row)+'<details '+(row.id===target?'open':'')+'><summary>取得與回溯</summary>'+rowDetail(row)+'</details>');
+    rowControls(progress,row)+(expanded?rowDetail(row,false):
+      '<details '+(row.id===target?'open':'')+'><summary>取得與回溯</summary>'+rowDetail(row)+'</details>'));
 }
 
 function stageOptions(scope) {
@@ -113,7 +121,7 @@ function matches(progress, row, filters, target) {
     (!row.optional||read(progress,'settings','mode')==='all'||filters.optional==='all') &&
     (!filters.region||filters.region==='all'||row.region===filters.region) &&
     (!filters.route||filters.route==='all'||stageOf(row)?.route===filters.route) &&
-    (!filters.chapter||filters.chapter==='all'||String(stageOf(row)?.chapter)===filters.chapter);
+    (!filters.chapter||filters.chapter==='all'||String(stageOf(row)?.chapter||row.chapter)===filters.chapter);
 }
 const list = (rows,label,body,large=false) => rows.length?'<div class="'+(large?'long-list':'list')+'" aria-label="'+esc(label)+'">'+
   (large?'<div class="list-title">'+esc(label)+' · '+rows.length+' 筆</div>':'')+rows.map(body).join('')+'</div>':empty;
@@ -123,34 +131,26 @@ function coinPanel(progress) {
   return '<section class="panel"><h2>古錢對帳</h2><p>已勾來源合計 <strong id="coin-total">'+subtotal+'</strong> 枚 · 水鏡庵末獎門檻 500 枚</p>'+
     (actual!==null&&actual!==undefined?'<p id="coin-actual">遊戲累計 '+actual+' 枚 · 與勾選事件差額 '+(actual-subtotal)+' 枚'+
       (actual>=500?' · 可去水鏡庵核對武神帶鈎':'')+'</p>':'')+counterControl(progress,['coins','遊戲內古錢累計',500])+
-    '<p class="muted">可按來源對帳 '+allRows.reduce((sum,row)=>sum+(row.coins||0),0)+
-    ' 枚。回旅店逐封核查領取提示，再按水鏡庵情誼和地圖上的握手圖示排查。</p>'+
-    '<div class="links">'+link('#/collections/bond','交流與來信')+link('#/collections/request','委託')+
-    link('#/data','PS5 應截取的畫面')+'</div></section>';
+    '<p class="muted">可按來源對帳 '+identifiedCoinTotal+' 枚 · 仍待逐項確認 '+(500-identifiedCoinTotal)+
+    ' 枚。</p>'+
+    '<div class="links">'+link('#/officers','武將情誼')+link('#/collections/request','委託')+
+    link('#/data/guide/coin-ps5','PS5 古錢回收窗口')+'</div></section>';
 }
 function home(progress,filters) {
-  const stats=trophyStats(progress), run=currentRun(progress), next=nextBattle(progress);
-  const eligible=runBattles(run);
-  const firstChapterDone=done(progress,'ch01-zhang-jiao');
-  return title('繼續遊玩','PS5 本篇與夢幻四英傑 · 完整劇透')+
+  const stats=trophyStats(progress);
+  return title('攻略首頁','PS5 本篇與夢幻四英傑 · 完整劇透')+
     '<section class="summary" aria-label="獎盃完成度">'+statBox('#/trophies/base','本篇獎盃',stats.base,44)+
     statBox('#/trophies/visions','夢幻四英傑獎盃',stats.visions,12)+statBox('#/trophies/all','PS5 合計',stats.base+stats.visions,56)+
     compactBox('#/collections/coin','已勾古錢',coinTotal(progress),'500 枚兌換武神帶鈎')+'</section>'+
-    '<section class="panel"><h2>目前故事・'+esc(routeNames[run.route])+'</h2>'+
-    (next?'<p id="current-battle">下一場 '+go(next.id)+'</p>'+warning(next.warning):'<p id="current-battle">這個周目的戰役已記錄。請確認結局或使用回溯。</p>')+
-    '<div class="links">'+(next?go(next.id,'繼續下一場'):'')+link('#/roadmap/ch01','前往第一章')+
-    link('#/roadmap/fates','真結局與回溯')+link('#/recovery','查漏未完成內容')+'</div>'+
-    '<div class="toolbar">'+filterSelect('first-route','首輪勢力',{shu:'劉備・蜀（建議）',wei:'曹操・魏',wu:'孫家・吳'},run.route)+
-    filterSelect('mode','追蹤範圍',{trophy:'白金＋DLC 全盃',all:'含選配全收藏'},read(progress,'settings','mode')||'trophy')+'</div>'+
-    '<p class="muted">網站記錄目前周目與章節。遊戲勢力以第三章戰前的對立提示為準；網站閱讀可以自由切章。</p>'+
-    '<p>本周目已確認 '+eligible.filter(row=>isChecked(progress,'runSteps',run.id+'~'+row.id)).length+' 場 · '+
-    (stats.platinum?'本篇白金已確認':'本篇白金待確認')+' · '+(stats.visions===12?'DLC 全盃已確認':'DLC 獎盃進行中')+'</p></section>'+
-    '<section class="panel"><h2>首輪安排</h2><p>先走一條普通路線。戰前接修練，戰後掃握手圖示、信件和道標。首通後補其他普通線，再按故事回溯逐條改命。先把高難獎勵與自然擊破做完，再集中刷數值。</p>'+
-    '<p>夢幻四英傑 '+(firstChapterDone?link('#/dlc/dlc-zhang','到旅店後可讀張角篇'):'本篇第一章結束後開放張角篇。')+'</p></section>'+
+    '<section class="panel"><h2>攻略入口</h2><div class="links">'+link('#/roadmap/ch01','本篇章節')+
+    link('#/roadmap/fates','改命與通關後')+link('#/dlc/dlc-zhang','夢幻四英傑')+
+    link('#/officers','武將情誼')+link('#/collections','收藏清單')+link('#/recovery','回溯查漏')+'</div>'+
+    '<div class="toolbar">'+filterSelect('mode','收藏範圍',{trophy:'白金＋DLC 全盃',all:'含選配全收藏'},
+      read(progress,'settings','mode')||'trophy')+'</div></section>'+
     '<section class="panel"><h2>查攻略與收藏</h2><div class="toolbar"><label>全站搜尋<input id="search" type="search" value="'+
     esc(filters.search)+'" placeholder="例如 長阪、Gold Hare、古錢 #01"></label><button data-action="reset">清除搜尋</button></div>'+
     (filters.search?globalResults(filters.search):'')+'</section>'+
-    warning('研究預覽。完整故事目錄、古錢剩餘來源、部分窗口與挑戰待核。')+link('#/data','查看資料覆蓋與缺口');
+    '<p class="muted">研究預覽 · '+link('#/data','資料來源與 PS5 複核')+'</p>';
 }
 
 function globalResults(search) {
@@ -161,136 +161,101 @@ function globalResults(search) {
 
 function inline(progress,row) {
   const stepDone=done(progress,row.id);
-  const catalogRow=['mission','record','music','training-ground'].includes(row.kind);
-  return '<div class="tracked" data-inline="'+row.id+'">'+
+  const catalogRow=['mission','record','music','training-ground','bond','letter','request'].includes(row.kind);
+  return '<div class="tracked" data-inline="'+row.id+'" tabindex="-1">'+
     (row.kind==='trophy'?rowControls(progress,row):rowControls(progress,row,true))+
     (stepDone||row.kind==='trophy'?'':'<div class="details">'+para(catalogRow?row.action:row.objective||row.action)+para(row.window)+
       (row.coins?'<p class="muted">古錢 '+row.coins+' 枚</p>':'')+
-      (catalogRow?go(row.id,'收藏清單與來源'):'')+'</div>')+'</div>';
+      (catalogRow?go(row.id,'收藏清單與來源'):'')+
+      (row.officer?'<div class="links">'+link('#/officers/'+row.officer+'/'+row.id,'前往武將情誼')+'</div>':'')+'</div>')+'</div>';
 }
-function chapterWindow(row) {
-  const window=row.window;
-  if (!window || row.scope!=='base'||row.battleId||row.beforeId||row.stageId) return null;
-  const chapter=window.match(/第\s*(\d)\s*章/)?.[1];
-  const route=window.includes('曹操')?'wei':window.includes('孫家')?'wu':window.includes('劉備')?'shu':null;
-  const battle=battles.find(b=>b.scope==='base'&&window.includes('完成'+b.nameZh)&&
-    (!chapter||String(stageOf(b).chapter)===chapter)&&(!route||[route,'shared'].includes(stageOf(b).route)));
-  return battle?{battleId:battle.id}:chapter?{chapter:+chapter,route}:null;
-}
-const windowsByBattle=new Map(), windowsByChapter=new Map();
-for (const row of entries) {
-  const rule=chapterWindow(row);
-  if (rule?.battleId) {
-    const group=windowsByBattle.get(rule.battleId)||[];
-    group.push(row); windowsByBattle.set(rule.battleId,group);
-  } else if (rule?.chapter) {
-    const group=windowsByChapter.get(rule.chapter)||[];
-    group.push([row,rule.route]); windowsByChapter.set(rule.chapter,group);
-  }
-}
+const bondKinds=new Set(['bond','letter','request','training']);
+const chapterBonds=entries.filter(row=>bondKinds.has(row.kind)&&!row.battleId&&!row.beforeId);
 const directlyLinked = new Map(battles.map(battle=>[battle.id,entries.filter(row=>
   row.battleId===battle.id||row.extraWindows?.includes(battle.id))]));
 const beforeBattle = new Map(battles.map(battle=>[battle.id,entries.filter(row=>
   row.beforeId===battle.id||row.extraWindows?.includes('!'+battle.id))]));
 
 function battleCard(progress,battle,filters,target) {
-  const run=currentRun(progress),flag=fates.find(row=>row.battleId===battle.id);
+  const flag=fates.find(row=>row.battleId===battle.id);
   const high=challenges.filter(row=>row.battleId===battle.id);
   const linked=directlyLinked.get(battle.id);
   const treasury=linked.filter(row=>row.id.startsWith('coin-ground-'));
-  const after=[...linked.filter(row=>row.kind==='bond'&&row.coins||row.id.startsWith('coin-letter-')||
-    ['accessory','mount','record','music','mission','companion','training','secret'].includes(row.kind)),
-    ...(windowsByBattle.get(battle.id)||[])];
+  const after=linked.filter(row=>row.id.startsWith('coin-letter-')||bondKinds.has(row.kind)||
+    ['accessory','mount','record','music','mission','companion','secret'].includes(row.kind));
   const ground=linked.filter(row=>row.kind==='training-ground');
   const attachedTrophies=trophies.filter(row=>row.guide===battle.id);
   const complete=done(progress,battle.id);
-  const canMark=battle.scope==='base'&&runBattles(run).some(row=>row.id===battle.id);
-  const flagInRun=canMark&&flag;
-  const showDetails=!complete||filters.peek.has(battle.id)||target===flag?.id;
-  const labels=stageOf(battle).route;
-  const jump=run.route!==labels&&labels!=='shared'&&battle.scope==='base'?' · 其他勢力待回溯':'';
+  const showDetails=!complete||filters.peek.has(battle.id)||target===flag?.id||beforeBattle.get(battle.id).some(row=>row.id===target);
   return wrapper(battle.id,'<div class="battle-title"><h2>'+esc(battle.nameZh)+'</h2><div class="actions">'+
     control(progress,'done',battle.id,'曾完成・'+battle.nameZh)+(complete?'<button data-peek="'+battle.id+'">'+(showDetails?'收合':'回看')+'</button>':'')+
     '</div></div><div class="battle-body">'+warning(battle.warning)+
     (showDetails?'<section class="phase"><h3>戰前</h3>'+
-      para(battle.scope==='base'?'先確認旅店來信、修練及大地圖的交流圖示。'+jump:'出戰前到夢幻旅店查看同篇修練與武器。')+
+      para(battle.scope==='base'?'查看旅店來信、修練及大地圖的交流圖示。':'出戰前到夢幻旅店查看同篇修練與武器。')+
       [...treasury,...beforeBattle.get(battle.id)].map(row=>inline(progress,row)).join('')+'</section><section class="phase"><h3>戰中</h3>'+
       (battle.objective?'<p><strong>目標與保護對象</strong> '+esc(battle.objective)+'</p>':'')+para(battle.action)+'</section>':'')+
     (flag?'<section class="phase" id="entry-'+flag.id+'" tabindex="-1"><h3>'+esc(flag.nameZh)+'</h3>'+
       (showDetails?para(flag.action):'')+
-      control(progress,'done',flag.id,'曾改命／單場紀錄')+
-      (flagInRun?control(progress,'runFates',run.id+'~'+flag.id,'本次故事確認改命'):'<p class="muted">切到對應故事周目後才可記本次旗標。</p>')+
+      control(progress,'done',flag.id,'已完成此改命')+
       (battle.id==='wei-ch05-chibi'?'<p>'+go('fate-wei-ch05-bailang','白狼山・郭嘉存活前置')+'</p>':'')+'</section>':'')+
     '<section class="phase"><h3>戰後</h3>'+(showDetails?para(battle.after):'')+
       (showDetails?[]:[...treasury,...beforeBattle.get(battle.id)].filter(row=>!done(progress,row.id))).map(row=>inline(progress,row)).join('')+
       after.map(row=>inline(progress,row)).join('')+attachedTrophies.map(row=>inline(progress,row)).join('')+
-      (ground.length?'<details><summary>鍛鍊場 · '+ground.filter(row=>!done(progress,row.id)).length+' 場待確認</summary>'+
+      (ground.length?'<details data-view-fold="ground-'+battle.id+'"><summary>鍛鍊場 · '+ground.filter(row=>!done(progress,row.id)).length+' 場待確認</summary>'+
         ground.map(row=>inline(progress,row)).join('')+'</details>':'')+
-      (canMark?control(progress,'runSteps',run.id+'~'+battle.id,'本次故事確認通過・'+battle.nameZh):'')+'</section>'+
-    (high.length?'<section class="phase"><details '+(clearedBase(progress)&&filters.showChallenges?'open':'')+'><summary>究極挑戰 · '+
-      (clearedBase(progress)?'已解鎖後回來':'本篇通關後回來')+'</summary>'+high.map(row=>'<p>'+go(row.id,row.objective)+' · '+
+      '</section>'+
+    (high.length?'<section class="phase"><details '+(filters.showChallenges?'open':'')+'><summary>究極挑戰</summary>'+
+      '<p class="muted">遊戲內本篇首通後開放。</p>'+high.map(row=>'<p>'+go(row.id,row.objective)+' · '+
       esc(row.reward||byId.get(row.rewardId)?.nameZh||'')+'</p>').join('')+'</details></section>':'')+
     '<p class="muted">'+source(battle)+'</p></div>','battle');
 }
-function storyPanel(progress) {
-  const run=currentRun(progress);
-  const next=nextBattle(progress);
-  const recent=Object.fromEntries(Object.entries(progress.runs).map(([id,entry])=>
-    [id,routeNames[entry.value.route]+' · '+(byId.get(entry.value.start)?.nameZh||'舊版節點')+' · '+(entry.value.mode==='first'?'初次':'故事回溯')]));
-  return '<section class="panel"><h2>故事周目</h2><p>在遊戲旅店選「從此開始」後，再建立對應周目。單場重播的改命只勾「曾改命」。</p>'+
-    '<div class="toolbar">'+filterSelect('active-run','目前故事',recent,run.id)+'</div>'+
-    '<p>目前 '+esc(routeNames[run.route])+' · '+(next?go(next.id,'下一場 '+next.nameZh):'此周目戰役已記完')+'</p>'+
-    '<form id="start-run" class="toolbar">'+filterSelect('replay-route','回溯勢力',{wei:routeNames.wei,wu:routeNames.wu,shu:routeNames.shu},'wei')+
-    filterSelect('start-battle','故事起點',Object.fromEntries(runBattles({route:'wei',start:'wei-ch03-yan'})
-      .map(row=>[row.id,'第 '+stageOf(row).chapter+' 章 '+row.nameZh])),'wei-ch03-yan')+
-    '<button type="submit">記錄新的回溯周目</button></form>'+
-    '<div class="checks">'+['normal','true'].map(key=>control(progress,'runEndings',run.id+'~record-'+run.route+'-'+key,key==='normal'?'本周目普通片尾已看完':'本周目真片尾已看完')).join('')+'</div>'+
-    '<div class="links">'+fatesFor(run.route).map(row=>go(row.id,row.nameZh+(isChecked(progress,'runFates',run.id+'~'+row.id)?' ✓':''))).join('')+'</div></section>';
-}
-function fatesPage(progress) {
-  return title('改命、結局與通關後')+storyPanel(progress)+
-    warning('先留一條魏普通線到華容道，爪黃飛電只能從該戰的存活挑戰取得。')+
-    fates.map(flag=>wrapper(flag.id,'<h3>'+esc(routeNames[stageOf(flag).route]+'・'+flag.nameZh)+'</h3>'+
-      para(flag.action)+go(flag.battleId,'前往回溯節點')+control(progress,'done',flag.id,'曾改命／單場紀錄'))).join('')+
-    '<h2>片尾、夢幻與補漏</h2>'+entries.filter(row=>row.postgame).map(row=>itemRow(progress,row,'')).join('')+
-    '<div class="links">'+link('#/collections/record','故事與台詞清單')+link('#/collections/music','音樂目錄')+'</div>'+
-    entries.filter(row=>row.kind==='record'&&row.scope==='base'&&
-      /normal$|true$|postlude$|^record-hidden-peace$|^record-peace-sky$/.test(row.id))
-      .map(row=>itemRow(progress,row,'')).join('');
+function fatesPage(progress,route) {
+  const sides={shared:'共通通關後',wei:routeNames.wei,wu:routeNames.wu,shu:routeNames.shu};
+  const side=Object.hasOwn(sides,route.target)?route.target:'shared';
+  const flags=fates.filter(row=>stageOf(row).route===side);
+  const endingIds=side==='shared'?['record-hidden-peace','record-peace-sky']:
+    ['record-'+side+'-normal','record-'+side+'-true',...(side==='wu'?['record-wu-postlude']:[])];
+  const after=side==='shared'?entries.filter(row=>row.postgame):[];
+  return title('改命、結局與通關後')+pageTabs('勢力',sides,side,id=>'#/roadmap/fates/'+id)+
+    (side==='wei'?warning('爪黃飛電從魏普通華容道取得。若故事已阻止火攻，用旅店的魏普通線單場回放。'):'')+
+    (flags.length?'<h2>改命與回溯</h2>'+flags.map(flag=>wrapper(flag.id,'<h3>'+esc(flag.nameZh)+'</h3>'+
+      para(flag.action)+'<div class="actions">'+control(progress,'done',flag.id,'已完成此改命')+
+      go(flag.battleId,'前往戰役')+'</div>')).join(''):'')+
+    '<h2>結局與通關後</h2>'+[...endingIds.map(id=>byId.get(id)),...after]
+      .map(row=>itemRow(progress,row,route.target,true)).join('')+
+    '<div class="links">'+link('#/collections/record','故事與台詞')+link('#/collections/music','音樂目錄')+'</div>';
 }
 function roadmap(progress,route,filters) {
-  if (route.unit==='fates') return fatesPage(progress);
+  if (route.unit==='fates') return fatesPage(progress,route);
   const stage=byStage.get(route.unit)||byStage.get(route.view==='dlc'?'dlc-zhang':'ch01');
-  const running=currentRun(progress);
   const isBase=stage.scope==='base';
   const rows=battles.filter(row=>row.stageId===stage.id&&(row.id===route.target||searchHit(row,filters.search)));
-  const next=nextBattle(progress);
   const condition=!isBase?visionPrerequisite(progress,stage.id):stage.chapter===3?
     '第 3 章可以先幫未敵對的勢力。魏兗州、蜀界橋與北海、吳南陽樊城襄陽先做完再選邊。進徐州或小沛前依遊戲確認對立提示。':'';
-  const allWindows=(windowsByChapter.get(stage.chapter)||[]).filter(([,side])=>!side||side===stage.route).map(([row])=>row);
+  const allWindows=chapterBonds.filter(row=>row.stageId===stage.id||row.chapter&&row.chapter===stage.chapter);
+  const pendingCoins=coinChecks.filter(row=>byId.get(row.battleId)?.stageId===stage.id);
   const chapterTasks=entries.filter(row=>row.kind==='mission'&&
     (row.stageId===stage.id||row.chapter===stage.chapter&&row.chapter!==undefined));
   const heading=title(stageTitle(stage),isBase?'戰前準備、戰役操作、戰後回收':'夢幻四英傑・旅店與軍略');
   const options={...stageOptions(stage.scope),...(isBase?{fates:'改命、結局與通關後'}:{})};
-  const chapterBar='<div class="chapter-bar links">'+filterSelect('chapter-jump','快速章節定位',options,stage.id)+
-    (next?go(next.id,'返回遊玩進度'):'')+(isBase?
+  const chapterBar='<div class="chapter-bar links">'+filterSelect('chapter-jump','瀏覽章節',options,stage.id)+
+    (isBase?
       link('#/roadmap/fates','回溯與結局')+link('#/collections/mission','任務清單'):link('#/collections/training-ground','鍛鍊場'))+
     link('#/collections/music','音樂目錄')+'</div>';
-  const extra=isBase&&stage.route!=='shared'&&stage.route!==running.route?
-    '<p class="muted">其他勢力待回溯。目前故事 '+esc(routeNames[running.route])+'，可先讀本章。</p>':'';
   const phaseLinks='<div class="links">'+rows.map(row=>go(row.id,row.nameZh)).join('')+'</div>';
   const chapterSetup='<div class="toolbar"><label>本章搜尋<input type="search" id="search" value="'+esc(filters.search)+'"></label>'+
-    '<label class="check"><input type="checkbox" id="show-high" '+(filters.showChallenges?'checked':'')+'>通關後展開究極</label>'+
+    '<label class="check"><input type="checkbox" id="show-high" '+(filters.showChallenges?'checked':'')+'>展開究極挑戰</label>'+
     '<button data-action="reset">重設條件</button></div>';
   const after=!isBase?'<h2>本篇章夢幻修練</h2>'+list(entries.filter(row=>row.scope==='visions'&&row.kind==='training'&&row.route===stage.route),
     '夢幻修練',row=>itemRow(progress,row,'')):'';
-  return heading+chapterBar+warning(condition)+extra+
+  return heading+chapterBar+warning(condition)+
     '<p>本章曾通過 '+tally(progress,battles.filter(row=>row.stageId===stage.id))+' / '+battles.filter(row=>row.stageId===stage.id).length+' 個節點</p>'+
     chapterSetup+phaseLinks+
     (chapterTasks.length?'<section class="panel"><h2>本章地圖任務</h2>'+
       chapterTasks.filter(row=>searchHit(row,filters.search)).map(row=>inline(progress,row)).join('')+'</section>':'')+
-    (allWindows.length?'<details class="panel" '+(stageOf(next)?.id===stage.id?'open':'')+'><summary>章內交流與修練查漏 '+allWindows.filter(row=>!done(progress,row.id)).length+' 筆待辦</summary>'+
-      allWindows.filter(row=>searchHit(row,filters.search)).map(row=>inline(progress,row)).join('')+'</details>':'')+
+    (allWindows.length?'<section class="panel"><h2>本章武將情誼與委託</h2>'+
+      allWindows.filter(row=>searchHit(row,filters.search)).map(row=>inline(progress,row)).join('')+'</section>':'')+
+    (pendingCoins.length?'<details class="panel" data-view-fold="roadmap-coin-'+stage.id+'"><summary>古錢 · PS5 待核窗口</summary>'+pendingCoins.map(coinCheckContent).join('')+'</details>':'')+
     (rows.length?rows.map(row=>battleCard(progress,row,filters,route.target)).join(''):empty)+after;
 }
 
@@ -316,6 +281,7 @@ function trophyMetric(progress,row) {
 }
 function trophyGuide(row) {
   if (byId.has(row.guide)) return go(row.guide,'前往攻略與核對項目');
+  if (row.guide==='officer') return link('#/officers','前往武將情誼');
   if (Object.hasOwn(categories,row.guide)) return link('#/collections/'+row.guide,'前往'+categories[row.guide]+'查漏');
   const href=row.guide==='fates'?'#/roadmap/fates':'#/'+row.guide;
   return link(href,'前往相關攻略');
@@ -333,8 +299,86 @@ function trophyPage(progress,route,filters) {
       trophyMetric(progress,row)+'<div class="links">'+trophyGuide(row)+' '+source(row)+'</div>'),true);
 }
 
+function timeline(rows,render) {
+  const groups=new Map();
+  for (const row of rows) {
+    const stage=stageOf(row);
+    const key=stage?.id||(row.chapter?'chapter-'+row.chapter:'unplaced');
+    if (!groups.has(key)) groups.set(key,{
+      label:stage?stageTitle(stage):row.chapter?'第 '+row.chapter+' 章 · 共通窗口':'接取戰役待核',
+      order:stage?stages.indexOf(stage):row.chapter?stages.findIndex(item=>item.chapter===row.chapter):stages.length,
+      rows:[]
+    });
+    groups.get(key).rows.push(row);
+  }
+  return [...groups.values()].sort((a,b)=>a.order-b.order).map(group=>'<section class="timeline-group"><h3>'+
+    esc(group.label)+'</h3>'+group.rows.map(render).join('')+'</section>').join('');
+}
+
+function coinCheckContent(row) {
+  return '<section class="coin-check"><h3>'+esc(row.title)+'</h3>'+para(row.action)+
+    '<div class="links">'+go(row.battleId,'打開回溯戰役')+external(sources[row.source][1],sources[row.source][0])+'</div></section>';
+}
+function coinCheckGuide() {
+  return '<details class="panel" id="entry-coin-ps5" data-view-fold="coin-ps5" tabindex="-1"><summary>PS5 待核對的書信、交流與委託</summary>'+
+    para('在旅店用「從此開始」。每次只讀一封信或做一次互動，記下地圖右上古錢累計、領取提示與寄件人／人物。以下窗口的未證實枚數不進入合計。')+
+    timeline(coinChecks,coinCheckContent)+'</details>';
+}
+
+const roster=[
+  ...people,
+  ['zhuhe','朱和','Zhuhe',null,'visions'],
+  ['fei-wei','飛衛（黃忠）','Fei Wei / Huang Zhong',null,'visions']
+];
+const rosterOptions=Object.fromEntries(roster.map(([id,name])=>[id,name]));
+const bondKeys={
+  'xun-you':[['第二章在東南牢房先救荀攸，才查到魏線後續交流。','ch02-assassination']],
+  'dian-wei':[['在魏宛城救典韋，留在同一故事推到白馬延津後找元化。','fate-wei-ch04-wan','record-each-battle']],
+  'guo-jia':[['魏白狼山救郭嘉後讀他的來信，再赴約。','fate-wei-ch05-bailang']],
+  'zhang-he':[['先在蜀界橋後讀信，完成初次交流，再回魏第五章看後續。','shu-ch03-jieqiao','wei-ch05-ye']],
+  'sun-jian':[['襄陽救孫堅並續推到吳神亭，查元化和採草委託。','fate-wu-ch03-xiangyang','request-sun-jian-5']],
+  'sun-ce':[['吳郡鎮壓時跟入林救孫策，戰後查同一故事的信件和交流。','fate-wu-ch04-suppression-wu']],
+  'zhang-jiao':[['本篇張角特殊交流可從通關後重走第一章查找；夢幻修練按張角篇的旅店節點查。','ch01-village','dlc-zhang-rescue']],
+  'yuanhua':[['採草後回元化交付，部分草藥須回村看記憶再讀書信，才能核對商店上架。','request-yuanhua-1','request-yuanhua-2']],
+  'zhuhe':[['張角篇結束後可查同行、修練與朱和試練。','dlc-zhang-final','training-ground-zhuhe']],
+  'fei-wei':[['先在袁紹篇的公孫瓚軍略查神秘弓手，再打完官渡查看試練。','dlc-yuan-strategy-gongsun','training-ground-archer']]
+};
+
+function officerPage(progress,route,filters) {
+  const current=roster.find(([id])=>id===route.unit);
+  const picker='<div class="toolbar">'+filterSelect('officer-jump','選擇武將',{'':'武將名單',...rosterOptions},current?.[0]||'')+'</div>';
+  if (!current) {
+    const term=normalize(filters.search);
+    const directory=Object.entries({wei:routeNames.wei,wu:routeNames.wu,shu:routeNames.shu,shared:'群雄與其他人物',visions:scopeNames.visions})
+        .map(([side,label])=>{
+          const members=roster.filter(([id,name,original,,sideId])=>side===sideId&&normalize([id,name,original].join(' ')).includes(term));
+          return members.length?'<section class="panel"><h2>'+esc(label)+'</h2><div class="officer-links">'+
+            members.map(([id,name])=>link('#/officers/'+id,name+(done(progress,'officer-'+id)?' ✓':''))).join('')+'</div></section>':'';
+        }).join('');
+    return title('武將情誼')+picker+
+      '<div class="toolbar"><label>搜尋武將<input id="search" type="search" value="'+esc(filters.search)+'"></label>'+
+      '<button data-action="reset">清除搜尋</button></div>'+(directory||empty);
+  }
+  const [id,name,original]=current;
+  const officer=byId.get('officer-'+id);
+  const related=entries.filter(row=>row.officer===id&&bondKinds.has(row.kind));
+  const rows=related.filter(row=>matches(progress,row,filters,route.target));
+  const keys=bondKeys[id]||[];
+  const milestones=related.filter(row=>row.kind==='request'||row.kind==='letter'||row.eventType==='書信與交流'||row.coins)
+    .sort((a,b)=>Number(Boolean(b.coins))-Number(Boolean(a.coins))).slice(0,5);
+  return title(name+'・武將情誼',original)+picker+'<div class="officer-overview">'+
+    (officer?'<section class="panel"><h2>水鏡庵確認</h2>'+rowControls(progress,officer)+
+      '<p class="muted">交流、修練與委託 '+tally(progress,related)+'／'+related.length+' 筆已確認</p></section>':'')+
+    (keys.length||milestones.length?'<section class="panel"><h2>情誼關鍵</h2>'+keys.map(([hint,...refs])=>para(hint)+
+      '<div class="links">'+refs.map(ref=>go(ref)).join('')+'</div>').join('')+
+      '<div class="links">'+milestones.map(row=>link('#/officers/'+id+'/'+row.id,row.nameZh+(row.coins?' · 古錢 '+row.coins+' 枚':''))).join('')+
+      '</div></section>':'')+'</div>'+
+    '<h2>交流、書信、修練與委託</h2>'+toolbar(filters)+
+    (rows.length?timeline(rows,row=>itemRow(progress,row,route.target,true)):empty);
+}
+
 function collectionPage(progress,route,filters) {
-  const category=filters.category;
+  const category=Object.hasOwn(categories,route.unit)?route.unit:'all';
   const supportsTracking=['art','tactic','secret'].includes(category);
   const filterKind=category==='coin'?r=>r.coins>0:r=>category==='all'||r.kind===category;
   const pool=category==='coin'?[...entries,...challenges]:entries;
@@ -346,10 +390,17 @@ function collectionPage(progress,route,filters) {
     (supportsTracking?filterSelect('track','核對欄',{done:'取得',used:'使用／發動',...(category==='art'?{mastered:'精通'}:{})},filters.track):'')+
     (['coin','mission','waymark','peace-level','peace-reward'].includes(category)?
       filterSelect('region','州',{all:'所有州',...Object.fromEntries(regions.map(([id,name])=>[id,name]))},filters.region):'');
-  return title('收藏清單','本篇、夢幻與免費更新分列；來源不足的分類以已收錄筆數呈現。')+
-    (category==='coin'?coinPanel(progress):'')+scopeSummary+toolbar(filters,{all:'全部種類',...categories},extra)+
+  const personalCoins=category==='coin'?rows.filter(row=>row.officer||row.eventType==='書信'):[];
+  const generalRows=personalCoins.length?rows.filter(row=>!personalCoins.includes(row)):rows;
+  const renderRow=row=>row.kind==='challenge'?challengeRow(progress,row):itemRow(progress,row,route.target);
+  return title(category==='all'?'收藏清單':'收藏清單・'+categories[category])+
+    pageTabs('收藏分類',{all:'全部',...categories},category,id=>'#/collections/'+id)+
+    (category==='coin'?coinPanel(progress)+coinCheckGuide():'')+scopeSummary+toolbar(filters,null,extra)+
     '<p class="muted">本分類已收錄 '+covered.length+' 筆 · 顯示 '+rows.length+' 筆</p>'+
-    list(rows,'收藏項目',row=>row.kind==='challenge'?challengeRow(progress,row):itemRow(progress,row,route.target),covered.length>=30);
+    (personalCoins.length?'<details class="panel" data-view-fold="personal-coins" '+(personalCoins.some(row=>row.id===route.target)?'open':'')+
+      '><summary>書信、情誼及委託古錢 · '+personalCoins.length+' 筆</summary>'+timeline(personalCoins,renderRow)+'</details>':'')+
+    (generalRows.length?list(generalRows,category==='coin'?'地面、道標與挑戰':'收藏項目',renderRow,generalRows.length>=30):
+      personalCoins.length?'':empty);
 }
 const priorities={all:'所有獎勵',coin:'古錢',weapon:'武器',art:'武藝',mount:'坐騎',accessory:'飾品',tactic:'護衛兵',optional:'其餘報酬'};
 function challengeRow(progress,row) {
@@ -370,25 +421,25 @@ function ultimate(progress,route,filters) {
     list(rows,'挑戰條件與報酬',row=>challengeRow(progress,row),true);
 }
 function recover(progress,route,filters) {
-  const run=currentRun(progress), next=nextBattle(progress), chapter=stageOf(next)?.chapter;
   const result={
-    chapter:entries.filter(row=>chapter!==undefined&&row.kind!=='record'&&(stageOf(row)?.chapter===chapter||chapterWindow(row)?.chapter===chapter)&&
-      (!stageOf(row)||['shared',run.route].includes(stageOf(row).route))),
-    replay:entries.filter(row=>['request','officer','mission','record'].includes(row.kind)&&row.scope==='base'),
+    replay:entries.filter(row=>['request','bond','officer','mission','record'].includes(row.kind)&&row.scope==='base'),
     fate:fates,
     ultimate:challenges.filter(row=>row.priority!=='optional')
   };
-  const labels={chapter:'目前章節',replay:'需回溯的節點',fate:'需改命',ultimate:'需究極難度'};
-  const category=filters.category==='all'?'chapter':filters.category;
-  const rows=(result[category]||[]).filter(row=>matches(progress,row,filters,route.target));
-  return title('回溯查漏','從目前故事、需回溯節點、改命或高難篩出下一步。')+
-    '<div class="links">'+(next?go(next.id,'目前戰役 '+next.nameZh):'')+link('#/roadmap/fates','故事回溯與旗標')+
+  const labels={replay:'需回溯的節點',fate:'改命',ultimate:'究極難度'};
+  const category=Object.hasOwn(labels,filters.category)?filters.category:'replay';
+  const rows=result[category].filter(row=>matches(progress,row,filters,route.target));
+  const selectors=filterSelect('chapter-filter','章節',{all:'所有章節',1:'第 1 章',2:'第 2 章',3:'第 3 章',4:'第 4 章',5:'第 5 章'},filters.chapter)+
+    filterSelect('route-filter','勢力',{all:'所有勢力',shared:'共通',wei:routeNames.wei,wu:routeNames.wu,shu:routeNames.shu},filters.route);
+  return title('回溯查漏')+
+    '<div class="links">'+link('#/roadmap/fates','改命與通關後')+
     go('challenge-wei-ch05-huarong-gear','魏普通華容道・爪黃飛電')+'</div>'+
-    toolbar({...filters,category},labels)+
-    (category==='ultimate'&&!clearedBase(progress)?warning('目前顯示待解鎖，首通後才可補究極。'):'')+
+    toolbar({...filters,category},labels,selectors)+
+    (category==='ultimate'&&!clearedBase(progress)?warning('遊戲內首通後開放究極難度。'):'')+
     list(rows,labels[category],row=>row.kind==='challenge'?challengeRow(progress,row):
-      row.kind==='fate'?wrapper(row.id,'<h3>'+esc(row.nameZh)+'</h3>'+para(row.action)+go(row.battleId,'前往改命節點')+
-        control(progress,'done',row.id,'曾改命／單場紀錄')):itemRow(progress,row,route.target),rows.length>=35);
+      row.kind==='fate'?wrapper(row.id,'<h3>'+esc(row.nameZh)+'</h3>'+para(row.action)+'<div class="actions">'+
+        control(progress,'done',row.id,'已完成此改命')+go(row.battleId,'前往改命節點')+'</div>'):
+        itemRow(progress,row,route.target),rows.length>=35);
 }
 
 function counterControl(progress,[id,name,goal]) {
@@ -417,7 +468,7 @@ function dataPage(progress) {
   return title('來源、版本與覆蓋','研究預覽 · PS5 1.008.000 官方更新基準 · 資料 '+dataVersion)+
     warning('目前是來源覆核版，PS5 實機覆核及全收藏分母尚有缺口。中文採繁中優先，未核官方的名稱以來源或參考譯名呈現。')+
     '<h2>研究缺口</h2>'+gaps.map(([label,detail])=>'<article class="row"><h3>'+esc(label)+'</h3>'+para(detail)+'</article>').join('')+
-    '<h2>PS5 實機核對</h2>'+ps5Checks.map(([label,detail])=>'<article class="row"><h3>'+esc(label)+'</h3>'+para(detail)+'</article>').join('')+
+    '<h2>PS5 實機核對</h2>'+coinCheckGuide()+ps5Checks.map(([label,detail])=>'<article class="row"><h3>'+esc(label)+'</h3>'+para(detail)+'</article>').join('')+
     '<h2>資料收錄</h2><p>已收錄 '+battles.filter(row=>row.scope==='base').length+' 本篇戰役節點、20 夢幻流程及 '+challenges.length+' 條究極紀錄。'+
     '獎盃 PS5 44＋12 已對照，實機驗證另待完成。追蹤項目中來源只明示部分條件的條目仍做個人勾選。</p><ul>'+categoriesList+'</ul>'+
     '<h2>來源外連</h2>'+Object.values(sources).map(([name,url,note])=>'<article class="row"><h3>'+external(url,name)+'</h3>'+para(note)+'</article>').join('');
@@ -427,6 +478,7 @@ export function page(progress,route,filters) {
   if (route.view==='roadmap'||route.view==='dlc') return roadmap(progress,route,filters);
   if (route.view==='trophies') return trophyPage(progress,route,filters);
   if (route.view==='collections') return collectionPage(progress,route,filters);
+  if (route.view==='officers') return officerPage(progress,route,filters);
   if (route.view==='ultimate') return ultimate(progress,route,filters);
   if (route.view==='tips') return tipsPage(progress);
   if (route.view==='recovery') return recover(progress,route,filters);

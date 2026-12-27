@@ -1,8 +1,8 @@
 import {battles, byId, counters, fates, stageOf, stages, trophies} from './data.js';
 
 export const gameId = 'dynasty-warriors-origins';
-export const version = '0.2.0';
-export const dataVersion = '2026-12-27.2';
+export const version = '0.3.0';
+export const dataVersion = '2026-12-27.3';
 export const storagePrefix = 'game-companion.' + gameId + '.';
 export const groups = ['done','used','mastered','accepted','trophies','counters','runs','runSteps','runFates','runEndings','settings'];
 const booleanGroups = new Set(['done','used','mastered','accepted','trophies','runSteps','runFates','runEndings']);
@@ -56,8 +56,14 @@ export function validateProgress(progress) {
 
 export const config = {gameId,storagePrefix,moduleVersion:version,exportSyncState:false,fresh,validateProgress};
 export const read = (progress,group,id) => progress[group]?.[id]?.value;
-export const done = (progress,id) => read(progress,'done',id)===true;
-export const isChecked = (progress,group,id) => read(progress,group,id)===true;
+export function done(progress,id) {
+  const value=read(progress,'done',id);
+  if (value!==undefined) return value===true;
+  // Older previews could store a changed fate solely against a story run.
+  return byId.get(id)?.kind==='fate'&&Object.entries(progress.runFates)
+    .some(([key,entry])=>key.endsWith('~'+id)&&entry.value===true);
+}
+export const isChecked = (progress,group,id) => group==='done'?done(progress,id):read(progress,group,id)===true;
 export function coinTotal(progress) {
   return [...byId.values()].reduce((total,row)=>total+(row.coins&&done(progress,row.id)?row.coins:0),0);
 }

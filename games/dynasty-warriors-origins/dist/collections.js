@@ -2,6 +2,7 @@ import {weaponTypes, weaponRows, artRows} from './catalog-rows.js';
 import {englishNames} from './catalog-names.js';
 import {people, events, train, request} from './bond-rows.js';
 import {supplementalTraining} from './training-extra.js';
+import {locateBond} from './bond-windows.js';
 
 const checkedOn = '2026-12-27';
 export function evidence(sourceId, confidence = 'community', fields = {}) {
@@ -147,8 +148,9 @@ export const bondEvents = events.map(([slug,officer,label,window]) => {
     'xiahou-dun-3':'ch02-sishui','yue-jin-1':'ch02-hulao','zhou-cang-1':'ch02-hulao'
   }[slug];
   return record('bond-event-' + slug,'bond',personName(officer) + '・' + label + ' ' + slug.split('-').at(-1),
-    '出現窗口：' + window + '。在地圖或旅店查握手／來信並實際互動。'+(location?'在'+location+'核對古錢 1 枚。':''),
-    'bonds',{window,...linkOfficer(officer),battleId:coinBattle,...(location?{
+    '在大地圖找握手圖示，讀信後再確認交流。'+(location?'在'+location+'核對古錢 1 枚。':''),
+    'bonds',{window,...linkOfficer(officer),...locateBond(window),...(coinBattle?{battleId:coinBattle,stageId:undefined}:{}),
+      eventType:window.includes('來信')?'書信與交流':label==='交流'?'情誼對話':'修練受注',...(location?{
       coins:1,evidence:[...evidence('coins-early'),...evidence('bonds')]
     }:{})});
 });
@@ -157,7 +159,20 @@ export const coinLetters = [
   ['ch01','ch01-yellow-turbans','第一章末'],['ch02','ch02-hulao','第二章末']
 ].map(([chapter,battleId,name])=>record('coin-letter-'+chapter,'coin',name+'旅店來信・古錢',
   '於'+name+'查旅店來信，有一封記錄夾帶古錢 3 枚。寄件人與精確發送節點待核，依實際領取確認。','coins-early',
-  {coins:3,battleId,replay:'story-start',evidence:evidence('coins-early','community-partial')}));
+  {coins:3,battleId,eventType:'書信',replay:'story-start',evidence:evidence('coins-early','community-partial')}));
+
+export const officerLetters = [
+  ['yuan-shao-1','yuan-shao','十常侍之亂後的邀約','ch02-attendants','結算後進旅店，讀袁紹的書信並查大地圖交流。'],
+  ['yuan-shao-2','yuan-shao','界橋之戰後的邀約','shu-ch03-jieqiao','完成劉備軍界橋後，讀袁紹寫來的邀約，再去赴約。'],
+  ['yuan-shao-3','yuan-shao','白馬延津後的來信','wei-ch04-baima','魏白馬延津結算後進旅店讀信，留意後續袁紹交流。'],
+  ['zhang-he-1','zhang-he','界橋之戰後的邀約','shu-ch03-jieqiao','完成劉備軍界橋後，讀張郃的邀約再赴約。','bond-detail'],
+  ['dian-wei-1','dian-wei','第三章修練邀約','wei-ch03-yan','進魏第三章後先看旅店來信，讀與典韋修練有關的信。'],
+  ['xiahou-dun-4','xiahou-dun','第五章初的來信','wei-ch05-ye','完成魏第四章夏侯惇的委託及訓練後，推到第五章初，進旅店讀夏侯惇來信。','bond-detail'],
+  ['guo-jia-3','guo-jia','白狼山救援後的來信','wei-ch05-bailang','同一故事在白狼山救郭嘉，戰後讀郭嘉來信再赴約。','bond-detail'],
+  ['yueying-3','yueying','第四章委託交付後的來信','shu-ch04-interception','完成月英的委託，打完一場後回旅店讀月英來信，再回去確認情誼。下邳迎擊是回溯起點。','bond-detail']
+].map(([slug,officer,label,battleId,action,source])=>record('letter-'+slug,'letter',
+  personName(officer)+'・'+label,action+' 實際信名及信內報酬依 PS5 畫面。',source||'bonds',
+  {officer,battleId,eventType:'書信',replay:'story-start',evidence:evidence(source||'bonds','community-partial')}));
 
 const conflictingTraining = {
   'xu-shu-2-3':'另一份表為矛強化蓄力 200，繁中表列魏第 4 章，另有蜀下邳迎擊前的窗口。請先看本人遊戲的修練欄。',
@@ -167,19 +182,35 @@ export const baseTraining = [
   ...train.map(([slug,officer,target,count,window]) =>
     record('training-' + slug,'training',personName(officer) + '・' + target + ' ' + count,
       '先受注，再依遊戲完成指定動作。回旅店或對話確認登錄。'+(conflictingTraining[slug]||''),'bonds',{
-        window,...linkOfficer(officer),...(conflictingTraining[slug]?{evidence:[...evidence('bonds','conflict'), ...evidence('training-guide','conflict')]}:{})})),
+        window,...linkOfficer(officer),...locateBond(window),eventType:'修練',
+        ...(conflictingTraining[slug]?{evidence:[...evidence('bonds','conflict'), ...evidence('training-guide','conflict')]}:{})})),
   ...supplementalTraining.map(([officer,rank,target,count,beforeId,window,locator,uncertainty])=>
     record('training-supplement-'+officer+'-'+locator,'training',personName(officer)+'・'+target+' '+count,
       '接受後完成指定動作 '+count+' 次並核對登錄。來源列於情誼第 '+rank+' 階的目標。'+uncertainty,'training-guide',{
-        ...linkOfficer(officer),sourcePath:undefined,beforeId,window:window||'依來源的情誼階段及連結戰役前檢查；最晚節點待核。',
+        ...linkOfficer(officer),...locateBond(window||''),sourcePath:undefined,beforeId,eventType:'修練',
+        window:window||'依來源的情誼階段及連結戰役前檢查；最晚節點待核。',
         evidence:evidence('training-guide',uncertainty?'conflict':'community',{sourceLocator:locator})}))
 ];
 
-export const requests = request.map(([slug,officer,name,windows,location,rewards,coins]) =>
-  record('request-' + slug,'request',name,
-    [personName(officer) + '發出',location, '交付後確認實際記錄',rewards.length ? '已知報酬 ' + rewards.join('、') : '報酬待核'].filter(Boolean).join(' · '),
-    'bonds',{window:[...new Set(windows)].join(' ／ '),region:regions.find(([,label])=>label===location)?.[0],
-      reward:rewards.find(r=>!/古錢/.test(r)),coins,...linkOfficer(officer)}));
+const requestCoinChecks = {
+  'xiahou-dun-5':'從魏第四章宛城逃脫戰前開始，找夏侯惇接個人委託「曹操軍操練」。',
+  'li-dian-4':'從魏第四章宛城逃脫戰前開始，找李典接委託。去地圖指示處和老人交談取《司馬法》，回李典交付。',
+  'li-dian-5':'從魏第五章鄴之戰前開始；先完成《司馬法》委託。找李典接取後，往平原附近找老人取《禮記》。',
+  'xun-yu-4':'從魏第四章下邳進攻戰開始，戰後找荀彧。核對個人委託「曹操軍操練・再」的標題，和大地圖上的勢力任務各自確認。',
+  'zhenji-4':'從魏第五章鄴之戰開始。結算後先查地圖上找人的兵士，完成搜尋後再跟甄姬推進情誼。',
+  'pang-tong-4':'從蜀第四章下邳迎擊戰前開始。回村找龐統接受，循委託標示採集，交付後進旅店再出來查後續對話。'
+};
+export const requests = request.map(([slug,officer,name,windows,location,rewards,coins])=>{
+  const hint=requestCoinChecks[slug];
+  const window=[...new Set(windows)].join(' ／ ');
+  const where=windows.map(locateBond).find(item=>item.battleId)||locateBond(window);
+  const rewardText=hint?'交付確認古錢 3 枚。':rewards.length?'已知報酬 '+rewards.join('、'):'報酬待核';
+  return record('request-'+slug,'request',name,
+    [hint||personName(officer)+'的委託',location,'交付後核對紀錄',rewardText].filter(Boolean).join(' · '),
+    'bonds',{...where,window,region:regions.find(([,label])=>label===location)?.[0],eventType:'委託',
+      reward:rewards.find(r=>!/古錢/.test(r)),coins:hint?3:coins,...linkOfficer(officer),
+      ...(hint?{sourcePath:undefined,evidence:[...evidence('request-coins'),...evidence('bonds'),...evidence('bond-detail')]}:{})});
+});
 
 export const companionWins = [
   ['xiahou-dun','夏侯惇','wei-ch03-puyang-2'],['guo-jia','郭嘉','wei-ch03-puyang-2'],['zhang-liao','張遼','wei-ch04-assault-xiapi'],

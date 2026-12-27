@@ -1,6 +1,6 @@
 # Game Companion
 
-《真・三國無雙 起源》在 Pages 提供研究預覽。PS5 本篇 44 座與夢幻四英傑 12 座獎盃、逐章路線、改命周目及收藏共用追蹤。收錄 48 項本篇任務、102 首音樂和 26 場鍛鍊場；古錢尚有 128 枚待逐筆核對。 [開啟研究預覽](https://promise82114.github.io/game-companion/games/dynasty-warriors-origins/) · [模組與啟動](games/dynasty-warriors-origins/README.md) · [研究與驗收](games/dynasty-warriors-origins/docs/RESEARCH_AND_ACCEPTANCE.md)
+《真・三國無雙 起源》在 Pages 提供 0.3.0 研究預覽。PS5 本篇 44 座與夢幻四英傑 12 座獎盃，提供逐章路線、改命分頁、武將情誼及收藏追蹤。本篇任務 48 項、音樂 102 首、鍛鍊場 26 場。古錢已有 390 枚可逐筆對帳，另有 110 枚待核對。 [開啟研究預覽](https://promise82114.github.io/game-companion/games/dynasty-warriors-origins/) · [PS5 古錢查核](https://promise82114.github.io/game-companion/games/dynasty-warriors-origins/#/data/guide/coin-ps5) · [模組與啟動](games/dynasty-warriors-origins/README.md) · [研究與驗收](games/dynasty-warriors-origins/docs/RESEARCH_AND_ACCEPTANCE.md)
 
 2026-12-15《錫之心／Tin Hearts》完成逐關模組：52個導航單元、264步、83張原創SVG、L44兩配置及三雞／補救、L51跨房23步、30盃與獨立本機進度。一般build可納入GitHub Pages；已授權本批commit／push及沿main Pages發布，結果以對應Actions與正式資源核對為準。來源覆核非PS5實玩驗收（0關）；L23數字分母、台灣build及Enlightened現況仍有明列限制。[啟動與部署](games/tin-hearts/README.md)、[逐關覆蓋](games/tin-hearts/docs/COVERAGE.md)、[實作與測試](games/tin-hearts/docs/IMPLEMENTATION.md)。
 

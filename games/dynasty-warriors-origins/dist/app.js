@@ -1,12 +1,12 @@
-import {byId,byStage,categories,scopeNames,stageOf} from './data.js';
-import {applyDifferences,config,currentRun,dataVersion,differences,edit,endingChanges,envelope,fateChanges,fresh,gameId,
-  incomingProgress,read,revert,routeChanges,runBattles,runStepChanges,startRunChanges} from './model.js';
+import {byId,byStage,scopeNames} from './data.js';
+import {applyDifferences,config,dataVersion,differences,edit,envelope,fresh,gameId,
+  incomingProgress,read,revert} from './model.js';
 import {esc,navLinks,page} from './view.js';
 
 const {createStore}=await import('../../shared/roadmap-store.js');
 const $=id=>document.getElementById(id);
 const media=matchMedia('(max-width:720px)');
-const views=new Set(['home','roadmap','dlc','trophies','collections','ultimate','tips','recovery','data']);
+const views=new Set(['home','roadmap','dlc','trophies','collections','officers','ultimate','tips','recovery','data']);
 const listViews=new Set(['trophies','collections','ultimate','recovery']);
 const filterFields={'state':'state','category':'category','scope':'scope','optional':'optional',
   'track':'track','region':'region','route-filter':'route','chapter-filter':'chapter'};
@@ -24,7 +24,7 @@ function readRoute() {
 }
 function defaultFilters(address) {
   return {
-    search:'', state:listViews.has(address.view)?'pending':'all', category:address.view==='collections'&&Object.hasOwn(categories,address.unit)?address.unit:'all',
+    search:'', state:listViews.has(address.view)?'pending':'all', category:'all',
     scope:Object.hasOwn(scopeNames,address.unit)?address.unit:'all',optional:'default',track:'done',
     region:'all',route:'all',chapter:'all',showChallenges:false,peek:new Set()
   };
@@ -64,14 +64,19 @@ function render(preserve=false) {
   const frameTop=frame?.scrollTop;
   const windowTop=scrollY;
   const open=[...main.querySelectorAll('article[id] > details[open]')].map(x=>x.parentElement.id);
+  const openFolds=[...main.querySelectorAll('details[data-view-fold][open]')].map(el=>el.dataset.viewFold);
   const calculator=preserve?Object.fromEntries([...main.querySelectorAll('.estimate')].map(el=>[el.id,el.value])):{};
   main.innerHTML=page(progress,route,filters);
-  if (blocked) for(const node of main.querySelectorAll('[data-group], [data-counter], [data-bump], #first-route, #mode, #start-run button, #active-run')) node.disabled=true;
+  if (blocked) for(const node of main.querySelectorAll('[data-group], [data-counter], [data-bump], #mode')) node.disabled=true;
   navigation();
   if (!preserve) return;
   for (const id of open) {
     const detail=$(id)?.querySelector(':scope > details');
     if (detail) detail.open=true;
+  }
+  for(const id of openFolds) {
+    const fold=main.querySelector('[data-view-fold="'+CSS.escape(id)+'"]');
+    if (fold) fold.open=true;
   }
   for (const [id,value] of Object.entries(calculator)) if ($(id)) $(id).value=value;
   estimate();
@@ -87,8 +92,11 @@ function render(preserve=false) {
   }
 }
 function locate() {
-  const target=route.target&&$('entry-'+route.target);
+  const target=route.target&&($('entry-'+route.target)||document.querySelector('[data-inline="'+CSS.escape(route.target)+'"]'));
   if (target) {
+    for(let parent=target;parent&&parent!==$('main');parent=parent.parentElement) {
+      if (parent.tagName==='DETAILS') parent.open=true;
+    }
     target.scrollIntoView({block:'center'});
     target.focus({preventScroll:true});
   } else {
@@ -148,16 +156,7 @@ async function change(callback) {
 }
 function toggleInput(node) {
   const group=node.dataset.group,id=node.dataset.id,value=node.checked;
-  const [runId,target]=id.split('~');
-  if (!group.startsWith('run')) return change(()=>[{group,id,value}]);
-  return change(current=>{
-    if (currentRun(current).id!==runId) throw Error('目前周目已有變更，請重新核對。');
-    if (group==='runFates') return fateChanges(current,target,value);
-    if (group==='runSteps') return runStepChanges(current,target,value);
-    const result=/^record-(wei|wu|shu)-(normal|true)$/.exec(target||'');
-    if (!result) throw Error('未知的結局紀錄。');
-    return endingChanges(current,result[1],result[2],value);
-  });
+  return change(()=>[{group,id,value}]);
 }
 function counterValue(node) {
   if (!node.validity.valid||!Number.isSafeInteger(Number(node.value))) {
@@ -193,26 +192,22 @@ $('main').addEventListener('change',event=>{
     route={...route,target:''};
     render(true); return;
   }
-  if (node.id==='first-route') {const value=node.value;return change(p=>routeChanges(p,value));}
-  if (node.id==='mode'||node.id==='active-run') {
+  if (node.id==='mode') {
     const id=node.id==='mode'?'mode':'activeRun',value=node.value;
     return change(()=>[{group:'settings',id,value}]);
   }
   if (node.id==='chapter-jump') {
     location.hash=node.value==='fates'?'#/roadmap/fates':'#/'+(byStage.get(node.value).scope==='base'?'roadmap':'dlc')+'/'+node.value;
   }
+  if (node.id==='officer-jump') location.hash='#/officers'+(node.value?'/'+node.value:'');
   if (node.id==='show-high') {filters.showChallenges=node.checked;render(true);}
-  if (node.id==='replay-route') {
-    const options=runBattles({route:node.value,start:'ch01-village'}).filter(row=>stageOf(row).chapter>=3);
-    $('start-battle').replaceChildren(...options.map(row=>new Option('第 '+stageOf(row).chapter+' 章 '+row.nameZh,row.id)));
-  }
 });
 $('main').addEventListener('click',event=>{
   const button=event.target.closest('button');
   if (!button) return;
   if (button.dataset.action==='reset') {
     route={...route,target:''};
-    filters=defaultFilters({...route,unit:listViews.has(route.view)?'':route.unit});
+    filters=defaultFilters(route);
     render(true);
   }
   if (button.dataset.bump) {
@@ -225,12 +220,6 @@ $('main').addEventListener('click',event=>{
     else filters.peek.add(id);
     render(true);
   }
-});
-$('main').addEventListener('submit',event=>{
-  if (event.target.id!=='start-run') return;
-  event.preventDefault();
-  const routeId=$('replay-route').value,start=$('start-battle').value;
-  change(()=>startRunChanges(routeId,start));
 });
 $('retry').onclick=()=>{if(retry) change(retry);};
 $('undo').onclick=async()=>{

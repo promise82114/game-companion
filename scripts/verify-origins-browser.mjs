@@ -28,7 +28,23 @@ try {
   const checkbox=(page,group,id)=>page.locator('[data-group="'+group+'"][data-id="'+id+'"]');
   async function check(page,group,id,value=true) {
     const input=checkbox(page,group,id).first();
-    await input.setChecked(value);
+    if (await input.isChecked()===value) return;
+    // A completed pending item can disappear before setChecked re-reads its DOM state.
+    await input.click();
+    await page.waitForFunction(({database,group,id,value})=>new Promise((resolve,reject)=>{
+      const open=indexedDB.open(database);
+      open.onerror=()=>reject(open.error);
+      open.onsuccess=()=>{
+        const db=open.result;
+        const tx=db.transaction('records','readonly');
+        const record=tx.objectStore('records').get('progress');
+        tx.oncomplete=()=>{
+          db.close();
+          resolve(record.result[group]?.[id]?.value===value);
+        };
+        tx.onerror=()=>{db.close();reject(tx.error);};
+      };
+    }),{database:storagePrefix+'progress.v1',group,id,value});
     await page.waitForFunction(()=>document.getElementById('feedback').textContent.includes('已保存'));
   }
   async function text(page,selector,pattern) {
@@ -43,17 +59,18 @@ try {
   const closeBackup=async page=>page.locator('#backup-dialog .gc-dialog-heading button').click();
   await visit(tab,'#/');
   await text(tab,'#feedback',/進度儲存在此瀏覽器/);
-  assert.equal(await tab.locator('#first-route').inputValue(),'shu');
-  await text(tab,'#current-battle',/村落起義/);
+  await text(tab,'#main h1',/攻略首頁/);
+  assert.equal(await tab.locator('#first-route, #current-battle').count(),0);
   const readGeometry=()=>{const b=document.querySelector('.workspace').getBoundingClientRect();return {x:b.x,w:b.width,over:document.documentElement.scrollWidth>innerWidth};};
   assert.deepEqual(await tab.evaluate(readGeometry),{x:244,w:1196,over:false});
   await tab.locator('#main a[href="#/roadmap/ch01"]').click();
   await tab.locator('#entry-ch01-village .battle-body .phase').first().waitFor({state:'visible'});
   await tab.locator('#chapter-jump').selectOption('shu-ch05');
   await text(tab,'main h1',/第 5 章/);
-  await navigate(tab,'#/','繼續遊玩');
-  await text(tab,'#current-battle',/村落起義/);
-  cases.push('首輪選蜀／自由閱讀／桌面外框');
+  await navigate(tab,'#/','攻略首頁');
+  await navigate(tab,'#/roadmap/wei-ch05','第 5 章');
+  assert.equal(await tab.locator('[data-group="runSteps"], a:has-text("返回遊玩進度")').count(),0);
+  cases.push('首頁無遊玩定位／自由切章／桌面外框');
 
   await navigate(tab,'#/roadmap/ch01','第 1 章');
   await check(tab,'done','ch01-wan');
@@ -66,22 +83,24 @@ try {
   assert.ok(await checkbox(tab,'done','record-xun-you-rescue').count());
   cases.push('戰役收合與掉落獨立／荀攸提醒');
 
-  await navigate(tab,'#/','繼續遊玩');
-  await tab.locator('#first-route').selectOption('wei');
-  await text(tab,'#main .panel h2',/曹操・魏/);
-  await navigate(tab,'#/roadmap/wu-ch03','第 3 章');
-  await text(tab,'#main',/其他勢力待回溯/);
-  await navigate(tab,'#/roadmap/wei-ch05/wei-ch05-bailang','第 5 章');
-  await check(tab,'done','fate-wei-ch05-bailang');
-  assert.equal(await checkbox(tab,'runFates','first~fate-wei-ch05-bailang').isChecked(),false);
+  await navigate(tab,'#/roadmap/fates','改命、結局與通關後');
+  await tab.locator('.page-tabs a[href="#/roadmap/fates/shu"]').click();
+  await tab.locator('#entry-fate-shu-ch05-changban').waitFor();
+  assert.equal(await tab.locator('#entry-fate-wei-ch05-bailang').count(),0);
+  await tab.locator('.page-tabs a[href="#/roadmap/fates/wu"]').click();
+  await tab.locator('#entry-fate-wu-ch03-xiangyang').waitFor();
+  await tab.locator('.page-tabs a[href="#/roadmap/fates/wei"]').click();
+  await tab.locator('#entry-fate-wei-ch05-bailang').waitFor();
+  assert.equal(await tab.locator('#start-run, #active-run, [data-group="runFates"]').count(),0);
+  await check(tab,'done','fate-wei-ch05-chibi');
   await navigate(tab,'#/roadmap/wei-ch05/wei-ch05-chibi','第 5 章');
   await text(tab,'#entry-fate-wei-ch05-chibi',/郭嘉存活前置/);
-  await checkbox(tab,'runFates','first~fate-wei-ch05-chibi').check();
-  await text(tab,'#feedback',/先確認這一條故事的郭嘉存活/);
+  assert.equal(await checkbox(tab,'done','fate-wei-ch05-chibi').isChecked(),true);
+  assert.equal(await checkbox(tab,'done','fate-wei-ch05-bailang').isChecked(),false);
   await navigate(tab,'#/recovery','回溯查漏');
   await tab.locator('#main a[href="#/ultimate/base/challenge-wei-ch05-huarong-gear"]').click();
   await text(tab,'#entry-challenge-wei-ch05-huarong-gear',/魏普通華容道/);
-  cases.push('勢力有效路線／魏改命隔離／普通華容道查漏');
+  cases.push('改命勢力分頁／獨立勾選／普通華容道查漏');
 
   await navigate(tab,'#/roadmap/ch01','第 1 章');
   await visit(other,'#/collections/coin');
@@ -95,10 +114,14 @@ try {
   await tab.waitForFunction(()=>!document.querySelector('[data-id="coin-ground-you-01"]').checked);
   await tab.locator('#undo').click();
   await text(tab,'#feedback',/同一欄位/);
-  await other.locator('#category').selectOption('peace-reward');
+  assert.equal(await other.locator('#category').count(),0);
+  await other.locator('.page-tabs a[href="#/collections/peace-reward"]').click();
+  await text(other,'#main h1',/道標領獎/);
+  assert.equal(await other.locator('#search').inputValue(),'');
   await other.locator('#search').fill('幽州');
   await check(other,'done','peace-you-tier-1');
-  await other.locator('#category').selectOption('coin');
+  await other.locator('#entry-peace-you-tier-1').waitFor({state:'detached'});
+  await other.locator('.page-tabs a[href="#/collections/coin"]').click();
   await text(other,'#coin-total',/^3$/);
   await other.locator('[data-counter="coins"]').fill('500');
   await other.locator('[data-counter="coins"]').press('Tab');
@@ -125,6 +148,29 @@ try {
   await text(other,'#coin-total',/^4$/);
   await text(other,'#entry-bond-event-xiahou-yuan-1',/討伐軍營地旁/);
   cases.push('任務共用 ID、章初定位與 48 分母／新增古錢進帳一次');
+
+  await navigate(tab,'#/officers','武將情誼');
+  await tab.locator('#officer-jump').selectOption('li-dian');
+  await text(tab,'#main h1',/李典/);
+  await text(tab,'#entry-request-li-dian-4',/魏第四章.*老人.*古錢 3 枚/);
+  await check(tab,'accepted','request-li-dian-4');
+  await tab.locator('#entry-request-li-dian-4 a[href="#/roadmap/wei-ch04/request-li-dian-4"]').click();
+  await text(tab,'[data-inline="request-li-dian-4"]',/尋找司馬法/);
+  await navigate(other,'#/collections/coin/request-li-dian-4','收藏清單');
+  await other.waitForFunction(()=>document.querySelector('#entry-request-li-dian-4 [data-group="accepted"]')?.checked===true);
+  await check(tab,'done','request-li-dian-4');
+  await text(other,'#coin-total',/^7$/);
+  await navigate(tab,'#/officers/li-dian/request-li-dian-4','李典');
+  await tab.waitForFunction(()=>document.querySelector('#entry-request-li-dian-4 [data-group="done"]')?.checked===true);
+  await navigate(tab,'#/officers/zhang-he/letter-zhang-he-1','張郃');
+  await check(tab,'done','letter-zhang-he-1');
+  assert.equal(await checkbox(tab,'done','bond-event-zhang-he-1').isChecked(),false);
+  await navigate(other,'#/roadmap/shu-ch03/letter-zhang-he-1','第 3 章');
+  await other.waitForFunction(()=>document.querySelector('[data-id="letter-zhang-he-1"]')?.checked===true);
+  assert.equal(await checkbox(other,'done','bond-event-zhang-he-1').isChecked(),false);
+  await navigate(other,'#/data/guide/coin-ps5','來源、版本與覆蓋');
+  await text(other,'#entry-coin-ps5',/390|郭嘉存活後來信/);
+  cases.push('武將、戰役、古錢共用紀錄／具名委託加 3 枚／PS5 回收窗口');
 
   await navigate(tab,'#/roadmap/wu-ch05/wu-ch05-chibi','第 5 章');
   await text(tab,'[data-inline="record-wu-chibi-music"]',/聯軍組成大軍/);
@@ -161,6 +207,8 @@ try {
   const payload=fresh();
   for(const row of trophies.filter(row=>row.id!=='trophy-base-01')) payload.trophies[row.id]={value:true};
   payload.done['legacy-origins-note']={value:true,note:'僅合成資料'};
+  payload.runSteps['first~ch01-village']={value:true,note:'合成舊周目'};
+  payload.runFates['first~fate-shu-ch05-changban']={value:true,note:'合成舊改命'};
   await restore(tab,{gameId:'another-game'});
   await text(tab,'#backup-status',/匯入驗證失敗/);
   await closeBackup(tab);
@@ -198,14 +246,18 @@ try {
   await tab.locator('#export-progress').click();
   const backup=JSON.parse(await fs.readFile(await (await exportEvent).path(),'utf8'));
   assert.equal(backup.progress.done['legacy-origins-note'].note,'僅合成資料');
+  assert.equal(backup.progress.runSteps['first~ch01-village'].note,'合成舊周目');
+  assert.equal(backup.progress.runFates['first~fate-shu-ch05-changban'].note,'合成舊改命');
   assert.equal(backup.progress.done['ch02-assassination'].value,true);
   await closeBackup(tab);
-  await navigate(tab,'#/','繼續遊玩');
+  await navigate(tab,'#/roadmap/fates/shu','改命、結局與通關後');
+  await tab.waitForFunction(()=>document.querySelector('#entry-fate-shu-ch05-changban [data-group="done"]')?.checked===true);
+  await navigate(tab,'#/','攻略首頁');
   await text(tab,'.summary',/55\/56/);
-  await text(tab,'#main',/本篇白金待確認.*DLC 全盃已確認/);
+  await text(tab,'.summary',/43\/44[\s\S]*12\/12/);
   await navigate(tab,'#/trophies/base/trophy-base-01','PS5 獎盃');
   await check(tab,'trophies','trophy-base-01');
-  await navigate(tab,'#/','繼續遊玩');
+  await navigate(tab,'#/','攻略首頁');
   await text(tab,'.summary',/56\/56/);
   cases.push('拒絕其他遊戲／下載失敗停止套用／過期預覽／未知 ID 保留／43＋12 與實際白金');
 

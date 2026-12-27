@@ -29,6 +29,8 @@ export const sources = {
   coins:['繁中地區與古錢圖索引',g+'coins/','47 個圖點、10 州太平獎勵。'],
   'coins-jp':['Game8 日文地面古錢','https://game8.jp/sangokumusou-origins/663700','地面編號 01–47 的位置和雙圖。涼州從 Pro Game Guides 第 32 號查。'],
   'coins-early':['Pro Game Guides 前三章古錢','https://progameguides.com/dynasty-warrior-origins/old-coin-locations-dynasty-warriors-origins/','早期來信與交談；來源只涵蓋前三章早段，定位編號各表不同。'],
+  'request-coins':['GameCap 具名委託與報酬','https://gamecap.jp/smusou_origins/irai.html','逐項列有 3 枚古錢的曹操軍委託、龐統採草等，部分委託發出人以人物表交叉比對。'],
+  'bond-detail':['Raider King 人物交流與信件條件','https://raiderking.com/dynasty-warriors-origins-all-bonds-guide/','交叉驗證人物何時寄信、需要哪場戰役或先解哪個委託。通則不直接套入逐件古錢。'],
   'coins-types':['Prima Games 古錢來源判讀','https://primagames.com/tips/how-to-find-and-use-old-coins-in-dynasty-warriors-origins','說明握手、委託、書信等管道。逐筆數量以實際報酬為準。'],
   'coins-ps5':['PS5 武神帶鈎與古錢實作','https://www.psnine.com/trophy/38805024','15 場挑戰合計 160 枚，並有玩家回報漏拾點。'],
   retreat:['Shacknews 水鏡庵累計獎勵','https://www.shacknews.com/article/142718/what-to-do-with-old-coins-dynasty-warriors-origins','兌換門檻與取得管道。'],
@@ -69,7 +71,7 @@ export const sources = {
 export const scopeNames = {base:'本篇',visions:'夢幻四英傑','free-update':'免費更新'};
 export const categories = {
   coin:'古錢', 'peace-level':'太平等級','peace-reward':'道標領獎',waymark:'道標',exchange:'水鏡庵兌換',
-  officer:'情誼上限',bond:'交流與來信',request:'委託',training:'修練',weapon:'武器',art:'武藝',
+  officer:'情誼上限',bond:'交流',letter:'書信',request:'委託',training:'修練',weapon:'武器',art:'武藝',
   accessory:'飾品',mount:'坐騎',tactic:'戰術',companion:'同行勝場','weapon-win':'武器勝場',
   record:'故事與台詞',music:'音樂目錄',mission:'任務', 'training-ground':'鍛鍊場',secret:'秘策',outfit:'服飾'
 };
@@ -174,10 +176,11 @@ export const trophies = trophyRows.map(([scope,number,nameZh,nameEn,tier,objecti
 export const entries = [
   ...collection.groundCoins,...collection.coinLetters,...collection.peace,...collection.exchanges,...collection.requests,...collection.accessories,
   ...collection.mounts,...collection.weapons,...collection.arts,...collection.tactics,...collection.officers,
-  ...collection.bondEvents,...collection.baseTraining,...collection.companionWins,...collection.weaponWins,...collection.updates,
+  ...collection.bondEvents,...collection.officerLetters,...collection.baseTraining,...collection.companionWins,...collection.weaponWins,...collection.updates,
   ...storyRecords,...additionalStory,...music,...baseMissions,...visionGear,...visionTraining,...trainingGround,...secretTactics,...visionCompanions
 ];
 export const allRows = [...battles,...fates,...entries,...challenges,...trophies];
+export const identifiedCoinTotal = allRows.reduce((sum,row)=>sum+(row.coins||0),0);
 export const byId = new Map(allRows.map(row=>[row.id,row]));
 export const byStage = new Map(stages.map(stage=>[stage.id,stage]));
 export const stageOf = row => byStage.get(row?.stageId || byId.get(row?.battleId || row?.beforeId)?.stageId);
@@ -200,7 +203,7 @@ export {stages,battles,fates,routeNames,challenges};
 
 export const gaps = [
   ['逐戰與結局','主戰與分歧有各自的回溯入口。一些戰役的完整勝敗、信件、過場、同行特殊對白及最晚節點仍待 PS5 故事目錄逐段核對。'],
-  ['古錢 500','新增五筆具名交談各 1 枚。地面、道標、究極、已標示枚數的委託、交談與來信合計 372；另 128 枚待逐項確認。大地圖右上角可讀取累計，先比對未勾地面與究極，再針對有變動的委託、來信和情誼取證。'],
+  ['古錢 500','補核魏 5 筆、蜀 1 筆具名委託，各 3 枚。可按來源對帳 '+identifiedCoinTotal+' 枚，另 '+(500-identifiedCoinTotal)+' 枚待逐項確認。以下按戰役列出要讀的信、要找的武將及交付項目。'],
   ['武將、委託與修練','人物主表含 45 名情誼與另列元化委託。委託具名來源 40 筆對照候選 42；修練依兩份表合併為 162 個具名目標，部分人物、次數或接取有分歧，請用 PS5 畫面複核。'],
   ['任務、故事、紀錄','48 筆本篇任務已有具名索引。魏第四章第二個操練的精確開放點有差異。故事與台詞仍以已具名的查漏項目呈現；音樂收錄本篇 92、夢幻 10 首。PS5 台港用詞和部分曲目的觸發仍待逐列核對。'],
   ['究極挑戰與白金範圍','優先高品、古錢、武藝、坐騎。多數一般武器或資源報酬仍未逐戰核對。各戰不同分支可能有不同報酬；列表不代表整個挑戰目錄。'],

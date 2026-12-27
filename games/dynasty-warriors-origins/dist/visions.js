@@ -1,4 +1,5 @@
 import {evidence} from './collections.js';
+import {people} from './bond-rows.js';
 
 function vision(id, kind, nameZh, action, sourceId, extra = {}) {
   return {id, kind, nameZh, action, scope:'visions', evidence:evidence(sourceId), ...extra};
@@ -51,7 +52,8 @@ export const visionTraining = targets.flatMap(([route,officer,...goals],group) =
   return vision('vision-training-' + route + '-' + (group+1) + '-' + (i+1),
     'training',officer+'・'+goal,
     '完成連結節點後，在夢幻旅店找'+officer+'接受。再核對指定動作的實際計數，離開前查修練畫面。'+extras,
-    'vision-compendium',{route,battleId,window:'社群受注點，實際是否已出現以旅店為準。',replay:'story-start'});
+    'vision-compendium',{route,battleId,officer:people.find(([,name])=>name===officer)?.[0]||
+      (officer==='朱和'?'zhuhe':'fei-wei'),eventType:'修練',window:'社群受注點，實際是否已出現以旅店為準。',replay:'story-start'});
 }));
 
 const trainingUnlock = '張角篇首段軍略後先與張角交談，再到旅店外廣場找鍛鍊場。仍鎖定就推完張角篇再回來。';
