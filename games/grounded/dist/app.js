@@ -102,7 +102,7 @@ async function update(fn,label='進度已更新'){
    changes=captureProgressEdits(before,p);
    return p;
   });
-  if(changes.length){undoStack.push({changes,scope,label});if(undoStack.length>20)undoStack.shift();renderUndo();}
+  if(changes.length){undoStack.push({changes,scope,label});if(undoStack.length>20)undoStack.shift();renderUndo();document.dispatchEvent(new CustomEvent('gc:progress-saved',{detail:changes.map(change=>change.path.at(-1))}));}
  }catch(error){
   try{progress=await store.get();}catch{}
   if(usesProgress()){if(view()==='roadmap'&&readingScope===scopeOf(progress))syncRoadmap();else render();}

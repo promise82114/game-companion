@@ -142,6 +142,7 @@ async function change(callback) {
   try {
     const result=await edit(store,callback);
     progress=result.progress;undo=result.undo;retry=null;
+    document.dispatchEvent(new CustomEvent('gc:progress-saved',{detail:result.undo.fields.map(field=>field.id)}));
     if (review) expireReview();
     feedback('已保存於本機。');
   } catch(error) {

@@ -78,7 +78,7 @@ const {installUndo}=await import(new URL(import.meta.url.includes('/dist/')?'../
 installUndo(edits,{groups:['records'],parent:document.querySelector('.header-tools'),onError:e=>showToast(e.message),onSuccess:showToast});
 async function writeRecord(id,patch){
  try{await edits.update(current=>{current.records[id]={...(current.records[id]||{collected:false,tracked:false,note:''}),...patch,updatedAt:new Date().toISOString()};return current;});}
- catch(e){renderStorageNotice();showToast(e.message);}
+ catch(e){refresh();renderStorageNotice();showToast('未能保存：'+e.message+' 請再試一次。');}
 }
 function urlFor(patch) {
   const next = { ...defaults, ...patch };

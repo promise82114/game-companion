@@ -25,7 +25,10 @@ export function installUndo(store,{groups,parent,button,onError=()=>{},onSuccess
   let changes,previousRevision;
   const saved=await write(current=>{previousRevision=current.revision;const before=copy(current),next=fn(current);changes=captureEdits(before,next,groups);return next;},expected);
   if(expected!==undefined||history.length&&history.at(-1).revision!==previousRevision)history.length=0;
-  if(expected===undefined&&changes.length){history.push({changes,revision:saved.revision});if(history.length>30)history.shift();}
+  if(expected===undefined&&changes.length){history.push({changes,revision:saved.revision});if(history.length>30)history.shift();
+   const visibleChanges=changes.filter(change=>change.group!=='settings');
+   if(visibleChanges.length)document.dispatchEvent(new CustomEvent('gc:progress-saved',{detail:visibleChanges.map(change=>change.key)}));
+  }
   else if(expected===undefined&&history.at(-1)?.revision===previousRevision)history.at(-1).revision=saved.revision;
   refresh();return saved;
  };

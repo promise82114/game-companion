@@ -13,6 +13,85 @@ const readingSamples = {
   talos2: ['?view=roadmap', '.instructions > li'],
   'tin-hearts': ['#/roadmap/l01', '.instruction-text'],
 };
+const checklistRoutes = {
+  'a-little-to-the-left': '?view=trophies',
+  'astro-bot': '#view=collections',
+  'ball-x-pit': '?view=trophies',
+  'cat-quest-ii': '?view=collections',
+  'cat-quest-iii': '?view=collections',
+  cocoon: '?view=ancestors',
+  'dragon-quest-iii-hd-2d-remake': '?view=collections',
+  'dynasty-warriors-origins': '#/collections',
+  'edf-wb': '',
+  'edf-wb2': '',
+  edfir: '?view=drones',
+  grounded: '?view=collectibles',
+  'like-a-dragon-infinite-wealth': '?view=collections',
+  'musou-orochi-z': '#materials',
+  mycopunk: '?view=collection',
+  'no-more-heroes-3': '?view=collect',
+  'tails-noir': '?view=trophies',
+  talos2: '?view=trophies',
+  'thank-goodness-youre-here': '',
+  'tin-hearts': '#/checklist',
+  'titanfall-2': '?view=collections',
+};
+
+async function verifyChecklist(page, slug) {
+  const selector = 'main input[type=checkbox]:is([data-id], [data-collect], [data-collect-check], [data-trophy], [data-drone])';
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({width, height: 1000});
+    await page.goto(new URL(`games/${slug}/${checklistRoutes[slug]}`, base).href);
+    const choice = page.locator(selector + ':visible:not(:disabled):not(:checked)').first();
+    await choice.waitFor({timeout: 12000});
+    const identity = await choice.evaluate(input => {
+      if (input.id) return '#' + CSS.escape(input.id);
+      const data = [...input.attributes].filter(attribute => attribute.name.startsWith('data-'));
+      return data.map(attribute => `[${attribute.name}="${CSS.escape(attribute.value)}"]`).join('');
+    });
+    const same = page.locator(`${selector}:is(${identity})`).first();
+    const notice = page.locator('.gc-progress-notice');
+    if (width > 720) {
+      await same.focus();
+      await page.keyboard.press('Space');
+    } else {
+      await same.click();
+    }
+    await notice.waitFor({timeout: 7000});
+    assert.match(await notice.locator('[data-gc-progress-message]').textContent(), /已勾選|已儲存/, `${slug}: save feedback`);
+    if (width > 720 && !await same.isVisible()) {
+      await page.waitForFunction(() => document.activeElement?.closest('main'),
+        undefined, {timeout: 5000});
+    }
+    const undo = notice.locator('[data-gc-undo]');
+    await undo.click();
+    await page.waitForFunction(pattern => {
+      const input = document.querySelector(pattern);
+      return input && !input.checked && input.checkVisibility();
+    }, `${selector}:is(${identity})`, {timeout: 7000});
+    assert.equal(await same.isChecked(), false, `${slug} at ${width}: undo restores progress`);
+
+    const more = page.locator('.gc-filter-tools > button[aria-expanded]:visible').first();
+    if (width <= 720 && await more.count()) {
+      await more.click();
+      assert.equal(await more.getAttribute('aria-expanded'), 'true', `${slug}: open mobile filters`);
+      await more.click();
+      assert.equal(await more.getAttribute('aria-expanded'), 'false', `${slug}: close mobile filters`);
+    }
+    const search = page.locator('main input[type=search]:visible').first();
+    if (await search.count()) {
+      await search.fill('gc-no-match-82715');
+      const reset = page.locator('main :is(.empty, .empty-state) button')
+        .filter({hasText: /清除搜尋|清除篩選|清除條件|重設條件|重設篩選/}).first();
+      await reset.waitFor({timeout: 7000});
+      await reset.click();
+      assert.equal(await search.inputValue(), '', `${slug} at ${width}: clear from empty results`);
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false,
+      `${slug} at ${width}: checklist width`);
+  }
+}
+
 await fs.mkdir(output, {recursive: true});
 try {
   for (const slug of await fs.readdir(new URL('../games/', import.meta.url))) {
@@ -170,6 +249,11 @@ try {
         assert.equal(style.overflow, false, `${slug} reading overflow at ${width}`);
       }
     }
+    try {
+      await verifyChecklist(page, slug);
+    } catch (error) {
+      throw new Error(`${slug} checklist interaction failed at ${page.viewportSize().width}px`, {cause: error});
+    }
     assert.deepEqual(errors, [], `${slug} page errors`);
     results.push({slug, measurements, backupCycles: 3, exportedJson: true, cloud: config.cloudWritesEnabled, mobile});
     console.log(`PASS layout and panels ${slug}`);
@@ -192,7 +276,7 @@ try {
     });
     await context.setOffline(true);
     await page.reload();
-    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261227.1');
+    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261227.2');
     assert.equal(await page.locator('[data-gc-content]').evaluate(element => getComputedStyle(element).getPropertyValue('--gc-type-reading').trim()), '16px');
     assert.equal(await page.locator('[data-gc-identity]').isVisible(), true);
     assert.equal(await page.locator('[data-gc-sidebar]').evaluate(element => element.getBoundingClientRect().width), 244);

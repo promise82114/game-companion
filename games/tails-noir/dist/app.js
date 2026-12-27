@@ -73,7 +73,7 @@ async function bookmark(stageId,stepId){try{progress=await store.update(p=>{p.se
 async function save(g,id,value){if(busy){render(true);return;}const expected=clone(progress[g]?.[id]);busy=true;retry=()=>save(g,id,value);try{
  if(g==='trackers'&&/\.tn\.id\./.test(id)&&value.done&&!value.choice&&!progress.trackers[id]?.choice)throw Error('請先按實際姓名Howard或Wallace；未知選項不視為成功。');
  if(g!=='settings'&&!progress.settings['plan.r'+run()]){const plan=planFor(progress,run());progress=await store.update(p=>{if(!p.settings['plan.r'+run()])p.settings['plan.r'+run()]={value:JSON.stringify(plan)};return p;});}
- const result=await edit(store,g,id,value,expected);progress=result.progress;if(g!=='settings')lastUndo=result.undo;if(g==='steps'&&value.done)peeks.delete(id);
+ const result=await edit(store,g,id,value,expected);progress=result.progress;if(g!=='settings'){lastUndo=result.undo;document.dispatchEvent(new CustomEvent('gc:progress-saved',{detail:[id]}));}if(g==='steps'&&value.done)peeks.delete(id);
  if(g==='settings'&&id==='answers')detailsState=new Set();
  message('已保存'+(g==='settings'?'設定。':'，可撤銷上次勾選。'));retry=null;$('retry').hidden=true;
  }catch(e){message('保存失敗：'+e.message+'；原紀錄保留，可重試。');$('retry').hidden=false;}finally{busy=false;render(!(g==='settings'&&id==='answers'));drain();}}
@@ -97,7 +97,7 @@ document.addEventListener('click',safely(async e=>{
  if(b.dataset.peek){peeks.has(b.dataset.peek)?peeks.delete(b.dataset.peek):peeks.add(b.dataset.peek);render(true);}
  if(b.id==='undo'&&lastUndo&&!busy){busy=true;try{progress=await undoEdit(store,lastUndo);lastUndo=null;message('已精準撤銷；其他欄位的後續變更保留。');}catch(err){message(err.message);}finally{busy=false;render(true);drain();}}
  if(b.id==='retry'&&retry)await retry();
- if(b.id==='batch-stage'&&!busy){busy=true;try{const changes=steps.filter(s=>s.stageId===stage().id&&!isDone(progress,'steps',s.id)).map(s=>({group:'steps',id:s.id,value:{done:true}}));if(changes.length){const r=await editMany(store,changes);progress=r.progress;lastUndo=r.undo;changes.forEach(x=>peeks.delete(x.id));message('本階段'+changes.length+'段路線已保存，可整批撤銷。');}else message('本階段路線已全勾。');}finally{busy=false;render(true);drain();}}
+ if(b.id==='batch-stage'&&!busy){busy=true;try{const changes=steps.filter(s=>s.stageId===stage().id&&!isDone(progress,'steps',s.id)).map(s=>({group:'steps',id:s.id,value:{done:true}}));if(changes.length){const r=await editMany(store,changes);progress=r.progress;lastUndo=r.undo;document.dispatchEvent(new CustomEvent('gc:progress-saved',{detail:changes.map(change=>change.id)}));changes.forEach(x=>peeks.delete(x.id));message('本階段'+changes.length+'段路線已保存，可整批撤銷。');}else message('本階段路線已全勾。');}finally{busy=false;render(true);drain();}}
  if(b.id==='review-next'){openTransition();return;}
  if(b.id==='extra-attempt'){await addAttempt();return;}
  if(b.dataset.name){await save('trackers',b.dataset.tracker,{done:true,choice:b.dataset.name});return;}

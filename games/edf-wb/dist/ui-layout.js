@@ -87,7 +87,7 @@
     if (body.querySelector('.gc-backup-actions')) return;
     const scope = document.createElement('p');
     scope.className = 'gc-backup-scope';
-    scope.textContent = gameName + ' · 此瀏覽器的網站進度';
+    scope.textContent = gameName + ' · 進度儲存在此裝置的瀏覽器。下載 JSON 可另存一份備份。';
     if (body === dialog) dialog.querySelector('.gc-dialog-heading').after(scope);
     else body.prepend(scope);
     const actions = document.createElement('div');
@@ -170,7 +170,10 @@
     dialog.append(comparison);
     const result = section('操作結果', 'gc-sync-section');
     const status = dialog.querySelector('#sync-status, #cloudStatus, #cloud-status');
-    if (status) result.append(status);
+    if (status) {
+      status.setAttribute('role', 'status');
+      result.append(status);
+    }
     dialog.append(result);
     const localBackup = dialog.querySelector('.cloud-backup');
     if (localBackup) dialog.append(localBackup);
@@ -178,8 +181,234 @@
     dialog.querySelectorAll('#sync-confirm, #cloudConfirm').forEach(button => { button.textContent = '確認選擇並同步'; });
   }
 
+  function prepareInteractions(main, sidebar) {
+    const mobile = matchMedia('(max-width:720px)');
+    const undoSelector = '#undo, #undo-last';
+    const progressSelector = 'input[type=checkbox]:is([data-id], [data-collect], [data-collect-check], [data-complete], [data-step], [data-condition], [data-trophy], [data-drone], [data-branch], [data-weapon], [data-mission], [data-clear], [data-run-clear], [data-collection-complete], [data-artifact-complete], [data-collection-star], [data-puzzle-complete], [data-waypoint-complete])';
+    const itemKey = input => input.dataset.id || input.dataset.collect || input.dataset.collectCheck ||
+      input.dataset.complete || input.dataset.step || input.dataset.condition || input.dataset.trophy ||
+      input.dataset.drone || input.dataset.branch || input.dataset.weapon || input.dataset.mission ||
+      input.dataset.clear || input.dataset.runClear ||
+      (input.dataset.collectionComplete && 'collectible-' + input.dataset.collectionComplete) ||
+      (input.dataset.artifactComplete && 'artifact-' + input.dataset.artifactComplete) ||
+      ((input.dataset.collectionStar || input.dataset.puzzleComplete) && 'puzzle-' + (input.dataset.collectionStar || input.dataset.puzzleComplete)) ||
+      (input.dataset.waypointComplete && 'waypoint-' + input.dataset.waypointComplete);
+    const visible = node => node && node.getClientRects().length > 0 && !node.closest('[hidden]');
+    const progressControls = () => [...main.querySelectorAll(progressSelector)];
+    const findItem = key => progressControls().find(input => itemKey(input) === key && !input.disabled && visible(input));
+    const resultFocus = () => [...main.querySelectorAll('.empty, #no-results, .empty-state, [type=search]')].find(visible) ||
+      [...main.querySelectorAll('h1, h2')].find(visible) || main;
+    const focus = node => {
+      if (!node.matches('button, a[href], input, select, [tabindex]')) node.tabIndex = -1;
+      node.focus({preventScroll: true});
+    };
+    const button = label => Object.assign(document.createElement('button'), {type: 'button', textContent: label});
+
+    const notice = document.createElement('div');
+    notice.className = 'gc-progress-notice';
+    notice.hidden = true;
+    const message = document.createElement('span');
+    message.dataset.gcProgressMessage = '';
+    const announcement = document.createElement('div');
+    announcement.className = 'gc-progress-announcement';
+    announcement.setAttribute('role', 'status');
+    announcement.setAttribute('aria-atomic', 'true');
+    const undo = button('撤銷');
+    undo.dataset.gcUndo = '';
+    const dismiss = button('關閉');
+    dismiss.setAttribute('aria-label', '關閉進度提示');
+    notice.append(message, undo, dismiss);
+    document.body.append(notice, announcement);
+    let pending, removed, restoring, lastEdit;
+    let hideTimer;
+    const hide = () => { notice.hidden = true; clearTimeout(hideTimer); };
+    dismiss.onclick = () => { hide(); focus(resultFocus()); };
+    undo.onclick = () => {
+      const control = find(undoSelector);
+      if (!control || control.disabled || control.hidden) return;
+      restoring = lastEdit;
+      hide();
+      control.click();
+      schedule();
+    };
+    main.addEventListener('change', event => {
+      const input = event.target;
+      if (!input.matches?.(progressSelector)) {
+        pending = null;
+        hide();
+        schedule();
+        return;
+      }
+      const controls = progressControls().filter(visible);
+      const index = controls.indexOf(input);
+      const key = itemKey(input);
+      if (!key) return;
+      pending = {
+        input, key, checked: input.checked, focused: input === document.activeElement,
+        label: (input.closest('tr')?.querySelector('.item-name')?.textContent ||
+          input.labels?.[0]?.textContent || input.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' '),
+        near: [...controls.slice(index + 1), ...controls.slice(0, index).reverse()].map(itemKey).filter(id => id !== key),
+      };
+      hide();
+    }, true);
+    // Games dispatch committed record keys only after their own write succeeds.
+    document.addEventListener('gc:progress-saved', event => {
+      const keys = event.detail;
+      if (!keys?.length) return;
+      const checked = pending && keys.includes(pending.key) ? pending : null;
+      pending = null;
+      removed = checked?.focused ? checked : null;
+      restoring = null;
+      lastEdit = {key: checked?.key ?? keys[0], checked: checked ? !checked.checked : false};
+      const label = checked?.label.replace(/^已取得[：:]\s*|\s*已取得$/g, '');
+      message.textContent = keys.length > 1 ? `已儲存 ${keys.length} 項進度` :
+        label ? `${checked.checked ? '已勾選' : '已取消'}「${label.slice(0, 72)}」` : '已儲存在此裝置';
+      announcement.textContent = message.textContent;
+      notice.hidden = false;
+      undo.hidden = true;
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => { if (!notice.contains(document.activeElement)) hide(); }, 10000);
+      schedule();
+    });
+    document.addEventListener('click', event => {
+      if (event.target.closest?.(undoSelector)) hide();
+      if (event.target.closest?.('dialog, [data-gc-sidebar] nav')) { pending = removed = restoring = null; hide(); }
+      if (main.contains(event.target) && event.target.closest?.('a, button, input, select')) hide();
+    }, true);
+    window.addEventListener('popstate', hide);
+    window.addEventListener('hashchange', hide);
+
+    const searchSelector = 'input[type=search]:not(#home-query), input[data-filter=search], input[data-filter=query]';
+    const scopeSelector = 'select:is(#status, #filter, #trophy-filter, #status-filter, #filter-status, [data-filter=status])';
+    const moreSelector = 'select:not(:is(#status, #filter, #trophy-filter, #status-filter, #filter-status, [data-filter=status], #chapter-select, #section-select))';
+    const emptySelector = '.empty, .empty-state, #no-results, #recommendedEmpty, #favoriteEmpty, [data-gc-empty]';
+    const missingValues = ['missing', 'pending', 'unfinished', 'unearned', 'unobtained', 'incomplete', 'open'];
+    const doneChoice = select => [...select.options].find(option => /^(done|obtained|owned|earned|complete|completed|collected)$/.test(option.value));
+    const neutralChoice = select => [...select.options].find(option => option.value === '' || option.value === 'all');
+    const apply = (control, value, type) => {
+      const id = control.id;
+      control.value = value;
+      control.dispatchEvent(new Event(type, {bubbles: true}));
+      const replacement = id ? document.getElementById(id) : main.querySelector(searchSelector);
+      if (visible(replacement)) focus(replacement);
+    };
+    const expanded = new Map();
+
+    function enhanceFilters() {
+      const searches = [...main.querySelectorAll(searchSelector)].filter(visible);
+      const search = searches[0];
+      const filterBar = search?.closest('.toolbar, .filter-panel, #filters, .weapon-filters, .filter-row, .filters');
+      const scope = filterBar?.querySelector(scopeSelector) || [...main.querySelectorAll(scopeSelector)].find(visible);
+      const more = filterBar ? [...filterBar.querySelectorAll(moreSelector)].filter(select =>
+        neutralChoice(select) && !select.closest('[hidden]') && !select.disabled) : [];
+      const active = more.filter(select => select.value !== neutralChoice(select).value);
+      if (filterBar && more.length) {
+        const key = search.id || search.dataset.filter;
+        more.forEach(select => {
+          const field = select.closest('label');
+          if (field && !field.contains(search) && field.querySelectorAll('select').length === 1) field.dataset.gcExtraFilter = '';
+          else select.dataset.gcExtraFilter = '';
+        });
+        let tools = filterBar.querySelector('.gc-filter-tools');
+        if (!tools) {
+          tools = document.createElement('div');
+          tools.className = 'gc-filter-tools';
+          const searchField = [...filterBar.children].find(child => child.contains(search));
+          searchField.after(tools);
+        }
+        const isOpen = expanded.get(key) === true;
+        filterBar.dataset.gcFiltersOpen = String(isOpen);
+        const signature = JSON.stringify([isOpen, active.map(select => [select.id, select.value])]);
+        if (tools.dataset.signature !== signature) {
+          tools.dataset.signature = signature;
+          const toggle = button(isOpen ? '收起篩選' : '更多篩選');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+          toggle.onclick = () => {
+            expanded.set(key, !isOpen);
+            enhanceFilters();
+            tools.querySelector('button')?.focus({preventScroll: true});
+          };
+          tools.replaceChildren(toggle, ...active.map(select => {
+            const label = select.selectedOptions[0]?.textContent.trim();
+            const clear = button(label + ' ×');
+            clear.setAttribute('aria-label', '清除篩選：' + label);
+            clear.onclick = () => apply(select, neutralChoice(select).value, 'change');
+            return clear;
+          }));
+        }
+      }
+      for (const empty of main.querySelectorAll(emptySelector)) {
+        if (!visible(empty)) continue;
+        const previous = empty.querySelector('.gc-empty-actions');
+        const edfFilter = main.querySelector('#filter [data-filter].active');
+        const completedFilter = edfFilter?.dataset.filter === 'missing' && main.querySelector('#filter [data-filter=owned]');
+        const signature = JSON.stringify([search?.value, scope?.value, active.map(select => select.value), !!completedFilter]);
+        if (previous?.dataset.signature === signature) continue;
+        previous?.remove();
+        const text = empty.textContent;
+        if (/尚未收錄|未列出|尚無自己的實測|資料尚未/.test(text) && !/符合|搜尋|篩選/.test(text)) continue;
+        const actions = document.createElement('span');
+        actions.className = 'gc-empty-actions';
+        actions.dataset.signature = signature;
+        const existingAction = empty.querySelector('button:not(.gc-empty-actions button), a[href]');
+        if (search?.value.trim() && !existingAction) {
+          const clear = button('清除搜尋');
+          clear.onclick = () => apply(search, '', 'input');
+          actions.append(clear);
+        }
+        if (!search?.value.trim() && scope && missingValues.includes(scope.value) && doneChoice(scope)) {
+          const completed = button('查看已完成');
+          completed.onclick = () => apply(scope, doneChoice(scope).value, 'change');
+          actions.append(completed);
+        } else if (!search?.value.trim() && completedFilter) {
+          const completed = button('查看已取得');
+          completed.onclick = () => { completedFilter.click(); focus(completedFilter); };
+          actions.append(completed);
+        }
+        if (active.length && !search?.value.trim() && !existingAction) {
+          const select = active[0];
+          const clear = button('清除「' + select.selectedOptions[0].textContent.trim() + '」篩選');
+          clear.onclick = () => apply(select, neutralChoice(select).value, 'change');
+          actions.append(clear);
+        }
+        if (actions.childElementCount) empty.append(actions);
+      }
+    }
+
+    let frame;
+    function schedule() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        enhanceFilters();
+        const control = find(undoSelector);
+        undo.hidden = !control || control.disabled || control.hidden;
+        if (removed && !findItem(removed.key)) {
+          if (main.contains(document.activeElement) || document.activeElement === document.body) {
+            const available = new Map(progressControls().filter(input => !input.disabled && visible(input)).map(input => [itemKey(input), input]));
+            focus(removed.near.map(key => available.get(key)).find(Boolean) || resultFocus());
+          }
+          removed = null;
+        }
+        const restored = restoring && findItem(restoring.key);
+        if (restored && restored.checked === restoring.checked) { focus(restored); restoring = null; }
+      });
+    }
+    main.addEventListener('input', event => {
+      if (event.target.type !== 'checkbox') hide();
+      schedule();
+    });
+    new MutationObserver(schedule).observe(main, {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden']});
+    mobile.addEventListener('change', schedule);
+    sidebar.addEventListener('click', event => {
+      const link = event.target.closest?.('nav a[href], nav button[data-tab], nav button[data-view]');
+      if (mobile.matches && link && !link.matches('[disabled]')) sidebar.querySelector('details[open] > summary')?.parentElement.removeAttribute('open');
+    });
+    schedule();
+  }
+
   function install() {
-    document.documentElement.dataset.gcLayoutVersion = '20261227.1';
+    document.documentElement.dataset.gcLayoutVersion = '20261227.2';
     const sidebar = find('aside');
     const main = find('main');
     sidebar.dataset.gcSidebar = '';
@@ -233,6 +462,7 @@
       media.addEventListener('change', updateMenu);
       updateMenu();
     }
+    prepareInteractions(main, sidebar);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, {once: true});
   else install();

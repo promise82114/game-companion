@@ -168,11 +168,62 @@ html body [data-gc-panel] table th { position: sticky; top: 0; z-index: 1; }
 html body [data-gc-panel] .migration-scroll { max-height: 40dvh; overflow: auto; }
 html body [data-gc-panel] [hidden] { display: none !important; }
 
+.gc-progress-notice {
+  position: fixed;
+  z-index: 20;
+  inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  max-width: min(480px, calc(100vw - 32px));
+  padding: 8px 12px;
+  border: 1px solid #657268;
+  border-radius: 8px;
+  background: #202821;
+  color: #fff;
+  font-size: var(--gc-type-ui);
+  overflow-wrap: anywhere;
+}
+.gc-progress-notice span { flex: 1 1 9rem; }
+.gc-progress-notice button { font: inherit; color: inherit; background: transparent; border: 1px solid #a7b3a9; border-radius: 4px; padding: 4px 8px; }
+.gc-progress-notice [data-gc-undo] { font-weight: 600; }
+.gc-progress-notice[hidden], .gc-progress-notice [hidden] { display: none !important; }
+.gc-progress-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.gc-progress-notice button, .gc-empty-actions button, .gc-filter-tools button { cursor: pointer; }
+.gc-filter-tools { display: none; }
+.gc-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+.gc-empty-actions button, .gc-filter-tools button { min-height: 36px; font-size: var(--gc-type-ui); }
+.gc-progress-notice :focus-visible, .gc-empty-actions :focus-visible, .gc-filter-tools :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+html body [data-gc-sidebar] nav :is([aria-current="page"], [aria-current="location"]) {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 @media (min-width: 721px) {
   html body [data-gc-sidebar] details > summary { display: none !important; }
   html body [data-gc-sidebar] #nav-toggle { display: none !important; }
 }
 @media (max-width: 720px) {
+  [data-gc-filters-open="false"] [data-gc-extra-filter] { display: none !important; }
+  .gc-filter-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .gc-progress-notice button, .gc-filter-tools button, .gc-empty-actions button { min-height: 44px; }
+  html body [data-gc-content] :is(#continue, #resume-progress, [data-resume]) { min-height: 44px; }
+  [data-gc-content] :is(.cf-original, .original-name, .item-translation) { overflow-wrap: anywhere; }
+  [data-gc-content] :is(.page-heading, .title-row) > * { min-width: 0; }
   html body [data-gc-identity] { margin-bottom: 16px; }
   html body [data-gc-identity] .gc-portal { min-height: 44px; }
   html body > [data-gc-identity] { padding: 12px 16px 0; }
