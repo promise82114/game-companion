@@ -1,8 +1,8 @@
 import {battles, byId, counters, fates, stageOf, stages, trophies} from './data.js';
 
 export const gameId = 'dynasty-warriors-origins';
-export const version = '0.3.0';
-export const dataVersion = '2026-12-27.3';
+export const version = '0.4.0';
+export const dataVersion = '2026-12-27.4';
 export const storagePrefix = 'game-companion.' + gameId + '.';
 export const groups = ['done','used','mastered','accepted','trophies','counters','runs','runSteps','runFates','runEndings','settings'];
 const booleanGroups = new Set(['done','used','mastered','accepted','trophies','runSteps','runFates','runEndings']);
@@ -144,7 +144,7 @@ export function visionPrerequisite(progress,stageId) {
 
 const counterIds=new Set(counters.map(([id])=>id));
 const useKinds=new Set(['art','tactic','secret']);
-const knownSettingIds=new Set(['activeRun','mode']);
+const knownSettingIds=new Set(['activeRun','mode','collectionLayout']);
 export function known(progress,group,id) {
   const row=byId.get(id);
   if (group==='settings') return knownSettingIds.has(id);

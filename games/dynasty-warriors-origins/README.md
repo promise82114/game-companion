@@ -21,7 +21,8 @@ node server.mjs
 
 - Roadmap 可從側欄直接開任一章節。改命與通關後分魏、吳、蜀及共通分頁，各項可個別勾選。遊戲提示要求同一故事時，請在 PS5 旅店使用「從此開始」。
 - 收藏清單用上方分頁直接切分類。武將情誼可按人檢查關鍵條件、書信、交流、修練與委託，各條可回對應章節或戰役。
-- Roadmap、武將情誼及收藏清單共用收集 ID。可逐筆對帳的古錢共 390 枚，待查 110 枚的回收窗口見古錢頁。填寫 PS5 顯示的枚數可比對差額。
+- Roadmap、武將情誼及收藏清單共用收集 ID。可逐筆對帳的古錢共 396 枚，待查 104 枚的 16 個回收窗口見古錢頁。填寫 PS5 顯示的枚數可比對差額。
+- 收藏清單預設「緊湊」，在同一列勾選並查看名稱與分類圖示，按「詳情」展開取得方式、來源和其他核對欄。可切回「詳細」，本機會記住樣式。分類分頁、武將情誼和 Roadmap 也使用相同圖示。
 - 同源分頁共享 `game-companion.dynasty-warriors-origins.progress.v1`。每次寫入以 IndexedDB 交易讀最新版本，撤銷按欄位修訂比對。網站資料與主機存檔分別保存。
 - 「備份與還原」可下載進度、完整復原備份或建立快照。匯入先封存兩端原文，再選差異、下載備份並確認保存。舊資料與未知 ID 可保留，預覽過期需重新比較。
 
@@ -29,4 +30,4 @@ node server.mjs
 
 `dist/` 是靜態模組來源，`_site/` 是根建置產物。網站使用本機攻略資源，外部圖像和影片透過來源頁連結。
 
-模組維持 `publicationStatus: research`，以 `publishResearchPreview` 納入 main 的 GitHub Pages 建置。0.3.0 包含新版介面及依章節與勢力整理的 PS5 古錢查核窗口。 [Pages 研究預覽](https://promise82114.github.io/game-companion/games/dynasty-warriors-origins/) · [PS5 古錢查核](https://promise82114.github.io/game-companion/games/dynasty-warriors-origins/#/data/guide/coin-ps5) · [研究與驗收](docs/RESEARCH_AND_ACCEPTANCE.md)
+模組維持 `publicationStatus: research`，以 `publishResearchPreview` 納入 GitHub Pages 建置。0.4.0 補入荀彧委託、典韋交流古錢、武將來信回溯點和收藏清單緊湊檢視。 [Pages 研究預覽](https://promise82114.github.io/game-companion/games/dynasty-warriors-origins/) · [PS5 古錢查核](https://promise82114.github.io/game-companion/games/dynasty-warriors-origins/#/data/guide/coin-ps5) · [研究與驗收](docs/RESEARCH_AND_ACCEPTANCE.md)

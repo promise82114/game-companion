@@ -5,20 +5,22 @@ import {regions} from './collections.js';
 import {tips} from './tips.js';
 import {people} from './bond-rows.js';
 import {coinChecks} from './bond-windows.js';
+import {kindIcon} from './kind-icons.js';
 
 export const esc = value => String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 export const external = (url,label) => url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'';
 const optionList = (options, selected) => Object.entries(options).map(([id,label])=>'<option value="'+esc(id)+'" '+(id===selected?'selected':'')+'>'+esc(label)+'</option>').join('');
 const link = (href,label) => '<a href="'+esc(href)+'">'+esc(label)+'</a>';
-const pageTabs=(name,options,active,href)=>'<nav class="page-tabs" aria-label="'+esc(name)+'">'+
+const pageTabs=(name,options,active,href,icons=false)=>'<nav class="page-tabs'+(icons?' collection-tabs':'')+'" aria-label="'+esc(name)+'">'+
   Object.entries(options).map(([key,label])=>'<a href="'+esc(href(key))+'"'+
-    (key===active?' aria-current="page"':'')+'>'+esc(label)+'</a>').join('')+'</nav>';
+    (key===active?' aria-current="page"':'')+'>'+(icons?kindIcon(key):'')+esc(label)+'</a>').join('')+'</nav>';
 const title = (a,b='') => '<h1>'+esc(a)+'</h1>'+(b?'<p class="muted">'+esc(b)+'</p>':'');
 const sub = row => row.nameEn?'<small>'+esc(row.nameEn)+'</small>':'';
 const wrapper = (id,html,cl='row') => '<article class="'+cl+'" id="entry-'+esc(id)+'" tabindex="-1">'+html+'</article>';
 const para = value => value?'<p>'+esc(value)+'</p>':'';
 const warning = value => value?'<p class="warning">'+esc(value)+'</p>':'';
 const labelFor = row => row.scope==='base'?categories[row.kind]||'本篇':scopeNames[row.scope];
+const iconFor = row => kindIcon(row.kind,esc(categories[row.kind]||{challenge:'究極挑戰',battle:'戰役',fate:'改命',trophy:'獎盃'}[row.kind]));
 const stageTitle = stage => (stage.chapter?'第 '+stage.chapter+' 章 · ':'')+(stage.route==='shared'?'':routeNames[stage.route]+' · ')+stage.title;
 const roadLink=(stage,target='')=>'#/'+(stage.scope==='visions'?'dlc':'roadmap')+'/'+stage.id+(target?'/'+target:'');
 export function rowHref(row) {
@@ -57,30 +59,35 @@ function searchHit(row,term) {
   return normalize(term).split(' ').every(word=>searchable.get(row.id).includes(word));
 }
 
-function control(progress,group,id,label,extra='') {
+function control(progress,group,id,label,extra='',icon='') {
   return '<label class="check '+extra+'"><input type="checkbox" data-group="'+group+'" data-id="'+esc(id)+'" '+(isChecked(progress,group,id)?'checked':'')+
-    ' aria-label="'+esc(label)+'"><span>'+esc(label)+'</span></label>';
+    ' aria-label="'+esc(label)+'">'+icon+'<span>'+esc(label)+'</span></label>';
 }
-function rowControls(progress,row,single=false) {
-  if (row.kind==='trophy') return control(progress,'trophies',row.id,'實際跳盃・'+row.nameZh,'primary');
-  if (single) return control(progress,'done',row.id,row.nameZh,'primary');
+function rowStates(row) {
   const label=({battle:'曾完成',challenge:'挑戰結算確認',coin:'已拾取','peace-reward':'已領取',exchange:'已領取',
     officer:'情誼已滿',bond:'已確認交流',letter:'已讀書信',request:'完成並確認交付',training:'完成修練','training-ground':'首勝確認',
     music:'目錄已解鎖',waymark:'已解鎖'})[row.kind]||
     (['art','secret','tactic','weapon','mount','accessory','outfit'].includes(row.kind)?'已取得':'已完成');
-  const controls=[control(progress,'done',row.id,label)];
-  if (['art','secret','tactic'].includes(row.kind)) controls.push(control(progress,'used',row.id,row.kind==='secret'?'已發動':'已使用'));
-  if (row.kind==='art') controls.push(control(progress,'mastered',row.id,'已精通'));
-  if (['request','training'].includes(row.kind)) controls.unshift(control(progress,'accepted',row.id,'已接受'));
-  return '<div class="checks">'+controls.join('')+'</div>';
+  const states=[['done',label]];
+  if (['art','secret','tactic'].includes(row.kind)) states.push(['used',row.kind==='secret'?'已發動':'已使用']);
+  if (row.kind==='art') states.push(['mastered','已精通']);
+  if (['request','training'].includes(row.kind)) states.unshift(['accepted','已接受']);
+  return states;
+}
+function rowControls(progress,row,single=false,omitGroup='') {
+  if (row.kind==='trophy') return control(progress,'trophies',row.id,'實際跳盃・'+row.nameZh,'primary',iconFor(row));
+  if (single) return control(progress,'done',row.id,row.nameZh,'primary',iconFor(row));
+  const states=rowStates(row).filter(([group])=>group!==omitGroup);
+  return states.length?'<div class="checks">'+states.map(([group,label])=>control(progress,group,row.id,label)).join('')+'</div>':'';
 }
 const directLinks=(row,showPerson)=>{
   const battle=byId.get(row.battleId);
   const returns=battle?link(row.officer?roadLink(stageOf(battle),row.id):rowHref(battle),battle.nameZh+' · Roadmap'):'';
+  const before=byId.get(row.beforeId);
   return '<div class="links">'+returns+
     (!battle&&!row.beforeId&&row.stageId?link(roadLink(byStage.get(row.stageId),row.id),'前往章節'):'')+
     (row.postgame?link('#/roadmap/fates','改命與通關後'):'')+
-    (row.beforeId?go(row.beforeId,'出戰前查 '+byId.get(row.beforeId)?.nameZh):'')+
+    (before?link(roadLink(stageOf(before),row.id),'出戰前查 '+before.nameZh):'')+
     (row.extraWindows||[]).map(id=>{
       const battle=byId.get(id.replace(/^!/,''));
       return go(battle.id,routeNames[stageOf(battle).route]+'・'+battle.nameZh);
@@ -93,14 +100,28 @@ function rowDetail(row,showPerson=true) {
   return para(row.action)+para(row.window)+para(row.replay?replayNames[row.replay]:'')+directLinks(row,showPerson)+
     '<div class="links">'+source(row)+row.evidence.slice(1).map(ref=>external(sources[ref.sourceId]?.[1],sources[ref.sourceId]?.[0])).join('')+'</div>';
 }
-function itemRow(progress,row,target,expanded=false) {
+function itemMeta(row) {
   const ref=row.evidence[0];
-  return wrapper(row.id,'<h3>'+esc(row.nameZh)+'</h3>'+sub(row)+'<p class="muted">'+esc([
+  return '<p class="muted">'+esc([
     row.eventType||labelFor(row),row.type,row.rank?'品 '+row.rank:'',row.bravery?'鬥氣 '+row.bravery:'',
     row.mastery?'精通 '+row.mastery+' 次':'',row.coins?row.coins+' 枚':'',
-    row.optional?'選配':'',ref.confidence==='conflict'?'來源有差異':ref.confidence.endsWith('partial')?'部分待核':''].filter(Boolean).join(' · '))+'</p>'+
+    row.optional?'選配':'',ref.confidence==='conflict'?'來源有差異':ref.confidence.endsWith('partial')?'部分待核':''].filter(Boolean).join(' · '))+'</p>';
+}
+function itemRow(progress,row,target,expanded=false) {
+  return wrapper(row.id,'<h3 class="kind-heading">'+iconFor(row)+esc(row.nameZh)+'</h3>'+sub(row)+itemMeta(row)+
     rowControls(progress,row)+(expanded?rowDetail(row,false):
       '<details '+(row.id===target?'open':'')+'><summary>取得與回溯</summary>'+rowDetail(row)+'</details>'));
+}
+function compactItemRow(progress,row,target,tracking) {
+  const [group,status]=rowStates(row).find(([group])=>group===tracking)||rowStates(row).find(([group])=>group==='done');
+  const name=esc(row.nameZh);
+  return wrapper(row.id,'<label class="check compact-check"><input type="checkbox" data-group="'+group+'" data-id="'+esc(row.id)+'" '+
+    (isChecked(progress,group,row.id)?'checked':'')+' aria-label="'+esc(row.nameZh+'・'+status)+'">'+iconFor(row)+'<span>'+name+'</span>'+
+    (row.coins?'<small>'+row.coins+' 枚</small>':'')+'</label>'+
+    '<details '+(row.id===target?'open':'')+'><summary aria-label="'+name+'・詳情">詳情</summary>'+
+    '<div class="compact-detail">'+sub(row)+itemMeta(row)+
+    (row.kind==='challenge'?para(stageTitle(stageOf(row))+' · '+gearTarget(row))+para(row.objective):'')+
+    rowControls(progress,row,false,group)+rowDetail(row)+'</div></details>','compact-row');
 }
 
 function stageOptions(scope) {
@@ -123,7 +144,7 @@ function matches(progress, row, filters, target) {
     (!filters.route||filters.route==='all'||stageOf(row)?.route===filters.route) &&
     (!filters.chapter||filters.chapter==='all'||String(stageOf(row)?.chapter||row.chapter)===filters.chapter);
 }
-const list = (rows,label,body,large=false) => rows.length?'<div class="'+(large?'long-list':'list')+'" aria-label="'+esc(label)+'">'+
+const list = (rows,label,body,large=false,compact=false) => rows.length?'<div class="'+(large?'long-list':'list')+(compact?' compact-list':'')+'" aria-label="'+esc(label)+'">'+
   (large?'<div class="list-title">'+esc(label)+' · '+rows.length+' 筆</div>':'')+rows.map(body).join('')+'</div>':empty;
 function coinPanel(progress) {
   const actual=read(progress,'counters','coins');
@@ -187,7 +208,7 @@ function battleCard(progress,battle,filters,target) {
   const attachedTrophies=trophies.filter(row=>row.guide===battle.id);
   const complete=done(progress,battle.id);
   const showDetails=!complete||filters.peek.has(battle.id)||target===flag?.id||beforeBattle.get(battle.id).some(row=>row.id===target);
-  return wrapper(battle.id,'<div class="battle-title"><h2>'+esc(battle.nameZh)+'</h2><div class="actions">'+
+  return wrapper(battle.id,'<div class="battle-title"><h2 class="kind-heading">'+iconFor(battle)+esc(battle.nameZh)+'</h2><div class="actions">'+
     control(progress,'done',battle.id,'曾完成・'+battle.nameZh)+(complete?'<button data-peek="'+battle.id+'">'+(showDetails?'收合':'回看')+'</button>':'')+
     '</div></div><div class="battle-body">'+warning(battle.warning)+
     (showDetails?'<section class="phase"><h3>戰前</h3>'+
@@ -218,7 +239,7 @@ function fatesPage(progress,route) {
   const after=side==='shared'?entries.filter(row=>row.postgame):[];
   return title('改命、結局與通關後')+pageTabs('勢力',sides,side,id=>'#/roadmap/fates/'+id)+
     (side==='wei'?warning('爪黃飛電從魏普通華容道取得。若故事已阻止火攻，用旅店的魏普通線單場回放。'):'')+
-    (flags.length?'<h2>改命與回溯</h2>'+flags.map(flag=>wrapper(flag.id,'<h3>'+esc(flag.nameZh)+'</h3>'+
+    (flags.length?'<h2>改命與回溯</h2>'+flags.map(flag=>wrapper(flag.id,'<h3 class="kind-heading">'+iconFor(flag)+esc(flag.nameZh)+'</h3>'+
       para(flag.action)+'<div class="actions">'+control(progress,'done',flag.id,'已完成此改命')+
       go(flag.battleId,'前往戰役')+'</div>')).join(''):'')+
     '<h2>結局與通關後</h2>'+[...endingIds.map(id=>byId.get(id)),...after]
@@ -299,7 +320,7 @@ function trophyPage(progress,route,filters) {
       trophyMetric(progress,row)+'<div class="links">'+trophyGuide(row)+' '+source(row)+'</div>'),true);
 }
 
-function timeline(rows,render) {
+function timeline(rows,render,compact=false) {
   const groups=new Map();
   for (const row of rows) {
     const stage=stageOf(row);
@@ -312,12 +333,13 @@ function timeline(rows,render) {
     groups.get(key).rows.push(row);
   }
   return [...groups.values()].sort((a,b)=>a.order-b.order).map(group=>'<section class="timeline-group"><h3>'+
-    esc(group.label)+'</h3>'+group.rows.map(render).join('')+'</section>').join('');
+    esc(group.label)+'</h3>'+(compact?list(group.rows,group.label,render,false,true):group.rows.map(render).join(''))+'</section>').join('');
 }
 
 function coinCheckContent(row) {
   return '<section class="coin-check"><h3>'+esc(row.title)+'</h3>'+para(row.action)+
-    '<div class="links">'+go(row.battleId,'打開回溯戰役')+external(sources[row.source][1],sources[row.source][0])+'</div></section>';
+    '<div class="links">'+go(row.battleId,'打開回溯戰役')+(row.related||[]).map(id=>go(id)).join('')+
+    external(sources[row.source][1],sources[row.source][0])+'</div></section>';
 }
 function coinCheckGuide() {
   return '<details class="panel" id="entry-coin-ps5" data-view-fold="coin-ps5" tabindex="-1"><summary>PS5 待核對的書信、交流與委託</summary>'+
@@ -367,7 +389,7 @@ function officerPage(progress,route,filters) {
   const milestones=related.filter(row=>row.kind==='request'||row.kind==='letter'||row.eventType==='書信與交流'||row.coins)
     .sort((a,b)=>Number(Boolean(b.coins))-Number(Boolean(a.coins))).slice(0,5);
   return title(name+'・武將情誼',original)+picker+'<div class="officer-overview">'+
-    (officer?'<section class="panel"><h2>水鏡庵確認</h2>'+rowControls(progress,officer)+
+    (officer?'<section class="panel"><h2 class="kind-heading">'+iconFor(officer)+'水鏡庵確認</h2>'+rowControls(progress,officer)+
       '<p class="muted">交流、修練與委託 '+tally(progress,related)+'／'+related.length+' 筆已確認</p></section>':'')+
     (keys.length||milestones.length?'<section class="panel"><h2>情誼關鍵</h2>'+keys.map(([hint,...refs])=>para(hint)+
       '<div class="links">'+refs.map(ref=>go(ref)).join('')+'</div>').join('')+
@@ -392,20 +414,25 @@ function collectionPage(progress,route,filters) {
       filterSelect('region','州',{all:'所有州',...Object.fromEntries(regions.map(([id,name])=>[id,name]))},filters.region):'');
   const personalCoins=category==='coin'?rows.filter(row=>row.officer||row.eventType==='書信'):[];
   const generalRows=personalCoins.length?rows.filter(row=>!personalCoins.includes(row)):rows;
-  const renderRow=row=>row.kind==='challenge'?challengeRow(progress,row):itemRow(progress,row,route.target);
+  const compact=read(progress,'settings','collectionLayout')!=='detailed';
+  const renderRow=row=>compact?compactItemRow(progress,row,route.target,filters.track):
+    row.kind==='challenge'?challengeRow(progress,row):itemRow(progress,row,route.target);
   return title(category==='all'?'收藏清單':'收藏清單・'+categories[category])+
-    pageTabs('收藏分類',{all:'全部',...categories},category,id=>'#/collections/'+id)+
+    pageTabs('收藏分類',{all:'全部',...categories},category,id=>'#/collections/'+id,true)+
     (category==='coin'?coinPanel(progress)+coinCheckGuide():'')+scopeSummary+toolbar(filters,null,extra)+
-    '<p class="muted">本分類已收錄 '+covered.length+' 筆 · 顯示 '+rows.length+' 筆</p>'+
+    '<div class="collection-summary"><p class="muted">本分類已收錄 '+covered.length+' 筆 · 顯示 '+rows.length+' 筆</p>'+
+    '<div class="collection-layout" role="group" aria-label="收藏清單樣式">'+
+    '<button data-collection-layout="compact" aria-pressed="'+compact+'">緊湊</button>'+
+    '<button data-collection-layout="detailed" aria-pressed="'+!compact+'">詳細</button></div></div>'+
     (personalCoins.length?'<details class="panel" data-view-fold="personal-coins" '+(personalCoins.some(row=>row.id===route.target)?'open':'')+
-      '><summary>書信、情誼及委託古錢 · '+personalCoins.length+' 筆</summary>'+timeline(personalCoins,renderRow)+'</details>':'')+
-    (generalRows.length?list(generalRows,category==='coin'?'地面、道標與挑戰':'收藏項目',renderRow,generalRows.length>=30):
+      '><summary>書信、情誼及委託古錢 · '+personalCoins.length+' 筆</summary>'+timeline(personalCoins,renderRow,compact)+'</details>':'')+
+    (generalRows.length?list(generalRows,category==='coin'?'地面、道標與挑戰':'收藏項目',renderRow,generalRows.length>=30,compact):
       personalCoins.length?'':empty);
 }
 const priorities={all:'所有獎勵',coin:'古錢',weapon:'武器',art:'武藝',mount:'坐騎',accessory:'飾品',tactic:'護衛兵',optional:'其餘報酬'};
 function challengeRow(progress,row) {
   const stage=stageOf(row);
-  return wrapper(row.id,'<h3>'+esc(row.nameZh)+'</h3><p class="muted">'+esc(stageTitle(stage)+' · '+gearTarget(row))+'</p>'+
+  return wrapper(row.id,'<h3 class="kind-heading">'+iconFor(row)+esc(row.nameZh)+'</h3><p class="muted">'+esc(stageTitle(stage)+' · '+gearTarget(row))+'</p>'+
     para(row.objective)+para(row.action)+rowControls(progress,row)+directLinks(row)+
     (row.evidence[0].confidence==='conflict'?warning('此條件有來源差異，請在選定的 PS5 戰況中看挑戰面板。'):'')+
     '<p class="muted">'+source(row)+'</p>');

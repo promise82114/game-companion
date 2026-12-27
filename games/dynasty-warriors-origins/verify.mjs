@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {allRows,battles,byId,byStage,challenges,entries,fates,sources,sourceURL,trophies} from './dist/data.js';
+import {allRows,battles,byId,byStage,categories,challenges,entries,fates,sources,sourceURL,trophies} from './dist/data.js';
 import {coinChecks} from './dist/bond-windows.js';
+import {kindIcon} from './dist/kind-icons.js';
 import {applyDifferences,coinTotal,currentRun,differences,done,edit,endingChanges,fateChanges,fresh,
   incomingProgress,nextBattle,revert,runStepChanges,trophyStats,validateProgress,visionPrerequisite} from './dist/model.js';
 
@@ -42,21 +43,45 @@ assert.equal(count('peace-reward'),30);assert.equal(count('waymark'),10);
 assert.equal(challenges.filter(row=>row.coins).length,15);
 assert.equal(challenges.reduce((sum,row)=>sum+(row.coins||0),0),160);
 const identifiedCoins=allRows.reduce((sum,row)=>sum+(row.coins||0),0);
-assert.equal(identifiedCoins,390);
+assert.equal(identifiedCoins,396);
 for (const id of ['xiahou-dun-5','li-dian-4','li-dian-5','xun-yu-4','zhenji-4','pang-tong-4']) {
   const row=byId.get('request-'+id);
   assert.equal(row.coins,3,id);
   assert.equal(row.evidence[0].sourceId,'request-coins',id);
   assert.ok(row.battleId||row.stageId,id);
 }
+const sanlue=byId.get('request-xun-yu-5');
+assert.equal(sanlue.coins,3);
+assert.equal(sanlue.beforeId,'wei-ch05-ye');
+assert.equal(sanlue.region,'yu');
+assert.deepEqual(sanlue.evidence.map(ref=>ref.sourceId),['request-fetch','request-sanlue','wei-bond-letters']);
+for(const [number,battleId] of [[2,'wei-ch03-yan'],[3,'wei-ch03-puyang-2'],[4,'wei-ch04-baima']]) {
+  const row=byId.get('bond-event-dian-wei-'+number);
+  assert.equal(row.coins,1);
+  assert.equal(row.battleId,battleId);
+  assert.equal(row.evidence[0].sourceId,'dian-wei-coins');
+}
+for(const id of ['request-xun-you-4','request-xun-you-5','request-lu-su-5']) {
+  assert.equal(byId.get(id).coins,0);
+  assert.match(byId.get(id).action,/報酬待 PS5 核對/);
+}
+assert.equal(byId.get('request-zhenji-5').reward,'七星廓落帶');
+assert.equal(byId.get('request-zhenji-5').coins,0);
+assert.equal(coinChecks.length,16);
 for (const row of coinChecks) {
   assert.equal(byId.get(row.battleId)?.kind,'battle',row.title);
   assert.ok(sources[row.source],row.title);
   assert.equal(row.coins,undefined,row.title);
+  for(const id of row.related||[]) assert.ok(byId.has(id),id);
 }
 const officerLetters=entries.filter(row=>row.kind==='letter');
-assert.equal(officerLetters.length,8);
-assert.ok(officerLetters.every(row=>row.officer&&row.battleId&&row.coins===undefined));
+assert.equal(officerLetters.length,22);
+assert.ok(officerLetters.every(row=>row.officer&&(row.battleId||row.beforeId)&&row.coins===undefined));
+const categoryDrawings=Object.keys(categories).map(kind=>kindIcon(kind).replace(/^<svg[^>]*>/,''));
+assert.equal(new Set(categoryDrawings).size,categoryDrawings.length);
+for(const kind of ['all',...Object.keys(categories),'challenge','trophy','battle','fate']) {
+  assert.match(kindIcon(kind),/<svg.+<\/svg>/);
+}
 for(const [kind,scope,total] of [['weapon','base',88],['weapon','visions',18],['art','base',109],['art','visions',33],
   ['mount','base',9],['accessory','base',35],['officer','base',45],['secret','visions',14],['training','visions',38],
   ['training','base',162],['training-ground','visions',26],['tactic','base',17],['companion','base',9],

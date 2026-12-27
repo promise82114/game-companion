@@ -3,7 +3,7 @@
   "slug": "dynasty-warriors-origins",
   "title": "真・三國無雙 起源｜DYNASTY WARRIORS: ORIGINS",
   "description": "PS5 本體與夢幻四英傑研究預覽，含逐章路線、改命、56 座獎盃及收集查漏",
-  "moduleVersion": "0.3.0",
+  "moduleVersion": "0.4.0",
   "progressSchema": 1,
   "entry": "dist/index.html",
   "publicPath": "games/dynasty-warriors-origins/",

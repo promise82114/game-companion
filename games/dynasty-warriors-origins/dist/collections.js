@@ -141,18 +141,25 @@ const bondCoinLocations = {
   'gan-ning-1':'第二章後期長沙附近','gan-ning-2':'第三章初長沙附近','cheng-pu-1':'第二章後期江夏附近',
   'jia-xu-1':'第三章初徐城附近','zhang-liao-1':'第三章初濮陽東側','zhenji-1':'第三章初平原附近'
 };
+const dianWeiCoinEvents = {
+  'dian-wei-2':['wei-ch03-yan','第三章開放水鏡庵後讀曹操來信，找典韋接首組修練。完成後再找典韋看第一次情誼交流，核對古錢 1 枚。兗州鎮壓是回溯起點。'],
+  'dian-wei-3':['wei-ch03-puyang-2','濮陽再戰後找典韋接第二組修練。完成後再找典韋看第二次情誼交流，核對古錢 1 枚。'],
+  'dian-wei-4':['wei-ch04-baima','從宛城逃脫戰開始救典韋，留在同一故事推至白馬延津結算。找元化及典韋看最後一次情誼交流，核對古錢 1 枚。']
+};
 export const bondEvents = events.map(([slug,officer,label,window]) => {
   const location=bondCoinLocations[slug];
+  const dianWei=dianWeiCoinEvents[slug];
   const coinBattle={
     'xiahou-yuan-1':'ch01-guangzong','zhang-fei-2':'ch02-you',
     'xiahou-dun-3':'ch02-sishui','yue-jin-1':'ch02-hulao','zhou-cang-1':'ch02-hulao'
   }[slug];
   return record('bond-event-' + slug,'bond',personName(officer) + '・' + label + ' ' + slug.split('-').at(-1),
-    '在大地圖找握手圖示，讀信後再確認交流。'+(location?'在'+location+'核對古錢 1 枚。':''),
+    dianWei?.[1]||'在大地圖找握手圖示，讀信後再確認交流。'+(location?'在'+location+'核對古錢 1 枚。':''),
     'bonds',{window,...linkOfficer(officer),...locateBond(window),...(coinBattle?{battleId:coinBattle,stageId:undefined}:{}),
       eventType:window.includes('來信')?'書信與交流':label==='交流'?'情誼對話':'修練受注',...(location?{
       coins:1,evidence:[...evidence('coins-early'),...evidence('bonds')]
-    }:{})});
+    }:dianWei?{battleId:dianWei[0],coins:1,sourcePath:undefined,
+      evidence:[...evidence('dian-wei-coins'),...evidence('bond-detail'),...evidence('wei-bond-letters')]}:{})});
 });
 
 export const coinLetters = [
@@ -166,13 +173,30 @@ export const officerLetters = [
   ['yuan-shao-2','yuan-shao','界橋之戰後的邀約','shu-ch03-jieqiao','完成劉備軍界橋後，讀袁紹寫來的邀約，再去赴約。'],
   ['yuan-shao-3','yuan-shao','白馬延津後的來信','wei-ch04-baima','魏白馬延津結算後進旅店讀信，留意後續袁紹交流。'],
   ['zhang-he-1','zhang-he','界橋之戰後的邀約','shu-ch03-jieqiao','完成劉備軍界橋後，讀張郃的邀約再赴約。','bond-detail'],
-  ['dian-wei-1','dian-wei','第三章修練邀約','wei-ch03-yan','進魏第三章後先看旅店來信，讀與典韋修練有關的信。'],
+  ['dian-wei-1','dian-wei','第三章修練邀約','!wei-ch03-yan','第三章開放水鏡庵後先讀曹操的來信，赴約後再找典韋接修練。','wei-bond-letters'],
   ['xiahou-dun-4','xiahou-dun','第五章初的來信','wei-ch05-ye','完成魏第四章夏侯惇的委託及訓練後，推到第五章初，進旅店讀夏侯惇來信。','bond-detail'],
   ['guo-jia-3','guo-jia','白狼山救援後的來信','wei-ch05-bailang','同一故事在白狼山救郭嘉，戰後讀郭嘉來信再赴約。','bond-detail'],
-  ['yueying-3','yueying','第四章委託交付後的來信','shu-ch04-interception','完成月英的委託，打完一場後回旅店讀月英來信，再回去確認情誼。下邳迎擊是回溯起點。','bond-detail']
+  ['yueying-3','yueying','第四章委託交付後的來信','shu-ch04-interception','完成月英的委託，打完一場後回旅店讀月英來信，再回去確認情誼。下邳迎擊是回溯起點。','bond-detail'],
+  ['liu-bei-2','liu-bei','第二章初來信','!ch02-you','從第一章張角對決後回冀州村落，推到第二章開幕，在幽州鎮壓戰前讀劉備來信。與第二章末信分開核對。','early-liu-letter'],
+  ['liu-bei-3','liu-bei','第三章初來信','ch02-hulao','從虎牢關之戰推到第三章開幕，進旅店讀劉備來信，再赴約。','bonds'],
+  ['sun-jian-3','sun-jian','第三章初來信','ch02-hulao','虎牢關戰後推進第三章，確認水鏡庵已開放，讀孫堅來信，再去見他。','bond-letters'],
+  ['gan-ning-2','gan-ning','第三章初來信','ch02-hulao','虎牢關戰後推進第三章，先讀甘寧來信，再去長沙附近找他，分開核對兩次取得提示。','bond-letters'],
+  ['gan-ning-3','gan-ning','吳第四章初來信','!wu-ch04-niuzhu','走孫家線到第四章，在牛渚出戰前先讀甘寧來信，再赴約。','bond-detail'],
+  ['xu-chu-5','xu-chu','一起飽餐一頓吧','!wei-ch05-ye','從魏第五章鄴之戰前查旅店。完成許褚的前置修練或斡旋後查這封信，再找許褚赴約。','coins-zh-screen'],
+  ['xun-yu-2','xun-yu','白馬延津後來信','wei-ch04-baima','先交「曹操軍操練・再」，白馬延津戰後回旅店讀荀彧的來信，再赴約。','wei-bond-letters'],
+  ['xun-yu-3','xun-yu','三略交付後來信','!wei-ch05-ye','魏第五章初找荀彧接「尋找三略」。交付後回旅店讀荀彧來信，再找他談話，逐次核對取得提示。','wei-bond-letters'],
+  ['cheng-pu-3','cheng-pu','吳第五章修練後來信','!wu-ch05-lujiang','從廬江出戰前開始。確認襄陽後那組修練已交付，再查程普來信和赴約地點。','bond-detail'],
+  ['taishi-ci-3','taishi-ci','吳第五章修練後來信','!wu-ch05-lujiang','先走蜀北海完成早期見面，再從吳神亭接後續修練。到第五章初讀太史慈來信，再赴約。','bond-letters'],
+  ['sun-jian-4','sun-jian','廬江平定後來信','wu-ch05-lujiang','同一故事救孫堅與孫策，完成神亭後的採草委託。廬江平定後讀孫堅來信，再個別赴約。','bond-letters'],
+  ['sun-ce-5','sun-ce','廬江平定後來信','wu-ch05-lujiang','在吳郡鎮壓救孫策並續玩同一故事。廬江平定後讀孫策來信，再去見他。','bond-letters'],
+  ['sun-shangxiang-3','sun-shangxiang','吳第五章修練後來信','wu-ch05-lujiang','完成孫尚香的前置修練。武將表列廬江平定後讀信，另一份攻略讀到的時點是黃祖討伐後。兩戰結算後都可查旅店，再赴約。','bond-detail'],
+  ['lu-su-3','lu-su','夏口決戰後來信','wu-ch05-xiakou','完成魯肅的平亂委託，夏口決戰後回旅店讀魯肅來信，再確認後續交流。','bonds']
 ].map(([slug,officer,label,battleId,action,source])=>record('letter-'+slug,'letter',
-  personName(officer)+'・'+label,action+' 實際信名及信內報酬依 PS5 畫面。',source||'bonds',
-  {officer,battleId,eventType:'書信',replay:'story-start',evidence:evidence(source||'bonds','community-partial')}));
+  personName(officer)+'・'+label,action+(slug==='xu-chu-5'?' 附件待 PS5 核對。':' 信名與附件待 PS5 核對。'),source||'bonds',
+  {officer,...(battleId.startsWith('!')?{beforeId:battleId.slice(1)}:{battleId}),eventType:'書信',replay:'story-start',
+    sourcePath:source==='bonds'?'officers/'+officer+'/':undefined,
+    evidence:[...evidence(source||'bonds',slug==='sun-shangxiang-3'?'conflict':'community-partial'),
+      ...(slug==='xu-chu-5'?evidence('bond-detail'):slug==='sun-shangxiang-3'?evidence('bonds'):[])]}));
 
 const conflictingTraining = {
   'xu-shu-2-3':'另一份表為矛強化蓄力 200，繁中表列魏第 4 章，另有蜀下邳迎擊前的窗口。請先看本人遊戲的修練欄。',
@@ -200,16 +224,53 @@ const requestCoinChecks = {
   'zhenji-4':'從魏第五章鄴之戰開始。結算後先查地圖上找人的兵士，完成搜尋後再跟甄姬推進情誼。',
   'pang-tong-4':'從蜀第四章下邳迎擊戰前開始。回村找龐統接受，循委託標示採集，交付後進旅店再出來查後續對話。'
 };
+const requestResearch = {
+  'xun-yu-5':{
+    action:'魏第四章官渡之戰後、進第五章時查荀彧情誼（來源記為第 3 階）。鄴之戰前找荀彧接取，往豫州許縣東側水邊找老人取《三略》，回荀彧交付。',
+    beforeId:'wei-ch05-ye',region:'yu',coins:3,evidence:[...evidence('request-fetch'),...evidence('request-sanlue'),...evidence('wei-bond-letters')]
+  },
+  'lu-meng-4':{
+    action:'吳第五章廬江平定後找呂蒙。到揚州壽春附近的水田和老人交談，取《六韜》第二卷，再回呂蒙交付。',
+    evidence:[...evidence('request-fetch'),...evidence('bonds')]
+  },
+  'zhenji-5':{
+    action:'魏第五章從鄴之戰開始。戰後先做「尋找甄姬」並見甄姬，再查第二項尋物委託；到司隸虎牢關一帶找帶，交還甄姬。',
+    region:'sili',reward:'七星廓落帶',evidence:[...evidence('request-fetch'),...evidence('bonds')]
+  },
+  'xun-you-4':{
+    action:'先在第二章董卓暗殺戰救出荀攸；宛城逃脫結算後到大地圖找他並完成委託。交付與後續交流分開看古錢差值。',
+    evidence:evidence('wei-bond-letters','community-partial')
+  },
+  'xun-you-5':{
+    action:'先交第四章的「平定南陽叛亂」。官渡後進魏第五章，在鄴出戰前找荀攸，逐次核對交付與接續交流的提示。',
+    beforeId:'wei-ch05-ye',evidence:evidence('wei-bond-letters','community-partial')
+  },
+  'lu-su-5':{
+    action:'吳第五章廬江平定後找魯肅，交付「平定孫吳叛亂」。交付與夏口戰後收到的魯肅來信分開核對。',
+    evidence:[...evidence('bonds','community-partial'),...evidence('wu-lujiang-requests','community-partial')]
+  },
+  'chen-gong-4':{
+    nameZh:'阻止皇帝暗殺計畫',
+    action:'第二章汜水關之後先看長安附近的陳宮。若沒出現，推到虎牢關戰後再找他。交付委託後，再分開確認後續握手。',
+    evidence:[...evidence('coins-zh-screen'),...evidence('bonds')]
+  }
+};
 export const requests = request.map(([slug,officer,name,windows,location,rewards,coins])=>{
   const hint=requestCoinChecks[slug];
+  const research=requestResearch[slug];
   const window=[...new Set(windows)].join(' ／ ');
   const where=windows.map(locateBond).find(item=>item.battleId)||locateBond(window);
-  const rewardText=hint?'交付確認古錢 3 枚。':rewards.length?'已知報酬 '+rewards.join('、'):'報酬待核';
-  return record('request-'+slug,'request',name,
-    [hint||personName(officer)+'的委託',location,'交付後核對紀錄',rewardText].filter(Boolean).join(' · '),
-    'bonds',{...where,window,region:regions.find(([,label])=>label===location)?.[0],eventType:'委託',
-      reward:rewards.find(r=>!/古錢/.test(r)),coins:hint?3:coins,...linkOfficer(officer),
-      ...(hint?{sourcePath:undefined,evidence:[...evidence('request-coins'),...evidence('bonds'),...evidence('bond-detail')]}:{})});
+  const confirmedCoins=hint?3:research?.coins??coins;
+  const reward=research?.reward??rewards.find(r=>!/古錢/.test(r));
+  const rewardText=confirmedCoins?'交付確認古錢 '+confirmedCoins+' 枚。':reward?'已知報酬 '+reward:'報酬待 PS5 核對';
+  return record('request-'+slug,'request',research?.nameZh||name,
+    [research?.action||hint||personName(officer)+'的委託',research?.action?'':location,'交付後核對紀錄',rewardText].filter(Boolean).join(' · '),
+    'bonds',{...where,window,region:research?.region??regions.find(([,label])=>label===location)?.[0],eventType:'委託',
+      reward,coins:confirmedCoins,...linkOfficer(officer),...(research?.nameZh?{aliases:[name]}:{}),
+      ...(research?.beforeId?{beforeId:research.beforeId}:{}),
+      ...(research?.evidence?{sourcePath:undefined,evidence:research.evidence}:hint?
+        {sourcePath:undefined,evidence:[...evidence('request-coins'),...evidence('bonds'),...evidence('bond-detail')]}:
+        research?{evidence:evidence('bonds','community-partial')}:{})});
 });
 
 export const companionWins = [

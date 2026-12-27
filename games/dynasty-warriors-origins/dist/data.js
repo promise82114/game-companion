@@ -30,6 +30,14 @@ export const sources = {
   'coins-jp':['Game8 日文地面古錢','https://game8.jp/sangokumusou-origins/663700','地面編號 01–47 的位置和雙圖。涼州從 Pro Game Guides 第 32 號查。'],
   'coins-early':['Pro Game Guides 前三章古錢','https://progameguides.com/dynasty-warrior-origins/old-coin-locations-dynasty-warriors-origins/','早期來信與交談；來源只涵蓋前三章早段，定位編號各表不同。'],
   'request-coins':['GameCap 具名委託與報酬','https://gamecap.jp/smusou_origins/irai.html','逐項列有 3 枚古錢的曹操軍委託、龐統採草等，部分委託發出人以人物表交叉比對。'],
+  'request-fetch':['ファミ蔵通信 尋物委託位置與報酬','https://trozo.hateblo.jp/entry/musoO.request','荀彧的三略、呂蒙的六韜第二卷及甄姬的七星廓落帶。'],
+  'request-sanlue':['遊民星空 荀彧三略觸發與地圖','https://www.gamersky.com/handbook/202501/1874661.shtml','魏官渡之後、情誼第 3 階，豫州許縣東側水邊。'],
+  'bond-letters':['推し活手帳 武將情誼與讀信條件','https://oshikatsu-techo.com/games/musou-series/works/musou-origins/','本篇情誼表列有武將寄信或讀信後赴約的節點；信件附件需另證實。'],
+  'wei-bond-letters':['トロ活 魏線情誼與來信','https://ffxiv.main.jp/origins_sousou/','曹操的修練邀約、荀彧兩個讀信節點，以及荀攸與甄姬委託。三略地圖位置另外以兩份有位置描述的專篇比對。'],
+  'dian-wei-coins':['ゲーム神殿 典韋各階段古錢','https://game-shinden.com/dynasty-warriors-origins-dian-wei-survival-guide-bonds/','兩輪修練後的交流及存活路線最後交流各 1 枚。與其他攻略交叉比對修練和存活條件。'],
+  'early-liu-letter':['娛樂計程車 第二章初流程','https://www.entertainment14.net/blog/post/110996807-%E7%9C%9F-%E4%B8%89%E5%9C%8B%E7%84%A1%E9%9B%99-%E8%B5%B7%E6%BA%90-%E5%85%A8%E9%97%9C%E5%8D%A1%E6%B5%81%E7%A8%8B%E5%9C%96%E6%96%87%E6%94%BB%E7%95%A5','劉備在第二章剛開幕就有一封來信，需以遊戲畫面辨認信名和附件。'],
+  'coins-zh-screen':['Wuke 繁中委託結算與書信畫面','https://wuke.app/article/how-to-get-old-coins-and-level-list-in-dynasty-warriors-origins','陳宮委託的遊戲結算與繁中正式名稱，以及許褚寄件人和信名。書信畫面未顯示古錢領取。'],
+  'wu-lujiang-requests':['AMU 吳第五章委託章節索引','https://www.youtube.com/watch?v=109MHiipUaM&t=3450s','章節標示 57:30 為平定孫吳叛亂，可用來比對出戰和結算。'],
   'bond-detail':['Raider King 人物交流與信件條件','https://raiderking.com/dynasty-warriors-origins-all-bonds-guide/','交叉驗證人物何時寄信、需要哪場戰役或先解哪個委託。通則不直接套入逐件古錢。'],
   'coins-types':['Prima Games 古錢來源判讀','https://primagames.com/tips/how-to-find-and-use-old-coins-in-dynasty-warriors-origins','說明握手、委託、書信等管道。逐筆數量以實際報酬為準。'],
   'coins-ps5':['PS5 武神帶鈎與古錢實作','https://www.psnine.com/trophy/38805024','15 場挑戰合計 160 枚，並有玩家回報漏拾點。'],
@@ -203,7 +211,7 @@ export {stages,battles,fates,routeNames,challenges};
 
 export const gaps = [
   ['逐戰與結局','主戰與分歧有各自的回溯入口。一些戰役的完整勝敗、信件、過場、同行特殊對白及最晚節點仍待 PS5 故事目錄逐段核對。'],
-  ['古錢 500','補核魏 5 筆、蜀 1 筆具名委託，各 3 枚。可按來源對帳 '+identifiedCoinTotal+' 枚，另 '+(500-identifiedCoinTotal)+' 枚待逐項確認。以下按戰役列出要讀的信、要找的武將及交付項目。'],
+  ['古錢 500','可按來源對帳 '+identifiedCoinTotal+' 枚，另 '+(500-identifiedCoinTotal)+' 枚待逐項確認。已補荀彧「尋找三略」3 枚及典韋三次交流各 1 枚。新增可定位的武將來信，附件待 PS5 核對。'],
   ['武將、委託與修練','人物主表含 45 名情誼與另列元化委託。委託具名來源 40 筆對照候選 42；修練依兩份表合併為 162 個具名目標，部分人物、次數或接取有分歧，請用 PS5 畫面複核。'],
   ['任務、故事、紀錄','48 筆本篇任務已有具名索引。魏第四章第二個操練的精確開放點有差異。故事與台詞仍以已具名的查漏項目呈現；音樂收錄本篇 92、夢幻 10 首。PS5 台港用詞和部分曲目的觸發仍待逐列核對。'],
   ['究極挑戰與白金範圍','優先高品、古錢、武藝、坐騎。多數一般武器或資源報酬仍未逐戰核對。各戰不同分支可能有不同報酬；列表不代表整個挑戰目錄。'],

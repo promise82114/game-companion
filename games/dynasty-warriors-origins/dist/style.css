@@ -65,6 +65,8 @@ main { padding: 6px 0 48px; min-width: 0; }
 .phase h3 { margin-bottom: 3px; }
 .check { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
 .check.primary { font-weight: 650; }
+.kind-icon { display: inline-block; inline-size: 17px; block-size: 17px; flex: none; color: var(--link); }
+.kind-heading { display: flex; align-items: center; gap: 6px; }
 .row { border-bottom: 1px solid var(--line); padding: 8px 9px; scroll-margin: 10px; overflow-wrap: anywhere; }
 .row:last-child { border-bottom: 0; }
 .row h3 { margin: 0 0 3px; font-size: 14px; }
@@ -72,6 +74,24 @@ main { padding: 6px 0 48px; min-width: 0; }
 .row details p { margin-top: 7px; }
 .list-title { position: sticky; top: 0; z-index: 2; padding: 7px 10px; background: var(--control); color: var(--ink); }
 .long-list { border: 1px solid var(--line); max-height: 74dvh; overflow-y: auto; scrollbar-gutter: stable; }
+.collection-summary { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 8px; }
+.collection-summary p { margin: 0; }
+.collection-layout { display: flex; gap: 4px; }
+.collection-layout button[aria-pressed="true"] { background: var(--selected); font-weight: 650; }
+.compact-list { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%, 310px),1fr)); gap: 1px; background: var(--line); }
+.compact-list.list { border: 1px solid var(--line); }
+.timeline-group > .compact-list { border: 0; }
+.compact-list > .list-title { grid-column: 1 / -1; }
+.compact-row { position: relative; min-width: 0; padding-inline: 8px; background: var(--panel); overflow-wrap: anywhere; scroll-margin: 38px 0 4px; }
+.compact-check { display: flex; gap: 6px; width: calc(100% - 57px); min-height: 37px; padding-block: 5px; line-height: 1.4; }
+.compact-check small { flex: none; white-space: nowrap; }
+.compact-row summary { position: absolute; inset: 0 5px auto auto; display: flex; align-items: center; justify-content: center; gap: 3px; min-width: 51px; min-height: 37px; padding: 0 3px; color: var(--link); font-size: 12px; list-style: none; border-radius: 4px; }
+.compact-row summary::-webkit-details-marker { display: none; }
+.compact-row summary::after { content: ''; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-1px) rotate(45deg); }
+.compact-row details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.compact-row summary:hover { background: var(--hover); }
+.compact-detail { padding: 8px 0; border-top: 1px solid var(--line); }
+.compact-detail .links { column-gap: 10px; row-gap: 0; }
 .tracked { border-top: 1px solid var(--line); padding-block: 7px; scroll-margin-top: 80px; }
 .tracked .details { padding-left: 25px; }
 .search-results { margin: 7px 0; }
@@ -81,6 +101,8 @@ details > summary { padding: 4px 0; }
 .page-tabs { display: flex; flex-wrap: wrap; gap: 4px 7px; margin: 12px 0 16px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
 .page-tabs a, .officer-links a { display: inline-flex; align-items: center; min-height: 34px; padding: 3px 8px; color: var(--ink); text-decoration: none; border-radius: 4px; }
 .page-tabs a[aria-current="page"] { background: var(--selected); color: var(--ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .35em; }
+.collection-tabs a { gap: 5px; }
+.collection-tabs a[aria-current="page"] .kind-icon { color: var(--accent); }
 .officer-links { display: grid; grid-template-columns: repeat(auto-fill,minmax(104px,1fr)); gap: 4px; }
 .officer-links a { border: 1px solid var(--line); }
 .officer-links a:hover { background: var(--hover); }
@@ -112,7 +134,12 @@ th:first-child { width: 3em; }
   h1 { font-size: 22px; }
   button, input:not([type=checkbox]), select, .check { min-height: 44px; }
   .page-tabs a, .officer-links a { min-height: 44px; }
+  .collection-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+  .collection-tabs a { flex-direction: column; justify-content: center; gap: 2px; padding: 3px 2px; font-size: 12px; text-align: center; }
+  .collection-tabs .kind-icon { inline-size: 16px; block-size: 16px; }
   .summary a { flex: 1 1 130px; }
   .long-list { max-height: none; overflow: visible; }
+  .compact-list { grid-template-columns: minmax(0,1fr); }
+  .compact-check, .compact-row summary { min-height: 44px; }
   .chapter-bar select { max-width: 100%; }
 }

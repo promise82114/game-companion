@@ -50,6 +50,7 @@ function focusKey(element) {
   if (element?.dataset?.group) return '[data-group="'+element.dataset.group+'"][data-id="'+CSS.escape(element.dataset.id)+'"]';
   if (element?.dataset?.counter) return '[data-counter="'+element.dataset.counter+'"]';
   if (element?.dataset?.peek) return '[data-peek="'+CSS.escape(element.dataset.peek)+'"]';
+  if (element?.dataset?.collectionLayout) return '[data-collection-layout="'+element.dataset.collectionLayout+'"]';
   return element?.id?'#'+CSS.escape(element.id):'';
 }
 function render(preserve=false) {
@@ -67,7 +68,7 @@ function render(preserve=false) {
   const openFolds=[...main.querySelectorAll('details[data-view-fold][open]')].map(el=>el.dataset.viewFold);
   const calculator=preserve?Object.fromEntries([...main.querySelectorAll('.estimate')].map(el=>[el.id,el.value])):{};
   main.innerHTML=page(progress,route,filters);
-  if (blocked) for(const node of main.querySelectorAll('[data-group], [data-counter], [data-bump], #mode')) node.disabled=true;
+  if (blocked) for(const node of main.querySelectorAll('[data-group], [data-counter], [data-bump], [data-collection-layout], #mode')) node.disabled=true;
   navigation();
   if (!preserve) return;
   for (const id of open) {
@@ -205,6 +206,9 @@ $('main').addEventListener('change',event=>{
 $('main').addEventListener('click',event=>{
   const button=event.target.closest('button');
   if (!button) return;
+  if (button.dataset.collectionLayout&&button.getAttribute('aria-pressed')==='false') {
+    return change(()=>[{group:'settings',id:'collectionLayout',value:button.dataset.collectionLayout}]);
+  }
   if (button.dataset.action==='reset') {
     route={...route,target:''};
     filters=defaultFilters(route);
