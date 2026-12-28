@@ -26,7 +26,7 @@ function defaultFilters(address) {
   return {
     search:'', state:listViews.has(address.view)?'pending':'all', category:'all',
     scope:Object.hasOwn(scopeNames,address.unit)?address.unit:'all',optional:'default',track:'done',
-    region:'all',route:'all',chapter:'all',showChallenges:false,peek:new Set()
+    region:'all',route:'all',chapter:'all',showChallenges:false
   };
 }
 function feedback(message,error=false) {
@@ -40,8 +40,7 @@ function navigation() {
     const [view='',unit]=node.hash.slice(2).split('/');
     const current=(view||'home')===route.view;
     const lead=node.parentElement.id==='navigation';
-    const chapter=view==='roadmap'&&byStage.get(unit)?.chapter;
-    const exact=unit&&(unit===route.unit||chapter&&chapter===byStage.get(route.unit)?.chapter);
+    const exact=unit&&unit===route.unit;
     if (current&&(!lead&&exact||lead&&!unit)) node.setAttribute('aria-current','page');
     else if (current&&lead) node.setAttribute('aria-current','location');
     else node.removeAttribute('aria-current');
@@ -50,9 +49,15 @@ function navigation() {
 function focusKey(element) {
   if (element?.dataset?.group) return '[data-group="'+element.dataset.group+'"][data-id="'+CSS.escape(element.dataset.id)+'"]';
   if (element?.dataset?.counter) return '[data-counter="'+element.dataset.counter+'"]';
-  if (element?.dataset?.peek) return '[data-peek="'+CSS.escape(element.dataset.peek)+'"]';
   if (element?.dataset?.collectionLayout) return '[data-collection-layout="'+element.dataset.collectionLayout+'"]';
-  return element?.id?'#'+CSS.escape(element.id):'';
+  if (element?.id) return '#'+CSS.escape(element.id);
+  if (element?.tagName==='SUMMARY') {
+    const fold=element.parentElement.dataset.viewFold;
+    if (fold) return '[data-view-fold="'+CSS.escape(fold)+'"] > summary';
+    const article=element.parentElement.parentElement;
+    if (article.matches('article[id]')) return '#'+CSS.escape(article.id)+' > details > summary';
+  }
+  return '';
 }
 function render(preserve=false) {
   const main=$('main');
@@ -65,15 +70,15 @@ function render(preserve=false) {
   const frame=main.querySelector('.long-list');
   const frameTop=frame?.scrollTop;
   const windowTop=scrollY;
-  const open=[...main.querySelectorAll('article[id] > details[open]')].map(x=>x.parentElement.id);
-  const openFolds=[...main.querySelectorAll('details[data-view-fold][open]')].map(el=>el.dataset.viewFold);
+  const open=[...main.querySelectorAll('article[id] > details[open]:not([data-view-fold])')].map(x=>x.parentElement.id);
+  const openFolds=[...main.querySelectorAll('details[data-view-fold][open]:not([data-search-open])')].map(el=>el.dataset.viewFold);
   const calculator=preserve?Object.fromEntries([...main.querySelectorAll('.estimate')].map(el=>[el.id,el.value])):{};
   main.innerHTML=page(progress,route,filters);
   if (blocked) for(const node of main.querySelectorAll('[data-group], [data-counter], [data-bump], [data-collection-layout], #mode')) node.disabled=true;
   navigation();
   if (!preserve) return;
   for (const id of open) {
-    const detail=$(id)?.querySelector(':scope > details');
+    const detail=$(id)?.querySelector(':scope > details:not([data-view-fold])');
     if (detail) detail.open=true;
   }
   for(const id of openFolds) {
@@ -88,24 +93,20 @@ function render(preserve=false) {
   if (keepsFocus) {
     const rows=[...main.querySelectorAll('article')];
     const following=rows[Math.min(rowIndex,rows.length-1)];
-    const target=(selector&&main.querySelector(selector))||following?.querySelector('input, a, summary')||main.querySelector('.empty')||main;
-    target.focus({preventScroll:true});
+    const target=(selector&&main.querySelector(selector))||following?.querySelector('summary, input, a')||main.querySelector('.empty')||main;
+    const summary=target.closest('details:not([open])')?.querySelector(':scope > summary');
+    (summary||target).focus({preventScroll:true});
+    if (summary) summary.scrollIntoView({block:'nearest'});
     if (selection&&target.type==='search') target.setSelectionRange(...selection);
   }
 }
 function locate() {
-  const segment=route.target.startsWith('segment-')&&$('main').querySelector('[data-road-segment][aria-current="page"]');
-  if (segment) {
-    segment.scrollIntoView({block:'nearest'});
-    segment.focus({preventScroll:true});
-    return;
-  }
   const target=route.target&&($('entry-'+route.target)||document.querySelector('[data-inline="'+CSS.escape(route.target)+'"]'));
   if (target) {
     for(let parent=target;parent&&parent!==$('main');parent=parent.parentElement) {
       if (parent.tagName==='DETAILS') parent.open=true;
     }
-    target.scrollIntoView({block:'center'});
+    target.scrollIntoView({block:target.classList.contains('chapter-section')?'start':'center'});
     target.focus({preventScroll:true});
   } else {
     scrollTo(0,0);
@@ -114,10 +115,12 @@ function locate() {
 }
 function navigate() {
   const next=readRoute();
+  const sameChapter=route.view===next.view&&route.unit===next.unit&&
+    (next.view==='dlc'||next.view==='roadmap'&&next.unit!=='fates');
   if (route.view!==next.view || route.unit!==next.unit) filters=defaultFilters(next);
-  else if (next.view==='roadmap'||next.view==='dlc') filters.search='';
+  else if (sameChapter) filters.search='';
   route=next;
-  render();
+  render(sameChapter);
   if (media.matches) $('menu').open=false;
   locate();
 }
@@ -211,7 +214,11 @@ $('main').addEventListener('change',event=>{
 });
 $('main').addEventListener('click',event=>{
   const segment=event.target.closest('[data-road-segment]');
-  if (segment?.hash===location.hash&&filters.search) navigate();
+  if (segment?.hash===location.hash&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey) {
+    event.preventDefault();
+    if (filters.search) navigate();
+    else locate();
+  }
   const button=event.target.closest('button');
   if (!button) return;
   if (button.dataset.collectionLayout&&button.getAttribute('aria-pressed')==='false') {
@@ -225,12 +232,6 @@ $('main').addEventListener('click',event=>{
   if (button.dataset.bump) {
     const id=button.dataset.bump,by=Number(button.dataset.by);
     change(current=>[{group:'counters',id,value:(read(current,'counters',id)||0)+by}]);
-  }
-  if (button.dataset.peek) {
-    const id=button.dataset.peek;
-    if (filters.peek.has(id)) filters.peek.delete(id);
-    else filters.peek.add(id);
-    render(true);
   }
 });
 $('retry').onclick=()=>{if(retry) change(retry);};

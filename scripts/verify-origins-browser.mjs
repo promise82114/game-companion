@@ -29,7 +29,7 @@ try {
   const segment=(page,id)=>page.locator('[data-road-segment][href$="/segment-'+id+'"]');
   async function openSegment(page,id) {
     await segment(page,id).click();
-    await page.waitForFunction(id=>document.querySelector('[data-road-segment][aria-current="page"]')?.hash.endsWith('/segment-'+id),id);
+    await page.waitForFunction(id=>document.activeElement?.id==='entry-segment-'+id,id,{timeout:8000});
   }
   async function check(page,group,id,value=true) {
     const input=checkbox(page,group,id).first();
@@ -69,11 +69,12 @@ try {
   const readGeometry=()=>{const b=document.querySelector('.workspace').getBoundingClientRect();return {x:b.x,w:b.width,over:document.documentElement.scrollWidth>innerWidth};};
   assert.deepEqual(await tab.evaluate(readGeometry),{x:244,w:1196,over:false});
   await tab.locator('#main a[href="#/roadmap/ch01"]').click();
-  await tab.locator('#entry-ch01-village .battle-body .phase').first().waitFor({state:'visible'});
-  assert.equal(await tab.locator('#stage-nav a').count(),6);
+  await tab.locator('#entry-ch01-village .phase').first().waitFor({state:'visible'});
+  assert.equal(await tab.locator('#stage-nav a').count(),12);
   await tab.locator('#stage-nav a[href="#/roadmap/wei-ch05"]').click();
-  await tab.locator('nav[aria-label="章節勢力"] a[href="#/roadmap/shu-ch05"]').click();
+  await tab.locator('#stage-nav a[href="#/roadmap/shu-ch05"]').click();
   await text(tab,'main h1',/第 5 章.*劉備/);
+  assert.equal(await tab.locator('#stage-nav a[aria-current="page"]').getAttribute('href'),'#/roadmap/shu-ch05');
   await navigate(tab,'#/','攻略首頁');
   await navigate(tab,'#/roadmap/wei-ch05','第 5 章');
   assert.equal(await tab.locator('[data-group="runSteps"], a:has-text("返回遊玩進度")').count(),0);
@@ -81,14 +82,16 @@ try {
 
   await navigate(tab,'#/roadmap/ch01','第 1 章');
   await openSegment(tab,'ch01-wan');
-  assert.equal(await tab.locator('#entry-ch01-village').count(),0);
+  await tab.locator('#entry-ch01-village').waitFor({state:'visible'});
+  assert.ok(await tab.evaluate(()=>Boolean(document.querySelector('#entry-ch01-village')
+    .compareDocumentPosition(document.querySelector('#entry-ch01-wan')) & Node.DOCUMENT_POSITION_FOLLOWING)));
   await check(tab,'done','ch01-wan');
-  assert.equal(await tab.locator('#entry-ch01-wan .phase h3').getByText('戰中',{exact:true}).count(),0);
+  await tab.locator('#entry-ch01-wan .phase h3').getByText('戰中',{exact:true}).waitFor({state:'visible'});
   assert.equal(await checkbox(tab,'done','mount-bay').first().isChecked(),false);
   await check(tab,'done','ch01-wan',false);
   await tab.locator('#entry-ch01-wan .phase h3').getByText('戰中',{exact:true}).waitFor();
   await navigate(tab,'#/roadmap/ch02/ch02-assassination','第 2 章');
-  await text(tab,'#entry-ch02-assassination .warning',/東南牢房救荀攸/);
+  await text(tab,'#entry-segment-ch02-assassination .warning',/東南牢房救荀攸/);
   assert.ok(await checkbox(tab,'done','record-xun-you-rescue').count());
   cases.push('戰役收合與掉落獨立／荀攸提醒');
 
@@ -146,10 +149,18 @@ try {
   await navigate(tab,'#/roadmap/ch02','第 2 章');
   await openSegment(tab,'coins');
   const coinsSegment=segment(tab,'coins');
-  assert.match(await coinsSegment.innerText(),/待核對/);
-  assert.equal(await coinsSegment.evaluate(el=>el.style.getPropertyValue('--segment-progress')),'');
+  assert.match(await coinsSegment.innerText(),/0 \/ 22/);
+  const coinRows=tab.locator('.chapter-coin-list li');
+  assert.equal(await coinRows.count(),22);
+  await tab.locator('.chapter-coin-checks > summary').click();
   assert.equal(await tab.locator('.coin-check input[type="checkbox"]').count(),0);
   await tab.locator('.coin-check').first().waitFor();
+  await navigate(other,'#/collections/coin/coin-ground-you-16','收藏清單');
+  await check(other,'done','coin-ground-you-16');
+  await text(tab,'[data-road-segment][href$="/segment-coins"] .segment-count',/^1 \/ 22$/);
+  assert.match(await coinRows.filter({hasText:'幽州古錢幣 16'}).innerText(),/1 枚 · 已確認/);
+  await check(other,'done','coin-ground-you-16',false);
+  await text(tab,'[data-road-segment][href$="/segment-coins"] .segment-count',/^0 \/ 22$/);
   await openSegment(tab,'missions');
   const missionMeter='#main [data-road-segment][href$="/segment-missions"] .segment-count';
   await text(tab,missionMeter,/^0 \/ 4$/);
@@ -162,8 +173,18 @@ try {
   await text(tab,missionMeter,/^1 \/ 4$/);
   assert.equal(await segment(tab,'missions').evaluate(el=>el.style.getPropertyValue('--segment-progress')),'25%');
   await openSegment(tab,'ch02-you');
-  assert.equal(await tab.locator('[data-inline="mission-wei-training-1"]').count(),0);
+  await tab.locator('[data-inline="mission-wei-training-1"]').waitFor({state:'visible'});
   await openSegment(tab,'missions');
+  const missionSection=tab.locator('#entry-segment-missions');
+  const missionIds=await missionSection.locator('input[data-group="done"]').evaluateAll(items=>items.map(item=>item.dataset.id));
+  const remaining=missionIds.filter(id=>id!=='mission-wei-training-1');
+  for (const id of remaining) await check(tab,'done',id);
+  await text(tab,missionMeter,/^4 \/ 4$/);
+  await missionSection.locator(':scope > details:not([open]) > summary').waitFor();
+  await missionSection.locator(':scope > details > summary').click();
+  await check(tab,'done',remaining[0],false);
+  assert.equal(await missionSection.locator(':scope > details').count(),0);
+  for (const id of remaining.slice(1)) await check(tab,'done',id,false);
   await navigate(other,'#/collections/mission/mission-wei-training-1','收藏清單');
   await other.waitForFunction(()=>document.querySelector('#entry-mission-wei-training-1 input[data-id="mission-wei-training-1"]')?.checked===true);
   await check(other,'done','mission-wei-training-1',false);
@@ -176,7 +197,7 @@ try {
   await navigate(other,'#/collections/coin/bond-event-xiahou-yuan-1','收藏清單');
   await text(other,'#coin-total',/^4$/);
   await text(other,'#entry-bond-event-xiahou-yuan-1',/討伐軍營地旁/);
-  cases.push('章內段落切換、任務計量與篩選獨立、checklist 雙向更新、古錢待核排除');
+  cases.push('章內錨點、整段完成才收合、checklist 雙向更新、章內古錢計量排除待核');
 
   await navigate(tab,'#/officers','武將情誼');
   await tab.locator('#officer-jump').selectOption('li-dian');
@@ -243,7 +264,7 @@ try {
   await tab.keyboard.press('Enter');
   await source.first().waitFor();
   await tab.keyboard.press('Enter');
-  assert.equal(await source.first().isVisible(),false);
+  await source.first().waitFor({state:'hidden'});
   await detailed.click();
   await mount.locator('h3').waitFor();
   assert.ok(await mount.locator('h3 svg[data-kind-icon="mount"]').isVisible());
@@ -280,7 +301,6 @@ try {
   await navigate(tab,'#/roadmap/wei-ch04/wei-ch04-baima','第 4 章');
   await text(tab,'[data-inline="record-each-battle"]',/郭嘉附近、普通標記的元化/);
   await navigate(tab,'#/dlc/dlc-zhang/dlc-zhang-rescue','張角');
-  await tab.locator('#entry-dlc-zhang-rescue summary').getByText(/鍛鍊場/).click();
   await text(tab,'[data-inline="training-ground-weapon-bow"]',/3 分 30 秒/);
   await check(tab,'done','training-ground-weapon-bow');
   await navigate(other,'#/collections/training-ground/training-ground-weapon-bow','收藏清單');
@@ -386,13 +406,14 @@ try {
   assert.equal(await tab.locator('#menu').evaluate(el=>el.open),false);
   assert.equal(await tab.locator('.gc-game-home').isVisible(),true);
   assert.deepEqual(await tab.evaluate(readGeometry),{x:0,w:390,over:false});
-  await tab.locator('nav[aria-label="章節勢力"] a[href="#/roadmap/wei-ch05"]').click();
+  await tab.locator('#menu > summary').click();
+  await tab.locator('#stage-nav a[href="#/roadmap/wei-ch05"]').click();
   await text(tab,'#main h1',/曹操/);
   const mobileBattle=segment(tab,'wei-ch05-chibi');
   assert.ok((await mobileBattle.boundingBox()).height>=44);
   await mobileBattle.press('Enter');
-  await tab.locator('#entry-wei-ch05-chibi').waitFor();
-  assert.equal(await mobileBattle.getAttribute('aria-current'),'page');
+  await tab.waitForFunction(()=>document.activeElement?.id==='entry-segment-wei-ch05-chibi',null,{timeout:8000});
+  assert.equal(await mobileBattle.getAttribute('aria-current'),'location');
   await tab.locator('#open-backup').click();
   assert.equal(Math.round((await tab.locator('#backup-dialog').boundingBox()).width),358);
   await tab.keyboard.press('Escape');
