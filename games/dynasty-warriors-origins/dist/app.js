@@ -39,9 +39,10 @@ function navigation() {
   for (const node of $('navigation').querySelectorAll('a')) {
     const [view='',unit]=node.hash.slice(2).split('/');
     const current=(view||'home')===route.view;
-    const exact=unit&&unit===route.unit;
     const lead=node.parentElement.id==='navigation';
-    if (current&&(exact||lead&&!unit)) node.setAttribute('aria-current','page');
+    const chapter=view==='roadmap'&&byStage.get(unit)?.chapter;
+    const exact=unit&&(unit===route.unit||chapter&&chapter===byStage.get(route.unit)?.chapter);
+    if (current&&(!lead&&exact||lead&&!unit)) node.setAttribute('aria-current','page');
     else if (current&&lead) node.setAttribute('aria-current','location');
     else node.removeAttribute('aria-current');
   }
@@ -93,6 +94,12 @@ function render(preserve=false) {
   }
 }
 function locate() {
+  const segment=route.target.startsWith('segment-')&&$('main').querySelector('[data-road-segment][aria-current="page"]');
+  if (segment) {
+    segment.scrollIntoView({block:'nearest'});
+    segment.focus({preventScroll:true});
+    return;
+  }
   const target=route.target&&($('entry-'+route.target)||document.querySelector('[data-inline="'+CSS.escape(route.target)+'"]'));
   if (target) {
     for(let parent=target;parent&&parent!==$('main');parent=parent.parentElement) {
@@ -108,6 +115,7 @@ function locate() {
 function navigate() {
   const next=readRoute();
   if (route.view!==next.view || route.unit!==next.unit) filters=defaultFilters(next);
+  else if (next.view==='roadmap'||next.view==='dlc') filters.search='';
   route=next;
   render();
   if (media.matches) $('menu').open=false;
@@ -198,20 +206,19 @@ $('main').addEventListener('change',event=>{
     const id=node.id==='mode'?'mode':'activeRun',value=node.value;
     return change(()=>[{group:'settings',id,value}]);
   }
-  if (node.id==='chapter-jump') {
-    location.hash=node.value==='fates'?'#/roadmap/fates':'#/'+(byStage.get(node.value).scope==='base'?'roadmap':'dlc')+'/'+node.value;
-  }
   if (node.id==='officer-jump') location.hash='#/officers'+(node.value?'/'+node.value:'');
   if (node.id==='show-high') {filters.showChallenges=node.checked;render(true);}
 });
 $('main').addEventListener('click',event=>{
+  const segment=event.target.closest('[data-road-segment]');
+  if (segment?.hash===location.hash&&filters.search) navigate();
   const button=event.target.closest('button');
   if (!button) return;
   if (button.dataset.collectionLayout&&button.getAttribute('aria-pressed')==='false') {
     return change(()=>[{group:'settings',id:'collectionLayout',value:button.dataset.collectionLayout}]);
   }
   if (button.dataset.action==='reset') {
-    route={...route,target:''};
+    if (route.view!=='roadmap'&&route.view!=='dlc') route={...route,target:''};
     filters=defaultFilters(route);
     render(true);
   }
