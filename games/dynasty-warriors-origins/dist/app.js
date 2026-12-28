@@ -26,7 +26,7 @@ function defaultFilters(address) {
   return {
     search:'', state:listViews.has(address.view)?'pending':'all', category:'all',
     scope:Object.hasOwn(scopeNames,address.unit)?address.unit:'all',optional:'default',track:'done',
-    region:'all',route:'all',chapter:'all',showChallenges:false
+    region:'all',route:'all',chapter:'all',showChallenges:false,roadPending:false,roadCompact:false,roadFolds:new Map()
   };
 }
 function feedback(message,error=false) {
@@ -52,10 +52,13 @@ function focusKey(element) {
   if (element?.dataset?.collectionLayout) return '[data-collection-layout="'+element.dataset.collectionLayout+'"]';
   if (element?.id) return '#'+CSS.escape(element.id);
   if (element?.tagName==='SUMMARY') {
+    const phase=element.parentElement.dataset.roadPhase;
+    if (phase) return '[data-road-phase="'+CSS.escape(phase)+'"] > summary';
     const fold=element.parentElement.dataset.viewFold;
     if (fold) return '[data-view-fold="'+CSS.escape(fold)+'"] > summary';
     const article=element.parentElement.parentElement;
     if (article.matches('article[id]')) return '#'+CSS.escape(article.id)+' > details > summary';
+    if (article.dataset.inline) return '[data-inline="'+CSS.escape(article.dataset.inline)+'"] > details > summary';
   }
   return '';
 }
@@ -67,13 +70,21 @@ function render(preserve=false) {
   const selection=active?.type==='search'?[active.selectionStart,active.selectionEnd]:null;
   const oldRows=[...main.querySelectorAll('article')];
   const rowIndex=oldRows.findIndex(row=>row.contains(active));
+  const activePhase=keepsFocus&&active.closest('[data-road-phase]');
+  const phaseIndex=activePhase?[...activePhase.querySelectorAll('input[data-group]')].indexOf(active):-1;
   const frame=main.querySelector('.long-list');
   const frameTop=frame?.scrollTop;
   const windowTop=scrollY;
   const open=[...main.querySelectorAll('article[id] > details[open]:not([data-view-fold])')].map(x=>x.parentElement.id);
   const openFolds=[...main.querySelectorAll('details[data-view-fold][open]:not([data-search-open])')].map(el=>el.dataset.viewFold);
+  const openItems=[...main.querySelectorAll('.roadmap-compact-row > details[open]')]
+    .map(el=>[el.closest('.chapter-section').id,el.closest('[data-road-phase]')?.dataset.roadPhase,el.parentElement.dataset.inline]);
   const calculator=preserve?Object.fromEntries([...main.querySelectorAll('.estimate')].map(el=>[el.id,el.value])):{};
   main.innerHTML=page(progress,route,filters);
+  for (const phase of main.querySelectorAll('[data-road-phase]')) {
+    const manual=filters.roadFolds.get(phase.dataset.roadPhase);
+    if (manual&&manual.complete!==(phase.dataset.phaseComplete==='true')) filters.roadFolds.delete(phase.dataset.roadPhase);
+  }
   if (blocked) for(const node of main.querySelectorAll('[data-group], [data-counter], [data-bump], [data-collection-layout], #mode')) node.disabled=true;
   navigation();
   if (!preserve) return;
@@ -85,6 +96,11 @@ function render(preserve=false) {
     const fold=main.querySelector('[data-view-fold="'+CSS.escape(id)+'"]');
     if (fold) fold.open=true;
   }
+  for (const [id,phase,item] of openItems) {
+    const scope=phase?$(id)?.querySelector('[data-road-phase="'+CSS.escape(phase)+'"]'):$(id);
+    const detail=scope?.querySelector('[data-inline="'+CSS.escape(item)+'"] > details');
+    if (detail) detail.open=true;
+  }
   for (const [id,value] of Object.entries(calculator)) if ($(id)) $(id).value=value;
   estimate();
   const newFrame=main.querySelector('.long-list');
@@ -93,7 +109,11 @@ function render(preserve=false) {
   if (keepsFocus) {
     const rows=[...main.querySelectorAll('article')];
     const following=rows[Math.min(rowIndex,rows.length-1)];
-    const target=(selector&&main.querySelector(selector))||following?.querySelector('summary, input, a')||main.querySelector('.empty')||main;
+    const phase=activePhase&&main.querySelector('[data-road-phase="'+CSS.escape(activePhase.dataset.roadPhase)+'"]');
+    const nextChecks=phase?.querySelectorAll('input[data-group]');
+    const target=(selector&&(phase||main).querySelector(selector))||
+      nextChecks?.[Math.min(phaseIndex,nextChecks.length-1)]||phase?.querySelector(':scope > summary')||
+      following?.querySelector('summary, input, a')||main.querySelector('.empty')||main;
     const summary=target.closest('details:not([open])')?.querySelector(':scope > summary');
     (summary||target).focus({preventScroll:true});
     if (summary) summary.scrollIntoView({block:'nearest'});
@@ -117,7 +137,15 @@ function navigate() {
   const next=readRoute();
   const sameChapter=route.view===next.view&&route.unit===next.unit&&
     (next.view==='dlc'||next.view==='roadmap'&&next.unit!=='fates');
-  if (route.view!==next.view || route.unit!==next.unit) filters=defaultFilters(next);
+  if (route.view!==next.view || route.unit!==next.unit) {
+    const previous=filters;
+    filters=defaultFilters(next);
+    if (route.view===next.view&&(next.view==='roadmap'||next.view==='dlc')) {
+      filters.roadPending=previous.roadPending;
+      filters.roadCompact=previous.roadCompact;
+      filters.roadFolds=previous.roadFolds;
+    }
+  }
   else if (sameChapter) filters.search='';
   route=next;
   render(sameChapter);
@@ -211,8 +239,13 @@ $('main').addEventListener('change',event=>{
   }
   if (node.id==='officer-jump') location.hash='#/officers'+(node.value?'/'+node.value:'');
   if (node.id==='show-high') {filters.showChallenges=node.checked;render(true);}
+  if (node.id==='road-pending') {filters.roadPending=node.checked;render(true);}
 });
 $('main').addEventListener('click',event=>{
+  const phase=event.target.closest('[data-road-phase] > summary')?.parentElement;
+  if (phase&&!event.defaultPrevented) {
+    filters.roadFolds.set(phase.dataset.roadPhase,{open:!phase.open,complete:phase.dataset.phaseComplete==='true'});
+  }
   const segment=event.target.closest('[data-road-segment]');
   if (segment?.hash===location.hash&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey) {
     event.preventDefault();
@@ -221,6 +254,7 @@ $('main').addEventListener('click',event=>{
   }
   const button=event.target.closest('button');
   if (!button) return;
+  if (button.id==='road-compact') {filters.roadCompact=!filters.roadCompact;render(true);return;}
   if (button.dataset.collectionLayout&&button.getAttribute('aria-pressed')==='false') {
     return change(()=>[{group:'settings',id:'collectionLayout',value:button.dataset.collectionLayout}]);
   }

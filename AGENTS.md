@@ -3,6 +3,7 @@
 - 先讀 `G:\git\AGENTS.md`、README、`docs/ARCHITECTURE.md` 與目標模組 `module.json`。
 - 新增或調整側欄、左上識別區、主工作區、資料工具列、備份與 Google 同步面板前，必讀 `docs/UI_LAYOUT_STANDARD.md`。側欄／工作區採既有 EDF 的 244／195px 與 1620px 靠左外框基準；左上固定返回遊戲目錄、32px 原有特色圖標、16px 遊戲名稱與 12px 副標，手機收合選單後仍可見；面板採共同尺寸與操作結構。實際套用狀態見實作報告，不將規範視為已完成改版。
 - 字級依 `docs/UI_PREFERENCES.md` 第 28 項。連續正文、攻略步驟與重要警告 16px，清單、表格與主要操作 14px，次要資訊 12～13px，區塊標題 18px，頁標題桌面 24px、手機 22px。共用字級維護於 `shared/ui-layout.css`，操作點擊範圍獨立保留。
+- 使用者在 Game Companion（companion）說「審視」時，使用 `impeccable` 與 `design-taste-frontend` 兩個 skill 一併分析 UI／UX。技能分別位於 `C:/Users/jin5001/.agents/skills/impeccable/SKILL.md` 與 `C:/Users/jin5001/.agents/skills/design-taste-frontend/SKILL.md`。
 - 2026-12-09 圖標規則：統一尺寸、字級、間距與入口，保留每款遊戲的圖案及主題色，不把特色 SVG／字母標誌全部替換為同一通用準心。IRON RAIN、Talos II、Thank Goodness 與 ASTRO BOT 已分別採動力裝甲、雷射方塊、揮手及機器人 SVG；新增或修改時遵守 `docs/UI_LAYOUT_STANDARD.md` 的當日確認事項，桌面／手機均檢查。
 - 名稱與攻略依 `docs/UI_PREFERENCES.md` 第 20 項：繁中優先、英文／日文放後方或下一行以小字對照；官方中文有證據時優先，缺少時容許有標示且一致的社群／本站參考譯名，不讓整類資料只能讀英文。保留原文、別名與穩定 ID，不能把參考翻譯冒充官方。
 - 新增或調整介面前，必讀 [共通介面偏好](docs/UI_PREFERENCES.md)（含使用者確認的 01～28 項及後續補充）；全部遊戲含 Grounded 切換功能重設搜尋與篩選，收集清單預設尚未蒐集、勾完立即移除；路線圖可按章節／區域／行進段落分類，目前閱讀單元內未完成內容全展開；表格依資料量決定內部捲動，大表格須保持表頭可見；搜尋篩選可用下拉，逐項收集狀態優先直接勾選；抬頭收集摘要採完成度方塊，路線主項目下提供階段捷徑。具體適用範圍與例外依該文件。

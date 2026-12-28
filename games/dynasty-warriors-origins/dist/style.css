@@ -105,6 +105,24 @@ main { padding: 6px 0 48px; min-width: 0; }
 .tracked .details { padding-left: 25px; }
 .search-results { margin: 7px 0; }
 details > summary { padding: 4px 0; }
+.road-phase-summary {
+  min-height: 44px;
+  padding: 9px 7px;
+  border-radius: 4px;
+}
+.road-phase-summary:hover { background: var(--hover); }
+.road-phase-summary strong { font-size: var(--gc-type-subheading); }
+.road-phase-summary .segment-count { margin-inline-start: 8px; }
+.roadmap-compact-row { position: relative; min-height: 37px; padding: 0; }
+.roadmap-compact-row:has(> details) > .check { display: flex; width: calc(100% - 56px); min-height: 37px; }
+.roadmap-compact-row > details > summary {
+  position: absolute;
+  inset: 0 0 auto auto;
+  min-height: 37px;
+  padding: 8px 4px;
+  color: var(--link);
+}
+#road-compact[aria-pressed="true"] { background: var(--selected); font-weight: 650; }
 .empty { padding: 14px; border: 1px solid var(--line); }
 .segment-nav {
   display: grid;
@@ -174,6 +192,7 @@ th:first-child { width: 3em; }
   .long-list { max-height: none; overflow: visible; }
   .compact-list { grid-template-columns: minmax(0,1fr); }
   .compact-check, .compact-row summary { min-height: 44px; }
+  .roadmap-compact-row:has(> details) > .check, .roadmap-compact-row > details > summary { min-height: 44px; }
   .segment-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .segment-nav a { flex-wrap: wrap; }
 }

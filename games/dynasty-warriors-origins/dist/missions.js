@@ -71,6 +71,7 @@ export const missions = rows.map(([id,nameZh,nameJa,region,window,reward,note])=
   const unlock = note || (stageId?'第 '+sectionNames.get(stageId).chapter+' 章開始時。':chapter?'第 3 章開始時。':
     beforeId?battleNames.get(beforeId)+'出現在戰役地圖後、出戰前可查。':battleNames.get(battleId)+'結算後。');
   return {id:'mission-'+id, kind:'mission', scope:'base', nameZh, nameEn:nameJa, region, stageId, chapter, beforeId, battleId,
+    chapterStart:!note&&Boolean(stageId||chapter),
     extraWindows:xuWindows[id], postgame:window==='@post', reward, replay:'mission-replay',
     action:unlock+' 從'+area+'的大地圖任務進場，結算確認 '+reward+'。再到旅店紀錄核對。',
     evidence:[
