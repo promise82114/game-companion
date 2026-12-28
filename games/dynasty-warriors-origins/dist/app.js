@@ -26,7 +26,7 @@ function defaultFilters(address) {
   return {
     search:'', state:listViews.has(address.view)?'pending':'all', category:'all',
     scope:Object.hasOwn(scopeNames,address.unit)?address.unit:'all',optional:'default',track:'done',
-    region:'all',route:'all',chapter:'all',showChallenges:false,roadPending:false,roadCompact:false,roadFolds:new Map()
+    region:'all',route:'all',chapter:'all',roadPending:false,roadCompact:false,roadFolds:new Map()
   };
 }
 function feedback(message,error=false) {
@@ -146,7 +146,6 @@ function navigate() {
       filters.roadFolds=previous.roadFolds;
     }
   }
-  else if (sameChapter) filters.search='';
   route=next;
   render(sameChapter);
   if (media.matches) $('menu').open=false;
@@ -234,11 +233,9 @@ $('main').addEventListener('change',event=>{
     render(true); return;
   }
   if (node.id==='mode') {
-    const id=node.id==='mode'?'mode':'activeRun',value=node.value;
-    return change(()=>[{group:'settings',id,value}]);
+    return change(()=>[{group:'settings',id:'mode',value:node.value}]);
   }
   if (node.id==='officer-jump') location.hash='#/officers'+(node.value?'/'+node.value:'');
-  if (node.id==='show-high') {filters.showChallenges=node.checked;render(true);}
   if (node.id==='road-pending') {filters.roadPending=node.checked;render(true);}
 });
 $('main').addEventListener('click',event=>{
@@ -249,8 +246,7 @@ $('main').addEventListener('click',event=>{
   const segment=event.target.closest('[data-road-segment]');
   if (segment?.hash===location.hash&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey) {
     event.preventDefault();
-    if (filters.search) navigate();
-    else locate();
+    locate();
   }
   const button=event.target.closest('button');
   if (!button) return;

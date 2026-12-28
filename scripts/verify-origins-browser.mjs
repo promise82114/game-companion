@@ -66,6 +66,11 @@ try {
   await text(tab,'#feedback',/進度儲存在此瀏覽器/);
   await text(tab,'#main h1',/攻略首頁/);
   assert.equal(await tab.locator('#first-route, #current-battle').count(),0);
+  assert.equal(await tab.locator('#main .summary a').count(),3);
+  assert.equal(await tab.locator('#main #mode').count(),0);
+  await tab.locator('#search').fill('活力香');
+  await tab.locator('#entry-mission-wei-training-1 a').waitFor();
+  await tab.getByRole('button',{name:'清除搜尋'}).click();
   const readGeometry=()=>{const b=document.querySelector('.workspace').getBoundingClientRect();return {x:b.x,w:b.width,over:document.documentElement.scrollWidth>innerWidth};};
   assert.deepEqual(await tab.evaluate(readGeometry),{x:244,w:1196,over:false});
   await tab.locator('#main a[href="#/roadmap/ch01"]').click();
@@ -104,6 +109,9 @@ try {
   await navigate(tab,'#/','攻略首頁');
   await navigate(tab,'#/roadmap/wei-ch05','第 5 章');
   assert.equal(await tab.locator('[data-group="runSteps"], a:has-text("返回遊玩進度")').count(),0);
+  assert.equal(await tab.locator('#main #search, #main #show-high, #main a[href^="#/ultimate"]').count(),0);
+  assert.equal(await checkbox(tab,'done','mount-lightning').count(),0);
+  assert.doesNotMatch(await tab.locator('#main').innerText(),/究極|高難/);
   cases.push('首頁無遊玩定位／自由切章／桌面外框');
 
   await navigate(tab,'#/roadmap/ch01','第 1 章');
@@ -144,6 +152,8 @@ try {
   await navigate(tab,'#/recovery','回溯查漏');
   await tab.locator('#main a[href="#/ultimate/base/challenge-wei-ch05-huarong-gear"]').click();
   await text(tab,'#entry-challenge-wei-ch05-huarong-gear',/魏普通華容道/);
+  await tab.locator('#entry-challenge-wei-ch05-huarong-gear summary').click();
+  await text(tab,'#entry-challenge-wei-ch05-huarong-gear',/先救有敗走風險的友將/);
   cases.push('改命勢力分頁／獨立勾選／普通華容道查漏');
 
   await navigate(tab,'#/roadmap/ch01/ch01-zhang-fei','第 1 章');
@@ -181,26 +191,23 @@ try {
   assert.ok(await tab.locator('#entry-ch02-you .phase').first().locator('[data-inline="mission-ji"]').isVisible());
   await openSegment(tab,'coins');
   const coinsSegment=segment(tab,'coins');
-  assert.match(await coinsSegment.innerText(),/0 \/ 22/);
+  assert.match(await coinsSegment.innerText(),/0 \/ 21/);
   const coinRows=tab.locator('.chapter-coin-list li');
-  assert.equal(await coinRows.count(),22);
+  assert.equal(await coinRows.count(),21);
+  assert.equal(await tab.locator('.chapter-coin-list a[href^="#/ultimate"]').count(),0);
   await tab.locator('.chapter-coin-checks > summary').click();
   assert.equal(await tab.locator('.coin-check input[type="checkbox"]').count(),0);
   await tab.locator('.coin-check').first().waitFor();
   await navigate(other,'#/collections/coin/coin-ground-you-16','收藏清單');
   await check(other,'done','coin-ground-you-16');
-  await text(tab,'[data-road-segment][href$="/segment-coins"] .segment-count',/^1 \/ 22$/);
+  await text(tab,'[data-road-segment][href$="/segment-coins"] .segment-count',/^1 \/ 21$/);
   assert.match(await coinRows.filter({hasText:'幽州古錢幣 16'}).innerText(),/1 枚 · 已確認/);
   await check(other,'done','coin-ground-you-16',false);
-  await text(tab,'[data-road-segment][href$="/segment-coins"] .segment-count',/^0 \/ 22$/);
+  await text(tab,'[data-road-segment][href$="/segment-coins"] .segment-count',/^0 \/ 21$/);
   await openSegment(tab,'missions');
   const missionMeter='#main [data-road-segment][href$="/segment-missions"] .segment-count';
   await text(tab,missionMeter,/^0 \/ 2$/);
-  await tab.locator('#search').fill('活力香');
   await text(tab,'[data-inline="mission-wei-training-1"]',/元化加入後.*活力香/);
-  await text(tab,missionMeter,/^0 \/ 2$/);
-  await openSegment(tab,'missions');
-  assert.equal(await tab.locator('#search').inputValue(),'');
   await check(tab,'done','mission-wei-training-1');
   await text(tab,missionMeter,/^1 \/ 2$/);
   assert.equal(await segment(tab,'missions').evaluate(el=>el.style.getPropertyValue('--segment-progress')),'50%');
@@ -218,6 +225,7 @@ try {
   assert.equal(await missionSection.locator(':scope > details').count(),0);
   for (const id of remaining.slice(1)) await check(tab,'done',id,false);
   await navigate(other,'#/collections/mission/mission-wei-training-1','收藏清單');
+  assert.equal(await other.locator('#mode').inputValue(),'trophy');
   await other.waitForFunction(()=>document.querySelector('#entry-mission-wei-training-1 input[data-id="mission-wei-training-1"]')?.checked===true);
   await check(other,'done','mission-wei-training-1',false);
   await tab.waitForFunction(()=>document.querySelector('[data-id="mission-wei-training-1"]')?.checked===false);
@@ -350,6 +358,7 @@ try {
   assert.equal(await checkbox(tab,'mastered','art-base-sword-1').isChecked(),false);
   await navigate(tab,'#/dlc/dlc-dong','董卓');
   await text(tab,'#main',/本篇第一章後|待完成張角篇/);
+  assert.equal(await tab.locator('#main #search, #main #show-high, #main a[href^="#/ultimate"]').count(),0);
   await navigate(tab,'#/collections/secret/secret-rain-chaos','收藏清單');
   await check(tab,'done','secret-rain-chaos');
   assert.equal(await checkbox(tab,'used','secret-rain-chaos').isChecked(),false);
@@ -405,12 +414,11 @@ try {
   await navigate(tab,'#/roadmap/fates/shu','改命、結局與通關後');
   await tab.waitForFunction(()=>document.querySelector('#entry-fate-shu-ch05-changban [data-group="done"]')?.checked===true);
   await navigate(tab,'#/','攻略首頁');
-  await text(tab,'.summary',/55\/56/);
   await text(tab,'.summary',/43\/44[\s\S]*12\/12/);
   await navigate(tab,'#/trophies/base/trophy-base-01','PS5 獎盃');
   await check(tab,'trophies','trophy-base-01');
   await navigate(tab,'#/','攻略首頁');
-  await text(tab,'.summary',/56\/56/);
+  await text(tab,'.summary',/44\/44[\s\S]*12\/12/);
   cases.push('拒絕其他遊戲／下載失敗停止套用／過期預覽／未知 ID 保留／43＋12 與實際白金');
 
   await tab.evaluate(()=>{

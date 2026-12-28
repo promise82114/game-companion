@@ -22,7 +22,7 @@ export const objectives = {
   'wei-ch03-emperor':'馬車抵脫離點。馬車毀壞或曹操敗走即告失敗。',
   'wu-ch03-nanyang':'突破劉表部隊，孫堅要存活；不要拖到敵方援軍抵達。',
   'wu-ch03-fan':'擊破黃祖，保孫堅、孫策、周瑜。',
-  'wu-ch03-xiangyang':'完成故事所顯示的撤退或改命目標。究極可選攻下劉表。',
+  'wu-ch03-xiangyang':'完成故事所顯示的撤退或改命目標。',
   'wu-ch03-xiaopei':'擊敗劉備；紀靈與孫策須留場。',
   'wu-ch03-lujiang':'打倒陸康或奪取全部據點；孫策與孫權須存活。',
   'wu-ch03-danyang':'帶周瑜到撤離點。周瑜敗走即失敗。',
@@ -69,9 +69,9 @@ export const objectives = {
   'shu-ch05-chibi':'擊敗曹操。保住劉備、孫權、諸葛亮、周瑜。',
   'shu-ch05-huarong':'在曹操抵脫離點之前擊敗他。',
   'dlc-zhang-rescue':'救出張角並護送至撤離地點。',
-  'dlc-zhang-qing':'完成平定；究極挑戰額外要求三處平民都沒有敗走。',
+  'dlc-zhang-qing':'完成平定。',
   'dlc-dong-luoyang':'護送董卓離開危險區，準備接續後半戰。',
   'dlc-dong-luoyang-boss':'擊敗呂布、貂蟬。',
-  'dlc-yuan-emperor':'奪回馬車並護送。究極時限制全程血量。',
+  'dlc-yuan-emperor':'奪回馬車並護送。',
   'dlc-lu-xu':'擊敗曹操，呂布須存活。'
 };
