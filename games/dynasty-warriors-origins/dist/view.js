@@ -217,18 +217,36 @@ function battleSegment(battle,chapterWindows) {
 }
 const roadmapDone=(progress,row)=>isChecked(progress,row.kind==='trophy'?'trophies':'done',row.id);
 const pendingRoadRows=(progress,rows,filters)=>filters.roadPending?rows.filter(row=>!roadmapDone(progress,row)):rows;
+const battlePhaseLabels={before:'戰前',combat:'戰中',after:'戰後'};
+const battlePhaseTarget=(battle,phase)=>'phase-'+battle.id+'-'+phase;
+const battlePhaseAnchor=(battle,phase)=>' id="entry-'+battlePhaseTarget(battle,phase)+'" tabindex="-1"';
+const phaseNavThreshold=8;
+function battlePhaseNav(segment,target) {
+  if (!segment.battle||Math.max(segment.before.length,
+    segment.after.length+segment.ground.length+segment.attachedTrophies.length)<phaseNavThreshold) return '';
+  const battle=segment.battle;
+  const stage=stageOf(battle);
+  return '<nav class="battle-phase-nav" aria-label="'+esc(battle.nameZh+'段內捷徑')+'">'+
+    Object.entries(battlePhaseLabels).map(([phase,label])=>{
+      const anchor=battlePhaseTarget(battle,phase);
+      return '<a data-road-phase-link href="'+roadLink(stage,anchor)+'"'+
+        (target===anchor?' aria-current="location"':'')+'>'+label+'</a>';
+    }).join('')+'</nav>';
+}
 function phaseSummary(progress,rows) {
   const checks=[...new Map(rows.map(row=>[row.id,row])).values()];
   return {total:checks.length,count:checks.filter(row=>roadmapDone(progress,row)).length};
 }
-function phasePart(progress,rows,label,key,content,filters) {
+function phasePart(progress,battle,phase,rows,content,filters) {
   const {count,total}=phaseSummary(progress,rows);
   const complete=total>0&&count===total;
+  const key=phase+'-'+battle.id;
   const manual=filters.roadFolds?.get(key);
   const open=manual?.complete===complete?manual.open:!complete;
   const status=total?count+' / '+total+' · '+(complete?'已核對完':'還缺 '+(total-count)+' 項'):'';
-  return '<section class="phase"><details data-road-phase="'+key+'" data-phase-complete="'+complete+'"'+(open?' open':'')+'>'+
-    '<summary class="road-phase-summary"><strong>'+label+'</strong><span class="segment-count">'+status+'</span></summary>'+content+'</details></section>';
+  return '<section class="phase battle-phase"'+battlePhaseAnchor(battle,phase)+'><details data-road-phase="'+key+
+    '" data-phase-complete="'+complete+'"'+(open?' open':'')+'><summary class="road-phase-summary"><strong>'+
+    battlePhaseLabels[phase]+'</strong><span class="segment-count">'+status+'</span></summary>'+content+'</details></section>';
 }
 const noPending='<p class="muted">目前沒有待核對項目。</p>';
 function roadItems(progress,rows,filters,target) {
@@ -242,7 +260,7 @@ function battleCard(progress,segment,filters,target) {
     (roadItems(progress,before,filters,target)||(filters.roadPending?noPending:''));
   const instructions='<div class="battle-instructions">'+(battle.objective?'<p><strong>目標與保護對象</strong> '+esc(battle.objective)+'</p>':'')+
     para(battle.action)+'</div>';
-  const combat='<section class="phase battle-combat"><h3>戰中</h3>'+
+  const combat='<section class="phase battle-phase battle-combat"'+battlePhaseAnchor(battle,'combat')+'><h3>'+battlePhaseLabels.combat+'</h3>'+
     (filters.roadPending&&done(progress,battle.id)?'<p class="muted">已通關</p>':control(progress,'done',battle.id,'曾完成・'+battle.nameZh))+
     (done(progress,battle.id)?'<details data-view-fold="combat-'+battle.id+'"><summary>回看戰中攻略</summary>'+instructions+'</details>':instructions)+
     (flag&&(!filters.roadPending||!done(progress,flag.id))?'<div class="phase" id="entry-'+flag.id+'" tabindex="-1"><h4>'+esc(flag.nameZh)+'</h4>'+
@@ -253,8 +271,8 @@ function battleCard(progress,segment,filters,target) {
   const rewards=para(battle.after)+(roadItems(progress,[...after,...attachedTrophies],filters,target)+
     (training?'<h4>鍛鍊場</h4>'+training:'')||(filters.roadPending?noPending:''));
   return '<div class="battle-body" id="entry-'+battle.id+'" tabindex="-1">'+
-    phasePart(progress,before,'戰前','before-'+battle.id,prepare,filters)+combat+
-    phasePart(progress,[...after,...attachedTrophies,...ground],'戰後','after-'+battle.id,rewards,filters)+
+    phasePart(progress,battle,'before',before,prepare,filters)+combat+
+    phasePart(progress,battle,'after',[...after,...attachedTrophies,...ground],rewards,filters)+
     '<p class="muted">'+source(battle)+'</p></div>';
 }
 
@@ -299,14 +317,15 @@ function chapterSection(progress,segment,filters,target) {
   const isCoins=segment.id==='segment-coins';
   const rows=pendingRoadRows(progress,segment.rows,filters);
   const heading=(segment.battle?iconFor(segment.battle):'')+esc(segment.label);
+  const phaseNav=battlePhaseNav(segment,target);
   const content=segment.battle?battleCard(progress,segment,filters,target):isCoins?
     (rows.length?'<p class="muted chapter-coin-note">完成度按來源筆數計算。</p><ul class="chapter-coin-list">'+rows.map(row=>'<li>'+go(row.id)+' <span class="muted">'+
       row.coins+' 枚 · '+(done(progress,row.id)?'已確認':'未確認')+'</span></li>').join('')+'</ul>':filters.roadPending&&total===count&&total?noPending:''):
     '<div class="chapter-list">'+(roadItems(progress,rows,filters,target)||(filters.roadPending?noPending:''))+'</div>';
   const alert=warning(segment.battle?.warning);
   const body=total&&count===total?alert+'<details data-view-fold="'+segment.id+'"><summary class="segment-summary" id="summary-'+segment.id+'">'+
-    heading+' <span class="segment-count">'+count+' / '+total+' · 回看</span></summary>'+content+'</details>':
-    '<h2 class="battle-title kind-heading">'+heading+'</h2>'+alert+content;
+    heading+' <span class="segment-count">'+count+' / '+total+' · 回看</span></summary>'+phaseNav+content+'</details>':
+    '<h2 class="battle-title kind-heading">'+heading+'</h2>'+phaseNav+alert+content;
   const checks=segment.checks?.length?'<details class="chapter-coin-checks" data-view-fold="chapter-coin-checks"><summary>PS5 待核窗口</summary>'+
     segment.checks.map(coinCheckContent).join('')+'</details>':'';
   return '<article class="battle chapter-section" id="entry-'+segment.id+'" tabindex="-1">'+body+checks+'</article>';
@@ -333,7 +352,8 @@ function roadmap(progress,route,filters) {
   const segments=chapterSections.get(stage.id);
   const target=byId.get(route.target);
   const battleTarget=target?.beforeId||target?.battleId||target?.guide;
-  const active=segments.find(segment=>segment.id===route.target||segment.battle?.id===route.target)||
+  const active=segments.find(segment=>segment.id===route.target||segment.battle?.id===route.target||
+    segment.battle&&Object.keys(battlePhaseLabels).some(phase=>battlePhaseTarget(segment.battle,phase)===route.target))||
     segments.find(segment=>segment.battle?.id&&segment.battle.id===battleTarget)||
     segments.find(segment=>segment.rows.some(row=>row.id===route.target))||segments[0];
   const condition=!isBase?visionPrerequisite(progress,stage.id):stage.chapter===3?
@@ -343,9 +363,9 @@ function roadmap(progress,route,filters) {
     (isBase?
       link('#/roadmap/fates','回溯與結局')+link('#/collections/mission','任務清單'):link('#/collections/training-ground','鍛鍊場'))+
     link('#/collections/music','音樂目錄')+'</div>';
-  const chapterSetup='<div class="toolbar"><label class="check"><input type="checkbox" id="road-pending" '+
-    (filters.roadPending?'checked':'')+'>只看未核對</label><button type="button" id="road-compact" aria-pressed="'+
-    Boolean(filters.roadCompact)+'">緊湊清單</button></div>';
+  const chapterSetup='<div class="toolbar roadmap-toolbar" role="group" aria-label="章內查漏顯示">'+
+    '<button type="button" id="road-pending" aria-pressed="'+Boolean(filters.roadPending)+'">只看未核對</button>'+
+    '<button type="button" id="road-compact" aria-pressed="'+Boolean(filters.roadCompact)+'">緊湊清單</button></div>';
   return heading+warning(condition)+segmentNav(progress,stage,segments,active)+chapterSetup+
     segments.map(segment=>chapterSection(progress,segment,filters,route.target)).join('')+related;
 }

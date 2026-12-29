@@ -126,8 +126,9 @@ function locate() {
     for(let parent=target;parent&&parent!==$('main');parent=parent.parentElement) {
       if (parent.tagName==='DETAILS') parent.open=true;
     }
-    target.scrollIntoView({block:target.classList.contains('chapter-section')?'start':'center'});
-    target.focus({preventScroll:true});
+    target.scrollIntoView({block:target.matches('.chapter-section, .battle-phase')?'start':'center'});
+    const focusTarget=target.querySelector(':scope > details > .road-phase-summary')||target;
+    focusTarget.focus({preventScroll:true});
   } else {
     scrollTo(0,0);
     $('main').focus({preventScroll:true});
@@ -236,21 +237,24 @@ $('main').addEventListener('change',event=>{
     return change(()=>[{group:'settings',id:'mode',value:node.value}]);
   }
   if (node.id==='officer-jump') location.hash='#/officers'+(node.value?'/'+node.value:'');
-  if (node.id==='road-pending') {filters.roadPending=node.checked;render(true);}
 });
 $('main').addEventListener('click',event=>{
   const phase=event.target.closest('[data-road-phase] > summary')?.parentElement;
   if (phase&&!event.defaultPrevented) {
     filters.roadFolds.set(phase.dataset.roadPhase,{open:!phase.open,complete:phase.dataset.phaseComplete==='true'});
   }
-  const segment=event.target.closest('[data-road-segment]');
-  if (segment?.hash===location.hash&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey) {
+  const jump=event.target.closest('[data-road-segment], [data-road-phase-link]');
+  if (jump?.hash===location.hash&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey) {
     event.preventDefault();
     locate();
   }
   const button=event.target.closest('button');
   if (!button) return;
-  if (button.id==='road-compact') {filters.roadCompact=!filters.roadCompact;render(true);return;}
+  if (button.id==='road-pending'||button.id==='road-compact') {
+    const filter=button.id==='road-pending'?'roadPending':'roadCompact';
+    filters[filter]=!filters[filter];
+    render(true);return;
+  }
   if (button.dataset.collectionLayout&&button.getAttribute('aria-pressed')==='false') {
     return change(()=>[{group:'settings',id:'collectionLayout',value:button.dataset.collectionLayout}]);
   }

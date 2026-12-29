@@ -89,7 +89,8 @@ try {
   const villageRow=villageBefore.locator('[data-inline="bond-event-guan-yu-1"]');
   await villageRow.locator(':scope > details > summary').press('Enter');
   await villageRow.locator('.details').waitFor();
-  await tab.locator('#road-pending').check();
+  await tab.locator('#road-pending').click();
+  assert.equal(await tab.locator('#road-pending').getAttribute('aria-pressed'),'true');
   assert.equal(await tab.locator(villageMeter).innerText(),initialVillageMeter);
   await check(tab,'done','bond-event-guan-yu-1');
   await villageRow.waitFor({state:'detached'});
@@ -98,7 +99,8 @@ try {
   await tab.locator('#undo').click();
   await villageRow.waitFor({state:'visible'});
   assert.equal(await tab.locator(villageMeter).innerText(),initialVillageMeter);
-  await tab.locator('#road-pending').uncheck();
+  await tab.locator('#road-pending').click();
+  assert.equal(await tab.locator('#road-pending').getAttribute('aria-pressed'),'false');
   await tab.locator('#road-compact').click();
   cases.push('戰前手動收合只改畫面／緊湊詳情可鍵盤開啟／只看未核對保留分母／完成與撤銷');
   assert.equal(await tab.locator('#stage-nav a').count(),12);
@@ -113,6 +115,24 @@ try {
   assert.equal(await checkbox(tab,'done','mount-lightning').count(),0);
   assert.doesNotMatch(await tab.locator('#main').innerText(),/究極|高難/);
   cases.push('首頁無遊玩定位／自由切章／桌面外框');
+
+  await navigate(tab,'#/roadmap/wei-ch04','第 4 章');
+  await openSegment(tab,'wei-ch04-wan');
+  const wanPhaseNav=tab.locator('#entry-segment-wei-ch04-wan > h2 + .battle-phase-nav');
+  assert.equal(await wanPhaseNav.locator('a').count(),3);
+  const wanBefore=tab.locator('[data-road-phase="before-wei-ch04-wan"]');
+  const wanMeter=segment(tab,'wei-ch04-wan').locator('.segment-count');
+  const initialWanCount=await wanMeter.innerText();
+  await wanBefore.locator(':scope > summary').click();
+  await wanPhaseNav.getByRole('link',{name:'戰中'}).press('Enter');
+  await tab.waitForFunction(()=>document.activeElement?.id==='entry-phase-wei-ch04-wan-combat',null,{timeout:8000});
+  assert.equal(await wanPhaseNav.getByRole('link',{name:'戰中'}).getAttribute('aria-current'),'location');
+  assert.equal(await wanBefore.getAttribute('open'),null);
+  await wanPhaseNav.getByRole('link',{name:'戰後'}).click();
+  await tab.waitForFunction(()=>document.activeElement?.closest('.battle-phase')?.id==='entry-phase-wei-ch04-wan-after',null,{timeout:8000});
+  assert.equal(await wanMeter.innerText(),initialWanCount);
+  assert.equal(await checkbox(tab,'done','wei-ch04-wan').isChecked(),false);
+  cases.push('長戰役三段同頁錨點／鍵盤與焦點定位／保留收合與進度');
 
   await navigate(tab,'#/roadmap/ch01','第 1 章');
   await openSegment(tab,'ch01-wan');

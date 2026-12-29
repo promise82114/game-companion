@@ -62,6 +62,22 @@ main { padding: 6px 0 48px; min-width: 0; }
 .battle-body { padding: 2px 12px 10px; }
 .chapter-section { scroll-margin-block-start: 16px; }
 .chapter-section > h2 { margin: 0; justify-content: flex-start; }
+.battle-phase { scroll-margin-block-start: 16px; }
+.battle-phase-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 12px 6px; }
+.battle-phase-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding-inline: 10px;
+  border-radius: 5px;
+  font-size: var(--gc-type-ui);
+  text-decoration: none;
+}
+.battle-phase-nav a[aria-current="location"] {
+  background: var(--selected);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .chapter-list { padding-inline: 12px; }
 .chapter-section > .warning, .chapter-coin-checks { margin: 6px 12px 10px; }
 .segment-summary { padding: 8px 12px; font-weight: 650; }
@@ -122,7 +138,13 @@ details > summary { padding: 4px 0; }
   padding: 8px 4px;
   color: var(--link);
 }
-#road-compact[aria-pressed="true"] { background: var(--selected); font-weight: 650; }
+.roadmap-toolbar button { min-height: 44px; padding-inline: 12px; }
+.roadmap-toolbar button[aria-pressed="true"] {
+  background: var(--selected);
+  border-color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .empty { padding: 14px; border: 1px solid var(--line); }
 .segment-nav {
   display: grid;
@@ -193,6 +215,7 @@ th:first-child { width: 3em; }
   .compact-list { grid-template-columns: minmax(0,1fr); }
   .compact-check, .compact-row summary { min-height: 44px; }
   .roadmap-compact-row:has(> details) > .check, .roadmap-compact-row > details > summary { min-height: 44px; }
+  .battle-phase-nav a { min-height: 44px; }
   .segment-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .segment-nav a { flex-wrap: wrap; }
 }
