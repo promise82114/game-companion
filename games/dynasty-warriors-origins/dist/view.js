@@ -1,4 +1,4 @@
-import {allRows,awardItems,battles,byId,byStage,categories,challenges,entries,gaps,identifiedCoinTotal,ps5Checks,replayNames,routeNames,
+import {awardItems,battles,byId,byStage,categories,challenges,entries,gaps,identifiedCoinTotal,ps5Checks,replayNames,routeNames,
   scopeNames,sources,sourceURL,stageOf,stages,trophies} from './data.js';
 import {challengeResultId,challengeRewardId,clearedBase,coinTotal,dataVersion,done,isChecked,read,tally,trophyStats,visionPrerequisite} from './model.js';
 import {challengeRewardTypes} from './challenges.js';
@@ -146,8 +146,6 @@ function matches(progress, row, filters, target) {
     (!filters.route||filters.route==='all'||stageOf(row)?.route===filters.route) &&
     (!filters.chapter||filters.chapter==='all'||String(stageOf(row)?.chapter||row.chapter)===filters.chapter);
 }
-const list = (rows,label,body,large=false) => rows.length?'<div class="'+(large?'long-list':'list')+'" aria-label="'+esc(label)+'">'+
-  (large?'<div class="list-title">'+esc(label)+' · '+rows.length+' 筆</div>':'')+rows.map(body).join('')+'</div>':empty;
 function coinPanel(progress) {
   const subtotal=coinTotal(progress);
   return '<details class="panel collection-coin-panel" data-view-fold="collection-coins"><summary>古錢對帳 · 已勾 <strong id="coin-total">'+subtotal+
@@ -157,34 +155,34 @@ function coinPanel(progress) {
     '<div class="links">'+link('#/officers','武將情誼')+link('#/collections/request','委託')+
     link('#/data/guide/coin-ps5','PS5 古錢回收窗口')+'</div></details>';
 }
-function home(progress,filters) {
+function home(progress) {
   const stats=trophyStats(progress);
-  const searching=Boolean(filters.search.trim());
   const mainBattles=battles.filter(row=>row.scope==='base');
   const baseCollections=collectionPool.filter(row=>collectionScope(row)==='base');
+  const feature=(href,name,description)=>'<a class="home-feature" href="'+esc(href)+'"><strong>'+esc(name)+
+    '</strong><small>'+esc(description)+'</small></a>';
   return '<div class="home-content">'+title('首頁')+
     '<nav class="home-primary" aria-label="主要功能">'+
     '<a class="home-entry home-story home-roadmap" href="#/roadmap/ch01"><span><strong>本篇 Roadmap</strong>'+
-    '<small>從第一章開始</small></span><span class="home-count">已勾戰役 <b>'+tally(progress,mainBattles)+' / '+mainBattles.length+'</b></span></a>'+
+    '<small>從第一章開始，按戰前、戰中、戰後順序遊玩。</small></span>'+
+    '<span class="home-count">已勾戰役 <b>'+tally(progress,mainBattles)+' / '+mainBattles.length+'</b></span></a>'+
     '<a class="home-entry home-story" href="#/dlc/dlc-zhang"><span><strong>夢幻四英傑</strong>'+
-    '<small>從張角篇開始</small></span></a>'+
-    '<a class="home-entry" href="#/collections/base"><span><strong>收藏清單</strong><small>按分類查看缺項</small></span>'+
+    '<small>從張角篇開始，查看追加故事與各篇軍略。</small></span></a>'+
+    '<a class="home-entry" href="#/collections/base"><span><strong>收藏清單</strong><small>按分類查缺項，從詳情跳回取得位置。</small></span>'+
     '<span class="home-count">本篇已勾 <b>'+tally(progress,baseCollections)+' / '+baseCollections.length+'</b></span></a>'+
-    '<a class="home-entry" href="#/trophies/base"><span><strong>獎盃列表</strong><small>查看條件與待完成獎盃</small></span>'+
+    '<a class="home-entry" href="#/trophies/base"><span><strong>獎盃列表</strong><small>查看跳盃條件，從追蹤進度查缺項。</small></span>'+
     '<span class="home-count">本篇已跳盃 <b>'+stats.base+' / '+trophies.filter(row=>row.scope==='base').length+'</b></span></a></nav>'+
-    '<section class="home-search" aria-label="全站搜尋"><label for="search">全站搜尋</label>'+
-    '<div class="home-search-controls"><input id="search" type="search" value="'+esc(filters.search)+
-    '" placeholder="例如 長阪、古錢 #01" autocomplete="off">'+
-    '<button type="button" data-action="reset"'+(searching?'':' hidden')+'>清除搜尋</button></div>'+
-    (searching?'<div class="home-search-results">'+globalResults(filters.search)+'</div>':'')+'</section>'+
-    '<nav class="home-secondary" aria-label="通關後功能">'+
-    '<a class="home-entry" href="#/roadmap/postgame"><strong>通關後</strong><small>跨章補漏與改命</small></a></nav></div>';
-}
-
-function globalResults(search) {
-  const rows=allRows.filter(row=>searchHit(row,search));
-  return list(rows,'全站搜尋',row=>wrapper(row.id,link(rowHref(row),row.nameZh)+sub(row)+'<p class="muted">'+
-    esc(scopeNames[row.scope]+' · '+(stageOf(row)?.title||categories[row.kind]||'攻略'))+'</p>'),rows.length>=30);
+    '<div class="home-guide">'+
+    '<nav aria-labelledby="home-reference"><h2 id="home-reference">遊玩查閱</h2>'+
+    feature('#/officers','武將情誼','按武將查交流、書信、修練和委託。')+
+    feature('#/tips','攻略與刷取','查看練等、刷取和特定條件的做法。')+
+    feature('#/data','來源與覆蓋','查資料來源、收錄範圍與待查證項目。')+'</nav>'+
+    '<nav class="home-secondary" aria-labelledby="home-postgame"><h2 id="home-postgame">首通後再看</h2>'+
+    feature(replayLink('postgame'),'通關後','找首通後解鎖的內容與跨章補漏位置。')+
+    feature('#/ultimate','究極挑戰','查看指定戰役的挑戰條件與獎勵種類。')+
+    '<div class="home-fates"><strong>改命</strong><small>依勢力查看改命條件與後續流程。</small>'+
+    '<div class="links">'+['wei','wu','shu'].map(route=>link(replayLink('fate-'+route),replayLabels['fate-'+route])).join('')+
+    '</div></div></nav></div></div>';
 }
 
 const roadRoutines={
@@ -842,7 +840,7 @@ export function page(progress,route,filters) {
   if (route.view==='ultimate') return ultimate(progress,route,filters);
   if (route.view==='tips') return tipsPage();
   if (route.view==='data') return dataPage(progress);
-  return home(progress,filters);
+  return home(progress);
 }
 export function navLinks(scope) {
   const available=stages.filter(stage=>stage.scope===scope);

@@ -13,6 +13,7 @@ const filterFields={'state':'state','category':'category','scope':'scope','optio
   'collection-kind':'collectionKind','track':'track','region':'region','route-filter':'route','chapter-filter':'chapter'};
 let progress=fresh(), ready=false, blocked=false, pending=false, refreshNeeded=false, undo=null, retry=null, review=null;
 let route=readRoute(), filters=defaultFilters(route);
+let searchComposing=false, searchRenderPending=false;
 const store=createStore(config,{clone:value=>structuredClone(value)},()=> {
   if (pending||!ready) refreshNeeded=true;
   else refresh().catch(error=>feedback(error.message,true));
@@ -77,6 +78,12 @@ function focusKey(element) {
   return '';
 }
 function render(preserve=false) {
+  if (preserve&&searchComposing) {
+    searchRenderPending=true;
+    return;
+  }
+  searchComposing=false;
+  searchRenderPending=false;
   const main=$('main');
   const active=document.activeElement;
   const keepsFocus=preserve&&main.contains(active);
@@ -219,9 +226,23 @@ function toggleInput(node) {
   const group=node.dataset.group,id=node.dataset.id,value=node.checked;
   return change(()=>[{group,id,value}]);
 }
+function applySearch(input) {
+  if (searchComposing||input!==$('search')||input.value===filters.search&&!searchRenderPending) return;
+  filters.search=input.value;
+  render(true);
+}
+$('main').addEventListener('compositionstart',({target})=>{
+  if (target.id==='search') searchComposing=true;
+});
+$('main').addEventListener('compositionend',({target})=>{
+  if (target.id!=='search') return;
+  searchComposing=false;
+  // The browser may send the final input after compositionend.
+  setTimeout(()=>applySearch(target),0);
+});
 $('main').addEventListener('input',event=>{
   const {target}=event;
-  if (target.id==='search') {filters.search=target.value;render(true);}
+  if (target.id==='search'&&!event.isComposing) applySearch(target);
 });
 $('main').addEventListener('change',event=>{
   const node=event.target;
@@ -258,7 +279,6 @@ $('main').addEventListener('click',event=>{
     if (route.view!=='roadmap'&&route.view!=='dlc') route={...route,target:''};
     filters=defaultFilters(route);
     render(true);
-    if (route.view==='home') $('search').focus({preventScroll:true});
   }
 });
 function setCollectionDetail(button,expanded) {

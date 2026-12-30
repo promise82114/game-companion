@@ -60,13 +60,12 @@ main { padding: 6px 0 48px; min-width: 0; }
 .home-story strong { font-size: var(--gc-type-subheading); }
 .home-roadmap { background: #e9dfcc; border-color: #cbb999; }
 .home-roadmap:hover { background: #e2d4ba; }
-.home-search { margin-block: 22px; }
-.home-search label { display: block; margin-bottom: 4px; font-weight: 600; }
-.home-search-controls { display: flex; flex-wrap: wrap; gap: 6px; }
-.home-search-controls input { flex: 1 1 205px; max-width: 400px; min-width: 0; min-height: 44px; }
-.home-search-controls button { min-height: 44px; }
-.home-search-results { margin-top: 8px; }
-.home-secondary { padding-top: 14px; border-top: 1px solid var(--line); }
+.home-guide { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; margin-top: 24px; }
+.home-guide nav { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+.home-feature, .home-fates { display: block; min-height: 44px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.home-feature { border-radius: 5px 5px 0 0; }
+.home-feature small, .home-fates small { font-size: var(--gc-type-meta); }
+.home-fates .links a { min-height: 44px; }
 .actions, .links, .toolbar, .summary, .checks { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .toolbar { align-items: end; padding: 11px 0; }
 .toolbar label, .field { display: grid; gap: 3px; }
@@ -261,6 +260,7 @@ th:first-child { width: 3em; }
   h1 { font-size: 22px; }
   .home-primary { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .home-story { min-height: 72px; }
+  .home-guide { grid-template-columns: minmax(0, 1fr); }
   button, input:not([type=checkbox]), select, .check { min-height: 44px; }
   .page-tabs a, .officer-links a { min-height: 44px; }
   .summary a { flex: 1 1 130px; }

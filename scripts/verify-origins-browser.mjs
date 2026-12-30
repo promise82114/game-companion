@@ -71,9 +71,12 @@ try {
   assert.deepEqual(await homePrimary.locator('a').evaluateAll(links=>links.map(link=>link.hash)),
     ['#/roadmap/ch01','#/dlc/dlc-zhang','#/collections/base','#/trophies/base']);
   assert.deepEqual(await homeSecondary.locator('a').evaluateAll(links=>links.map(link=>link.hash)),
-    ['#/roadmap/postgame']);
+    ['#/roadmap/postgame','#/ultimate','#/roadmap/fate-wei','#/roadmap/fate-wu','#/roadmap/fate-shu']);
+  assert.deepEqual(await tab.locator('.home-guide a.home-feature').evaluateAll(links=>links.slice(0,3).map(link=>link.hash)),
+    ['#/officers','#/tips','#/data']);
+  assert.equal(await tab.locator('.home-feature small').count(),5);
   assert.equal(await homePrimary.locator('.home-count').count(),3);
-  assert.equal(await tab.locator('.home-search-results').count(),0);
+  assert.equal(await tab.getByRole('searchbox').count(),0);
   assert.equal(await tab.locator('#main #mode').count(),0);
   const primaryPositions=()=>homePrimary.locator('a').evaluateAll(links=>links.map(link=>link.getBoundingClientRect().toJSON()));
   const [road,visions,collection,trophy]=await primaryPositions();
@@ -82,16 +85,37 @@ try {
   const mobileEntries=await primaryPositions();
   assert.ok(mobileEntries.every((entry,index)=>entry.x===mobileEntries[0].x&&entry.height>=44&&
     (!index||entry.y>mobileEntries[index-1].bottom)));
-  assert.ok(await tab.evaluate(()=>document.getElementById('search').getBoundingClientRect().top>
+  assert.ok(await tab.evaluate(()=>document.querySelector('.home-guide').getBoundingClientRect().top>
     document.querySelector('.home-primary').getBoundingClientRect().bottom));
   assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await tab.setViewportSize({width:1440,height:960});
+  await homePrimary.getByRole('link',{name:/收藏清單/}).click();
+  await text(tab,'#main h1',/收藏清單/);
   await tab.locator('#search').fill('活力香');
-  await tab.locator('#entry-mission-wei-training-1 a').waitFor();
-  assert.equal(await homePrimary.locator('a').count(),4);
-  await tab.getByRole('button',{name:'清除搜尋'}).click();
-  assert.equal(await tab.locator('.home-search-results').count(),0);
+  await tab.locator('#entry-mission-wei-training-1 .collection-name').waitFor();
+  await navigate(tab,'#/officers','武將情誼');
+  const search=tab.getByRole('searchbox',{name:'搜尋武將'});
+  const cao=tab.getByRole('link',{name:'曹操',exact:true});
+  const zhao=tab.getByRole('link',{name:'趙雲',exact:true});
+  await search.focus();
+  await search.evaluate(input=>{input.dataset.testComposition='active';});
+  const keyboard=await context.newCDPSession(tab);
+  await keyboard.send('Input.imeSetComposition',{text:'ㄓㄠˋ',selectionStart:4,selectionEnd:4});
+  assert.equal(await search.inputValue(),'ㄓㄠˋ');
+  assert.equal(await search.getAttribute('data-test-composition'),'active');
+  assert.equal(await cao.isVisible(),true);
+  await keyboard.send('Input.imeSetComposition',{text:'',selectionStart:0,selectionEnd:0});
+  assert.equal(await search.inputValue(),'');
+  assert.equal(await cao.isVisible(),true);
+  await keyboard.send('Input.imeSetComposition',{text:'ㄓㄠˋ',selectionStart:4,selectionEnd:4});
+  await keyboard.send('Input.insertText',{text:'趙'});
+  await cao.waitFor({state:'detached'});
+  assert.equal(await search.inputValue(),'趙');
+  assert.equal(await zhao.isVisible(),true);
   assert.equal(await tab.evaluate(()=>document.activeElement.id),'search');
+  await keyboard.detach();
+  await navigate(tab,'#/','首頁');
+  cases.push('首頁功能導覽／搜尋限清單／注音組字、取消及選字後篩選');
   const readGeometry=()=>{const b=document.querySelector('.workspace').getBoundingClientRect();return {x:b.x,w:b.width,over:document.documentElement.scrollWidth>innerWidth};};
   assert.deepEqual(await tab.evaluate(readGeometry),{x:244,w:1196,over:false});
   await tab.locator('#main a[href="#/roadmap/ch01"]').click();
@@ -135,7 +159,7 @@ try {
   assert.equal(await tab.locator('#main #search, #main #show-high, #main a[href^="#/ultimate"]').count(),0);
   assert.equal(await checkbox(tab,'done','mount-lightning').count(),0);
   assert.doesNotMatch(await tab.locator('#main').innerText(),/究極|高難/);
-  cases.push('首頁入口與本篇進度／桌面主次、手機堆疊／輸入後才顯示搜尋／自由切章');
+  cases.push('首頁入口與本篇進度／桌面主次、手機堆疊／自由切章');
 
   await navigate(tab,'#/roadmap/wei-ch04','第 4 章');
   await openSegment(tab,'wei-ch04-wan');
