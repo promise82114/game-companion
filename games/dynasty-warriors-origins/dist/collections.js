@@ -156,6 +156,7 @@ export const bondEvents = events.map(([slug,officer,label,window]) => {
   return record('bond-event-' + slug,'bond',personName(officer) + '・' + label + ' ' + slug.split('-').at(-1),
     dianWei?.[1]||'在大地圖找握手圖示，讀信後再確認交流。'+(location?'在'+location+'核對古錢 1 枚。':''),
     'bonds',{window,...linkOfficer(officer),...locateBond(window),...(coinBattle?{battleId:coinBattle,stageId:undefined}:{}),
+      ...(!dianWei?{roadRoutine:'bond',roadAction:location?'地點：'+location+'。':''}:{}),
       eventType:window.includes('來信')?'書信與交流':label==='交流'?'情誼對話':'修練受注',...(location?{
       coins:1,evidence:[...evidence('coins-early'),...evidence('bonds')]
     }:dianWei?{battleId:dianWei[0],coins:1,sourcePath:undefined,
@@ -208,12 +209,14 @@ export const baseTraining = [
     record('training-' + slug,'training',personName(officer) + '・' + target + ' ' + count,
       '先受注，再依遊戲完成指定動作。回旅店或對話確認登錄。'+(conflictingTraining[slug]||''),'bonds',{
         window,...linkOfficer(officer),...locateBond(window),eventType:'修練',
+        roadAction:conflictingTraining[slug]||'',...(!conflictingTraining[slug]?{roadRoutine:'training'}:{}),
         ...(conflictingTraining[slug]?{evidence:[...evidence('bonds','conflict'), ...evidence('training-guide','conflict')]}:{})})),
   ...supplementalTraining.map(([officer,rank,target,count,beforeId,window,locator,uncertainty])=>
     record('training-supplement-'+officer+'-'+locator,'training',personName(officer)+'・'+target+' '+count,
       '接受修練後完成標示的動作與次數，再確認登錄。'+uncertainty,'training-guide',{
         ...linkOfficer(officer),...locateBond(window||''),sourcePath:undefined,beforeId,eventType:'修練',
         window:window||undefined,
+        roadAction:uncertainty||'',...(!uncertainty?{roadRoutine:'training'}:{}),
         researchNote:'來源列於情誼第 '+rank+' 階的目標。'+(window?'':'最晚接取節點待核。'),
         evidence:evidence('training-guide',uncertainty?'conflict':'community',{sourceLocator:locator})}))
 ];
@@ -265,10 +268,13 @@ export const requests = request.map(([slug,officer,name,windows,location,rewards
   const confirmedCoins=hint?3:research?.coins??coins;
   const reward=research?.reward??rewards.find(r=>!/古錢/.test(r));
   const rewardText=confirmedCoins?'交付確認古錢 '+confirmedCoins+' 枚。':reward?'已知報酬 '+reward:'';
+  const roadAction=[research?.action||hint?.replace(/^從魏第四章宛城逃脫戰前開始，/,'')||
+    ('找'+personName(officer)+'接委託。'+(location?'地點：'+location+'。':'')),
+    !confirmedCoins&&reward?'報酬：'+reward+'。':''].join('');
   return record('request-'+slug,'request',research?.nameZh||name,
     [research?.action||hint||personName(officer)+'的委託',research?.action?'':location,'交付後核對紀錄',rewardText].filter(Boolean).join(' · '),
     'bonds',{...where,window,region:research?.region??regions.find(([,label])=>label===location)?.[0],eventType:'委託',
-      reward,coins:confirmedCoins,...linkOfficer(officer),...(rewardText?{}:{researchNote:'交付報酬待 PS5 核對。'}),
+      reward,coins:confirmedCoins,roadAction,...linkOfficer(officer),...(rewardText?{}:{researchNote:'交付報酬待 PS5 核對。'}),
       ...(research?.nameZh?{aliases:[name]}:{}),
       ...(research?.beforeId?{beforeId:research.beforeId}:{}),
       ...(research?.evidence?{sourcePath:undefined,evidence:research.evidence}:hint?

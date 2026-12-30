@@ -174,18 +174,28 @@ function globalResults(search) {
     esc(scopeNames[row.scope]+' · '+(stageOf(row)?.title||categories[row.kind]||'攻略'))+'</p>'),rows.length>=30);
 }
 
-function inline(progress,row,compact=false,target='',sharedCondition=false) {
+const roadRoutines={
+  bond:{title:'武將交流',action:'在大地圖找握手圖示，有來信時先讀信。'},
+  training:{title:'武將修練',action:''}
+};
+function inline(progress,row,compact=false,target='',options={}) {
   const stepDone=done(progress,row.id);
   const catalogRow=['mission','record','music','training-ground','bond','letter','request'].includes(row.kind);
-  const action=row.kind==='training-ground'?row.action.replace('最高難度的推薦境界另列。',''):catalogRow?row.action:row.objective||row.action;
-  const window=row.kind==='training-ground'?row.window?.replace(/／\d+（究極）/,''):row.window;
-  const details=(stepDone&&!compact)||row.kind==='trophy'||sharedCondition?'':'<div class="details">'+para(action)+para(window)+
-      (row.coins?'<p class="muted">古錢 '+row.coins+' 枚</p>':'')+
-      (catalogRow?go(row.id,'收藏清單與來源'):'')+
-      (row.officer?'<div class="links">'+link('#/officers/'+row.officer+'/'+row.id,'前往武將情誼')+'</div>':'')+'</div>';
-  return '<div class="tracked'+(compact?' roadmap-compact-row':'')+'" data-inline="'+row.id+'" tabindex="-1">'+
-    rowControls(progress,row,true)+(compact&&details?'<details'+(target===row.id?' open':'')+
-      '><summary aria-label="'+esc(row.nameZh)+'・詳情">詳情</summary>'+details+'</details>':details)+'</div>';
+  const action=options.action??row.roadAction??(row.kind==='training-ground'?row.action.replace('最高難度的推薦境界另列。',''):
+    catalogRow?row.action:row.objective||row.action);
+  const window=options.window??(row.kind==='training-ground'?row.window?.replace(/／\d+（究極）/,''):row.window);
+  const links=(catalogRow?go(row.id,'收藏清單與來源'):'')+
+    (row.officer?link('#/officers/'+row.officer+'/'+row.id,'前往武將情誼'):'');
+  const body=para(action)+para(window)+(row.coins?'<p class="muted">古錢 '+row.coins+' 枚</p>':'');
+  const summary='<summary aria-label="'+esc(row.nameZh)+'・詳情">詳情</summary>';
+  const open=target===row.id?' open':'';
+  const hasDetails=(!stepDone||compact)&&row.kind!=='trophy'&&!options.sharedCondition;
+  const linksOnly=hasDetails&&!body&&Boolean(links);
+  const related=links?'<div class="links">'+links+'</div>':'';
+  const details=!hasDetails?'':compact&&(body||related)?'<details'+open+'>'+summary+'<div class="details">'+body+related+'</div></details>':
+    (body?'<div class="details">'+body+'</div>':'')+(related?'<details class="road-row-links"'+open+'>'+summary+related+'</details>':'');
+  return '<div class="tracked'+(compact||linksOnly?' roadmap-compact-row':'')+'" data-inline="'+row.id+'" tabindex="-1">'+
+    rowControls(progress,row,true)+details+'</div>';
 }
 const bondKinds=new Set(['bond','letter','request','training']);
 const challengeRewards=new Set(challenges.flatMap(awardItems).map(row=>row.id));
@@ -206,14 +216,15 @@ function battleSegment(battle,chapterWindows) {
   const flag=fates.find(row=>row.battleId===battle.id);
   const linked=directlyLinked.get(battle.id);
   const treasury=linked.filter(row=>row.id.startsWith('coin-ground-'));
+  const {opening}=chapterWindows;
   const before=[...chapterWindows.before,...treasury,...beforeBattle.get(battle.id)];
   const after=linked.filter(row=>row.id.startsWith('coin-letter-')||bondKinds.has(row.kind)||
     ['accessory','mount','record','music','mission','companion','secret','coin'].includes(row.kind)&&!treasury.includes(row))
     .concat(chapterWindows.after);
   const ground=linked.filter(row=>row.kind==='training-ground');
   const attachedTrophies=trophies.filter(row=>row.guide===battle.id);
-  return {id:'segment-'+battle.id,label:battle.nameZh,battle,before,after,flag,ground,attachedTrophies,
-    rows:[battle,...before,...(flag?[flag]:[]),...after,...attachedTrophies,...ground]};
+  return {id:'segment-'+battle.id,label:battle.nameZh,battle,opening,before,after,flag,ground,attachedTrophies,
+    rows:[battle,...opening,...before,...(flag?[flag]:[]),...after,...attachedTrophies,...ground]};
 }
 const roadmapDone=(progress,row)=>isChecked(progress,row.kind==='trophy'?'trophies':'done',row.id);
 const pendingRoadRows=(progress,rows,filters)=>filters.roadPending?rows.filter(row=>!roadmapDone(progress,row)):rows;
@@ -222,7 +233,7 @@ const battlePhaseTarget=(battle,phase)=>'phase-'+battle.id+'-'+phase;
 const battlePhaseAnchor=(battle,phase)=>' id="entry-'+battlePhaseTarget(battle,phase)+'" tabindex="-1"';
 const phaseNavThreshold=8;
 function battlePhaseNav(segment,target) {
-  if (!segment.battle||Math.max(segment.before.length,
+  if (!segment.battle||Math.max(segment.opening.length+segment.before.length,
     segment.after.length+segment.ground.length+segment.attachedTrophies.length)<phaseNavThreshold) return '';
   const battle=segment.battle;
   const stage=stageOf(battle);
@@ -258,26 +269,45 @@ function groupRows(rows,keyOf) {
   }
   return groups;
 }
-function roadItems(progress,rows,filters,target) {
+function roadWindow(row,battle,phase) {
+  const window=row.kind==='training-ground'?row.window?.replace(/／\d+（究極）/,''):row.window;
+  if (!window||!battle) return window||'';
+  if (window.includes(' ／ ')) return window;
+  const stage=stageOf(battle);
+  const sides=routeNames[stage.route].split('・');
+  const chapter=new RegExp('^第\\s*'+stage.chapter+'\\s*章$');
+  return window.split(' ・ ').filter(part=>
+    !sides.includes(part)&&!chapter.test(part)&&
+    !(phase==='opening'&&part==='章節開始')&&!(phase==='after'&&part==='完成'+battle.nameZh)).join(' ・ ');
+}
+function roadItems(progress,rows,filters,target,battle,phase) {
   const visible=pendingRoadRows(progress,rows,filters);
-  // Story replay groups are authored from an identical route and trigger, then scoped to this battle phase.
-  const groups=groupRows(rows.filter(row=>row.roadReplayGroup),row=>row.roadReplayGroup);
+  const groupKey=row=>row.roadReplayGroup||row.roadRoutine&&row.roadRoutine+'|'+roadWindow(row,battle,phase);
+  const groups=groupRows(rows.filter(groupKey),groupKey);
   const shown=new Set();
   return visible.map(row=>{
-    const group=groups.get(row.roadReplayGroup);
+    const key=groupKey(row);
+    const group=groups.get(key);
+    const routine=roadRoutines[row.roadRoutine];
+    const window=roadWindow(row,battle,phase);
     if (!group||group.length<2) return !filters.roadCompact&&row.scope==='visions'&&row.kind==='training'?
-      itemRow(progress,row,target):inline(progress,row,filters.roadCompact,target);
-    if (shown.has(row.roadReplayGroup)) return '';
-    shown.add(row.roadReplayGroup);
-    return '<section class="road-replay-group"><h4>'+esc(row.roadReplayGroup)+'</h4>'+para(row.action)+
-      pendingRoadRows(progress,group,filters).map(member=>inline(progress,member,filters.roadCompact,target,true)).join('')+
+      itemRow(progress,row,target):inline(progress,row,filters.roadCompact,target,
+        {window,action:routine?[routine.action,row.roadAction].filter(Boolean).join(' '):undefined});
+    if (shown.has(key)) return '';
+    shown.add(key);
+    const members=pendingRoadRows(progress,group,filters);
+    if (row.roadReplayGroup) return '<section class="road-replay-group"><h4>'+esc(row.roadReplayGroup)+'</h4>'+para(row.action)+
+      members.map(member=>inline(progress,member,filters.roadCompact,target,{sharedCondition:true})).join('')+
       '<div class="links">'+link('#/collections/record','故事與台詞清單')+'</div></section>';
+    return '<section class="road-routine-group"><h4>'+routine.title+'</h4>'+para(window)+para(routine.action)+
+      members.map(member=>inline(progress,member,filters.roadCompact,target,{window:''})).join('')+'</section>';
   }).join('');
 }
 function battleCard(progress,segment,filters,target) {
-  const {battle,before,after,flag,ground,attachedTrophies}=segment;
-  const prepare=para(battle.scope==='base'?'查看旅店來信、修練及大地圖的交流圖示。':'出戰前到夢幻旅店查看同篇修練與武器。')+
-    (roadItems(progress,before,filters,target)||(filters.roadPending?noPending:''));
+  const {battle,opening,before,after,flag,ground,attachedTrophies}=segment;
+  const openingItems=roadItems(progress,opening,filters,target,battle,'opening');
+  const prepare=((openingItems?'<div class="road-chapter-start"><h4>章節開始</h4>'+openingItems+'</div>':'')+
+    roadItems(progress,before,filters,target,battle,'before'))||(filters.roadPending?noPending:'');
   const instructions='<div class="battle-instructions">'+(battle.objective?'<p><strong>目標與保護對象</strong> '+esc(battle.objective)+'</p>':'')+
     para(battle.action)+'</div>';
   const combat='<section class="phase battle-phase battle-combat"'+battlePhaseAnchor(battle,'combat')+'><h3>'+battlePhaseLabels.combat+'</h3>'+
@@ -287,11 +317,11 @@ function battleCard(progress,segment,filters,target) {
       para(flag.action)+
       control(progress,'done',flag.id,'已完成此改命')+
       (battle.id==='wei-ch05-chibi'?'<p>'+go('fate-wei-ch05-bailang','白狼山・郭嘉存活前置')+'</p>':'')+'</div>':'')+'</section>';
-  const training=roadItems(progress,ground,filters,target);
-  const rewards=para(battle.after)+(roadItems(progress,[...after,...attachedTrophies],filters,target)+
+  const training=roadItems(progress,ground,filters,target,battle,'after');
+  const rewards=para(battle.after)+(roadItems(progress,[...after,...attachedTrophies],filters,target,battle,'after')+
     (training?'<h4>鍛鍊場</h4>'+training:'')||(filters.roadPending?noPending:''));
   return '<div class="battle-body" id="entry-'+battle.id+'" tabindex="-1">'+
-    phasePart(progress,battle,'before',before,prepare,filters)+combat+
+    phasePart(progress,battle,'before',[...opening,...before],prepare,filters)+combat+
     phasePart(progress,battle,'after',[...after,...attachedTrophies,...ground],rewards,filters)+
     '<p class="muted">'+source(battle)+'</p></div>';
 }
@@ -302,14 +332,15 @@ function chapterSegments(stage) {
     (row.stageId===stage.id||!row.stageId&&row.scope===stage.scope&&
       (row.chapter!==undefined&&row.chapter===stage.chapter&&(!row.route||row.route===stage.route)||
         stage.scope==='visions'&&row.kind==='training'&&row.route===stage.route)));
-  const windows=new Map(stageBattles.map(row=>[row.id,{before:[],after:[]}]));
+  const firstBattle=stageBattles[0]?.id;
+  const windows=new Map(stageBattles.map(row=>[row.id,{opening:[],before:[],after:[]}]));
   const unplaced=chapterRows.filter(row=>{
     const startsChapter=row.chapterStart||row.window?.split(/ ・ | ／ /).includes('章節開始')||
       /^第\s*[一二三四五1-5]\s*章(?:初|開始|開幕)/.test(row.window||'');
-    const [battleId,timing]=chapterBattleWindows[row.id]||(startsChapter?[stageBattles[0]?.id,'before']:[]);
+    const [battleId,timing]=chapterBattleWindows[row.id]||(startsChapter?[firstBattle,'before']:[]);
     const placement=windows.get(battleId);
     if (!placement) return true;
-    placement[timing].push(row);
+    placement[startsChapter&&battleId===firstBattle&&timing==='before'?'opening':timing].push(row);
     return false;
   });
   const battleSections=stageBattles.map(row=>battleSegment(row,windows.get(row.id)));

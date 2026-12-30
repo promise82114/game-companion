@@ -256,6 +256,17 @@ try {
   await shuOpening.locator('[data-inline="request-zhang-fei-4"]').waitFor();
   assert.equal(await tab.locator('#entry-segment-bonds [data-inline="request-guan-yu-4"]').count(),0);
   await navigate(tab,'#/roadmap/wei-ch04','曹操');
+  const exchanges=wanBefore.locator('.road-routine-group').filter({has:tab.getByRole('heading',{name:'武將交流',exact:true})});
+  assert.equal(await wanBefore.getByRole('heading',{name:'章節開始',exact:true}).count(),1);
+  assert.equal(await exchanges.locator('input[data-group="done"]').count(),3);
+  assert.equal(await exchanges.getByText('在大地圖找握手圖示，有來信時先讀信。',{exact:true}).count(),1);
+  assert.equal(await wanBefore.locator('input[data-group="done"]').count(),18);
+  assert.doesNotMatch(await wanBefore.innerText(),/曹操 ・ 第4章 ・ 章節開始|確認登錄|交付後核對紀錄|再到旅店紀錄核對/);
+  await text(tab,'[data-inline="request-li-dian-4"]',/老人.*古錢 3 枚/s);
+  const exchangeDetails=exchanges.locator('.road-row-links').first();
+  await exchangeDetails.locator('summary').click();
+  assert.ok(await exchangeDetails.getByRole('link',{name:'前往武將情誼'}).isVisible());
+  await exchangeDetails.locator('summary').click();
   const wanAfter=tab.locator('[data-road-phase="after-wei-ch04-wan"]');
   const normalWan=wanAfter.locator('.road-replay-group').filter({hasText:'未救典韋的故事紀錄'});
   assert.equal(await normalWan.locator('input[data-group="done"]').count(),4);
@@ -267,7 +278,7 @@ try {
   assert.doesNotMatch(await tab.locator('#entry-segment-wei-ch04-wan').innerText(),/最晚(?:接取)?節點待核|報酬待 PS5 核對/);
   await navigate(other,'#/data/guide/item-research','來源、版本與覆蓋');
   await text(other,'#entry-item-research',/交付報酬待 PS5 核對/);
-  cases.push('章初委託置首戰前／同一回放共用條件但逐項勾選／研究備註集中');
+  cases.push('章初時機與交流操作不重複／共用條件但逐項勾選／研究備註集中');
 
   await navigate(tab,'#/officers','武將情誼');
   await tab.locator('#officer-jump').selectOption('li-dian');
@@ -331,10 +342,9 @@ try {
   assert.ok(await mount.locator('.compact-check svg[data-kind-icon="mount"]').isVisible());
   assert.ok(await columns(tab)>1);
   assert.equal(await source.first().isVisible(),false);
-  await mount.locator('summary').focus();
-  await tab.keyboard.press('Enter');
+  await mount.locator('summary').press('Enter');
   await source.first().waitFor();
-  await tab.keyboard.press('Enter');
+  await mount.locator('summary').press('Enter');
   await source.first().waitFor({state:'hidden'});
   await detailed.click();
   await mount.locator('h3').waitFor();

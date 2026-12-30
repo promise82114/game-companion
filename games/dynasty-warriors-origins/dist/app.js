@@ -77,7 +77,7 @@ function render(preserve=false) {
   const windowTop=scrollY;
   const open=[...main.querySelectorAll('article[id] > details[open]:not([data-view-fold])')].map(x=>x.parentElement.id);
   const openFolds=[...main.querySelectorAll('details[data-view-fold][open]:not([data-search-open])')].map(el=>el.dataset.viewFold);
-  const openItems=[...main.querySelectorAll('.roadmap-compact-row > details[open]')]
+  const openItems=[...main.querySelectorAll('.roadmap-compact-row > details[open], .road-row-links[open]')]
     .map(el=>[el.closest('.chapter-section').id,el.closest('[data-road-phase]')?.dataset.roadPhase,el.parentElement.dataset.inline]);
   const calculator=preserve?Object.fromEntries([...main.querySelectorAll('.estimate')].map(el=>[el.id,el.value])):{};
   main.innerHTML=page(progress,route,filters);

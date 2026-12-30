@@ -74,6 +74,7 @@ export const missions = rows.map(([id,nameZh,nameJa,region,window,reward,note])=
     chapterStart:!note&&Boolean(stageId||chapter),
     extraWindows:xuWindows[id], postgame:window==='@post', reward, replay:'mission-replay',
     action:unlock+' 從'+area+'的大地圖任務進場，結算確認 '+reward+'。再到旅店紀錄核對。',
+    roadAction:(note?note+' ':'')+'從'+area+'的大地圖進場。報酬 '+reward+'。',
     evidence:[
       ...evidence('mission-catalog',id==='wei-training-2'?'conflict':'community',{sourceLocator:nameJa}),
       ...evidence(id==='wei-training-2'?'story-catalog':'mission-crosscheck')
