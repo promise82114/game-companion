@@ -51,10 +51,18 @@ const legacyCoinProgress=fresh();
 legacyCoinProgress.done[oldCoinChallenge.id]={value:true};
 assert.equal(coinTotal(legacyCoinProgress),10);
 assert.equal(done(legacyCoinProgress,oldResult),true);
-const {progress:separatedCoinProgress}=await edit({update:async callback=>callback(legacyCoinProgress)},
+const coinStore={update:async callback=>callback(legacyCoinProgress)};
+const {progress:uncheckedCoinProgress,undo:coinUndo}=await edit(coinStore,
   ()=>[{group:'done',id:oldCoinChallenge.id,value:false}]);
-assert.equal(coinTotal(separatedCoinProgress),0);
-assert.equal(done(separatedCoinProgress,oldResult),true);
+assert.equal(coinTotal(uncheckedCoinProgress),0);
+assert.equal(done(uncheckedCoinProgress,oldResult),false);
+await revert(coinStore,coinUndo);
+assert.equal(coinTotal(legacyCoinProgress),10);
+assert.equal(done(legacyCoinProgress,oldResult),true);
+const legacyRedHare=fresh();
+legacyRedHare.done['challenge-shu-ch04-lu-bu-gear']={value:true};
+assert.equal(done(legacyRedHare,'mount-red-hare'),true);
+assert.equal(done(legacyRedHare,'challenge-wei-ch04-lu-bu-gear'),true);
 const identifiedCoins=allRows.reduce((sum,row)=>sum+(row.coins||0),0);
 assert.equal(identifiedCoins,396);
 for (const id of ['xiahou-dun-5','li-dian-4','li-dian-5','xun-yu-4','zhenji-4','pang-tong-4']) {

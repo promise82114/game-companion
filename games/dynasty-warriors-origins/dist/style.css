@@ -40,6 +40,7 @@ aside nav a { display: block; padding: 4px 8px; color: var(--ink); text-decorati
 aside nav a[aria-current] { background: var(--selected); font-weight: 650; }
 .shortcuts { padding-left: 10px; border-left: 1px solid var(--line); margin: 3px 0 5px 9px; }
 .shortcuts > a { font-size: 12px; padding-block: 2px; }
+.side-directory > summary { display: none; }
 #menu > summary { display: none; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 12px; }
 .topbar p { margin: 0; color: var(--muted); font-size: 12px; }
@@ -69,6 +70,7 @@ main { padding: 6px 0 48px; min-width: 0; }
 .actions, .links, .toolbar, .summary, .checks { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .toolbar { align-items: end; padding: 11px 0; }
 .toolbar label, .field { display: grid; gap: 3px; }
+.officer-picker a { display: inline-flex; align-items: center; min-height: 44px; }
 .toolbar select { max-width: 100%; }
 .summary { align-items: stretch; margin: 12px 0 20px; }
 .summary a { color: var(--ink); text-decoration: none; display: grid; flex: 0 1 185px; gap: 5px; border: 1px solid var(--line); border-radius: 7px; padding: 10px 13px; background: var(--panel); }
@@ -256,6 +258,12 @@ th:first-child { width: 3em; }
   aside { position: static; border-right: 0; border-bottom: 1px solid var(--line); }
   #menu > summary { display: list-item; min-height: 44px; }
   #menu a { min-height: 44px; display: flex; align-items: center; }
+  .side-directory > summary, .chapter-directory > summary, .chapter-switcher > summary {
+    display: list-item; min-height: 44px; align-content: center; padding-block: 8px;
+  }
+  .side-directory > summary { margin-inline-start: 16px; }
+  .chapter-directory { margin-block: 6px 10px; border-bottom: 1px solid var(--line); }
+  .chapter-switcher .links a { min-height: 44px; }
   .topbar { align-items: flex-start; flex-wrap: wrap; }
   h1 { font-size: 22px; }
   .home-primary { grid-template-columns: minmax(0, 1fr); gap: 8px; }

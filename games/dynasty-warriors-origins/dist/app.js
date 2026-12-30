@@ -104,7 +104,7 @@ function render(preserve=false) {
     .map(el=>[el.closest('.chapter-section').id,el.closest('[data-road-phase]')?.dataset.roadPhase,el.parentElement.dataset.inline]);
   const collectionDetails=preserve?[...main.querySelectorAll('[data-collection-detail]')]
     .map(button=>[button.id,button.getAttribute('aria-expanded')==='true']):[];
-  main.innerHTML=page(progress,route,filters);
+  main.innerHTML=page(progress,route,filters,media.matches);
   for (const phase of main.querySelectorAll('[data-road-phase]')) {
     const manual=filters.roadFolds.get(phase.dataset.roadPhase);
     if (manual&&manual.complete!==(phase.dataset.phaseComplete==='true')) filters.roadFolds.delete(phase.dataset.roadPhase);
@@ -176,11 +176,19 @@ function navigate() {
   }
   route=next;
   render(sameChapter);
-  if (media.matches) $('menu').open=false;
+  if (media.matches) updateMenu();
   locate();
 }
-function updateMenu() { $('menu').open=!media.matches; }
-media.addEventListener('change',updateMenu);
+function updateMenu() {
+  const desktop=!media.matches;
+  $('menu').open=desktop;
+  $('stage-directory').open=desktop;
+  $('dlc-directory').open=desktop;
+}
+media.addEventListener('change',()=>{
+  updateMenu();
+  render(true);
+});
 updateMenu();
 addEventListener('hashchange',navigate);
 $('skip').onclick=event=>{event.preventDefault();$('main').focus();};
@@ -228,6 +236,7 @@ function toggleInput(node) {
 }
 function applySearch(input) {
   if (searchComposing||input!==$('search')||input.value===filters.search&&!searchRenderPending) return;
+  if (route.view==='collections'&&input.value!==filters.search) route={...route,target:''};
   filters.search=input.value;
   render(true);
 }
@@ -256,7 +265,11 @@ $('main').addEventListener('change',event=>{
   if (node.id==='mode') {
     return change(()=>[{group:'settings',id:'mode',value:node.value}]);
   }
-  if (node.id==='officer-jump') location.hash='#/officers'+(node.value?'/'+node.value:'');
+  if (node.id==='officer-side') {
+    filters.officerSide=node.value;
+    render(true);return;
+  }
+  if (node.id==='officer-jump'&&node.value) location.hash='#/officers/'+node.value;
 });
 $('main').addEventListener('click',event=>{
   const phase=event.target.closest('[data-road-phase] > summary')?.parentElement;

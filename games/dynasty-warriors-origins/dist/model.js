@@ -1,4 +1,4 @@
-import {battles, byId, counters, fates, stageOf, stages, trophies} from './data.js';
+import {battles, byId, challenges, counters, fates, stageOf, stages, trophies} from './data.js';
 
 export const gameId = 'dynasty-warriors-origins';
 export const version = '0.4.0';
@@ -59,13 +59,26 @@ export const read = (progress,group,id) => progress[group]?.[id]?.value;
 const coinChallenge = row => row?.kind==='challenge'&&row.coins>0;
 export const challengeResultId = row => coinChallenge(row)?'settled-'+row.id:row.id;
 export const challengeRewardId = row => row.rewardId||(coinChallenge(row)?row.id:'reward-'+row.id);
+const challengeFieldsByReward=new Map();
+for (const row of challenges) {
+  const reward=challengeRewardId(row);
+  if (!challengeFieldsByReward.has(reward)) challengeFieldsByReward.set(reward,new Set());
+  const fields=challengeFieldsByReward.get(reward);
+  fields.add(row.id);
+  fields.add(challengeResultId(row));
+  fields.add(reward);
+}
+const linkedChallengeFields=new Map();
+for (const fields of challengeFieldsByReward.values()) {
+  const ids=[...fields];
+  for (const id of ids) linkedChallengeFields.set(id,ids);
+}
 export function done(progress,id) {
+  const linked=linkedChallengeFields.get(id);
+  // Either side of a legacy split record confirms the challenge and reward.
+  if (linked) return linked.some(key=>read(progress,'done',key)===true);
   const value=read(progress,'done',id);
   if (value!==undefined) return value===true;
-  if (id?.startsWith('settled-')) {
-    const challenge=byId.get(id.slice('settled-'.length));
-    return coinChallenge(challenge)&&read(progress,'done',challenge.id)===true;
-  }
   // Older previews could store a changed fate solely against a story run.
   return byId.get(id)?.kind==='fate'&&Object.entries(progress.runFates)
     .some(([key,entry])=>key.endsWith('~'+id)&&entry.value===true);
@@ -163,12 +176,7 @@ export function known(progress,group,id) {
   if (group==='accepted') return ['request','training'].includes(row?.kind);
   if (group==='done') {
     if (row) return row.kind!=='trophy';
-    if (id.startsWith('settled-')) return coinChallenge(byId.get(id.slice('settled-'.length)));
-    if (id.startsWith('reward-')) {
-      const challenge=byId.get(id.slice('reward-'.length));
-      return challenge?.kind==='challenge'&&!challenge.rewardId&&!coinChallenge(challenge);
-    }
-    return false;
+    return linkedChallengeFields.has(id);
   }
   const [run,target]=id.split('~');
   const kind=byId.get(target)?.kind;
@@ -181,17 +189,14 @@ export function known(progress,group,id) {
 export async function edit(store,callback) {
   let undo;
   const progress=await store.update(current=>{
-    const changes=callback(current).flatMap(change=>{
-      const row=byId.get(change.id);
-      if (change.group!=='done'||!coinChallenge(row)) return [change];
-      const id=challengeResultId(row);
-      if (read(current,'done',id)!==undefined) return [change];
-      // Preserve the original completion state before changing a previously combined coin record.
-      return [{group:'done',id,value:done(current,row.id)},change];
-    });
-    if (!changes.length) throw Error('沒有變更。');
+    const changes=new Map();
+    for (const change of callback(current)) {
+      const linked=change.group==='done'&&linkedChallengeFields.get(change.id);
+      for (const id of linked||[change.id]) changes.set(change.group+'/'+id,{...change,id});
+    }
+    if (!changes.size) throw Error('沒有變更。');
     undo={revision:current.revision+1,fields:[]};
-    for (const {group,id,value} of changes) {
+    for (const {group,id,value} of changes.values()) {
       if (!known(current,group,id)) throw Error('未知欄位：'+id);
       undo.fields.push({group,id,before:copy(current[group][id])});
       const previousValue=group==='counters'?{previousValue:read(current,group,id)??null}:{};
