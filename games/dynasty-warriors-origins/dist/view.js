@@ -107,7 +107,7 @@ function itemMeta(row) {
   return '<p class="muted">'+esc([
     row.eventType||labelFor(row),row.type,row.rank?'品 '+row.rank:'',row.bravery?'鬥氣 '+row.bravery:'',
     row.mastery?'精通 '+row.mastery+' 次':'',row.coins?row.coins+' 枚':'',
-    row.optional?'選配':'',ref.confidence==='conflict'?'來源有差異':ref.confidence.endsWith('partial')?'部分待核':''].filter(Boolean).join(' · '))+'</p>';
+    row.optional?'選配':'',ref.confidence==='conflict'?'來源有差異':ref.confidence.endsWith('partial')&&!row.researchNote?'部分待核':''].filter(Boolean).join(' · '))+'</p>';
 }
 function itemRow(progress,row,target,expanded=false) {
   return wrapper(row.id,'<h3 class="kind-heading">'+iconFor(row)+esc(row.nameZh)+'</h3>'+sub(row)+itemMeta(row)+
@@ -174,12 +174,12 @@ function globalResults(search) {
     esc(scopeNames[row.scope]+' · '+(stageOf(row)?.title||categories[row.kind]||'攻略'))+'</p>'),rows.length>=30);
 }
 
-function inline(progress,row,compact=false,target='') {
+function inline(progress,row,compact=false,target='',sharedCondition=false) {
   const stepDone=done(progress,row.id);
   const catalogRow=['mission','record','music','training-ground','bond','letter','request'].includes(row.kind);
   const action=row.kind==='training-ground'?row.action.replace('最高難度的推薦境界另列。',''):catalogRow?row.action:row.objective||row.action;
   const window=row.kind==='training-ground'?row.window?.replace(/／\d+（究極）/,''):row.window;
-  const details=(stepDone&&!compact)||row.kind==='trophy'?'':'<div class="details">'+para(action)+para(window)+
+  const details=(stepDone&&!compact)||row.kind==='trophy'||sharedCondition?'':'<div class="details">'+para(action)+para(window)+
       (row.coins?'<p class="muted">古錢 '+row.coins+' 枚</p>':'')+
       (catalogRow?go(row.id,'收藏清單與來源'):'')+
       (row.officer?'<div class="links">'+link('#/officers/'+row.officer+'/'+row.id,'前往武將情誼')+'</div>':'')+'</div>';
@@ -206,7 +206,7 @@ function battleSegment(battle,chapterWindows) {
   const flag=fates.find(row=>row.battleId===battle.id);
   const linked=directlyLinked.get(battle.id);
   const treasury=linked.filter(row=>row.id.startsWith('coin-ground-'));
-  const before=[...treasury,...beforeBattle.get(battle.id),...chapterWindows.before];
+  const before=[...chapterWindows.before,...treasury,...beforeBattle.get(battle.id)];
   const after=linked.filter(row=>row.id.startsWith('coin-letter-')||bondKinds.has(row.kind)||
     ['accessory','mount','record','music','mission','companion','secret','coin'].includes(row.kind)&&!treasury.includes(row))
     .concat(chapterWindows.after);
@@ -249,10 +249,30 @@ function phasePart(progress,battle,phase,rows,content,filters) {
     battlePhaseLabels[phase]+'</strong><span class="segment-count">'+status+'</span></summary>'+content+'</details></section>';
 }
 const noPending='<p class="muted">目前沒有待核對項目。</p>';
+function groupRows(rows,keyOf) {
+  const groups=new Map();
+  for (const row of rows) {
+    const key=keyOf(row);
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  return groups;
+}
 function roadItems(progress,rows,filters,target) {
   const visible=pendingRoadRows(progress,rows,filters);
-  return visible.map(row=>!filters.roadCompact&&row.scope==='visions'&&row.kind==='training'?
-    itemRow(progress,row,target):inline(progress,row,filters.roadCompact,target)).join('');
+  // Story replay groups are authored from an identical route and trigger, then scoped to this battle phase.
+  const groups=groupRows(rows.filter(row=>row.roadReplayGroup),row=>row.roadReplayGroup);
+  const shown=new Set();
+  return visible.map(row=>{
+    const group=groups.get(row.roadReplayGroup);
+    if (!group||group.length<2) return !filters.roadCompact&&row.scope==='visions'&&row.kind==='training'?
+      itemRow(progress,row,target):inline(progress,row,filters.roadCompact,target);
+    if (shown.has(row.roadReplayGroup)) return '';
+    shown.add(row.roadReplayGroup);
+    return '<section class="road-replay-group"><h4>'+esc(row.roadReplayGroup)+'</h4>'+para(row.action)+
+      pendingRoadRows(progress,group,filters).map(member=>inline(progress,member,filters.roadCompact,target,true)).join('')+
+      '<div class="links">'+link('#/collections/record','故事與台詞清單')+'</div></section>';
+  }).join('');
 }
 function battleCard(progress,segment,filters,target) {
   const {battle,before,after,flag,ground,attachedTrophies}=segment;
@@ -284,7 +304,8 @@ function chapterSegments(stage) {
         stage.scope==='visions'&&row.kind==='training'&&row.route===stage.route)));
   const windows=new Map(stageBattles.map(row=>[row.id,{before:[],after:[]}]));
   const unplaced=chapterRows.filter(row=>{
-    const startsChapter=row.chapterStart||row.window?.split(' ・ ').includes('章節開始');
+    const startsChapter=row.chapterStart||row.window?.split(/ ・ | ／ /).includes('章節開始')||
+      /^第\s*[一二三四五1-5]\s*章(?:初|開始|開幕)/.test(row.window||'');
     const [battleId,timing]=chapterBattleWindows[row.id]||(startsChapter?[stageBattles[0]?.id,'before']:[]);
     const placement=windows.get(battleId);
     if (!placement) return true;
@@ -583,9 +604,13 @@ function dataPage(progress) {
     const rows=kind==='coin'?[...entries,...challenges].filter(row=>row.coins):entries.filter(row=>row.kind===kind);
     return '<li>'+link('#/collections/'+kind,name)+' · 已收錄 '+rows.length+' 筆 · 已勾 '+tally(progress,rows)+' 筆</li>';
   }).join('');
+  const itemNotes=groupRows(entries.filter(row=>row.researchNote),row=>row.researchNote);
+  const research='<details class="panel" id="entry-item-research" tabindex="-1"><summary>項目查證備註</summary>'+
+    [...itemNotes].map(([note,rows])=>'<section class="row"><h3>'+esc(note)+'</h3><div class="links">'+
+      rows.map(row=>go(row.id)).join('')+'</div></section>').join('')+'</details>';
   return title('來源、版本與覆蓋','研究預覽 · PS5 1.008.000 官方更新基準 · 資料 '+dataVersion)+
     warning('目前是來源覆核版，PS5 實機覆核及全收藏分母尚有缺口。中文採繁中優先，未核官方的名稱以來源或參考譯名呈現。')+
-    '<h2>研究缺口</h2>'+gaps.map(([label,detail])=>'<article class="row"><h3>'+esc(label)+'</h3>'+para(detail)+'</article>').join('')+
+    '<h2>研究缺口</h2>'+gaps.map(([label,detail])=>'<article class="row"><h3>'+esc(label)+'</h3>'+para(detail)+'</article>').join('')+research+
     '<h2>PS5 實機核對</h2>'+coinCheckGuide()+ps5Checks.map(([label,detail])=>'<article class="row"><h3>'+esc(label)+'</h3>'+para(detail)+'</article>').join('')+
     '<h2>資料收錄</h2><p>已收錄 '+battles.filter(row=>row.scope==='base').length+' 本篇戰役節點、20 夢幻流程及 '+challenges.length+' 條究極紀錄。'+
     '獎盃 PS5 44＋12 已對照，實機驗證另待完成。追蹤項目中來源只明示部分條件的條目仍做個人勾選。</p><ul>'+categoriesList+'</ul>'+

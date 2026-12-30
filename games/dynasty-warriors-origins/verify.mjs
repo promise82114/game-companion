@@ -63,7 +63,8 @@ for(const [number,battleId] of [[2,'wei-ch03-yan'],[3,'wei-ch03-puyang-2'],[4,'w
 }
 for(const id of ['request-xun-you-4','request-xun-you-5','request-lu-su-5']) {
   assert.equal(byId.get(id).coins,0);
-  assert.match(byId.get(id).action,/報酬待 PS5 核對/);
+  assert.match(byId.get(id).researchNote,/報酬待 PS5 核對/);
+  assert.doesNotMatch(byId.get(id).action,/報酬待 PS5 核對/);
 }
 assert.equal(byId.get('request-zhenji-5').reward,'七星廓落帶');
 assert.equal(byId.get('request-zhenji-5').coins,0);

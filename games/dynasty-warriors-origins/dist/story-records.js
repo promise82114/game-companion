@@ -13,6 +13,13 @@ const patterns = {
   normalChibi:'魏赤壁讓黃蓋火攻成功，護曹操退到華容道後核對對話。',
   trueChibi:'用郭嘉存活的故事進魏赤壁，擊破黃蓋並阻火，戰後查對話。'
 };
+const replayGroups={
+  normalWan:'未救典韋的故事紀錄',savedWan:'救典韋後的故事紀錄',
+  normalXiangyang:'孫堅普通線的故事紀錄',savedXiangyang:'救孫堅後的故事紀錄',
+  normalWu:'孫策普通線的故事紀錄',savedWu:'救孫策後的故事紀錄',bothSun:'救孫堅與孫策的故事紀錄',
+  normalBailang:'郭嘉普通線的故事紀錄',savedBailang:'救郭嘉後的故事紀錄',
+  normalChibi:'魏赤壁普通線的故事紀錄',trueChibi:'阻止火攻後的故事紀錄'
+};
 const rows = [
   ['talent-normal','賢才群聚','wei-ch03-xu','先由第二章董卓暗殺走未救荀攸的故事，推到魏第三章的對話。'],
   ['talent-branch','賢才群聚（分支）','wei-ch03-xu','董卓暗殺由東南牢房救荀攸，保留此次救援向後推到魏第三章。'],
@@ -108,6 +115,7 @@ const verifiedWindows = new Set(['share-burden','zhang-fei-changban']);
 const catalogWindows = new Set(['left-behind','left-behind-branch','xu-huang-branch','turbulence-branch','conflicted-branch','dragon-phoenix-branch']);
 export const additionalStory = [...rows.map(([id,nameZh,battleId,action])=>({
   id:'record-'+id, nameZh, battleId, action:patterns[action]||action, kind:'record',scope:'base',replay:'story-start',
+  ...(replayGroups[action]?{roadReplayGroup:replayGroups[action]}:{}),
   ...(id==='zhang-fei-changban'?{replay:'battle-replay'}:{}),
   evidence:[
     ...evidence(verifiedWindows.has(id)?'story-ps5':catalogWindows.has(id)?'story-catalog':'story-branches',
