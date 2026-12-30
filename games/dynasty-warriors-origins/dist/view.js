@@ -717,24 +717,30 @@ function checklistTable(label,headings,rows,variant='') {
     esc(label)+'"><thead><tr>'+header+'<th scope="col">詳情</th></tr></thead>'+rows+'</table></div>';
 }
 
-function collectionRow(progress,row,tracking,target) {
-  const states=rowStates(row);
-  const [group,status]=states.find(([key])=>key===tracking)||states.find(([key])=>key==='done');
+const collectionColumnLabels={time:'時期',trigger:'觸發／目標',location:'地點',reward:'獎勵'};
+function collectionFields(row) {
   const stage=stageOf(row);
   const battle=byId.get(row.beforeId||row.battleId);
-  const time=row.window||(battle?battle.nameZh+(row.beforeId?'戰前':''):stage?stageTitle(stage):'');
-  const location=itemLocation(row);
-  const trigger=quickTrigger(row,rowAction(row));
-  const reward=itemReward(row);
-  const field=(value,cls)=>'<td class="collection-field '+cls+'" title="'+esc(value)+'"><span>'+esc(value||'—')+'</span></td>';
+  return {
+    time:row.window||(battle?battle.nameZh+(row.beforeId?'戰前':''):stage?stageTitle(stage):''),
+    trigger:quickTrigger(row,rowAction(row)), location:itemLocation(row), reward:itemReward(row)
+  };
+}
+function collectionRow(progress,row,tracking,target,columns,fields) {
+  const states=rowStates(row);
+  const [group,status]=states.find(([key])=>key===tracking)||states.find(([key])=>key==='done');
+  const {time,trigger,location,reward}=fields;
+  const hint=row.kind==='coin'&&location?location:trigger||location||reward||time||row.type||'';
+  const more=[[row.window?'':time,'時期'],[location,'地點'],[reward,'獎勵']]
+    .filter(([value])=>value).map(([value,label])=>label+' '+value);
   return checklistRecord(row,target,{
     name:checklistLabel(progress,row,group,status)+(row.scope==='free-update'?'<small class="collection-update">免費更新</small>':''),
-    fields:field(time,'collection-time')+field(trigger,'collection-trigger')+field(location,'collection-location')+field(reward,'collection-reward'),
-    mobile:esc([time,trigger,location,reward].filter(Boolean).join(' · ')||
-      [row.type,row.rank?'品 '+row.rank:''].filter(Boolean).join(' · ')),
-    details:sub(row)+itemMeta(row)+(row.kind==='challenge'?para(row.objective)+go(row.id,'前往究極挑戰'):'')+
+    fields:columns.map(key=>'<td class="collection-field collection-'+key+'"><span>'+esc(fields[key]||'—')+'</span></td>').join(''),
+    mobile:esc(hint),
+    details:sub(row)+itemMeta(row)+(more.length?'<p class="muted">'+esc(more.join(' · '))+'</p>':'')+
+      (row.kind==='challenge'?para(row.objective)+go(row.id,'前往究極挑戰'):'')+
       rowControls(progress,row,false,group)+rowDetail(row),
-    columns:7
+    columns:columns.length+3
   });
 }
 
@@ -767,8 +773,14 @@ function collectionPage(progress,route,filters) {
   const label=rule?linkedTrophy.nameZh+'・獎盃查漏':collectionGroups[active].label;
   const trophyContext=rule?'<div class="links trophy-check-context"><strong>'+esc(label)+'</strong>'+
     link(rowHref(linkedTrophy),'返回獎盃')+link(collectionLink(scope,active),'清除獎盃條件')+'</div>':'';
-  const table=rows.length?checklistTable(label,['項目','時期','觸發／目標','地點','獎勵','時期、觸發、地點與獎勵'],
-    rows.map(row=>collectionRow(progress,row,tracking,route.target)).join('')):
+  const equipment=active==='equipment';
+  const fieldsByRow=new Map(covered.map(row=>[row,collectionFields(row)]));
+  const columns=equipment?['trigger']:Object.keys(collectionColumnLabels)
+    .filter(key=>[...fieldsByRow.values()].some(fields=>fields[key]));
+  const headings=equipment?['取得方式']:columns.map(key=>collectionColumnLabels[key]);
+  const table=rows.length?checklistTable(label,['項目',...headings,'提示'],
+    rows.map(row=>collectionRow(progress,row,tracking,route.target,columns,
+      fieldsByRow.get(row)||collectionFields(row))).join(''),'collection-items'):
     goalMet&&filters.state==='pending'?'<p class="empty" tabindex="-1">已達本站追蹤條件，請確認 PS5 是否跳盃。</p>':
     !searching&&doneCount===covered.length&&filters.state==='pending'?'<p class="empty" tabindex="-1">這個分類已全部勾選。</p>':empty;
   return title('收藏清單・'+collectionGroups[active].label)+'<div class="collection-nav">'+pageTabs('收藏版本',collectionScopes,scope,

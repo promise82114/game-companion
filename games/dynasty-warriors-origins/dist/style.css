@@ -137,6 +137,7 @@ main { padding: 6px 0 48px; min-width: 0; }
 .collection-table th:last-child { width: 60px; }
 .collection-table th:nth-child(2) { width: 20%; }
 .collection-table th:nth-child(3) { width: 26%; }
+.collection-items th:nth-child(2):nth-last-child(3) { width: auto; }
 .trophy-scopes a[aria-current="page"] { border-color: var(--accent); background: var(--selected); }
 .trophy-table th:first-child { width: 30%; }
 .trophy-table th:nth-child(2) { width: 39%; }

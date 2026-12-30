@@ -293,6 +293,8 @@ try {
 
   await navigate(tab,'#/roadmap/ch01/ch01-zhang-fei','第 1 章');
   await visit(other,'#/collections/coin');
+  assert.ok(await other.getByRole('columnheader',{name:'地點',exact:true}).isVisible());
+  assert.ok(await other.getByRole('columnheader',{name:'獎勵',exact:true}).isVisible());
   await other.locator('#search').fill('#1 幽州');
   await check(tab,'done','coin-ground-you-01');
   await other.waitForFunction(()=>document.getElementById('coin-total')?.textContent==='1');
@@ -533,11 +535,14 @@ try {
   assert.equal(await collectionTabs.getByRole('link',{name:'鍛鍊場'}).count(),0);
   assert.equal(await collectionTabs.getByRole('link',{name:'裝備與招式'}).getAttribute('aria-current'),'page');
   assert.ok(await mount.locator('.collection-name svg[data-kind-icon="mount"]').isVisible());
-  assert.ok(await tab.getByRole('columnheader',{name:'時期',exact:true}).isVisible());
+  assert.deepEqual(await tab.locator('.collection-items thead th:visible').allTextContents(),['項目','取得方式','詳情']);
+  assert.match(await mount.locator('.collection-trigger').innerText(),/討伐軍營地以西找馬商/);
   assert.match(await tab.locator('.collection-record').filter({hasText:'金兔'}).first().innerText(),/免費更新/);
   assert.equal(await source.first().isVisible(),false);
   await toggle.press('Enter');
   await source.first().waitFor();
+  assert.match(await mount.locator('.collection-detail').innerText(),/時期 宛城之戰/);
+  assert.equal(await mount.locator('.collection-detail td').getAttribute('colspan'),'4');
   await toggle.press('Enter');
   await source.first().waitFor({state:'hidden'});
   await editions.getByRole('link',{name:'夢幻四英傑'}).click();
@@ -558,7 +563,8 @@ try {
   await visit(tab,'#/collections/mount');
   await mount.locator('.collection-name').waitFor();
   await tab.setViewportSize({width:390,height:844});
-  assert.equal(await tab.getByRole('columnheader',{name:'時期',exact:true}).count(),0);
+  assert.equal(await tab.getByRole('columnheader',{name:'取得方式',exact:true}).count(),0);
+  assert.equal(await mount.locator('.collection-mobile-meta').innerText(),'宛城之戰後，討伐軍營地以西找馬商');
   assert.ok((await mount.locator('.collection-name .check').boundingBox()).height>=44);
   assert.ok((await toggle.boundingBox()).height>=44);
   assert.equal(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
