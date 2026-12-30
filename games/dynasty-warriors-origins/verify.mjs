@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import {allRows,battles,byId,byStage,categories,challenges,entries,fates,sources,sourceURL,trophies} from './dist/data.js';
 import {coinChecks} from './dist/bond-windows.js';
 import {kindIcon} from './dist/kind-icons.js';
-import {applyDifferences,coinTotal,currentRun,differences,done,edit,endingChanges,fateChanges,fresh,
+import {applyDifferences,challengeResultId,coinTotal,currentRun,differences,done,edit,endingChanges,fateChanges,fresh,
   incomingProgress,nextBattle,revert,runStepChanges,trophyStats,validateProgress,visionPrerequisite} from './dist/model.js';
 
 const config=JSON.parse(await fs.readFile(new URL('./module.json',import.meta.url),'utf8'));
@@ -42,6 +42,19 @@ assert.equal(entries.filter(row=>row.id.startsWith('coin-ground-')).length,48);
 assert.equal(count('peace-reward'),30);assert.equal(count('waymark'),10);
 assert.equal(challenges.filter(row=>row.coins).length,15);
 assert.equal(challenges.reduce((sum,row)=>sum+(row.coins||0),0),160);
+assert.equal(byId.get('challenge-wei-ch03-puyang-2-gear').rewardId,'weapon-podao-7');
+assert.equal(byId.get('challenge-wei-ch03-puyang-2-gear').rewardKind,'weapon');
+assert.equal(byId.get('challenge-dlc-dong-luoyang-boss-extra').rewardKind,'mount');
+const oldCoinChallenge=byId.get('challenge-ch01-wan-coins');
+const oldResult=challengeResultId(oldCoinChallenge);
+const legacyCoinProgress=fresh();
+legacyCoinProgress.done[oldCoinChallenge.id]={value:true};
+assert.equal(coinTotal(legacyCoinProgress),10);
+assert.equal(done(legacyCoinProgress,oldResult),true);
+const {progress:separatedCoinProgress}=await edit({update:async callback=>callback(legacyCoinProgress)},
+  ()=>[{group:'done',id:oldCoinChallenge.id,value:false}]);
+assert.equal(coinTotal(separatedCoinProgress),0);
+assert.equal(done(separatedCoinProgress,oldResult),true);
 const identifiedCoins=allRows.reduce((sum,row)=>sum+(row.coins||0),0);
 assert.equal(identifiedCoins,396);
 for (const id of ['xiahou-dun-5','li-dian-4','li-dian-5','xun-yu-4','zhenji-4','pang-tong-4']) {

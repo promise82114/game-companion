@@ -45,6 +45,28 @@ aside nav a[aria-current] { background: var(--selected); font-weight: 650; }
 .topbar p { margin: 0; color: var(--muted); font-size: 12px; }
 .topbar p.error { color: var(--accent); }
 main { padding: 6px 0 48px; min-width: 0; }
+.home-content { max-width: 980px; }
+.home-primary { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; }
+.home-entry {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px;
+  min-height: 56px; min-width: 0; padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px;
+  color: var(--ink); background: var(--panel); text-decoration: none;
+}
+.home-entry strong { font-size: var(--gc-type-ui); }
+.home-entry small, .home-count { font-size: var(--gc-type-meta); }
+.home-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.home-count b { color: var(--ink); white-space: nowrap; }
+.home-story { min-height: 96px; align-items: flex-end; }
+.home-story strong { font-size: var(--gc-type-subheading); }
+.home-roadmap { background: #e9dfcc; border-color: #cbb999; }
+.home-roadmap:hover { background: #e2d4ba; }
+.home-search { margin-block: 22px; }
+.home-search label { display: block; margin-bottom: 4px; font-weight: 600; }
+.home-search-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.home-search-controls input { flex: 1 1 205px; max-width: 400px; min-width: 0; min-height: 44px; }
+.home-search-controls button { min-height: 44px; }
+.home-search-results { margin-top: 8px; }
+.home-secondary { padding-top: 14px; border-top: 1px solid var(--line); }
 .actions, .links, .toolbar, .summary, .checks { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .toolbar { align-items: end; padding: 11px 0; }
 .toolbar label, .field { display: grid; gap: 3px; }
@@ -119,8 +141,17 @@ main { padding: 6px 0 48px; min-width: 0; }
 .trophy-table th:nth-child(2) { width: 39%; }
 .trophy-table th:nth-child(3) { width: auto; }
 .trophy-tier { color: var(--muted); flex: none; }
+.trophy-original { display: block; color: var(--muted); font-size: var(--gc-type-meta); font-weight: normal; }
 .trophy-metric { font-variant-numeric: tabular-nums; }
 .trophy-check-context { margin-block: 8px; }
+.challenge-table th:first-child { width: 27%; }
+.challenge-table th:nth-child(2) { width: 44%; }
+.challenge-table th:nth-child(3) { width: auto; }
+.challenge-stage { display: inline-block; color: var(--muted); margin-inline-start: 25px; }
+.challenge-reward-kind { font-weight: 650; }
+.challenge-reward > .challenge-reward-kind { display: inline; }
+.challenge-hint { display: block; color: var(--muted); margin-top: 3px; }
+.challenge-reward-mobile { display: none; }
 .collection-table thead { z-index: 1; }
 .collection-table td { vertical-align: middle; padding: 2px 8px; }
 .collection-table td.collection-name { line-height: 1.35; }
@@ -211,9 +242,7 @@ details > summary { padding: 4px 0; }
 .coin-check { padding: 7px 10px; border-bottom: 1px solid var(--line); }
 .coin-check:last-child { border-bottom: 0; }
 .coin-check h3 { font-size: 14px; }
-.goal-grid, .counters { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit,minmax(min(100%, 250px),1fr)); }
-.count-control { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.count-control input { width: 115px; }
+.goal-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit,minmax(min(100%, 250px),1fr)); }
 dialog { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; max-width: calc(100vw - 32px); }
 dialog::backdrop { background: #2e2b2580; }
 .table-frame { max-height: 38dvh; overflow: auto; margin: 10px 0; border: 1px solid var(--line); }
@@ -230,6 +259,8 @@ th:first-child { width: 3em; }
   #menu a { min-height: 44px; display: flex; align-items: center; }
   .topbar { align-items: flex-start; flex-wrap: wrap; }
   h1 { font-size: 22px; }
+  .home-primary { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .home-story { min-height: 72px; }
   button, input:not([type=checkbox]), select, .check { min-height: 44px; }
   .page-tabs a, .officer-links a { min-height: 44px; }
   .summary a { flex: 1 1 130px; }
@@ -249,6 +280,9 @@ th:first-child { width: 3em; }
     display: block; grid-column: 1 / -1; margin: -5px 0 4px 24px; font-size: var(--gc-type-meta); color: var(--muted);
     overflow-wrap: anywhere;
   }
+  .challenge-table .challenge-stage { display: none; }
+  .challenge-name-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+  .challenge-reward-mobile { display: inline; font-size: var(--gc-type-meta); color: var(--muted); }
   .road-item { grid-template-columns: minmax(0, 1fr); padding-inline-end: 0; }
   .road-item > .check { margin-inline-end: 56px; }
   .chapter-overview-row > .check { margin-inline-end: 76px; }

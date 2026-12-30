@@ -22,7 +22,7 @@ export const replaySections={
     {title:'第 3 章・呂布修練',text:'完成任一勢力的故事後，回第三章查呂布交流與修練。',items:['training-supplement-lu-bu-635']},
     {title:'太平與全州尾聲',text:'補滿十州太平，再回旅店讀白鸞來信、完成夢幻激鬥。要補尾聲時，可沿已完成的結局回查片尾與村落。',items:['mission-dream-battle','accessory-huanglong','record-hidden-peace','record-peace-sky']},
     {title:'通關後查漏',text:'同一場的兩種故事版本可以分次回收。先看目前缺的是單場報酬，還是需要續玩的故事事件。',
-      links:[['#/recovery','回溯查漏'],['#/ultimate','究極挑戰'],['#/data/guide/coin-ps5','古錢回收窗口']]}
+      links:[['#/collections','從收藏清單查漏'],['#/ultimate','究極挑戰'],['#/data/guide/coin-ps5','古錢回收窗口']]}
   ],
   'fate-wei':[
     {title:'第 4 章・宛城逃脫戰',battle:'wei-ch04-wan',text:'從宛城逃脫戰選「從此開始」。救出典韋後，留在同一故事繼續向白馬延津推進。',items:['fate-wei-ch04-wan','record-close-call','record-savior','record-reasonable','record-share-burden']},
@@ -31,7 +31,8 @@ export const replaySections={
     {title:'第 5 章・鄴之戰後至白狼山戰前',battle:'wei-ch05-ye',items:['record-weight-of-life']},
     {title:'第 5 章・白狼山之戰',battle:'wei-ch05-bailang',text:'救郭嘉後看完戰後交流與來信，沿這份故事推過博望坡、長阪，再進赤壁。',items:['fate-wei-ch05-bailang','record-clear-road','record-cloud-gap','record-no-rank','letter-guo-jia-3','bond-event-guo-jia-3']},
     {title:'第 5 章・赤壁與片尾',battle:'wei-ch05-chibi',text:'出戰前確認故事保留救援結果，並選郭嘉同行。阻火成功後走完片尾；要補華容道時另回普通故事。',items:['record-premonition','fate-wei-ch05-chibi','record-toast','record-hegemony','record-wei-true']},
-    {title:'其他分歧補查',fold:true,items:['record-never-turn','record-no-return','record-only-reason','record-mourning','record-strategist-normal','record-stormy-road','record-snow','record-wei-dream-end','record-entrusted-fate','record-paths','record-one-road','record-wei-normal']}
+    {title:'其他分歧補查',fold:true,items:['record-never-turn','record-no-return','record-only-reason','record-mourning','record-strategist-normal','record-stormy-road','record-snow','record-wei-dream-end','record-entrusted-fate','record-paths','record-one-road','record-wei-normal'],
+      links:[['#/ultimate/base/challenge-wei-ch05-huarong-gear','魏普通華容道・爪黃飛電']]}
   ],
   'fate-wu':[
     {title:'第 3 章・襄陽之戰',battle:'wu-ch03-xiangyang',text:'從襄陽之戰選「從此開始」，完成救援後沿孫家同一故事續推。',items:['fate-wu-ch03-xiangyang','record-rescue-tiger','record-sun-jian-choice','record-left-behind-branch']},

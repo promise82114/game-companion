@@ -1,14 +1,14 @@
 import {byId,byStage,scopeNames} from './data.js';
 import {applyDifferences,config,dataVersion,differences,edit,envelope,fresh,gameId,
-  incomingProgress,read,revert} from './model.js';
+  incomingProgress,revert} from './model.js';
 import {collectionAddress,esc,navLinks,page} from './view.js';
 import {replayUnitFor} from './replays.js';
 
 const {createStore}=await import('../../shared/roadmap-store.js');
 const $=id=>document.getElementById(id);
 const media=matchMedia('(max-width:720px)');
-const views=new Set(['home','roadmap','dlc','trophies','collections','officers','ultimate','tips','recovery','data']);
-const listViews=new Set(['trophies','collections','ultimate','recovery']);
+const views=new Set(['home','roadmap','dlc','trophies','collections','officers','ultimate','tips','data']);
+const listViews=new Set(['trophies','collections','ultimate']);
 const filterFields={'state':'state','category':'category','scope':'scope','optional':'optional',
   'collection-kind':'collectionKind','track':'track','region':'region','route-filter':'route','chapter-filter':'chapter'};
 let progress=fresh(), ready=false, blocked=false, pending=false, refreshNeeded=false, undo=null, retry=null, review=null;
@@ -20,6 +20,7 @@ const store=createStore(config,{clone:value=>structuredClone(value)},()=> {
 
 function readRoute() {
   const [raw='home',unit='',target='',detail='']=location.hash.replace(/^#\/?/,'').split('/');
+  if (raw==='recovery') return {view:'collections',...collectionAddress('','','')};
   const view=views.has(raw)?raw:'home';
   const slug=value=>/^[a-z0-9-]+$/.test(value)?value:'';
   if (view==='trophies') {
@@ -63,7 +64,6 @@ function navigation() {
 }
 function focusKey(element) {
   if (element?.dataset?.group) return '[data-group="'+element.dataset.group+'"][data-id="'+CSS.escape(element.dataset.id)+'"]';
-  if (element?.dataset?.counter) return '[data-counter="'+element.dataset.counter+'"]';
   if (element?.id) return '#'+CSS.escape(element.id);
   if (element?.tagName==='SUMMARY') {
     const phase=element.parentElement.dataset.roadPhase;
@@ -95,7 +95,6 @@ function render(preserve=false) {
   const openFolds=[...main.querySelectorAll('details[data-view-fold][open]:not([data-search-open])')].map(el=>el.dataset.viewFold);
   const openItems=[...main.querySelectorAll('.chapter-section .road-row-detail[open]')]
     .map(el=>[el.closest('.chapter-section').id,el.closest('[data-road-phase]')?.dataset.roadPhase,el.parentElement.dataset.inline]);
-  const calculator=preserve?Object.fromEntries([...main.querySelectorAll('.estimate')].map(el=>[el.id,el.value])):{};
   const collectionDetails=preserve?[...main.querySelectorAll('[data-collection-detail]')]
     .map(button=>[button.id,button.getAttribute('aria-expanded')==='true']):[];
   main.innerHTML=page(progress,route,filters);
@@ -103,7 +102,7 @@ function render(preserve=false) {
     const manual=filters.roadFolds.get(phase.dataset.roadPhase);
     if (manual&&manual.complete!==(phase.dataset.phaseComplete==='true')) filters.roadFolds.delete(phase.dataset.roadPhase);
   }
-  if (blocked) for(const node of main.querySelectorAll('[data-group], [data-counter], [data-bump], #mode')) node.disabled=true;
+  if (blocked) for(const node of main.querySelectorAll('[data-group], #mode')) node.disabled=true;
   navigation();
   if (!preserve) return;
   for (const id of open) {
@@ -120,9 +119,7 @@ function render(preserve=false) {
     const detail=scope?.querySelector('[data-inline="'+CSS.escape(item)+'"] > details');
     if (detail) detail.open=true;
   }
-  for (const [id,value] of Object.entries(calculator)) if ($(id)) $(id).value=value;
   for (const [id,expanded] of collectionDetails) if ($(id)) setCollectionDetail($(id),expanded);
-  estimate();
   const newFrame=main.querySelector('.long-list');
   if (newFrame&&frameTop!==undefined) newFrame.scrollTop=frameTop;
   scrollTo(0,windowTop);
@@ -222,34 +219,13 @@ function toggleInput(node) {
   const group=node.dataset.group,id=node.dataset.id,value=node.checked;
   return change(()=>[{group,id,value}]);
 }
-function counterValue(node) {
-  if (!node.validity.valid||!Number.isSafeInteger(Number(node.value))) {
-    feedback('計數須為非負整數。',true); render(true); return;
-  }
-  const id=node.dataset.counter;
-  const value=node.value===''?null:Number(node.value);
-  if (read(progress,'counters',id)!==value) change(()=>[{group:'counters',id,value}]);
-}
-function estimate() {
-  if (!$('estimate-result')) return;
-  const inputs=['current','goal','gain','minutes'].map(key=>$('estimate-'+key).value);
-  const [current,goal,gain,minutes]=inputs.map(Number);
-  if (inputs.some(value=>value==='')||current<0||goal<0||gain<=0||minutes<0) {
-    $('estimate-result').textContent='缺少數值或每場增量為零，無法估算。';
-  } else {
-    const games=Math.ceil(Math.max(0,goal-current)/gain);
-    $('estimate-result').textContent='約剩 '+games+' 場，'+Math.round(games*minutes)+' 分鐘。';
-  }
-}
 $('main').addEventListener('input',event=>{
   const {target}=event;
   if (target.id==='search') {filters.search=target.value;render(true);}
-  if (target.classList.contains('estimate')) estimate();
 });
 $('main').addEventListener('change',event=>{
   const node=event.target;
   if (node.dataset.group) return toggleInput(node);
-  if (node.dataset.counter) return counterValue(node);
   if (Object.hasOwn(filterFields,node.id)) {
     filters[filterFields[node.id]]=node.value;
     if (node.id==='category'||node.id==='collection-kind') { filters.track='done'; filters.region='all'; }
@@ -282,10 +258,7 @@ $('main').addEventListener('click',event=>{
     if (route.view!=='roadmap'&&route.view!=='dlc') route={...route,target:''};
     filters=defaultFilters(route);
     render(true);
-  }
-  if (button.dataset.bump) {
-    const id=button.dataset.bump,by=Number(button.dataset.by);
-    change(current=>[{group:'counters',id,value:(read(current,'counters',id)||0)+by}]);
+    if (route.view==='home') $('search').focus({preventScroll:true});
   }
 });
 function setCollectionDetail(button,expanded) {

@@ -56,9 +56,16 @@ export function validateProgress(progress) {
 
 export const config = {gameId,storagePrefix,moduleVersion:version,exportSyncState:false,fresh,validateProgress};
 export const read = (progress,group,id) => progress[group]?.[id]?.value;
+const coinChallenge = row => row?.kind==='challenge'&&row.coins>0;
+export const challengeResultId = row => coinChallenge(row)?'settled-'+row.id:row.id;
+export const challengeRewardId = row => row.rewardId||(coinChallenge(row)?row.id:'reward-'+row.id);
 export function done(progress,id) {
   const value=read(progress,'done',id);
   if (value!==undefined) return value===true;
+  if (id?.startsWith('settled-')) {
+    const challenge=byId.get(id.slice('settled-'.length));
+    return coinChallenge(challenge)&&read(progress,'done',challenge.id)===true;
+  }
   // Older previews could store a changed fate solely against a story run.
   return byId.get(id)?.kind==='fate'&&Object.entries(progress.runFates)
     .some(([key,entry])=>key.endsWith('~'+id)&&entry.value===true);
@@ -154,7 +161,15 @@ export function known(progress,group,id) {
   if (group==='used') return useKinds.has(row?.kind);
   if (group==='mastered') return row?.kind==='art';
   if (group==='accepted') return ['request','training'].includes(row?.kind);
-  if (group==='done') return !!row&&row.kind!=='trophy';
+  if (group==='done') {
+    if (row) return row.kind!=='trophy';
+    if (id.startsWith('settled-')) return coinChallenge(byId.get(id.slice('settled-'.length)));
+    if (id.startsWith('reward-')) {
+      const challenge=byId.get(id.slice('reward-'.length));
+      return challenge?.kind==='challenge'&&!challenge.rewardId&&!coinChallenge(challenge);
+    }
+    return false;
+  }
   const [run,target]=id.split('~');
   const kind=byId.get(target)?.kind;
   if (!read(progress,'runs',run)) return false;
@@ -166,7 +181,14 @@ export function known(progress,group,id) {
 export async function edit(store,callback) {
   let undo;
   const progress=await store.update(current=>{
-    const changes=callback(current);
+    const changes=callback(current).flatMap(change=>{
+      const row=byId.get(change.id);
+      if (change.group!=='done'||!coinChallenge(row)) return [change];
+      const id=challengeResultId(row);
+      if (read(current,'done',id)!==undefined) return [change];
+      // Preserve the original completion state before changing a previously combined coin record.
+      return [{group:'done',id,value:done(current,row.id)},change];
+    });
     if (!changes.length) throw Error('沒有變更。');
     undo={revision:current.revision+1,fields:[]};
     for (const {group,id,value} of changes) {

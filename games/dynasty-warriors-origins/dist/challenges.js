@@ -1,6 +1,19 @@
 import {battles} from './roadmap.js';
 import {evidence, weapons, arts} from './collections.js';
 
+export const challengeRewardTypes={
+  coin:'古錢',weapon:'武器',art:'武藝',mount:'坐騎',accessory:'飾品',
+  bodyguard:'護衛兵擴充',item:'攜帶品',money:'金錢'
+};
+const extraRewardTypes={'護衛兵 +1':'bodyguard','無雙紐帶':'item','練氣丸':'item','仙丹':'item','50,000 金':'money'};
+const challengeHints={
+  'challenge-wei-ch05-huarong-gear':'請選魏普通故事的華容道。',
+  'challenge-wu-ch05-chibi-coins':'請選挑戰面板顯示古錢報酬的赤壁戰況。',
+  'challenge-wei-ch05-chibi-weapon':'赤壁有不同戰況，出戰前先核對挑戰面板。',
+  'challenge-dlc-zhang-final-weapon':'另有來源寫八名，請依所選戰況的挑戰面板。',
+  'challenge-dlc-lu-xiapi-extra':'旅店與戰中曾分別顯示十九、二十名，請以本次戰中面板核對。'
+};
+
 const coinChallenges = [
   ['ch01-wan',10,'五分鐘內由衝車破門。','先清中南據點與砲車路上的將領；車到門前時留下護衛，先打貼近衝車的敵人。'],
   ['ch01-zhang-jiao',10,'張角獨立對決七分鐘內獲勝。','第一段保留鬥氣；黃風天雷時集中清兵解除後立刻回打張角。'],
@@ -68,30 +81,31 @@ const otherChallenges = [
 
 function challenge(battleId, key, reward, objective, action, extra) {
   const battle = battles.find(row => row.id === battleId);
+  const id='challenge-' + battleId + '-' + key;
   return {
-    id:'challenge-' + battleId + (key ? '-' + key : ''), nameZh:battle.nameZh, kind:'challenge', scope:battle.scope,
-    battleId, reward, objective, action, requiresPostgame:true, replay:'battle-replay',
+    id, nameZh:battle.nameZh, kind:'challenge', scope:battle.scope,
+    battleId, reward, objective, action, hint:challengeHints[id], requiresPostgame:true, replay:'battle-replay',
     evidence:battle.scope==='base'?evidence(key==='gear'?'ultimate-all':'ultimate',extra.confidence||'community'):
       [...evidence('vision-ultimate-routes',extra.confidence||'community'),...evidence('vision-ultimate')], ...extra
   };
 }
 export const challenges = [
-  ...coinChallenges.map(([id,coins,objective,action]) => challenge(id,'coins',coins+' 古錢',objective,action,{coins,priority:'coin'})),
+  ...coinChallenges.map(([id,coins,objective,action]) => challenge(id,'coins',coins+' 古錢',objective,action,{coins,rewardKind:'coin'})),
   ...highWeapons.map(([id,key,objective,action]) => {
     const gear = weapons.find(row=>row.id==='weapon-' + key + '-8');
-    return challenge(id,'weapon',gear.nameZh,objective,action,{rewardId:gear.id,priority:'weapon',confidence:key==='bow'?'conflict':'community'});
+    return challenge(id,'weapon',gear.nameZh,objective,action,{rewardId:gear.id,rewardKind:'weapon',confidence:key==='bow'?'conflict':'community'});
   }),
   ...highGear.map(([id,gear,objective,action]) => {
-    const art=arts.find(row=>row.nameZh===gear);
+    const item=arts.find(row=>row.nameZh===gear)||weapons.find(row=>row.nameZh===gear);
     return challenge(id,'gear',gear.startsWith('mount-')?null:gear,objective,action,{
-      rewardId:art?.id||(gear.startsWith('mount-')?gear:null),
-      priority:gear.startsWith('mount-')?'mount':'art'});
+      rewardId:item?.id||(gear.startsWith('mount-')?gear:null),
+      rewardKind:item?.kind||'mount'});
   }),
   ...otherChallenges.map(([id,gear,objective,action]) => {
     const art=arts.find(row=>row.nameZh===gear);
     const rewardId=art?.id||(['accessory-','mount-'].some(prefix=>gear.startsWith(prefix))?gear:null);
     return challenge(id,'extra',rewardId?null:gear,objective,action,{
-      rewardId,priority:art?'art':gear.startsWith('accessory-')?'accessory':gear.includes('護衛兵')?'tactic':'optional',
+      rewardId,rewardKind:art?.kind||(rewardId?rewardId.split('-')[0]:extraRewardTypes[gear]),
       confidence:id==='dlc-lu-xiapi'?'conflict':'community'
     });
   })

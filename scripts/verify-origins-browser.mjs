@@ -64,13 +64,34 @@ try {
   const closeBackup=async page=>page.locator('#backup-dialog .gc-dialog-heading button').click();
   await visit(tab,'#/');
   await text(tab,'#feedback',/進度儲存在此瀏覽器/);
-  await text(tab,'#main h1',/攻略首頁/);
+  await text(tab,'#main h1',/^首頁$/);
   assert.equal(await tab.locator('#first-route, #current-battle').count(),0);
-  assert.equal(await tab.locator('#main .summary a').count(),3);
+  const homePrimary=tab.locator('.home-primary');
+  const homeSecondary=tab.locator('.home-secondary');
+  assert.deepEqual(await homePrimary.locator('a').evaluateAll(links=>links.map(link=>link.hash)),
+    ['#/roadmap/ch01','#/dlc/dlc-zhang','#/collections/base','#/trophies/base']);
+  assert.deepEqual(await homeSecondary.locator('a').evaluateAll(links=>links.map(link=>link.hash)),
+    ['#/roadmap/postgame']);
+  assert.equal(await homePrimary.locator('.home-count').count(),3);
+  assert.equal(await tab.locator('.home-search-results').count(),0);
   assert.equal(await tab.locator('#main #mode').count(),0);
+  const primaryPositions=()=>homePrimary.locator('a').evaluateAll(links=>links.map(link=>link.getBoundingClientRect().toJSON()));
+  const [road,visions,collection,trophy]=await primaryPositions();
+  assert.ok(road.x<visions.x&&road.y===visions.y&&visions.bottom<Math.min(collection.y,trophy.y));
+  await tab.setViewportSize({width:390,height:844});
+  const mobileEntries=await primaryPositions();
+  assert.ok(mobileEntries.every((entry,index)=>entry.x===mobileEntries[0].x&&entry.height>=44&&
+    (!index||entry.y>mobileEntries[index-1].bottom)));
+  assert.ok(await tab.evaluate(()=>document.getElementById('search').getBoundingClientRect().top>
+    document.querySelector('.home-primary').getBoundingClientRect().bottom));
+  assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await tab.setViewportSize({width:1440,height:960});
   await tab.locator('#search').fill('活力香');
   await tab.locator('#entry-mission-wei-training-1 a').waitFor();
+  assert.equal(await homePrimary.locator('a').count(),4);
   await tab.getByRole('button',{name:'清除搜尋'}).click();
+  assert.equal(await tab.locator('.home-search-results').count(),0);
+  assert.equal(await tab.evaluate(()=>document.activeElement.id),'search');
   const readGeometry=()=>{const b=document.querySelector('.workspace').getBoundingClientRect();return {x:b.x,w:b.width,over:document.documentElement.scrollWidth>innerWidth};};
   assert.deepEqual(await tab.evaluate(readGeometry),{x:244,w:1196,over:false});
   await tab.locator('#main a[href="#/roadmap/ch01"]').click();
@@ -108,13 +129,13 @@ try {
   await tab.locator('#stage-nav a[href="#/roadmap/shu-ch05"]').click();
   await text(tab,'main h1',/第 5 章.*劉備/);
   assert.equal(await tab.locator('#stage-nav a[aria-current="page"]').getAttribute('href'),'#/roadmap/shu-ch05');
-  await navigate(tab,'#/','攻略首頁');
+  await navigate(tab,'#/','首頁');
   await navigate(tab,'#/roadmap/wei-ch05','第 5 章');
   assert.equal(await tab.locator('[data-group="runSteps"], a:has-text("返回遊玩進度")').count(),0);
   assert.equal(await tab.locator('#main #search, #main #show-high, #main a[href^="#/ultimate"]').count(),0);
   assert.equal(await checkbox(tab,'done','mount-lightning').count(),0);
   assert.doesNotMatch(await tab.locator('#main').innerText(),/究極|高難/);
-  cases.push('首頁無遊玩定位／自由切章／桌面外框');
+  cases.push('首頁入口與本篇進度／桌面主次、手機堆疊／輸入後才顯示搜尋／自由切章');
 
   await navigate(tab,'#/roadmap/wei-ch04','第 4 章');
   await openSegment(tab,'wei-ch04-wan');
@@ -175,12 +196,59 @@ try {
   await text(tab,'#entry-fate-wei-ch05-chibi',/郭嘉存活/);
   assert.equal(await checkbox(tab,'done','fate-wei-ch05-chibi').isChecked(),true);
   assert.equal(await checkbox(tab,'done','fate-wei-ch05-bailang').isChecked(),false);
-  await navigate(tab,'#/recovery','回溯查漏');
+  await navigate(tab,'#/recovery','收藏清單');
+  assert.equal(await tab.locator('#navigation a[href="#/recovery"]').count(),0);
+  await navigate(tab,'#/roadmap/fate-wei','改命 曹操');
+  await tab.locator('#main summary').filter({hasText:'其他分歧補查'}).click();
   await tab.locator('#main a[href="#/ultimate/base/challenge-wei-ch05-huarong-gear"]').click();
-  await text(tab,'#entry-challenge-wei-ch05-huarong-gear',/魏普通華容道/);
-  await tab.locator('#entry-challenge-wei-ch05-huarong-gear summary').click();
-  await text(tab,'#entry-challenge-wei-ch05-huarong-gear',/先救有敗走風險的友將/);
+  const huarong=tab.locator('#entry-challenge-wei-ch05-huarong-gear');
+  await text(tab,'#entry-challenge-wei-ch05-huarong-gear .challenge-condition',/魏普通故事的華容道/);
+  await text(tab,'#entry-challenge-wei-ch05-huarong-gear .collection-detail',/先救有敗走風險的友將/);
+  await huarong.getByRole('button',{name:/詳情/}).press('Enter');
+  assert.equal(await huarong.locator('.collection-detail').isVisible(),false);
+  await huarong.getByRole('button',{name:/詳情/}).press('Enter');
+  await check(tab,'done','challenge-wei-ch05-huarong-gear');
+  assert.equal(await checkbox(tab,'done','mount-lightning').isChecked(),false);
+  await check(tab,'done','mount-lightning');
+  await check(tab,'done','challenge-wei-ch05-huarong-gear',false);
+  assert.equal(await checkbox(tab,'done','mount-lightning').isChecked(),true);
+  await check(tab,'done','mount-lightning',false);
+  await navigate(tab,'#/collections/mount/mount-lightning','收藏清單');
+  await tab.locator('#entry-mount-lightning a[href="#/ultimate/base/challenge-wei-ch05-huarong-gear"]').click();
+  await huarong.locator('.collection-detail').waitFor();
   cases.push('通關後與三勢力改命獨立／首輪防劇透／舊連結相容／普通華容道查漏');
+
+  await visit(tab,'#/ultimate');
+  const ghost=tab.locator('#entry-challenge-wei-ch03-puyang-2-gear');
+  const reins=tab.locator('#entry-challenge-dlc-dong-luoyang-boss-extra');
+  await tab.locator('#category').selectOption('weapon');
+  await text(tab,'#entry-challenge-wei-ch03-puyang-2-gear .challenge-reward',/武器（朴刀）.*鬼哭滅牙/s);
+  assert.equal(await reins.count(),0);
+  await tab.locator('#category').selectOption('mount');
+  await text(tab,'#entry-challenge-dlc-dong-luoyang-boss-extra .challenge-reward',/坐騎.*赤兔馬・鐙/s);
+  assert.equal(await ghost.count(),0);
+  assert.ok(await tab.getByRole('columnheader',{name:'挑戰條件',exact:true}).isVisible());
+  await tab.setViewportSize({width:390,height:844});
+  assert.equal(await tab.locator('.challenge-table thead').isVisible(),false);
+  assert.match(await reins.locator('.challenge-reward-mobile').innerText(),/坐騎.*赤兔馬・鐙/);
+  assert.match(await reins.locator('.collection-mobile-meta').innerText(),/十分鐘內擊敗呂布與貂蟬。/);
+  assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await tab.setViewportSize({width:1440,height:960});
+  await navigate(tab,'#/ultimate/base/challenge-ch01-wan-coins','究極挑戰');
+  await visit(other,'#/collections/coin/challenge-ch01-wan-coins');
+  await text(other,'#coin-total',/^0$/);
+  await check(tab,'done','settled-challenge-ch01-wan-coins');
+  assert.equal(await checkbox(other,'done','challenge-ch01-wan-coins').isChecked(),false);
+  await check(other,'done','challenge-ch01-wan-coins');
+  await text(other,'#coin-total',/^10$/);
+  await check(tab,'done','settled-challenge-ch01-wan-coins',false);
+  await text(other,'#coin-total',/^10$/);
+  await check(other,'done','challenge-ch01-wan-coins',false);
+  await text(other,'#coin-total',/^0$/);
+  await navigate(other,'#/tips','攻略與效率刷取');
+  assert.equal(await other.locator('[id^="estimate-"]').count(),0);
+  assert.equal(await other.locator('[data-counter], [data-bump]').count(),0);
+  cases.push('究極桌面表格與手機雙行／獎勵標示與篩選一致／裝備及古錢均獨立於結算');
 
   await navigate(tab,'#/roadmap/ch01/ch01-zhang-fei','第 1 章');
   await visit(other,'#/collections/coin');
@@ -204,15 +272,14 @@ try {
   await other.getByRole('navigation',{name:'收藏分類'}).getByRole('link',{name:'古錢'}).click();
   await text(other,'#coin-total',/^3$/);
   await other.locator('.collection-coin-panel > summary').click();
-  await other.locator('[data-counter="coins"]').fill('500');
-  await other.locator('[data-counter="coins"]').press('Tab');
-  await text(other,'#coin-actual',/500 枚.*差額 497/);
+  assert.equal(await other.locator('#coin-actual, [data-counter], [data-bump]').count(),0);
+  await text(other,'.collection-coin-panel',/水鏡庵末獎門檻 500 枚/);
   await navigate(other,'#/collections/accessory/accessory-war-god','收藏清單');
   assert.equal(await checkbox(other,'done','accessory-war-god').isChecked(),false);
-  await navigate(other,'#/trophies/base','PS5 獎盃');
+  await navigate(other,'#/trophies/base','獎盃列表');
   assert.equal(await other.locator('#search').inputValue(),'');
   assert.equal(await other.locator('#state').inputValue(),'pending');
-  cases.push('同 ID 跨分頁／取消與撤銷衝突／古錢、太平及 500 對帳／跨功能清除篩選');
+  cases.push('同 ID 跨分頁／取消與撤銷衝突／古錢自動小計及門檻／跨功能清除篩選');
 
   await navigate(tab,'#/roadmap/ch02','第 2 章');
   assert.ok(await tab.locator('#entry-ch02-you .phase').first().locator('[data-inline="mission-ji"]').isVisible());
@@ -272,7 +339,7 @@ try {
   await navigate(other,'#/collections/mission/mission-wei-training-1','收藏清單');
   assert.equal(await other.locator('#mode').inputValue(),'trophy');
   await other.waitForFunction(()=>document.querySelector('#entry-mission-wei-training-1 input[data-id="mission-wei-training-1"]')?.checked===true);
-  await navigate(other,'#/trophies/base','PS5 獎盃');
+  await navigate(other,'#/trophies/base','獎盃列表');
   const missionTrophy=other.locator('#entry-trophy-base-14');
   const trophyDetails=missionTrophy.locator('.collection-detail');
   await missionTrophy.locator('.trophy-metric').getByRole('link',{name:/1 \/ 48/}).waitFor();
@@ -290,7 +357,20 @@ try {
   await check(other,'done','mission-wei-training-1',false);
   await tab.waitForFunction(()=>document.querySelector('[data-id="mission-wei-training-1"]')?.checked===false);
   await text(tab,missionMeter,/^0 \/ 15$/);
-  await navigate(other,'#/trophies/base/trophy-base-14','PS5 獎盃');
+  await navigate(other,'#/trophies/base/trophy-base-14','獎盃列表');
+  assert.equal(await missionTrophy.locator('.trophy-original').innerText(),'Supreme Competence');
+  for (const query of ['執行者','Supreme Competence']) {
+    await other.locator('#search').fill(query);
+    await missionTrophy.locator('.trophy-original').waitFor();
+    assert.equal(await other.locator('.trophy-table .collection-record').count(),1);
+  }
+  await other.setViewportSize({width:390,height:844});
+  assert.ok(await missionTrophy.locator('.trophy-original').isVisible());
+  assert.ok(await other.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await other.setViewportSize({width:1440,height:960});
+  await other.locator('#search').fill('');
+  await text(other,'#entry-trophy-base-20 .trophy-condition',/100/);
+  await text(other,'#entry-trophy-base-20 .trophy-metric',/^—$/);
   await text(other,'#entry-trophy-base-14',/0 \/ 48/);
   await navigate(tab,'#/roadmap/ch01/ch01-guangzong','第 1 章');
   await check(tab,'done','bond-event-xiahou-yuan-1');
@@ -462,7 +542,7 @@ try {
   await check(tab,'done','training-ground-weapon-bow');
   await navigate(other,'#/collections/training-ground/training-ground-weapon-bow','收藏清單');
   await other.waitForFunction(()=>document.querySelector('#entry-training-ground-weapon-bow input[data-id="training-ground-weapon-bow"]')?.checked===true);
-  await navigate(other,'#/trophies/visions/trophy-dlc-06','PS5 獎盃');
+  await navigate(other,'#/trophies/visions/trophy-dlc-06','獎盃列表');
   await text(other,'#entry-trophy-dlc-06',/1 \/ 26/);
   assert.equal(await other.locator('.trophy-table [id^="entry-trophy-base-"]').count(),0);
   assert.equal(await checkbox(other,'trophies','trophy-dlc-06').isChecked(),false);
@@ -478,7 +558,7 @@ try {
   assert.equal(await checkbox(tab,'used','art-base-sword-1').isChecked(),false);
   await check(tab,'used','art-base-sword-1');
   assert.equal(await checkbox(tab,'mastered','art-base-sword-1').isChecked(),false);
-  await navigate(other,'#/trophies/base/trophy-base-37','PS5 獎盃');
+  await navigate(other,'#/trophies/base/trophy-base-37','獎盃列表');
   const masteryTrophy=other.locator('#entry-trophy-base-37');
   await masteryTrophy.locator('.trophy-metric').getByRole('link',{name:/0 \/ 1/}).click();
   await text(other,'.trophy-check-context',/武藝之巔/);
@@ -546,14 +626,16 @@ try {
   await closeBackup(tab);
   await navigate(tab,'#/roadmap/fates/shu','改命 劉備');
   await tab.waitForFunction(()=>document.querySelector('#entry-fate-shu-ch05-changban [data-group="done"]')?.checked===true);
-  await navigate(tab,'#/','攻略首頁');
-  await text(tab,'.summary',/43\/44[\s\S]*12\/12/);
-  await navigate(tab,'#/trophies/base/trophy-base-01','PS5 獎盃');
+  await navigate(tab,'#/','首頁');
+  await text(tab,'.home-roadmap .home-count',/已勾戰役\s+[1-9]\d* \/ \d+/);
+  await text(tab,'.home-primary a[href="#/trophies/base"] .home-count',/43 \/ 44/);
+  await navigate(tab,'#/trophies/base/trophy-base-01','獎盃列表');
+  await text(tab,'.trophy-scopes',/43\/44[\s\S]*12\/12/);
   await text(tab,'#entry-trophy-base-01 .trophy-metric',/43 \/ 43.*待確認跳盃/);
   assert.equal(await checkbox(tab,'trophies','trophy-base-01').isChecked(),false);
   await check(tab,'trophies','trophy-base-01');
-  await navigate(tab,'#/','攻略首頁');
-  await text(tab,'.summary',/44\/44[\s\S]*12\/12/);
+  await navigate(tab,'#/','首頁');
+  await text(tab,'.home-primary a[href="#/trophies/base"] .home-count',/44 \/ 44/);
   cases.push('拒絕其他遊戲／下載失敗停止套用／過期預覽／未知 ID 保留／43＋12 與實際白金');
 
   await tab.evaluate(()=>{
