@@ -2,6 +2,7 @@ import {byId,byStage,scopeNames} from './data.js';
 import {applyDifferences,config,dataVersion,differences,edit,envelope,fresh,gameId,
   incomingProgress,read,revert} from './model.js';
 import {collectionAddress,esc,navLinks,page} from './view.js';
+import {replayUnitFor} from './replays.js';
 
 const {createStore}=await import('../../shared/roadmap-store.js');
 const $=id=>document.getElementById(id);
@@ -21,6 +22,11 @@ function readRoute() {
   const [raw='home',unit='',target='',detail='']=location.hash.replace(/^#\/?/,'').split('/');
   const view=views.has(raw)?raw:'home';
   const slug=value=>/^[a-z0-9-]+$/.test(value)?value:'';
+  if (view==='roadmap'&&unit==='fates') {
+    return {view,unit:['wei','wu','shu'].includes(target)?'fate-'+target:'postgame',target:''};
+  }
+  const replay=view==='roadmap'&&replayUnitFor(target);
+  if (replay) return {view,unit:replay,target};
   const chapterOverview=(view==='roadmap'||view==='dlc')&&['segment-coins','segment-bonds'].includes(target);
   return view==='collections'?{view,...collectionAddress(slug(unit),slug(target),slug(detail))}:
     {view,unit:slug(unit),target:chapterOverview?'chapter-collections':slug(target)};
@@ -137,7 +143,7 @@ function locate() {
     for(let parent=target;parent&&parent!==$('main');parent=parent.parentElement) {
       if (parent.tagName==='DETAILS') parent.open=true;
     }
-    target.scrollIntoView({block:target.matches('.chapter-section, .battle-phase')?'start':'center'});
+    target.scrollIntoView({block:target.matches('.chapter-section, .battle-phase, .replay-section')?'start':'center'});
     const focusTarget=target.querySelector(':scope > details > .road-phase-summary')||target;
     focusTarget.focus({preventScroll:true});
   } else {

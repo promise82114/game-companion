@@ -7,6 +7,7 @@ import {people} from './bond-rows.js';
 import {coinChecks} from './bond-windows.js';
 import {kindIcon} from './kind-icons.js';
 import {battleChallengeNotes} from './roadmap.js';
+import {replayLabels,replaySections,replayUnitFor} from './replays.js';
 
 export const esc = value => String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 export const external = (url,label) => url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'';
@@ -24,11 +25,13 @@ const labelFor = row => row.scope==='base'?categories[row.kind]||'本篇':scopeN
 const iconFor = row => kindIcon(row.kind,esc(categories[row.kind]||{challenge:'究極挑戰',battle:'戰役',fate:'改命',trophy:'獎盃'}[row.kind]));
 const stageTitle = stage => (stage.chapter?'第 '+stage.chapter+' 章 · ':'')+(stage.route==='shared'?'':routeNames[stage.route]+' · ')+stage.title;
 const roadLink=(stage,target='')=>'#/'+(stage.scope==='visions'?'dlc':'roadmap')+'/'+stage.id+(target?'/'+target:'');
+const replayLink=(unit,target='')=>'#/roadmap/'+unit+(target?'/'+target:'');
 export function rowHref(row) {
   if (!row) return '#/data';
   if (row.kind==='trophy') return '#/trophies/'+row.scope+'/'+row.id;
   if (row.kind==='challenge') return '#/ultimate/'+row.scope+'/'+row.id;
-  if (row.kind==='battle'||row.kind==='fate') return roadLink(stageOf(row),row.id);
+  if (row.kind==='battle') return roadLink(stageOf(row),row.id);
+  if (row.kind==='fate') return replayLink(replayUnitFor(row.id),row.id);
   if (row.kind==='officer') return '#/officers/'+row.officer;
   return '#/collections/'+(row.coins?'coin':row.kind)+'/'+row.id;
 }
@@ -84,11 +87,12 @@ function rowControls(progress,row,single=false,omitGroup='') {
 }
 const directLinks=(row,showPerson)=>{
   const battle=byId.get(row.battleId);
-  const returns=battle?link(row.officer?roadLink(stageOf(battle),row.id):rowHref(battle),battle.nameZh+' · Roadmap'):'';
+  const replay=replayUnitFor(row.id);
+  const returns=replay?link(replayLink(replay,row.id),replayLabels[replay]):
+    battle?link(row.officer?roadLink(stageOf(battle),row.id):rowHref(battle),battle.nameZh+' · Roadmap'):'';
   const before=byId.get(row.beforeId);
   return '<div class="links">'+returns+
-    (!battle&&!row.beforeId&&row.stageId?link(roadLink(byStage.get(row.stageId),row.id),'前往章節'):'')+
-    (row.postgame?link('#/roadmap/fates','改命與通關後'):'')+
+    (!replay&&!battle&&!row.beforeId&&row.stageId?link(roadLink(byStage.get(row.stageId),row.id),'前往章節'):'')+
     (before?link(roadLink(stageOf(before),row.id),'出戰前查 '+before.nameZh):'')+
     (row.extraWindows||[]).map(id=>{
       const battle=byId.get(id.replace(/^!/,''));
@@ -149,7 +153,7 @@ function coinPanel(progress) {
 }
 function home(progress,filters) {
   const stats=trophyStats(progress);
-  return title('攻略首頁','PS5 本篇與夢幻四英傑 · 完整劇透')+
+  return title('攻略首頁','PS5 本篇與夢幻四英傑')+
     '<div class="toolbar"><label>全站搜尋<input id="search" type="search" value="'+
     esc(filters.search)+'" placeholder="例如 長阪、Gold Hare、古錢 #01"></label><button data-action="reset">清除搜尋</button></div>'+
     (filters.search.trim()?globalResults(filters.search):'<div class="links">'+link('#/roadmap/ch01','從本篇第一章開始')+'</div>'+
@@ -207,9 +211,10 @@ function inline(progress,row,target,options={}) {
 }
 const bondKinds=new Set(['bond','letter','request','training']);
 const challengeRewards=new Set(challenges.flatMap(awardItems).map(row=>row.id));
-const directlyLinked = new Map(battles.map(battle=>[battle.id,entries.filter(row=>
+const storyEntries=entries.filter(row=>!row.postgame&&!replayUnitFor(row.id));
+const directlyLinked = new Map(battles.map(battle=>[battle.id,storyEntries.filter(row=>
   !challengeRewards.has(row.id)&&(row.battleId===battle.id||row.extraWindows?.includes(battle.id)))]));
-const beforeBattle = new Map(battles.map(battle=>[battle.id,entries.filter(row=>
+const beforeBattle = new Map(battles.map(battle=>[battle.id,storyEntries.filter(row=>
   row.beforeId===battle.id||row.extraWindows?.includes('!'+battle.id))]));
 
 const chapterBattleWindows = {
@@ -221,7 +226,6 @@ const chapterBattleWindows = {
 };
 
 function battleSegment(battle,chapterWindows) {
-  const flag=fates.find(row=>row.battleId===battle.id);
   const linked=directlyLinked.get(battle.id);
   const treasury=linked.filter(row=>row.id.startsWith('coin-ground-'));
   const {opening}=chapterWindows;
@@ -231,8 +235,8 @@ function battleSegment(battle,chapterWindows) {
     .concat(chapterWindows.after);
   const ground=linked.filter(row=>row.kind==='training-ground');
   const attachedTrophies=trophies.filter(row=>row.guide===battle.id);
-  return {id:'segment-'+battle.id,label:battle.nameZh,battle,opening,before,after,flag,ground,attachedTrophies,
-    rows:[battle,...opening,...before,...(flag?[flag]:[]),...after,...attachedTrophies,...ground]};
+  return {id:'segment-'+battle.id,label:battle.nameZh,battle,opening,before,after,ground,attachedTrophies,
+    rows:[battle,...opening,...before,...after,...attachedTrophies,...ground]};
 }
 const roadmapDone=(progress,row)=>isChecked(progress,row.kind==='trophy'?'trophies':'done',row.id);
 const pendingRoadRows=(progress,rows,filters)=>filters.roadPending?rows.filter(row=>!roadmapDone(progress,row)):rows;
@@ -310,7 +314,7 @@ function roadItems(progress,rows,filters,target,battle,phase,render=inline) {
   }).join('');
 }
 function battleCard(progress,segment,filters,target) {
-  const {battle,opening,before,after,flag,ground,attachedTrophies}=segment;
+  const {battle,opening,before,after,ground,attachedTrophies}=segment;
   const openingItems=roadItems(progress,opening,filters,target,battle,'opening');
   const prepare=((openingItems?'<div class="road-chapter-start"><h4>章節開始</h4>'+openingItems+'</div>':'')+
     roadItems(progress,before,filters,target,battle,'before'))||(filters.roadPending?noPending:'');
@@ -319,10 +323,7 @@ function battleCard(progress,segment,filters,target) {
   const combat='<section class="phase battle-phase battle-combat"'+battlePhaseAnchor(battle,'combat')+'><h3>'+battlePhaseLabels.combat+'</h3>'+
     (filters.roadPending&&done(progress,battle.id)?'<p class="muted">已通關</p>':control(progress,'done',battle.id,'曾完成・'+battle.nameZh))+
     (done(progress,battle.id)?'<details data-view-fold="combat-'+battle.id+'"><summary>回看戰中攻略</summary>'+instructions+'</details>':instructions)+
-    (flag&&(!filters.roadPending||!done(progress,flag.id))?'<div class="phase" id="entry-'+flag.id+'" tabindex="-1"><h4>'+esc(flag.nameZh)+'</h4>'+
-      para(flag.action)+
-      control(progress,'done',flag.id,'已完成此改命')+
-      (battle.id==='wei-ch05-chibi'?'<p>'+go('fate-wei-ch05-bailang','白狼山・郭嘉存活前置')+'</p>':'')+'</div>':'')+'</section>';
+    '</section>';
   const training=roadItems(progress,ground,filters,target,battle,'after');
   const rewards=para(battle.after)+(roadItems(progress,[...after,...attachedTrophies],filters,target,battle,'after')+
     (training?'<h4>鍛鍊場</h4>'+training:'')||(filters.roadPending?noPending:''));
@@ -346,7 +347,7 @@ function timedBondWindow(row,stageBattles) {
 
 function chapterContent(stage) {
   const stageBattles=battles.filter(row=>row.stageId===stage.id);
-  const chapterRows=entries.filter(row=>!row.battleId&&!row.beforeId&&
+  const chapterRows=storyEntries.filter(row=>!row.battleId&&!row.beforeId&&
     (row.stageId===stage.id||!row.stageId&&row.scope===stage.scope&&
       (row.chapter!==undefined&&row.chapter===stage.chapter&&(!row.route||row.route===stage.route)||
         stage.scope==='visions'&&row.kind==='training'&&row.route===stage.route)));
@@ -363,7 +364,7 @@ function chapterContent(stage) {
   });
   const battleSections=stageBattles.map(row=>battleSegment(row,windows.get(row.id)));
   const missions=unplaced.filter(row=>row.kind==='mission');
-  const coins=entries.filter(row=>row.coins&&stageOf(row)?.id===stage.id);
+  const coins=storyEntries.filter(row=>row.coins&&stageOf(row)?.id===stage.id);
   const segments=[...battleSections,...(missions.length?[{id:'segment-missions',label:'地圖任務',rows:missions}]:[])];
   const groups=battleSections.flatMap(({battle,opening,before,after,ground})=>[
     {label:'章節開始',rows:opening,battle,phase:'opening'},
@@ -378,14 +379,13 @@ function chapterContent(stage) {
     seen.add(row.id);
     return true;
   })})).filter(group=>group.rows.length);
-  const checks=coinChecks.filter(row=>byId.get(row.battleId)?.stageId===stage.id);
-  return {segments,overview,checks};
+  return {segments,overview};
 }
 const chapters=new Map(stages.map(stage=>[stage.id,chapterContent(stage)]));
 
-function chapterOverview(progress,stage,groups,checks,filters,target) {
+function chapterOverview(progress,stage,groups,filters,target) {
   const {count,total}=phaseSummary(progress,groups.flatMap(group=>group.rows));
-  if (!total&&!checks.length) return '';
+  if (!total) return '';
   const content=groups.map(({label,rows,battle,phase,road})=>{
     const render=(progress,row,_target,{window,sharedTrigger})=>{
       const onRoad=Boolean(battle||road);
@@ -400,11 +400,9 @@ function chapterOverview(progress,stage,groups,checks,filters,target) {
     const items=roadItems(progress,rows,filters,target,battle,phase,render);
     return items?'<section class="chapter-overview-group"><h3>'+esc(label)+'</h3>'+items+'</section>':'';
   }).join('');
-  const research=checks.length?'<details class="chapter-coin-checks" data-view-fold="chapter-coin-checks"><summary>PS5 待核窗口</summary>'+
-    checks.map(coinCheckContent).join('')+'</details>':'';
   return '<details class="chapter-overview panel" id="entry-chapter-collections" data-view-fold="chapter-collections" tabindex="-1">'+
     '<summary><strong>本章收集總整</strong> <span class="segment-count">'+count+' / '+total+'</span></summary>'+
-    (content||(filters.roadPending?noPending:''))+research+'</details>';
+    (content||(filters.roadPending?noPending:''))+'</details>';
 }
 
 function segmentNav(progress,stage,segments,active) {
@@ -430,26 +428,34 @@ function chapterSection(progress,segment,filters,target) {
     '<h2 class="battle-title kind-heading">'+heading+'</h2>'+phaseNav+alert+content;
   return '<article class="battle chapter-section" id="entry-'+segment.id+'" tabindex="-1">'+body+'</article>';
 }
-function fatesPage(progress,route) {
-  const sides={shared:'共通通關後',wei:routeNames.wei,wu:routeNames.wu,shu:routeNames.shu};
-  const side=Object.hasOwn(sides,route.target)?route.target:'shared';
-  const flags=fates.filter(row=>stageOf(row).route===side);
-  const endingIds=side==='shared'?['record-hidden-peace','record-peace-sky']:
-    ['record-'+side+'-normal','record-'+side+'-true',...(side==='wu'?['record-wu-postlude']:[])];
-  const after=side==='shared'?entries.filter(row=>row.postgame):[];
-  return title('改命、結局與通關後')+pageTabs('勢力',sides,side,id=>'#/roadmap/fates/'+id)+
-    (flags.length?'<h2>改命與回溯</h2>'+flags.map(flag=>wrapper(flag.id,'<h3 class="kind-heading">'+iconFor(flag)+esc(flag.nameZh)+'</h3>'+
-      para(flag.action)+'<div class="actions">'+control(progress,'done',flag.id,'已完成此改命')+
-      go(flag.battleId,'前往戰役')+'</div>')).join(''):'')+
-    '<h2>結局與通關後</h2>'+[...endingIds.map(id=>byId.get(id)),...after]
-      .map(row=>itemRow(progress,row,route.target,true)).join('')+
-    '<div class="links">'+link('#/collections/record','故事與台詞')+link('#/collections/music','音樂目錄')+'</div>';
+function replayPage(progress,route) {
+  const unit=route.unit;
+  const sections=replaySections[unit];
+  const stepId=index=>'replay-step-'+(index+1);
+  const sectionLinks=sections.map((section,index)=>'<a data-road-segment href="'+replayLink(unit,stepId(index))+'"'+
+    (route.target===stepId(index)?' aria-current="location"':'')+'>'+esc(section.title)+'</a>').join('');
+  const render=row=>row.kind==='fate'?wrapper(row.id,'<h3 class="kind-heading">'+iconFor(row)+esc(row.nameZh)+'</h3>'+
+    para(row.action)+control(progress,'done',row.id,'已完成此改命')):itemRow(progress,row,route.target);
+  const content=sections.map((section,index)=>{
+    const id='entry-'+stepId(index);
+    const rows=(section.items||[]).map(id=>byId.get(id)).map(render).join('');
+    const links=(section.battle?go(section.battle,'查看原戰役'):'')+
+      (section.links||[]).map(([href,label])=>link(href,label)).join('');
+    const body=para(section.text)+rows+(links?'<div class="links">'+links+'</div>':'');
+    return section.fold?'<details id="'+id+'" class="panel replay-section" tabindex="-1" data-view-fold="'+stepId(index)+'"><summary>'+
+      esc(section.title)+'</summary>'+body+'</details>':
+      '<section class="panel replay-section" id="'+id+'" tabindex="-1"><h2>'+esc(section.title)+'</h2>'+body+'</section>';
+  }).join('');
+  return title(replayLabels[unit],unit==='postgame'?'完成任一本篇結局後查閱':
+    '從這條路線的第一個改命節點選「從此開始」，沿同一故事依序推進。')+
+    pageTabs('通關後與改命',replayLabels,unit,id=>replayLink(id))+
+    '<nav class="segment-nav" aria-label="頁內節點">'+sectionLinks+'</nav>'+content;
 }
 function roadmap(progress,route,filters) {
-  if (route.unit==='fates') return fatesPage(progress,route);
+  if (Object.hasOwn(replaySections,route.unit)) return replayPage(progress,route);
   const stage=byStage.get(route.unit)||byStage.get(route.view==='dlc'?'dlc-zhang':'ch01');
   const isBase=stage.scope==='base';
-  const {segments,overview,checks}=chapters.get(stage.id);
+  const {segments,overview}=chapters.get(stage.id);
   const target=byId.get(route.target);
   const battleTarget=target?.beforeId||target?.battleId||target?.guide;
   const active=segments.find(segment=>segment.id===route.target||segment.battle?.id===route.target||
@@ -461,12 +467,15 @@ function roadmap(progress,route,filters) {
   const heading=title(stageTitle(stage),isBase?'戰前準備、戰役操作、戰後回收':'夢幻四英傑・旅店與軍略');
   const related='<div class="links">'+
     (isBase?
-      link('#/roadmap/fates','回溯與結局')+link('#/collections/mission','任務清單'):link('#/collections/training-ground','鍛鍊場'))+
+      link('#/collections/mission','任務清單'):link('#/collections/training-ground','鍛鍊場'))+
     link('#/collections/music','音樂目錄')+'</div>';
   const chapterSetup='<div class="toolbar roadmap-toolbar">'+
     '<button type="button" id="road-pending" aria-pressed="'+Boolean(filters.roadPending)+'">只看未核對</button></div>';
-  return heading+warning(condition)+chapterSetup+chapterOverview(progress,stage,overview,checks,filters,route.target)+segmentNav(progress,stage,segments,active)+
-    segments.map(segment=>chapterSection(progress,segment,filters,route.target)).join('')+related;
+  const ending=isBase&&stage.chapter===5?'<section class="panel"><h2>片尾</h2>'+
+    control(progress,'done','record-'+stage.route+'-normal','已看完普通片尾')+'<div class="links">'+
+    link(replayLink('postgame'),'通關後可做的事')+'</div></section>':'';
+  return heading+warning(condition)+chapterSetup+chapterOverview(progress,stage,overview,filters,route.target)+segmentNav(progress,stage,segments,active)+
+    segments.map(segment=>chapterSection(progress,segment,filters,route.target)).join('')+ending+related;
 }
 
 const gearTarget = row => row.reward||byId.get(row.rewardId)?.nameZh||'結算獎勵待核';
@@ -493,7 +502,7 @@ function trophyGuide(row) {
   if (byId.has(row.guide)) return go(row.guide,'前往攻略與核對項目');
   if (row.guide==='officer') return link('#/officers','前往武將情誼');
   if (Object.hasOwn(categories,row.guide)) return link('#/collections/'+row.guide,'前往'+categories[row.guide]+'查漏');
-  const href=row.guide==='fates'?'#/roadmap/fates':'#/'+row.guide;
+  const href=row.guide==='fates'?replayLink('postgame'):'#/'+row.guide;
   return link(href,'前往相關攻略');
 }
 function trophyPage(progress,route,filters) {
@@ -704,11 +713,11 @@ function recover(progress,route,filters) {
   const selectors=filterSelect('chapter-filter','章節',{all:'所有章節',1:'第 1 章',2:'第 2 章',3:'第 3 章',4:'第 4 章',5:'第 5 章'},filters.chapter)+
     filterSelect('route-filter','勢力',{all:'所有勢力',shared:'共通',wei:routeNames.wei,wu:routeNames.wu,shu:routeNames.shu},filters.route);
   return title('回溯查漏')+
-    '<div class="links">'+link('#/roadmap/fates','改命與通關後')+
+    '<div class="links">'+link(replayLink('postgame'),'通關後')+
     go('challenge-wei-ch05-huarong-gear','魏普通華容道・爪黃飛電')+'</div>'+
     toolbar({...filters,category},labels,selectors)+
     list(rows,labels[category],row=>row.kind==='fate'?wrapper(row.id,'<h3>'+esc(row.nameZh)+'</h3>'+para(row.action)+'<div class="actions">'+
-        control(progress,'done',row.id,'已完成此改命')+go(row.battleId,'前往改命節點')+'</div>'):
+        control(progress,'done',row.id,'已完成此改命')+go(row.id,'前往改命節點')+'</div>'):
         itemRow(progress,row,route.target),rows.length>=35);
 }
 
@@ -764,5 +773,5 @@ export function navLinks(scope) {
   if (scope==='visions') return available.map(stage=>link(roadLink(stage),routeNames[stage.route]+'篇')).join('');
   return available.map(stage=>link(roadLink(stage),'第 '+stage.chapter+' 章 '+
     (stage.route==='shared'?stage.title:routeNames[stage.route]))).join('')+
-    link('#/roadmap/fates','改命與通關後');
+    Object.entries(replayLabels).map(([unit,label])=>link(replayLink(unit),label)).join('');
 }
