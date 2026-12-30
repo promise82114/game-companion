@@ -22,6 +22,12 @@ function readRoute() {
   const [raw='home',unit='',target='',detail='']=location.hash.replace(/^#\/?/,'').split('/');
   const view=views.has(raw)?raw:'home';
   const slug=value=>/^[a-z0-9-]+$/.test(value)?value:'';
+  if (view==='trophies') {
+    if (unit==='base'&&target==='missing-platinum') return {view,unit:'base',trophyCheck:'trophy-base-01',target:''};
+    const trophy=byId.get(target);
+    if (trophy?.kind==='trophy') return {view,unit:trophy.scope,target:trophy.id};
+    return {view,unit:unit==='visions'?'visions':'base',target:''};
+  }
   if (view==='roadmap'&&unit==='fates') {
     return {view,unit:['wei','wu','shu'].includes(target)?'fate-'+target:'postgame',target:''};
   }
@@ -156,7 +162,7 @@ function navigate() {
   const sameChapter=route.view===next.view&&route.unit===next.unit&&
     (next.view==='dlc'||next.view==='roadmap'&&next.unit!=='fates');
   if (route.view!==next.view || route.unit!==next.unit||
-      route.collectionGroup!==next.collectionGroup||route.collectionKind!==next.collectionKind) {
+      route.collectionGroup!==next.collectionGroup||route.collectionKind!==next.collectionKind||route.trophyCheck!==next.trophyCheck) {
     const previous=filters;
     filters=defaultFilters(next);
     if (route.view===next.view&&(next.view==='roadmap'||next.view==='dlc')) {

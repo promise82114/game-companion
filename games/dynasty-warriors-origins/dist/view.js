@@ -42,7 +42,9 @@ const source = row => {
 };
 const empty = '<div class="empty" tabindex="-1"><p>目前條件沒有符合項目。</p><button data-action="reset">清除搜尋與篩選</button></div>';
 const listScopes={all:'所有內容',...scopeNames};
-const statBox = (href,label,value,max) => '<a href="'+href+'"><span>'+esc(label)+'</span><b>'+value+'/'+max+'</b><progress aria-label="'+esc(label)+'" max="'+max+'" value="'+value+'"></progress><span class="meta">'+Math.round(value*100/max)+'%</span></a>';
+const statBox = (href,label,value,max,active=false) => '<a href="'+href+'"'+(active?' aria-current="page"':'')+
+  '><span>'+esc(label)+'</span><b>'+value+'/'+max+'</b><progress aria-label="'+esc(label)+'" max="'+max+'" value="'+value+
+  '"></progress><span class="meta">'+Math.round(value*100/max)+'%</span></a>';
 const compactBox = (href,label,value,detail) => '<a href="'+href+'"><span>'+esc(label)+'</span><b>'+value+'</b><span class="meta">'+esc(detail)+'</span></a>';
 
 const aliases = {'长坂':'長阪','長坂':'長阪','武艺':'武藝','古钱币':'古錢','古錢幣':'古錢','古幣':'古錢',
@@ -120,9 +122,9 @@ function itemRow(progress,row,target,showPerson=true) {
     '<div class="details">'+sub(row)+itemMeta(row)+rowControls(progress,row,false,'done')+rowDetail(row,showPerson)+'</div></details>',
     'row road-item');
 }
-function toolbar(filters,kindOptions=null,extra='') {
+function toolbar(filters,kindOptions=null,extra='',states={pending:'未完成／未取得',all:'全部',done:'已完成／已取得'}) {
   return '<div class="toolbar"><label>搜尋<input type="search" id="search" value="'+esc(filters.search)+'" placeholder="名稱、原文、地點、編號"></label>'+
-    '<label>顯示<select id="state">'+optionList({pending:'未完成／未取得',all:'全部',done:'已完成／已取得'},filters.state)+'</select></label>'+
+    '<label>顯示<select id="state">'+optionList(states,filters.state)+'</select></label>'+
     (kindOptions?'<label>分類<select id="category">'+optionList(kindOptions,filters.category)+'</select></label>':'')+extra+
     '<button data-action="reset">重設條件</button></div>';
 }
@@ -481,24 +483,49 @@ function roadmap(progress,route,filters) {
 const gearTarget = row => row.reward||byId.get(row.rewardId)?.nameZh||'結算獎勵待核';
 const trophyThresholds={19:'record-base-skills',20:['pyroxene',100],22:['forge',99],26:['bodyguard',30],
   30:['kills',200000],31:['battle-kills',1000],32:['skirmish',30],33:['duel',10],40:['rescue',50],41:['chain',10]};
+const trophyCounts={
+  base:{13:['peace-level','done',10],14:['mission','done',48],17:['waymark','done',10],23:['weapon','done',88],
+    24:['accessory','done',35],25:['mount','done',9],28:['officer','done',45],36:['art','used',109],
+    37:['art','mastered',1],39:['tactic','used',10],42:['weapon-win','done',9],43:['companion','done',9]},
+  visions:{6:['training-ground','done',26],7:['art','used',33],8:['training','done',38],9:['accessory','done',3],
+    12:['secret','used',14]}
+};
+function trophyRule(row) {
+  return row?.kind==='trophy'?trophyCounts[row.scope]?.[Number(row.id.slice(-2))]:undefined;
+}
+function trophyItems(row,kind) {
+  return entries.filter(item=>item.kind===kind&&item.scope===row.scope&&
+    (kind!=='peace-level'||item.id.endsWith('-3')));
+}
 function trophyMetric(progress,row) {
   const number=Number(row.id.slice(-2));
   const base=row.scope==='base';
   const group=base?trophyThresholds[number]:number===11?['secret-kills',1000]:null;
-  if (Array.isArray(group)) return para('遊戲計數 '+(read(progress,'counters',group[0])??'未填')+' / '+group[1]);
-  const countRule=(base?({
-    13:['peace-level','done',10],14:['mission','done',48],17:['waymark','done',10],23:['weapon','done',88],24:['accessory','done',35],
-    25:['mount','done',9],28:['officer','done',45],36:['art','used',109],37:['art','mastered',1],
-    39:['tactic','used',10],42:['weapon-win','done',9],43:['companion','done',9]
-  }):({6:['training-ground','done',26],7:['art','used',33],8:['training','done',38],9:['accessory','done',3],12:['secret','used',14]}))[number];
+  const unearned=!isChecked(progress,'trophies',row.id);
+  const reminder=' · 待確認跳盃';
+  if (row.tier==='platinum') {
+    const requirements=trophies.filter(item=>item.scope===row.scope&&item.id!==row.id);
+    const n=tally(progress,requirements,'trophies');
+    const status='已跳盃 '+n+' / '+requirements.length;
+    return n<requirements.length?'<a href="#/trophies/base/missing-platinum" aria-label="'+
+      esc(row.nameZh+'・'+status+'，查看缺項')+'">'+status+'</a>':status+(unearned?reminder:'');
+  }
+  if (Array.isArray(group)) {
+    const [counter,goal]=group;
+    const value=read(progress,'counters',counter);
+    return '遊戲計數 '+esc(value??'未填')+' / '+goal+(value>=goal&&unearned?reminder:'');
+  }
+  const countRule=trophyRule(row);
   if (!countRule) return '';
   const [kind,field,total]=countRule;
-  const options=entries.filter(item=>item.kind===kind&&item.scope===row.scope&&
-    (kind!=='peace-level'||item.id.endsWith('-3')));
-  const n=tally(progress,options,field);
-  return para('本站核對 '+n+' / '+total+(n>=total?' · 請回 PS5 確認是否跳盃':''));
+  const n=tally(progress,trophyItems(row,kind),field);
+  const status='本站核對 '+Math.min(n,total)+' / '+total;
+  return n<total?'<a href="#/collections/missing/'+row.id+'" aria-label="'+esc(row.nameZh+'・'+status+'，查看缺項')+'">'+
+    status+'</a>':status+(unearned?reminder:'');
 }
 function trophyGuide(row) {
+  const replay=replayUnitFor(row.guide);
+  if (replay) return link(replayLink(replay,row.guide),'前往'+replayLabels[replay]);
   if (byId.has(row.guide)) return go(row.guide,'前往攻略與核對項目');
   if (row.guide==='officer') return link('#/officers','前往武將情誼');
   if (Object.hasOwn(categories,row.guide)) return link('#/collections/'+row.guide,'前往'+categories[row.guide]+'查漏');
@@ -508,14 +535,27 @@ function trophyGuide(row) {
 function trophyPage(progress,route,filters) {
   const stats=trophyStats(progress);
   const tier={bronze:'銅',silver:'銀',gold:'金',platinum:'白金'};
-  const rows=trophies.filter(row=>matches(progress,row,filters,route.target));
-  const countersHtml='<section class="summary">'+statBox('#/trophies/base','本篇',stats.base,44)+statBox('#/trophies/visions','夢幻四英傑',stats.visions,12)+
-    statBox('#/trophies/all','合計',stats.base+stats.visions,56)+'</section>';
-  return title('PS5 獎盃','只在 PS5 實際跳盃後勾選。中文名稱採參考譯名。')+countersHtml+
-    toolbar(filters,null,filterSelect('scope','範圍',listScopes,filters.scope))+
-    list(rows,'獎盃與最快補法',row=>wrapper(row.id,rowControls(progress,row)+sub(row)+
-      '<p class="muted">'+esc(scopeNames[row.scope])+' · '+tier[row.tier]+'</p>'+para(row.objective)+para(row.action)+
-      trophyMetric(progress,row)+'<div class="links">'+trophyGuide(row)+' '+source(row)+'</div>'),true);
+  const scope=route.unit==='visions'?'visions':'base';
+  const rows=trophies.filter(row=>row.scope===scope&&row.id!==route.trophyCheck&&matches(progress,row,filters,route.target));
+  const countersHtml='<nav class="summary trophy-scopes" aria-label="獎盃版本">'+
+    statBox('#/trophies/base','本篇',stats.base,44,scope==='base')+
+    statBox('#/trophies/visions','夢幻四英傑',stats.visions,12,scope==='visions')+'</nav>';
+  const table=rows.length?checklistTable(scopeNames[scope]+'獎盃',['獎盃','條件','追蹤進度','條件與追蹤進度'],
+    rows.map(row=>{
+      const metric=trophyMetric(progress,row);
+      return checklistRecord(row,route.target,{
+        name:checklistLabel(progress,row,'trophies','實際跳盃',tier[row.tier]),
+        fields:'<td class="collection-field trophy-condition">'+esc(row.objective)+'</td>'+
+          '<td class="collection-field trophy-metric">'+(metric||'—')+'</td>',
+        mobile:esc(row.objective)+(metric?' · '+metric:''),
+        details:sub(row)+para(row.action)+'<div class="links">'+trophyGuide(row)+' '+source(row)+'</div>',
+        columns:5
+      });
+    }).join(''),'trophy-table'):empty;
+  const context=route.trophyCheck?'<div class="links trophy-check-context"><strong>白金獎盃查漏</strong>'+
+    link('#/trophies/base','查看本篇獎盃')+'</div>':'';
+  return title('PS5 獎盃','只在 PS5 實際跳盃後勾選。中文名稱採參考譯名。')+countersHtml+context+
+    '<div class="collection-controls">'+toolbar(filters,null,'',{pending:'未跳盃',all:'全部',done:'已跳盃'})+'</div>'+table;
 }
 
 function timeline(rows,render) {
@@ -615,11 +655,37 @@ const collectionLink=(scope,group='',target='')=>'#/collections/'+scope+(group?'
 const regionLabels=Object.fromEntries(regions);
 
 export function collectionAddress(unit,value,detail) {
+  if (unit==='missing') {
+    const trophy=byId.get(value);
+    const rule=trophyRule(trophy);
+    if (rule) return {unit:trophy.scope,collectionGroup:collectionGroupOf(rule[0]),trophyCheck:trophy.id,target:''};
+  }
   if (Object.hasOwn(collectionScopes,unit)) return {unit,collectionGroup:value,target:detail};
   const row=byId.get(value);
   const matching=collectionPool.filter(item=>item.kind===unit);
   const scope=row?collectionScope(row):matching.length&&matching.every(item=>item.scope==='visions')?'visions':'base';
   return {unit:scope,collectionGroup:unit==='coin'?'coin':collectionGroupOf(unit),collectionKind:unit==='coin'?'':unit,target:value};
+}
+
+function checklistLabel(progress,row,group,status,tier='') {
+  return '<label class="check"><input type="checkbox" data-group="'+group+'" data-id="'+esc(row.id)+'" aria-label="'+
+    esc(row.nameZh+'・'+status)+'" '+(isChecked(progress,group,row.id)?'checked':'')+'>'+iconFor(row)+'<span>'+
+    esc(row.nameZh)+'</span>'+(tier?'<small class="trophy-tier">'+esc(tier)+'</small>':'')+'</label>';
+}
+function checklistRecord(row,target,{name,fields,mobile,details,columns}) {
+  const open=row.id===target;
+  const detailId='collection-detail-'+row.id;
+  return '<tbody class="collection-record" id="entry-'+row.id+'" tabindex="-1"><tr class="collection-item">'+
+    '<td class="collection-name">'+name+'</td>'+fields+'<td class="collection-mobile-meta">'+mobile+'</td>'+
+    '<td class="collection-action"><button id="collection-toggle-'+row.id+'" type="button" data-collection-detail="'+detailId+
+    '" aria-expanded="'+open+'" aria-controls="'+detailId+'" aria-label="'+esc(row.nameZh)+'・詳情">詳情</button></td></tr>'+
+    '<tr class="collection-detail" id="'+detailId+'"'+(open?'':' hidden')+'><td colspan="'+columns+'">'+details+'</td></tr></tbody>';
+}
+function checklistTable(label,headings,rows,variant='') {
+  const header=headings.map((name,index)=>'<th scope="col"'+(index===headings.length-1?' class="collection-mobile-meta"':'')+
+    '>'+esc(name)+'</th>').join('');
+  return '<div class="collection-table-frame long-list"><table class="collection-table '+variant+'" role="table" aria-label="'+
+    esc(label)+'"><thead><tr>'+header+'<th scope="col">詳情</th></tr></thead>'+rows+'</table></div>';
 }
 
 function collectionRow(progress,row,tracking,target) {
@@ -631,20 +697,15 @@ function collectionRow(progress,row,tracking,target) {
   const location=itemLocation(row);
   const trigger=quickTrigger(row,rowAction(row));
   const reward=itemReward(row);
-  const open=row.id===target;
-  const detailId='collection-detail-'+row.id;
   const field=(value,cls)=>'<td class="collection-field '+cls+'" title="'+esc(value)+'"><span>'+esc(value||'—')+'</span></td>';
-  return '<tbody class="collection-record" id="entry-'+row.id+'" tabindex="-1"><tr class="collection-item"><td class="collection-name">'+
-    '<label class="check"><input type="checkbox" data-group="'+group+'" data-id="'+row.id+'" aria-label="'+
-    esc(row.nameZh+'・'+status)+'" '+(isChecked(progress,group,row.id)?'checked':'')+'>'+iconFor(row)+'<span>'+
-    esc(row.nameZh)+'</span></label>'+(row.scope==='free-update'?'<small class="collection-update">免費更新</small>':'')+'</td>'+
-    field(time,'collection-time')+field(trigger,'collection-trigger')+field(location,'collection-location')+field(reward,'collection-reward')+
-    '<td class="collection-mobile-meta">'+esc([time,trigger,location,reward].filter(Boolean).join(' · ')||
-      [row.type,row.rank?'品 '+row.rank:''].filter(Boolean).join(' · '))+'</td>'+
-    '<td class="collection-action"><button id="collection-toggle-'+row.id+'" type="button" data-collection-detail="'+detailId+
-    '" aria-expanded="'+open+'" aria-controls="'+detailId+'" aria-label="'+esc(row.nameZh)+'・詳情">詳情</button></td></tr>'+
-    '<tr class="collection-detail" id="'+detailId+'"'+(open?'':' hidden')+'><td colspan="7">'+sub(row)+itemMeta(row)+
-    (row.kind==='challenge'?para(row.objective):'')+rowControls(progress,row,false,group)+rowDetail(row)+'</td></tr></tbody>';
+  return checklistRecord(row,target,{
+    name:checklistLabel(progress,row,group,status)+(row.scope==='free-update'?'<small class="collection-update">免費更新</small>':''),
+    fields:field(time,'collection-time')+field(trigger,'collection-trigger')+field(location,'collection-location')+field(reward,'collection-reward'),
+    mobile:esc([time,trigger,location,reward].filter(Boolean).join(' · ')||
+      [row.type,row.rank?'品 '+row.rank:''].filter(Boolean).join(' · ')),
+    details:sub(row)+itemMeta(row)+(row.kind==='challenge'?para(row.objective):'')+rowControls(progress,row,false,group)+rowDetail(row),
+    columns:7
+  });
 }
 
 function collectionPage(progress,route,filters) {
@@ -653,33 +714,39 @@ function collectionPage(progress,route,filters) {
   const available=Object.entries(collectionGroups).filter(([key])=>scopePool.some(row=>collectionBelongs(row,key)));
   const active=available.some(([key])=>key===route.collectionGroup)?route.collectionGroup:available[0][0];
   const searching=Boolean(filters.search.trim());
-  const groupRows=searching?scopePool:scopePool.filter(row=>collectionBelongs(row,active));
+  const linkedTrophy=byId.get(route.trophyCheck);
+  const rule=trophyRule(linkedTrophy);
+  const groupRows=rule?trophyItems(linkedTrophy,rule[0]):searching?scopePool:scopePool.filter(row=>collectionBelongs(row,active));
   const types=Object.fromEntries([...new Set(groupRows.map(row=>row.kind))].map(kind=>[kind,collectionKinds[kind]]));
   const requestedType=filters.collectionKind||route.collectionKind;
   const category=!searching&&Object.hasOwn(types,requestedType)?requestedType:'all';
-  const tracking=['art','tactic','secret'].includes(category)?filters.track:'done';
+  const tracking=rule?.[1]||(['art','tactic','secret'].includes(category)?filters.track:'done');
   const covered=groupRows.filter(row=>category==='all'||row.kind===category);
   const included=new Set(covered);
-  const listFilters={...filters,track:tracking,includeUpdates:true};
-  const rows=scopePool.filter(row=>(row.id===route.target||included.has(row))&&matches(progress,row,listFilters,route.target));
-  const extra=(!searching&&Object.keys(types).length>1?filterSelect('collection-kind','類型',{all:'所有類型',...types},category):'')+
-    (['art','tactic','secret'].includes(category)?filterSelect('track','核對欄',{done:'取得',used:'使用／發動',
+  const listFilters={...filters,track:tracking,includeUpdates:true,optional:rule?'all':filters.optional};
+  const doneCount=covered.filter(row=>isChecked(progress,tracking,row.id)).length;
+  const goalMet=Boolean(rule&&doneCount>=rule[2]);
+  const rows=goalMet&&filters.state==='pending'?[]:
+    scopePool.filter(row=>(row.id===route.target||included.has(row))&&matches(progress,row,listFilters,route.target));
+  const extra=(!rule&&!searching&&Object.keys(types).length>1?filterSelect('collection-kind','類型',{all:'所有類型',...types},category):'')+
+    (!rule&&['art','tactic','secret'].includes(category)?filterSelect('track','核對欄',{done:'取得',used:'使用／發動',
       ...(category==='art'?{mastered:'精通'}:{})},tracking):'')+
     (groupRows.some(row=>row.region)?filterSelect('region','州',{all:'所有州',...regionLabels},filters.region):'')+
-    filterSelect('mode','額外選配',{trophy:'隱藏選配',all:'顯示選配'},read(progress,'settings','mode')||'trophy');
-  const doneCount=covered.filter(row=>isChecked(progress,tracking,row.id)).length;
-  const table=rows.length?'<div class="collection-table-frame long-list">'+
-    '<table class="collection-table" role="table" aria-label="'+esc(searching?'收藏搜尋結果':collectionGroups[active].label)+'">'+
-    '<thead><tr><th scope="col">項目</th><th scope="col">時期</th><th scope="col">觸發／目標</th><th scope="col">地點</th><th scope="col">獎勵</th>'+
-    '<th scope="col" class="collection-mobile-meta">時期、觸發、地點與獎勵</th><th scope="col">詳情</th></tr></thead>'+
-    rows.map(row=>collectionRow(progress,row,tracking,route.target)).join('')+'</table></div>':
+    (rule?'':filterSelect('mode','額外選配',{trophy:'隱藏選配',all:'顯示選配'},read(progress,'settings','mode')||'trophy'));
+  const count=rule?Math.min(doneCount,rule[2]):doneCount;
+  const label=rule?linkedTrophy.nameZh+'・獎盃查漏':searching?'收藏搜尋結果':collectionGroups[active].label;
+  const trophyContext=rule?'<div class="links trophy-check-context"><strong>'+esc(label)+'</strong>'+
+    link(rowHref(linkedTrophy),'返回獎盃')+link(collectionLink(scope,active),'清除獎盃條件')+'</div>':'';
+  const table=rows.length?checklistTable(label,['項目','時期','觸發／目標','地點','獎勵','時期、觸發、地點與獎勵'],
+    rows.map(row=>collectionRow(progress,row,tracking,route.target)).join('')):
+    goalMet&&filters.state==='pending'?'<p class="empty" tabindex="-1">已達本站追蹤條件，請確認 PS5 是否跳盃。</p>':
     !searching&&doneCount===covered.length&&filters.state==='pending'?'<p class="empty" tabindex="-1">這個分類已全部勾選。</p>':empty;
   return title('收藏清單・'+collectionGroups[active].label)+'<div class="collection-nav">'+pageTabs('收藏版本',collectionScopes,scope,
     id=>collectionLink(id,collectionPool.some(row=>collectionScope(row)===id&&collectionBelongs(row,active))?active:''))+
     pageTabs('收藏分類',Object.fromEntries(available.map(([key,{label}])=>[key,label])),active,key=>collectionLink(scope,key))+'</div>'+
-    (active==='coin'?coinPanel(progress):'')+
+    (active==='coin'?coinPanel(progress):'')+trophyContext+
     '<div class="collection-controls">'+toolbar(filters,null,extra)+'</div>'+
-    '<p class="collection-summary muted">'+(searching?'搜尋結果':collectionGroups[active].label)+' · '+doneCount+' / '+covered.length+
+    '<p class="collection-summary muted">'+label+' · '+count+' / '+(rule?.[2]||covered.length)+
     ' · 顯示 '+rows.length+' 筆</p>'+table+(active==='coin'&&!searching?coinCheckGuide():'');
 }
 const priorities={all:'所有獎勵',coin:'古錢',weapon:'武器',art:'武藝',mount:'坐騎',accessory:'飾品',tactic:'護衛兵',optional:'其餘報酬'};
