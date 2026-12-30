@@ -12,9 +12,9 @@ export const esc = value => String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;
 export const external = (url,label) => url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'';
 const optionList = (options, selected) => Object.entries(options).map(([id,label])=>'<option value="'+esc(id)+'" '+(id===selected?'selected':'')+'>'+esc(label)+'</option>').join('');
 const link = (href,label) => '<a href="'+esc(href)+'">'+esc(label)+'</a>';
-const pageTabs=(name,options,active,href,icons=false)=>'<nav class="page-tabs'+(icons?' collection-tabs':'')+'" aria-label="'+esc(name)+'">'+
+const pageTabs=(name,options,active,href)=>'<nav class="page-tabs" aria-label="'+esc(name)+'">'+
   Object.entries(options).map(([key,label])=>'<a href="'+esc(href(key))+'"'+
-    (key===active?' aria-current="page"':'')+'>'+(icons?kindIcon(key):'')+esc(label)+'</a>').join('')+'</nav>';
+    (key===active?' aria-current="page"':'')+'>'+esc(label)+'</a>').join('')+'</nav>';
 const title = (a,b='') => '<h1>'+esc(a)+'</h1>'+(b?'<p class="muted">'+esc(b)+'</p>':'');
 const sub = row => row.nameEn?'<small>'+esc(row.nameEn)+'</small>':'';
 const wrapper = (id,html,cl='row') => '<article class="'+cl+'" id="entry-'+esc(id)+'" tabindex="-1">'+html+'</article>';
@@ -109,23 +109,13 @@ function itemMeta(row) {
     row.mastery?'精通 '+row.mastery+' 次':'',row.coins?row.coins+' 枚':'',
     row.optional?'選配':'',ref.confidence==='conflict'?'來源有差異':ref.confidence.endsWith('partial')&&!row.researchNote?'部分待核':''].filter(Boolean).join(' · '))+'</p>';
 }
-function itemRow(progress,row,target,expanded=false) {
-  return wrapper(row.id,'<h3 class="kind-heading">'+iconFor(row)+esc(row.nameZh)+'</h3>'+sub(row)+itemMeta(row)+
-    rowControls(progress,row)+(expanded?rowDetail(row,false):
-      '<details '+(row.id===target?'open':'')+'><summary>取得與回溯</summary>'+rowDetail(row)+'</details>'));
+function itemRow(progress,row,target,showPerson=true) {
+  const fields=[row.window,itemLocation(row),quickTrigger(row,rowAction(row)),itemReward(row)];
+  return wrapper(row.id,rowControls(progress,row,true)+itemSummary(fields)+
+    '<details class="road-row-detail" '+(row.id===target?'open':'')+'><summary aria-label="'+esc(row.nameZh)+'・詳情">詳情</summary>'+
+    '<div class="details">'+sub(row)+itemMeta(row)+rowControls(progress,row,false,'done')+rowDetail(row,showPerson)+'</div></details>',
+    'row road-item');
 }
-function compactItemRow(progress,row,target,tracking) {
-  const [group,status]=rowStates(row).find(([group])=>group===tracking)||rowStates(row).find(([group])=>group==='done');
-  const name=esc(row.nameZh);
-  return wrapper(row.id,'<label class="check compact-check"><input type="checkbox" data-group="'+group+'" data-id="'+esc(row.id)+'" '+
-    (isChecked(progress,group,row.id)?'checked':'')+' aria-label="'+esc(row.nameZh+'・'+status)+'">'+iconFor(row)+'<span>'+name+'</span>'+
-    (row.coins?'<small>'+row.coins+' 枚</small>':'')+'</label>'+
-    '<details '+(row.id===target?'open':'')+'><summary aria-label="'+name+'・詳情">詳情</summary>'+
-    '<div class="compact-detail">'+sub(row)+itemMeta(row)+
-    (row.kind==='challenge'?para(stageTitle(stageOf(row))+' · '+gearTarget(row))+para(row.objective):'')+
-    rowControls(progress,row,false,group)+rowDetail(row)+'</div></details>','compact-row');
-}
-
 function toolbar(filters,kindOptions=null,extra='') {
   return '<div class="toolbar"><label>搜尋<input type="search" id="search" value="'+esc(filters.search)+'" placeholder="名稱、原文、地點、編號"></label>'+
     '<label>顯示<select id="state">'+optionList({pending:'未完成／未取得',all:'全部',done:'已完成／已取得'},filters.state)+'</select></label>'+
@@ -138,23 +128,24 @@ function matches(progress, row, filters, target) {
   const group=row.kind==='trophy'?'trophies':filters.track||'done';
   return (!filters.scope||filters.scope==='all'||row.scope===filters.scope) &&
     (filters.state==='all'||isChecked(progress,group,row.id)===(filters.state==='done')) && searchHit(row,filters.search) &&
-    (!row.optional||read(progress,'settings','mode')==='all'||filters.optional==='all') &&
+    (!row.optional||filters.includeUpdates&&row.scope==='free-update'||read(progress,'settings','mode')==='all'||filters.optional==='all') &&
     (!filters.region||filters.region==='all'||row.region===filters.region) &&
     (!filters.route||filters.route==='all'||stageOf(row)?.route===filters.route) &&
     (!filters.chapter||filters.chapter==='all'||String(stageOf(row)?.chapter||row.chapter)===filters.chapter);
 }
-const list = (rows,label,body,large=false,compact=false) => rows.length?'<div class="'+(large?'long-list':'list')+(compact?' compact-list':'')+'" aria-label="'+esc(label)+'">'+
+const list = (rows,label,body,large=false) => rows.length?'<div class="'+(large?'long-list':'list')+'" aria-label="'+esc(label)+'">'+
   (large?'<div class="list-title">'+esc(label)+' · '+rows.length+' 筆</div>':'')+rows.map(body).join('')+'</div>':empty;
 function coinPanel(progress) {
   const actual=read(progress,'counters','coins');
   const subtotal=coinTotal(progress);
-  return '<section class="panel"><h2>古錢對帳</h2><p>已勾來源合計 <strong id="coin-total">'+subtotal+'</strong> 枚 · 水鏡庵末獎門檻 500 枚</p>'+
+  return '<details class="panel collection-coin-panel" data-view-fold="collection-coins"><summary>古錢對帳 · 已勾 <strong id="coin-total">'+subtotal+
+    '</strong> 枚</summary><p>水鏡庵末獎門檻 500 枚</p>'+
     (actual!==null&&actual!==undefined?'<p id="coin-actual">遊戲累計 '+actual+' 枚 · 與勾選事件差額 '+(actual-subtotal)+' 枚'+
       (actual>=500?' · 可去水鏡庵核對武神帶鈎':'')+'</p>':'')+counterControl(progress,['coins','遊戲內古錢累計',500])+
     '<p class="muted">可按來源對帳 '+identifiedCoinTotal+' 枚 · 仍待逐項確認 '+(500-identifiedCoinTotal)+
     ' 枚。</p>'+
     '<div class="links">'+link('#/officers','武將情誼')+link('#/collections/request','委託')+
-    link('#/data/guide/coin-ps5','PS5 古錢回收窗口')+'</div></section>';
+    link('#/data/guide/coin-ps5','PS5 古錢回收窗口')+'</div></details>';
 }
 function home(progress,filters) {
   const stats=trophyStats(progress);
@@ -176,26 +167,43 @@ function globalResults(search) {
 
 const roadRoutines={
   bond:{title:'武將交流',action:'在大地圖找握手圖示，有來信時先讀信。'},
-  training:{title:'武將修練',action:''}
+  training:{title:'武將修練',action:'先向武將接取修練。'}
 };
-function inline(progress,row,compact=false,target='',options={}) {
-  const stepDone=done(progress,row.id);
-  const catalogRow=['mission','record','music','training-ground','bond','letter','request'].includes(row.kind);
-  const action=options.action??row.roadAction??(row.kind==='training-ground'?row.action.replace('最高難度的推薦境界另列。',''):
+function rowAction(row) {
+  const catalogRow=['mission','record','music','training-ground','bond','letter','request','training'].includes(row.kind);
+  return row.roadAction??(row.kind==='training-ground'?row.action.replace('最高難度的推薦境界另列。',''):
     catalogRow?row.action:row.objective||row.action);
-  const window=options.window??(row.kind==='training-ground'?row.window?.replace(/／\d+（究極）/,''):row.window);
-  const links=(catalogRow?go(row.id,'收藏清單與來源'):'')+
+}
+function quickTrigger(row,action) {
+  if (row.kind==='trophy') return '';
+  if (row.roadTrigger) return row.roadTrigger;
+  if (row.kind==='coin'&&row.location) return '以靈鳥之眼掃地面金光';
+  if (row.roadRoutine&&roadRoutines[row.roadRoutine].action) return roadRoutines[row.roadRoutine].action.replace(/。$/,'');
+  return (action||'').split(/。| · /,1)[0].trim();
+}
+const itemLocation=row=>row.location||regionLabels[row.region]||(row.kind==='exchange'?'水鏡庵':'');
+const itemReward=row=>[row.reward,row.coins&&!/古錢/.test(row.reward||'')?'古錢 '+row.coins+' 枚':'',
+  row.kind==='training-ground'&&row.repeatReward?'再戰 '+row.repeatReward.split('。',1)[0]:''].filter(Boolean).join(' · ');
+function itemSummary(fields) {
+  const values=fields.filter(Boolean);
+  return values.length?'<div class="road-item-meta">'+values.map(value=>'<span>'+esc(value)+'</span>').join('')+'</div>':'';
+}
+
+function inline(progress,row,target,options={}) {
+  const action=rowAction(row);
+  const window=options.window??row.window;
+  const location=itemLocation(row);
+  const reward=itemReward(row);
+  const trigger=options.sharedTrigger?'':quickTrigger(row,action);
+  const sameInstruction=action?.replace(/。$/,'')===trigger;
+  const links=(row.kind!=='trophy'?go(row.id,'收藏清單與來源'):'')+
     (row.officer?link('#/officers/'+row.officer+'/'+row.id,'前往武將情誼'):'');
-  const body=para(action)+para(window)+(row.coins?'<p class="muted">古錢 '+row.coins+' 枚</p>':'');
-  const summary='<summary aria-label="'+esc(row.nameZh)+'・詳情">詳情</summary>';
-  const open=target===row.id?' open':'';
-  const hasDetails=(!stepDone||compact)&&row.kind!=='trophy'&&!options.sharedCondition;
-  const linksOnly=hasDetails&&!body&&Boolean(links);
-  const related=links?'<div class="links">'+links+'</div>':'';
-  const details=!hasDetails?'':compact&&(body||related)?'<details'+open+'>'+summary+'<div class="details">'+body+related+'</div></details>':
-    (body?'<div class="details">'+body+'</div>':'')+(related?'<details class="road-row-links"'+open+'>'+summary+related+'</details>':'');
-  return '<div class="tracked'+(compact||linksOnly?' roadmap-compact-row':'')+'" data-inline="'+row.id+'" tabindex="-1">'+
-    rowControls(progress,row,true)+details+'</div>';
+  const body=(sameInstruction||options.sharedAction?'':para(action))+
+    (row.requires?.length?directLinks(row,false):'')+(links?'<div class="links">'+links+'</div>':'');
+  const details=body&&row.kind!=='trophy'?'<details class="road-row-detail"'+(target===row.id?' open':'')+
+    '><summary aria-label="'+esc(row.nameZh)+'・詳情">詳情</summary><div class="details">'+body+'</div></details>':'';
+  return '<div class="road-item" data-inline="'+row.id+'" tabindex="-1">'+rowControls(progress,row,true)+
+    itemSummary([window,location,trigger,reward])+details+'</div>';
 }
 const bondKinds=new Set(['bond','letter','request','training']);
 const challengeRewards=new Set(challenges.flatMap(awardItems).map(row=>row.id));
@@ -290,17 +298,15 @@ function roadItems(progress,rows,filters,target,battle,phase) {
     const group=groups.get(key);
     const routine=roadRoutines[row.roadRoutine];
     const window=roadWindow(row,battle,phase);
-    if (!group||group.length<2) return !filters.roadCompact&&row.scope==='visions'&&row.kind==='training'?
-      itemRow(progress,row,target):inline(progress,row,filters.roadCompact,target,
-        {window,action:routine?[routine.action,row.roadAction].filter(Boolean).join(' '):undefined});
+    if (!group||group.length<2) return inline(progress,row,target,{window});
     if (shown.has(key)) return '';
     shown.add(key);
     const members=pendingRoadRows(progress,group,filters);
     if (row.roadReplayGroup) return '<section class="road-replay-group"><h4>'+esc(row.roadReplayGroup)+'</h4>'+para(row.action)+
-      members.map(member=>inline(progress,member,filters.roadCompact,target,{sharedCondition:true})).join('')+
+      members.map(member=>inline(progress,member,target,{sharedTrigger:true,sharedAction:true,window:''})).join('')+
       '<div class="links">'+link('#/collections/record','故事與台詞清單')+'</div></section>';
     return '<section class="road-routine-group"><h4>'+routine.title+'</h4>'+para(window)+para(routine.action)+
-      members.map(member=>inline(progress,member,filters.roadCompact,target,{window:''})).join('')+'</section>';
+      members.map(member=>inline(progress,member,target,{sharedTrigger:true,window:''})).join('')+'</section>';
   }).join('');
 }
 function battleCard(progress,segment,filters,target) {
@@ -371,8 +377,8 @@ function chapterSection(progress,segment,filters,target) {
   const heading=(segment.battle?iconFor(segment.battle):'')+esc(segment.label);
   const phaseNav=battlePhaseNav(segment,target);
   const content=segment.battle?battleCard(progress,segment,filters,target):isCoins?
-    (rows.length?'<p class="muted chapter-coin-note">完成度按來源筆數計算。</p><ul class="chapter-coin-list">'+rows.map(row=>'<li>'+go(row.id)+' <span class="muted">'+
-      row.coins+' 枚 · '+(done(progress,row.id)?'已確認':'未確認')+'</span></li>').join('')+'</ul>':filters.roadPending&&total===count&&total?noPending:''):
+    (rows.length?'<ul class="chapter-coin-list">'+rows.map(row=>'<li>'+inline(progress,row,target)+'</li>').join('')+
+      '</ul>':filters.roadPending&&total===count&&total?noPending:''):
     '<div class="chapter-list">'+(roadItems(progress,rows,filters,target)||(filters.roadPending?noPending:''))+'</div>';
   const alert=warning(segment.battle?.warning);
   const body=total&&count===total?alert+'<details data-view-fold="'+segment.id+'"><summary class="segment-summary" id="summary-'+segment.id+'">'+
@@ -415,9 +421,8 @@ function roadmap(progress,route,filters) {
     (isBase?
       link('#/roadmap/fates','回溯與結局')+link('#/collections/mission','任務清單'):link('#/collections/training-ground','鍛鍊場'))+
     link('#/collections/music','音樂目錄')+'</div>';
-  const chapterSetup='<div class="toolbar roadmap-toolbar" role="group" aria-label="章內查漏顯示">'+
-    '<button type="button" id="road-pending" aria-pressed="'+Boolean(filters.roadPending)+'">只看未核對</button>'+
-    '<button type="button" id="road-compact" aria-pressed="'+Boolean(filters.roadCompact)+'">緊湊清單</button></div>';
+  const chapterSetup='<div class="toolbar roadmap-toolbar">'+
+    '<button type="button" id="road-pending" aria-pressed="'+Boolean(filters.roadPending)+'">只看未核對</button></div>';
   return heading+warning(condition)+segmentNav(progress,stage,segments,active)+chapterSetup+
     segments.map(segment=>chapterSection(progress,segment,filters,route.target)).join('')+related;
 }
@@ -462,7 +467,7 @@ function trophyPage(progress,route,filters) {
       trophyMetric(progress,row)+'<div class="links">'+trophyGuide(row)+' '+source(row)+'</div>'),true);
 }
 
-function timeline(rows,render,compact=false) {
+function timeline(rows,render) {
   const groups=new Map();
   for (const row of rows) {
     const stage=stageOf(row);
@@ -475,7 +480,7 @@ function timeline(rows,render,compact=false) {
     groups.get(key).rows.push(row);
   }
   return [...groups.values()].sort((a,b)=>a.order-b.order).map(group=>'<section class="timeline-group"><h3>'+
-    esc(group.label)+'</h3>'+(compact?list(group.rows,group.label,render,false,true):group.rows.map(render).join(''))+'</section>').join('');
+    esc(group.label)+'</h3>'+group.rows.map(render).join('')+'</section>').join('');
 }
 
 function coinCheckContent(row) {
@@ -538,40 +543,93 @@ function officerPage(progress,route,filters) {
       '<div class="links">'+milestones.map(row=>link('#/officers/'+id+'/'+row.id,row.nameZh+(row.coins?' · 古錢 '+row.coins+' 枚':''))).join('')+
       '</div></section>':'')+'</div>'+
     '<h2>交流、書信、修練與委託</h2>'+toolbar(filters)+
-    (rows.length?timeline(rows,row=>itemRow(progress,row,route.target,true)):empty);
+    (rows.length?timeline(rows,row=>itemRow(progress,row,route.target,false)):empty);
+}
+
+const collectionGroups={
+  coin:{label:'古錢',kinds:['coin','exchange']},
+  map:{label:'地圖與太平',kinds:['mission','waymark','peace-level','peace-reward']},
+  bonds:{label:'武將情誼',kinds:['officer','bond','letter','request','training']},
+  equipment:{label:'裝備與招式',kinds:['weapon','weapon-win','art','accessory','mount','tactic','companion','secret','outfit']},
+  records:{label:'紀錄',kinds:['record','music']},
+  training:{label:'鍛鍊場',kinds:['training-ground']}
+};
+const collectionKinds={...categories,mission:'地圖任務',challenge:'究極挑戰'};
+const collectionScopes={base:'本篇',visions:'夢幻四英傑'};
+const collectionScope=row=>row.scope==='visions'?'visions':'base';
+const collectionPool=[...entries,...challenges.filter(row=>row.coins>0)];
+const collectionGroupOf=kind=>Object.keys(collectionGroups).find(key=>collectionGroups[key].kinds.includes(kind));
+const collectionBelongs=(row,group)=>collectionGroups[group]?.kinds.includes(row.kind)||group==='coin'&&row.coins>0;
+const collectionLink=(scope,group='',target='')=>'#/collections/'+scope+(group?'/'+group:'')+(target?'/'+target:'');
+const regionLabels=Object.fromEntries(regions);
+
+export function collectionAddress(unit,value,detail) {
+  if (Object.hasOwn(collectionScopes,unit)) return {unit,collectionGroup:value,target:detail};
+  const row=byId.get(value);
+  const matching=collectionPool.filter(item=>item.kind===unit);
+  const scope=row?collectionScope(row):matching.length&&matching.every(item=>item.scope==='visions')?'visions':'base';
+  return {unit:scope,collectionGroup:unit==='coin'?'coin':collectionGroupOf(unit),collectionKind:unit==='coin'?'':unit,target:value};
+}
+
+function collectionRow(progress,row,tracking,target) {
+  const states=rowStates(row);
+  const [group,status]=states.find(([key])=>key===tracking)||states.find(([key])=>key==='done');
+  const stage=stageOf(row);
+  const battle=byId.get(row.beforeId||row.battleId);
+  const time=row.window||(battle?battle.nameZh+(row.beforeId?'戰前':''):stage?stageTitle(stage):'');
+  const location=itemLocation(row);
+  const trigger=quickTrigger(row,rowAction(row));
+  const reward=itemReward(row);
+  const open=row.id===target;
+  const detailId='collection-detail-'+row.id;
+  const field=(value,cls)=>'<td class="collection-field '+cls+'" title="'+esc(value)+'"><span>'+esc(value||'—')+'</span></td>';
+  return '<tbody class="collection-record" id="entry-'+row.id+'" tabindex="-1"><tr class="collection-item"><td class="collection-name">'+
+    '<label class="check"><input type="checkbox" data-group="'+group+'" data-id="'+row.id+'" aria-label="'+
+    esc(row.nameZh+'・'+status)+'" '+(isChecked(progress,group,row.id)?'checked':'')+'>'+iconFor(row)+'<span>'+
+    esc(row.nameZh)+'</span></label>'+(row.scope==='free-update'?'<small class="collection-update">免費更新</small>':'')+'</td>'+
+    field(time,'collection-time')+field(trigger,'collection-trigger')+field(location,'collection-location')+field(reward,'collection-reward')+
+    '<td class="collection-mobile-meta">'+esc([time,trigger,location,reward].filter(Boolean).join(' · ')||
+      [row.type,row.rank?'品 '+row.rank:''].filter(Boolean).join(' · '))+'</td>'+
+    '<td class="collection-action"><button id="collection-toggle-'+row.id+'" type="button" data-collection-detail="'+detailId+
+    '" aria-expanded="'+open+'" aria-controls="'+detailId+'" aria-label="'+esc(row.nameZh)+'・詳情">詳情</button></td></tr>'+
+    '<tr class="collection-detail" id="'+detailId+'"'+(open?'':' hidden')+'><td colspan="7">'+sub(row)+itemMeta(row)+
+    (row.kind==='challenge'?para(row.objective):'')+rowControls(progress,row,false,group)+rowDetail(row)+'</td></tr></tbody>';
 }
 
 function collectionPage(progress,route,filters) {
-  const category=Object.hasOwn(categories,route.unit)?route.unit:'all';
-  const supportsTracking=['art','tactic','secret'].includes(category);
-  const filterKind=category==='coin'?r=>r.coins>0:r=>category==='all'||r.kind===category;
-  const pool=category==='coin'?[...entries,...challenges]:entries;
-  const rows=pool.filter(row=>(row.id===route.target||filterKind(row))&&matches(progress,row,filters,route.target));
-  const covered=pool.filter(filterKind);
-  const scopeSummary=category==='music'?'<p class="muted">本篇 92 首 · 夢幻 10 首。可用範圍切換；未登錄的曲目請回旅店「紀錄 → 音樂」比對。</p>':'';
-  const extra=filterSelect('scope','範圍',listScopes,filters.scope)+
-    filterSelect('optional','內容',{default:'依設定顯示',all:'含選配與更新'},filters.optional)+
-    filterSelect('mode','預設收藏範圍',{trophy:'白金＋DLC 全盃',all:'含選配全收藏'},read(progress,'settings','mode')||'trophy')+
-    (supportsTracking?filterSelect('track','核對欄',{done:'取得',used:'使用／發動',...(category==='art'?{mastered:'精通'}:{})},filters.track):'')+
-    (['coin','mission','waymark','peace-level','peace-reward'].includes(category)?
-      filterSelect('region','州',{all:'所有州',...Object.fromEntries(regions.map(([id,name])=>[id,name]))},filters.region):'');
-  const personalCoins=category==='coin'?rows.filter(row=>row.officer||row.eventType==='書信'):[];
-  const generalRows=personalCoins.length?rows.filter(row=>!personalCoins.includes(row)):rows;
-  const compact=read(progress,'settings','collectionLayout')!=='detailed';
-  const renderRow=row=>row.kind==='challenge'?wrapper(row.id,control(progress,'done',row.id,row.nameZh,'primary',iconFor(row))+
-    '<div class="links">'+go(row.id,'究極挑戰・'+row.coins+' 枚古錢')+'</div>'):
-    compact?compactItemRow(progress,row,route.target,filters.track):itemRow(progress,row,route.target);
-  return title(category==='all'?'收藏清單':'收藏清單・'+categories[category])+
-    pageTabs('收藏分類',{all:'全部',...categories},category,id=>'#/collections/'+id,true)+
-    (category==='coin'?coinPanel(progress)+coinCheckGuide():'')+scopeSummary+toolbar(filters,null,extra)+
-    '<div class="collection-summary"><p class="muted">本分類已收錄 '+covered.length+' 筆 · 顯示 '+rows.length+' 筆</p>'+
-    '<div class="collection-layout" role="group" aria-label="收藏清單樣式">'+
-    '<button data-collection-layout="compact" aria-pressed="'+compact+'">緊湊</button>'+
-    '<button data-collection-layout="detailed" aria-pressed="'+!compact+'">詳細</button></div></div>'+
-    (personalCoins.length?'<details class="panel" data-view-fold="personal-coins" '+(personalCoins.some(row=>row.id===route.target)?'open':'')+
-      '><summary>書信、情誼及委託古錢 · '+personalCoins.length+' 筆</summary>'+timeline(personalCoins,renderRow,compact)+'</details>':'')+
-    (generalRows.length?list(generalRows,category==='coin'?'地面、道標與挑戰':'收藏項目',renderRow,generalRows.length>=30,compact):
-      personalCoins.length?'':empty);
+  const scope=route.unit;
+  const scopePool=collectionPool.filter(row=>collectionScope(row)===scope);
+  const available=Object.entries(collectionGroups).filter(([key])=>scopePool.some(row=>collectionBelongs(row,key)));
+  const active=available.some(([key])=>key===route.collectionGroup)?route.collectionGroup:available[0][0];
+  const searching=Boolean(filters.search.trim());
+  const groupRows=searching?scopePool:scopePool.filter(row=>collectionBelongs(row,active));
+  const types=Object.fromEntries([...new Set(groupRows.map(row=>row.kind))].map(kind=>[kind,collectionKinds[kind]]));
+  const requestedType=filters.collectionKind||route.collectionKind;
+  const category=!searching&&Object.hasOwn(types,requestedType)?requestedType:'all';
+  const tracking=['art','tactic','secret'].includes(category)?filters.track:'done';
+  const covered=groupRows.filter(row=>category==='all'||row.kind===category);
+  const included=new Set(covered);
+  const listFilters={...filters,track:tracking,includeUpdates:true};
+  const rows=scopePool.filter(row=>(row.id===route.target||included.has(row))&&matches(progress,row,listFilters,route.target));
+  const extra=(!searching&&Object.keys(types).length>1?filterSelect('collection-kind','類型',{all:'所有類型',...types},category):'')+
+    (['art','tactic','secret'].includes(category)?filterSelect('track','核對欄',{done:'取得',used:'使用／發動',
+      ...(category==='art'?{mastered:'精通'}:{})},tracking):'')+
+    (groupRows.some(row=>row.region)?filterSelect('region','州',{all:'所有州',...regionLabels},filters.region):'')+
+    filterSelect('mode','額外選配',{trophy:'隱藏選配',all:'顯示選配'},read(progress,'settings','mode')||'trophy');
+  const doneCount=covered.filter(row=>isChecked(progress,tracking,row.id)).length;
+  const table=rows.length?'<div class="collection-table-frame long-list">'+
+    '<table class="collection-table" role="table" aria-label="'+esc(searching?'收藏搜尋結果':collectionGroups[active].label)+'">'+
+    '<thead><tr><th scope="col">項目</th><th scope="col">時期</th><th scope="col">觸發／目標</th><th scope="col">地點</th><th scope="col">獎勵</th>'+
+    '<th scope="col" class="collection-mobile-meta">時期、觸發、地點與獎勵</th><th scope="col">詳情</th></tr></thead>'+
+    rows.map(row=>collectionRow(progress,row,tracking,route.target)).join('')+'</table></div>':
+    !searching&&doneCount===covered.length&&filters.state==='pending'?'<p class="empty" tabindex="-1">這個分類已全部勾選。</p>':empty;
+  return title('收藏清單・'+collectionGroups[active].label)+'<div class="collection-nav">'+pageTabs('收藏版本',collectionScopes,scope,
+    id=>collectionLink(id,collectionPool.some(row=>collectionScope(row)===id&&collectionBelongs(row,active))?active:''))+
+    pageTabs('收藏分類',Object.fromEntries(available.map(([key,{label}])=>[key,label])),active,key=>collectionLink(scope,key))+'</div>'+
+    (active==='coin'?coinPanel(progress):'')+
+    '<div class="collection-controls">'+toolbar(filters,null,extra)+'</div>'+
+    '<p class="collection-summary muted">'+(searching?'搜尋結果':collectionGroups[active].label)+' · '+doneCount+' / '+covered.length+
+    ' · 顯示 '+rows.length+' 筆</p>'+table+(active==='coin'&&!searching?coinCheckGuide():'');
 }
 const priorities={all:'所有獎勵',coin:'古錢',weapon:'武器',art:'武藝',mount:'坐騎',accessory:'飾品',tactic:'護衛兵',optional:'其餘報酬'};
 function challengeRow(progress,row) {

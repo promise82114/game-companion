@@ -124,5 +124,6 @@ export const additionalStory = [...rows.map(([id,nameZh,battleId,action])=>({
   ]
 })),...catalog.map(([id,nameZh,nameEn,battleId,action,source])=>({
   id:'record-'+id,nameZh,nameEn,battleId,action,kind:'record',scope:id.startsWith('vision-')?'visions':'base',
+  ...(id==='each-battle'?{roadTrigger:'救典韋並續打白馬延津；日誌要找郭嘉時，先找他附近普通標記的元化'}:{}),
   replay:'story-start',evidence:evidence(source||'story-catalog')
 }))];

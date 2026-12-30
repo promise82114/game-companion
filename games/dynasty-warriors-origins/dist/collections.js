@@ -40,7 +40,7 @@ export const groundCoins = groundPoints.flatMap(([region, points]) => points.map
   return record('coin-ground-' + region + '-' + ref, 'coin', area + '古錢幣 ' + ref,
     position + '。到近處用靈鳥之眼掃地面金光；沒開路時回頭補。所列戰役是順路提醒。',
     number === 48 ? 'coins-early' : 'coins', {
-      region, battleId, coins: 1, aliases: ['古錢', '古幣', 'old coin', '#' + number, '古钱币'], replay: 'map-revisit',
+      region, location: position, battleId, coins: 1, aliases: ['古錢', '古幣', 'old coin', '#' + number, '古钱币'], replay: 'map-revisit',
       evidence: number === 48?evidence('coins-early','community',{sourceLocator:'32'}):
         [...evidence('coins','community',{sourceLocator:ref}),...evidence('coins-jp','community',{sourceLocator:ref})]
     });
@@ -201,16 +201,25 @@ export const officerLetters = [
       ...(slug==='xu-chu-5'?evidence('bond-detail'):slug==='sun-shangxiang-3'?evidence('bonds'):[])]}));
 
 const conflictingTraining = {
-  'xu-shu-2-3':'另一份表為矛強化蓄力 200，繁中表列魏第 4 章，另有蜀下邳迎擊前的窗口。請先看本人遊戲的修練欄。',
-  'zhang-jiao-1-1':'另一份表寫收擊 10 次，繁中表寫 20。此項用同一紀錄，請依 PS5 委託面板確認。'
+  'xu-shu-2-3':{
+    trigger:'另有矛強化蓄力 200 的紀錄，依遊戲修練欄為準',
+    action:'另一份表為矛強化蓄力 200，繁中表列魏第 4 章，另有蜀下邳迎擊前的窗口。請先看本人遊戲的修練欄。'
+  },
+  'zhang-jiao-1-1':{
+    trigger:'另有收擊 10 次的紀錄，依遊戲修練欄為準',
+    action:'另一份表寫收擊 10 次，繁中表寫 20。此項用同一紀錄，請依 PS5 委託面板確認。'
+  }
 };
 export const baseTraining = [
-  ...train.map(([slug,officer,target,count,window]) =>
-    record('training-' + slug,'training',personName(officer) + '・' + target + ' ' + count,
-      '先受注，再依遊戲完成指定動作。回旅店或對話確認登錄。'+(conflictingTraining[slug]||''),'bonds',{
+  ...train.map(([slug,officer,target,count,window]) => {
+    const conflict=conflictingTraining[slug];
+    return record('training-' + slug,'training',personName(officer) + '・' + target + ' ' + count,
+      '先受注，再依遊戲完成指定動作。回旅店或對話確認登錄。'+(conflict?.action||''),'bonds',{
         window,...linkOfficer(officer),...locateBond(window),eventType:'修練',
-        roadAction:conflictingTraining[slug]||'',...(!conflictingTraining[slug]?{roadRoutine:'training'}:{}),
-        ...(conflictingTraining[slug]?{evidence:[...evidence('bonds','conflict'), ...evidence('training-guide','conflict')]}:{})})),
+        ...(conflict?{roadAction:conflict.action,roadTrigger:conflict.trigger,
+          evidence:[...evidence('bonds','conflict'), ...evidence('training-guide','conflict')]}:{roadRoutine:'training',roadAction:''})
+      });
+  }),
   ...supplementalTraining.map(([officer,rank,target,count,beforeId,window,locator,uncertainty])=>
     record('training-supplement-'+officer+'-'+locator,'training',personName(officer)+'・'+target+' '+count,
       '接受修練後完成標示的動作與次數，再確認登錄。'+uncertainty,'training-guide',{
@@ -232,6 +241,7 @@ const requestCoinChecks = {
 const requestResearch = {
   'xun-yu-5':{
     action:'魏第四章官渡之戰後、進第五章時查荀彧情誼（來源記為第 3 階）。鄴之戰前找荀彧接取，往豫州許縣東側水邊找老人取《三略》，回荀彧交付。',
+    roadTrigger:'進第五章查荀彧情誼，鄴之戰前找荀彧接委託',
     beforeId:'wei-ch05-ye',region:'yu',coins:3,evidence:[...evidence('request-fetch'),...evidence('request-sanlue'),...evidence('wei-bond-letters')]
   },
   'lu-meng-4':{
@@ -274,7 +284,9 @@ export const requests = request.map(([slug,officer,name,windows,location,rewards
   return record('request-'+slug,'request',research?.nameZh||name,
     [research?.action||hint||personName(officer)+'的委託',research?.action?'':location,'交付後核對紀錄',rewardText].filter(Boolean).join(' · '),
     'bonds',{...where,window,region:research?.region??regions.find(([,label])=>label===location)?.[0],eventType:'委託',
-      reward,coins:confirmedCoins,roadAction,...linkOfficer(officer),...(rewardText?{}:{researchNote:'交付報酬待 PS5 核對。'}),
+      reward,coins:confirmedCoins,roadAction,...linkOfficer(officer),
+      roadTrigger:research?.roadTrigger||(slug==='xiahou-dun-5'?'找夏侯惇接委託':undefined),
+      ...(rewardText?{}:{researchNote:'交付報酬待 PS5 核對。'}),
       ...(research?.nameZh?{aliases:[name]}:{}),
       ...(research?.beforeId?{beforeId:research.beforeId}:{}),
       ...(research?.evidence?{sourcePath:undefined,evidence:research.evidence}:hint?

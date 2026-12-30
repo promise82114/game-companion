@@ -85,6 +85,7 @@ const weaponTraining = [
 ].map(([id,name,battleId])=>({
   id,name:'武器練武・'+name, type:'武器練武', battleId,
   objective:'使用系統指定的鍛鍊用'+name+'，在 3 分 30 秒內打倒三名敵方武將。可用武藝與攜帶品。',
+  roadTrigger:(battleId?'先取得'+name+'；':'')+'使用指定武器，3 分 30 秒內擊敗三名敵將',
   repeatReward:'敵將掉落同種類武器。品級隨掉落判定。',
   unlock:id==='weapon-rope'?'取得繩鏢後開放。未入手可打袁紹官渡的賈詡，或呂布許都的夏侯惇，再檢查掉落。':
     battleId?'先取得'+name+'，再回鍛鍊場查武器練武。':'開啟鍛鍊場後查此類武器的練武場次。',
