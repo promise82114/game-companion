@@ -19,7 +19,7 @@ import {trophyDetailHtml,trophyGuides,trophyConditionSource,trophyProgress} from
 import {bridgeResearchHtml} from './roadmap/bridges.js';
 const $=id=>document.getElementById(id),core=window.SideProjectSync;
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let progress,activeStage,activeSection=new URL(location.href).searchParams.get('section'),filter='all',query='',view=new URL(location.href).searchParams.get('view')||'roadmap',importReview,backupTarget,sync,rendering=false,refreshQueued=false,trophyQuery='',trophyFilter='pending',mapSelection='',mapContextRegion='',mapObserver;
+let progress,activeStage,activeSection=new URL(location.href).searchParams.get('section'),filter='all',view=new URL(location.href).searchParams.get('view')||'roadmap',importReview,backupTarget,sync,rendering=false,refreshQueued=false,trophyQuery='',trophyFilter='pending',mapSelection='',mapContextRegion='',mapObserver;
 const currentOverview=()=>overview(data,{...progress,settings:{...progress.settings,currentStage:activeStage||progress.settings.currentStage}});
 const currentSection=()=>resolveSection(currentOverview().stage,activeSection),openBranches=new Set();
 const mapRegion=()=>mapContextRegion||currentSection().region||currentSection().maps?.[0];
@@ -52,7 +52,7 @@ async function refresh(){
 }
 function shell(){
  const o=currentOverview();
- return `<div class="title-row"><div><p class="subtitle">${escape(data.title)} · PS5 本體</p><h1>${{roadmap:'遊玩 Roadmap',branches:'分歧追蹤',trophies:'獎盃清單',collectibles:'收集清單',backup:'來源與查證'}[view]||'遊玩 Roadmap'}</h1></div><span class="save-status">進度儲存在此裝置</span></div>
+ return `<div class="title-row"><div><p class="subtitle">${escape(data.title)} · PS5 本體</p><h1>${{roadmap:'遊玩 Roadmap',branches:'分歧追蹤',trophies:'獎盃列表',collectibles:'收集清單',backup:'來源與查證'}[view]||'遊玩 Roadmap'}</h1></div><span class="save-status">進度儲存在此裝置</span></div>
  <section class="summary-grid" aria-label="目前進度"><div><span>攻略步驟完成</span><strong>${o.completed} <small>/ ${data.steps.length}</small></strong></div><div><span>獎盃實際取得</span><strong id="trophy-count">${o.earned} <small>/ ${o.total}</small></strong></div><div><span>目前瀏覽章節</span><strong class="current">${escape(data.stages.find(s=>s.id===o.stage).title)}</strong></div></section>`;
 }
 function stepStatusHtml(state){
@@ -99,16 +99,14 @@ function branchHtml(branch){
 }
 function roadmapHtml(){
  const o=currentOverview(),part=currentSection(),current=data.stages.find(s=>s.id===o.stage),local=part.steps.map(id=>data.steps.find(s=>s.id===id));
- const searchMatches=step=>cf.search(JSON.stringify([step,waypointsForStep(step.id),puzzlesForStep(step.id).map(p=>[p.title,p.label]),collectionsForStep(step.id),step.trophyRefs.map(id=>data.trophies.find(t=>t.id===id))])).toLocaleLowerCase().includes(query.toLocaleLowerCase());
  const items=local.filter(step=>matches(step,progress,filter)||(filter==='pending'&&needsAttention(step)));
- const results=query?data.steps.filter(step=>searchMatches(step)&&(matches(step,progress,filter)||(filter==='pending'&&needsAttention(step)))):[];
- const content=query?`<section class="search-results" aria-label="所有章節搜尋結果"><h2>搜尋結果 · ${results.length}</h2>${results.map(step=>`<article><a href="#step-${step.id}" data-step-link="${step.id}">${escape(step.title)}</a><p>${step.stageId} · ${escape(sectionForStep(step.id).label)} · ${escape(step.location)}</p></article>`).join('')||'<p class="empty">沒有符合條件的步驟。</p>'}</section>`:`<section class="stage" id="stage-${o.stage}" data-stage-detail="${o.stage}"><header class="stage-heading"><div><p>${o.stage} · ${escape(current.title)}</p><h2>${escape(part.label)}</h2></div><span>${local.filter(step=>done(progress,step.id)).length} / ${local.length}</span></header>${part.region?'<p class="section-preflight">先閱讀沿途提醒與收集位置。私訊／劇情以遊戲提示出現時處理；尚未觸發可先解題，不必等到全部勾完才往下走。</p>':''}${o.stage==='P6'?'<p class="section-preflight">每條路線各自驗收；先核對前期選擇與 W2 入口備份，再照所選路線進行。三條是不同遊戲分歧，不能在同一段遊戲進度依次作答。</p>':''}${items.length?items.map(stepHtml).join(''):'<p class="empty">本片段沒有符合條件的步驟。</p>'}</section>`;
+ const content=`<section class="stage" id="stage-${o.stage}" data-stage-detail="${o.stage}"><header class="stage-heading"><div><p>${o.stage} · ${escape(current.title)}</p><h2>${escape(part.label)}</h2></div><span>${local.filter(step=>done(progress,step.id)).length} / ${local.length}</span></header>${part.region?'<p class="section-preflight">先閱讀沿途提醒與收集位置。私訊／劇情以遊戲提示出現時處理；尚未觸發可先解題，不必等到全部勾完才往下走。</p>':''}${o.stage==='P6'?'<p class="section-preflight">每條路線各自驗收；先核對前期選擇與 W2 入口備份，再照所選路線進行。三條是不同遊戲分歧，不能在同一段遊戲進度依次作答。</p>':''}${items.length?items.map(stepHtml).join(''):'<p class="empty">本片段沒有符合條件的步驟。</p>'}</section>`;
  const index=roadmapSections.indexOf(part),previous=roadmapSections[index-1],next=roadmapSections[index+1];
  return `${nextActionHtml(part)}<div class="solution-toggle"><label for="show-solutions"><input id="show-solutions" type="checkbox" ${progress.settings.showSolutions===true?'checked':''}>拒絕謎語 <span>顯示詳細解法與圖解</span></label><span id="puzzle-count">解題紀錄 ${puzzles.filter(p=>puzzleDone(p)).length} / ${puzzles.length}</span></div>
  <nav class="chapter-picker" aria-label="選擇攻略階段"><label>章節<select id="chapter-select">${data.stages.map(s=>`<option value="${s.id}" ${s.id===o.stage?'selected':''}>${s.id} · ${escape(s.title)}</option>`).join('')}</select></label><label>片段<select id="section-select">${sectionsForStage(o.stage).map(s=>`<option value="${s.id}" ${s.id===part.id?'selected':''}>${escape(s.label)}</option>`).join('')}</select></label><button id="resume-progress">回到遊玩進度</button></nav>
  ${progress.settings.showSolutions===true?'<p class="puzzle-glossary">同類設備依取得順序稱 A、B、C。橋樑拼塊以每段開始時左上形狀由左到右編號；「轉」表示旋轉到預覽與路面相合再放下。</p>':''}${collectionMiniHtml(progress)}
- <div class="toolbar"><label>搜尋所有章節<input id="search" type="search" value="${escape(query)}" placeholder="地點、角色、獎盃名稱…"></label><label>本片段顯示<select id="filter">${selectOptions({all:'全部',pending:'未完成',missable:'容易錯過',backup:'備份節點',recommended:'推薦體驗',completed:'已完成',unverified:'待查證'},filter)}</select></label></div>
- <div class="roadmap-layout${mapRegion()&&!query?' has-region-map':''}"><div class="roadmap-content"><div class="stage-list">${query?content:compactSectionHtml(content,part,local)}</div><nav class="section-pagination" aria-label="前後片段">${previous?`<a href="${sectionUrl(previous)}" data-section="${previous.id}">← ${previous.stage} · ${escape(previous.label)}</a>`:'<span></span>'}${next?`<a href="${sectionUrl(next)}" data-section="${next.id}">${next.stage} · ${escape(next.label)} →</a>`:''}</nav></div>${mapRegion()&&!query?`<aside class="region-map-aside">${regionMapHtml(mapRegion(),mapOptions())}</aside><button type="button" class="map-floating" data-open-map>${escape(regionMaps[mapRegion()].name||mapRegion())} 地圖</button>`:''}</div>`;
+ <div class="toolbar"><label>本片段顯示<select id="filter">${selectOptions({all:'全部',pending:'未完成',missable:'容易錯過',backup:'備份節點',recommended:'推薦體驗',completed:'已完成',unverified:'待查證'},filter)}</select></label></div>
+ <div class="roadmap-layout${mapRegion()?' has-region-map':''}"><div class="roadmap-content"><div class="stage-list">${compactSectionHtml(content,part,local)}</div><nav class="section-pagination" aria-label="前後片段">${previous?`<a href="${sectionUrl(previous)}" data-section="${previous.id}">← ${previous.stage} · ${escape(previous.label)}</a>`:'<span></span>'}${next?`<a href="${sectionUrl(next)}" data-section="${next.id}">${next.stage} · ${escape(next.label)} →</a>`:''}</nav></div>${mapRegion()?`<aside class="region-map-aside">${regionMapHtml(mapRegion(),mapOptions())}</aside><button type="button" class="map-floating" data-open-map>${escape(regionMaps[mapRegion()].name||mapRegion())} 地圖</button>`:''}</div>`;
 }
 function compactSectionHtml(html,part,steps){
  const id='section-'+part.id,complete=steps.every(step=>!needsAttention(step)),end=html.indexOf('</header>');
@@ -139,7 +137,6 @@ function render(){
   $('show-solutions').onchange=event=>{const checked=event.target.checked;void action(()=>store.update(p=>{p.settings.showSolutions=checked;return p;}));};
   $('chapter-select').onchange=e=>action(()=>requestStage(e.target.value));
   $('section-select').onchange=e=>action(()=>requestSection(e.target.value));
-  $('search').oninput=e=>{const pos=e.target.selectionStart;query=e.target.value;render();$('search').focus();try{$('search').setSelectionRange(pos,pos);}catch{}};
   $('filter').onchange=e=>{filter=e.target.value;render();$('filter').focus();};
   $('continue')?.addEventListener('click',()=>{pushLocation();continueFrom(currentSection());});
   $('resume-progress').onclick=()=>{pushLocation();const id=progress.settings.playAnchor,owner=ownerStep(id);if(owner)continueFrom(sectionForStep(owner.id),owner.id);else continueFrom(roadmapSections[0]);};
@@ -181,7 +178,7 @@ function refreshMaps(){
 }
 function targetMap(target){const puzzle=puzzles.find(p=>puzzleProgressId(p.id)===target),waypoint=storyWaypoints.find(w=>waypointProgressId(w.id)===target),item=collectionItems.find(c=>collectionProgressId(c.id)===target);return waypoint?.mapKey||puzzle?.mapKey||puzzle?.region||item?.region||mapRegion();}
 function syncReadingMap(){
- if(mapManualSelection||view!=='roadmap'||!mapRegion()||query)return;
+ if(mapManualSelection||view!=='roadmap'||!mapRegion())return;
  const visible=[...document.querySelectorAll('.puzzle,.collection-item,.artifact-item,.waypoint')].map(target=>({target,rect:target.getBoundingClientRect()})).filter(e=>e.rect.height>0&&e.rect.bottom>100&&e.rect.top<innerHeight-80);
  if(!visible.length)return;
  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-4,passed=visible.filter(e=>e.rect.top<=innerHeight*.65),target=(atEnd?visible.at(-1):passed.at(-1)||visible[0]).target.id,code=targetMap(target);
@@ -191,7 +188,7 @@ function syncReadingMap(){
 }
 function scheduleReadingMap(){if(!mapFrame)mapFrame=requestAnimationFrame(()=>{mapFrame=0;syncReadingMap();});}
 function bindMapSelection(){
- mapObserver?.disconnect();if(view!=='roadmap'||!mapRegion()||query)return;
+ mapObserver?.disconnect();if(view!=='roadmap'||!mapRegion())return;
  mapObserver=new IntersectionObserver(scheduleReadingMap,{rootMargin:'-100px 0px -80px 0px',threshold:0});
  document.querySelectorAll('.puzzle,.collection-item,.artifact-item,.waypoint').forEach(el=>mapObserver.observe(el));
 }
@@ -207,11 +204,11 @@ $('backup-tools-dialog').addEventListener('close',()=>$('backup-tools-content').
 function download(value,name){const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=data.gameId+'-'+name+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 async function exportProgress(){download(await store.get(),'progress');await store.update(p=>{p.settings.jsonDownloadRequestedAt=new Date().toISOString();return p;});message('已開始下載。');}
 async function saveStep(id,status){revealedItems.delete(data.steps.some(s=>s.id===id)?'step-'+id:id);await store.update(p=>{p.steps[id]={...p.steps[id],status};p.settings.playAnchor=data.steps.some(s=>s.id===id)?'step-'+id:id;const owner=ownerStep(p.settings.playAnchor),part=owner&&sectionForStep(owner.id);if(owner&&!stepNeedsAttention(owner,p))revealedItems.delete('step-'+owner.id);if(part&&part.steps.every(id=>!stepNeedsAttention(data.steps.find(s=>s.id===id),p)))revealedItems.delete('section-'+part.id);return p;});}
-function rememberLocation(){history.replaceState({talosUi:{activeStage,activeSection,query,filter,trophyQuery,trophyFilter,scroll:scrollY,readingTail,mapSelection,mapContextRegion,revealed:[...revealedItems]}},'',location.href);}
+function rememberLocation(){history.replaceState({talosUi:{activeStage,activeSection,filter,trophyQuery,trophyFilter,scroll:scrollY,readingTail,mapSelection,mapContextRegion,revealed:[...revealedItems]}},'',location.href);}
 function pushLocation(){rememberLocation();history.pushState(null,'',location.href);}
 async function requestStage(id){const parts=sectionsForStage(id);if(!parts.length)return;const part=parts.find(s=>s.id===activeSection)||parts.find(s=>s.steps.some(id=>needsAttention(data.steps.find(step=>step.id===id))))||parts[0];await requestSection(part.id);}
 async function requestSection(id){const part=roadmapSections.find(s=>s.id===id);if(!part)return;rememberLocation();setReadingSection(part);history.pushState(null,'',sectionUrl(part));render();document.querySelector('.next-action')?.scrollIntoView({block:'start'});$('section-select')?.focus({preventScroll:true});await store.update(p=>{p.settings.currentStage=part.stage;p.settings.currentSection=part.id;return p;});}
-function setReadingSection(part){mapManualSelection=false;resetReadingTail();if(currentSection().id!==part.id)mapSelection='';mapContextRegion='';activeStage=part.stage;activeSection=part.id;view='roadmap';filter='all';query='';}
+function setReadingSection(part){mapManualSelection=false;resetReadingTail();if(currentSection().id!==part.id)mapSelection='';mapContextRegion='';activeStage=part.stage;activeSection=part.id;view='roadmap';filter='all';}
 function goStep(id,regionOverride=''){const step=data.steps.find(s=>s.id===id);if(!step)return false;setReadingSection(sectionForStep(id));mapContextRegion=regionMaps[regionOverride]?regionOverride:'';revealedItems.add('section-'+currentSection().id);revealedItems.add('step-'+id);history.replaceState(null,'',sectionUrl(currentSection())+'#step-'+id);render();$('step-'+id)?.scrollIntoView({block:'start'});$('step-'+id)?.querySelector('input')?.focus({preventScroll:true});return true;}
 function goResearch(id){view='backup';resetReadingTail();history.replaceState(null,'','?view=backup#research-'+id);render();$('research-'+id)?.scrollIntoView({block:'start'});return true;}
 function followLocation(){return location.hash.startsWith('#research-')?goResearch(location.hash.slice(10)):followHash();}
@@ -223,7 +220,7 @@ function goMapTarget(target){if(target.startsWith('waypoint-'))return goWaypoint
 function followHash(){if(location.hash.startsWith('#waypoint-'))return goWaypoint(location.hash.slice(10));if(location.hash.startsWith('#artifact-')){const site=artifactCandidates.find(a=>'artifact-'+a.id===location.hash.slice(1));if(site){goStep('region-'+site.region.toLowerCase());history.replaceState(null,'',sectionUrl(currentSection())+'#artifact-'+site.id);$('artifact-'+site.id)?.scrollIntoView({block:'start'});$('artifact-'+site.id)?.querySelector('input')?.focus({preventScroll:true});return true;}}if(location.hash.startsWith('#collectible-'))return goCollection(location.hash.slice(13));if(location.hash.startsWith('#collection-region-'))return goCollectionRegion(location.hash.slice(19));if(location.hash.startsWith('#puzzle-'))return goPuzzle(location.hash.slice(8));if(location.hash.startsWith('#step-'))return goStep(location.hash.slice(6));return false;}
 document.addEventListener('click',event=>{
  const el=event.target.closest('button,a');if(!el)return;
- if(el.dataset.view){event.preventDefault();rememberLocation();query='';filter='all';trophyQuery='';trophyFilter='pending';collectionFilter='pending';resetReadingTail();view=el.dataset.view;history.pushState(null,'',view==='roadmap'?sectionUrl(currentSection()):'?view='+view);render();window.scrollTo(0,0);}
+ if(el.dataset.view){event.preventDefault();rememberLocation();filter='all';trophyQuery='';trophyFilter='pending';collectionFilter='pending';resetReadingTail();view=el.dataset.view;history.pushState(null,'',view==='roadmap'?sectionUrl(currentSection()):'?view='+view);render();window.scrollTo(0,0);}
  if(el.dataset.filter){filter=el.dataset.filter;render();}
  if(el.dataset.stage){event.preventDefault();void action(()=>requestStage(el.dataset.stage));}
  if(el.dataset.section){event.preventDefault();void action(()=>requestSection(el.dataset.section));}
@@ -256,7 +253,7 @@ document.addEventListener('change',event=>{const el=event.target;
  if(el.dataset.trophy)void saveChecklist(()=>store.update(p=>{p.trophies[el.dataset.trophy]={...p.trophies[el.dataset.trophy],earned:el.checked};return p;}));
  if(el.dataset.branch){openBranches.delete(el.dataset.branch);void saveChecklist(()=>store.update(p=>{p.branches[el.dataset.branch]={...p.branches[el.dataset.branch],status:el.checked?'completed':'not_started'};return p;}));}
 });
-window.addEventListener('popstate',event=>{resetReadingTail();const url=new URL(location.href),saved=event.state?.talosUi;view=url.searchParams.get('view')||'roadmap';activeStage=url.searchParams.get('stage')||saved?.activeStage||progress.settings.currentStage;activeSection=url.searchParams.get('section')||saved?.activeSection||progress.settings.currentSection;mapSelection=saved?.mapSelection||'';mapContextRegion=saved?.mapContextRegion||'';query=saved?.query||'';filter=saved?.filter||'all';trophyQuery=saved?.trophyQuery||'';trophyFilter=saved?.trophyFilter||'all';if(saved){revealedItems.clear();for(const id of saved.revealed||[])revealedItems.add(id);render();requestAnimationFrame(()=>{readingTail=saved.readingTail||0;$('app').style.setProperty('--reading-tail',readingTail+'px');window.scrollTo(0,saved.scroll||0);});}else if(!followLocation())render();});
+window.addEventListener('popstate',event=>{resetReadingTail();const url=new URL(location.href),saved=event.state?.talosUi;view=url.searchParams.get('view')||'roadmap';activeStage=url.searchParams.get('stage')||saved?.activeStage||progress.settings.currentStage;activeSection=url.searchParams.get('section')||saved?.activeSection||progress.settings.currentSection;mapSelection=saved?.mapSelection||'';mapContextRegion=saved?.mapContextRegion||'';filter=saved?.filter||'all';trophyQuery=saved?.trophyQuery||'';trophyFilter=saved?.trophyFilter||'all';if(saved){revealedItems.clear();for(const id of saved.revealed||[])revealedItems.add(id);render();requestAnimationFrame(()=>{readingTail=saved.readingTail||0;$('app').style.setProperty('--reading-tail',readingTail+'px');window.scrollTo(0,saved.scroll||0);});}else if(!followLocation())render();});
 window.addEventListener('hashchange',()=>{if(progress&&!history.state?.talosUi)followLocation();});
 window.addEventListener('focus',()=>{void refresh();});
 window.addEventListener('scroll',scheduleReadingMap,{passive:true});

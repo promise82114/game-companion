@@ -32,7 +32,7 @@ const checklistRoutes = {
   'no-more-heroes-3': '?view=collect',
   'tails-noir': '?view=trophies',
   talos2: '?view=trophies',
-  'thank-goodness-youre-here': '',
+  'thank-goodness-youre-here': '?view=trophies',
   'tin-hearts': '#/checklist',
   'titanfall-2': '?view=collections',
 };
@@ -44,6 +44,17 @@ async function verifyChecklist(page, slug) {
     await page.goto(new URL(`games/${slug}/${checklistRoutes[slug]}`, base).href);
     const choice = page.locator(selector + ':visible:not(:disabled):not(:checked)').first();
     await choice.waitFor({timeout: 12000});
+    if (width === 390) {
+      const overview = page.locator('.gc-checklist-overview:visible');
+      if (await overview.count()) {
+        assert.equal(await overview.getAttribute('aria-expanded'), 'false', slug + ': compact checklist by default');
+        await overview.click();
+        assert.equal(await overview.getAttribute('aria-expanded'), 'true', slug + ': show progress');
+        assert.equal(await page.locator('main [data-gc-overview-collapsed]').count(), 0);
+        await overview.click();
+        assert.equal(await overview.getAttribute('aria-expanded'), 'false', slug + ': hide progress');
+      }
+    }
     const identity = await choice.evaluate(input => {
       if (input.id) return '#' + CSS.escape(input.id);
       const data = [...input.attributes].filter(attribute => attribute.name.startsWith('data-'));
@@ -80,7 +91,37 @@ async function verifyChecklist(page, slug) {
     }
     const search = page.locator('main input[type=search]:visible').first();
     if (await search.count()) {
-      await search.fill('gc-no-match-82715');
+      const composingInput = await search.elementHandle();
+      const startingValue = await search.inputValue();
+      const visibleRows = await page.locator(selector + ':visible').count();
+      async function startComposition() {
+        await search.focus();
+        await search.evaluate(input => {
+          input.dispatchEvent(new CompositionEvent('compositionstart', {bubbles: true}));
+          input.value = 'ㄇㄜ';
+          input.dispatchEvent(new InputEvent('input', {
+            bubbles: true, data: 'ㄇㄜ', inputType: 'insertCompositionText', isComposing: true,
+          }));
+        });
+        assert.equal(await composingInput.evaluate(input => input.isConnected && input === document.activeElement), true,
+          `${slug} at ${width}: IME field and focus preserved`);
+        assert.equal(await page.locator(selector + ':visible').count(), visibleRows,
+          `${slug} at ${width}: composing does not filter results`);
+      }
+      await startComposition();
+      await search.evaluate((input, value) => {
+        input.value = value;
+        input.dispatchEvent(new CompositionEvent('compositionend', {bubbles: true, data: ''}));
+        input.dispatchEvent(new InputEvent('input', {bubbles: true, inputType: 'insertText'}));
+      }, startingValue);
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+      assert.equal(await composingInput.evaluate(input => input.isConnected && input === document.activeElement), true,
+        `${slug} at ${width}: cancelled composition does not replace the field`);
+      await startComposition();
+      await search.evaluate(input => {
+        input.value = 'gc-no-match-82715';
+        input.dispatchEvent(new CompositionEvent('compositionend', {bubbles: true, data: input.value}));
+      });
       const reset = page.locator('main :is(.empty, .empty-state) button')
         .filter({hasText: /清除搜尋|清除篩選|清除條件|重設條件|重設篩選/}).first();
       await reset.waitFor({timeout: 7000});
@@ -113,6 +154,10 @@ try {
     const measurements = [];
     for (const width of widths) {
       await page.setViewportSize({width, height: 1000});
+      if (width <= 720) {
+        assert.ok(await backupTrigger.evaluate(button => button.getBoundingClientRect().height >= 44),
+          `${slug} at ${width}: 44px backup button`);
+      }
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const measured = await page.evaluate(() => {
         const box = element => {
@@ -276,7 +321,7 @@ try {
     });
     await context.setOffline(true);
     await page.reload();
-    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261227.2');
+    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261227.3');
     assert.equal(await page.locator('[data-gc-content]').evaluate(element => getComputedStyle(element).getPropertyValue('--gc-type-reading').trim()), '16px');
     assert.equal(await page.locator('[data-gc-identity]').isVisible(), true);
     assert.equal(await page.locator('[data-gc-sidebar]').evaluate(element => element.getBoundingClientRect().width), 244);

@@ -101,4 +101,4 @@
 - 目前 21 款遊戲載入 `shared/ui-layout.css` 與 `shared/ui-layout.js` 的共用呈現層。字級變數與共通閱讀樣式由同一份 CSS 維護，遊戲目錄也載入這份 CSS 供自己的版型使用。
 - EDF WB、EDF WB2、Thank Goodness、Titanfall 2 與 No More Heroes 3 有 SW。建置時由 `scripts/prepare-ui-layout.mjs` 將相同來源產生至各自 `dist/`，供自己的 scope 離線載入。修改共用來源後執行 `node scripts/build.mjs` 會自動更新副本，`node scripts/verify.mjs` 檢查副本一致與所有模組入口。
 - 隔離幾何、字級與操作回歸使用 `node scripts/verify-layout-browser.mjs`。先啟動本機 server，依既有方式使用 `TEST_BASE_URL` 指定驗證網址。檢查涵蓋各模組的 10 種尺寸、桌面與手機查漏清單的勾選和撤銷、搜尋零結果、面板開關、JSON 下載及 5 款 SW 的離線載入。
-- 瀏覽器的 `document.documentElement.dataset.gcLayoutVersion` 顯示共用呈現版本 `20261227.2`，供換電腦時核對實際載入的版本。查漏回饋與手機篩選由共用呈現層處理，儲存成功與撤銷沿用各模組的實際進度交易。
+- 瀏覽器的 `document.documentElement.dataset.gcLayoutVersion` 顯示共用呈現版本 `20261227.3`，供換電腦時核對實際載入的版本。搜尋等注音選字確認後再更新結果。手機查漏先呈現清單操作，完成度可展開查看原有數字和進度條；儲存成功與撤銷沿用各模組的實際進度交易。

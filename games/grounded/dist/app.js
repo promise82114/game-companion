@@ -19,7 +19,7 @@ const sharedPath=import.meta.url.includes('/dist/')?'../../../shared/roadmap-sto
 const {createStore}=await import(new URL(sharedPath,import.meta.url));
 const core=window.SideProjectSync,$=id=>document.getElementById(id);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const names={overview:'庭院總覽',roadmap:'遊玩路線圖',collectibles:'100% 收集清單',map:'蒐集點位地圖',monsterMap:'怪物點位地圖',resourceMap:'採集點位地圖',creatures:'怪物弱點與抗性',trophies:'46 項獎盃',equipment:'裝備列表',weapons:'裝備列表',armor:'裝備列表',shields:'裝備列表',smithing:'裝備列表',mutations:'異變列表',recommendations:'推薦配裝',mutationBuilds:'推薦異變',chips:'晶片與解鎖',sources:'來源與查證'};
+const names={overview:'庭院總覽',roadmap:'遊玩路線圖',collectibles:'100% 收集清單',map:'蒐集點位地圖',monsterMap:'怪物點位地圖',resourceMap:'採集點位地圖',creatures:'怪物弱點與抗性',trophies:'獎盃列表',equipment:'裝備列表',weapons:'裝備列表',armor:'裝備列表',shields:'裝備列表',smithing:'裝備列表',mutations:'異變列表',recommendations:'推薦配裝',mutationBuilds:'推薦異變',chips:'晶片與解鎖',sources:'來源與查證'};
 const warningLabels={critical:'不可逆／易錯過',branch:'分歧／備份',prep:'提前準備',recommended:'推薦體驗',later:'可延後'};
 const verificationLabels={verified:'已查證',unverified:'待查證',conflicting:'來源有差異'};
 let progress,review,ngBackupStamp,refreshPending=false;

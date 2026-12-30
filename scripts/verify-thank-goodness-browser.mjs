@@ -53,29 +53,29 @@ try{
   assert.equal(await p.locator('.stage[open]').count(),0);assert.equal(await p.locator('.route-check').count(),0);
   for(const width of [1440,768,390]){await p.setViewportSize({width,height:1000});assert.ok(await chapter('square').evaluate(node=>node.getBoundingClientRect().height)<=72);await p.screenshot({path:'outputs/thank-goodness/restored-finished-'+width+'.png'});}
   const allDone=await state(p);await p.locator('#resume-progress').click();assert.deepEqual(await state(p),allDone);
-  await p.locator('#search').fill('海鷗');assert.equal(await p.locator('.step').count(),7);for(const id of legacyIds.filter(id=>id.startsWith('gull-')||id==='pub-beans'))assert.equal(await row(id).locator('[data-instruction]').count(),1);
-  await p.locator('#search').fill('');await peer.close();await ux.close();checks.push('恢復 100 步逐項勾選與章內步數；1.4 合併／部分紀錄原樣保留，單項取消不牽動相鄰步驟，獎盃獨立、跨視圖／跨頁、完成收合、未來章、四寬度焦點與位置');
+  assert.equal(await p.locator('#search').isVisible(),false);await p.locator('#filter').selectOption('all');for(const id of legacyIds.filter(id=>id.startsWith('gull-')||id==='pub-beans'))assert.equal(await row(id).locator('[data-instruction]').count(),1);
+  await peer.close();await ux.close();checks.push('恢復 100 步逐項勾選與章內步數；1.4 合併／部分紀錄原樣保留，單項取消不牽動相鄰步驟，獎盃獨立、跨視圖／跨頁、完成收合、未來章、四寬度焦點與位置');
  }
  {
   const counterContext=await browser.newContext({viewport:{width:1440,height:1000},serviceWorkers:'block'}),counterPage=await counterContext.newPage();counterPage.on('pageerror',error=>errors.push(error.message));
   await counterPage.goto(url);await ready(counterPage);
   async function counter(id,expected){const values=await counterPage.locator('[data-trophy-progress="'+id+'"]').allTextContents();assert.ok(values.length>0,id+' 計數未顯示');assert.ok(values.every(value=>value.endsWith(expected)),JSON.stringify({id,values,expected}));}
-  await counterPage.locator('#search').fill('魚滿盆滿');assert.equal(await counterPage.locator('.step').count(),3);await counter('t11','(0/3)');
+  await counterPage.evaluate(()=>ROADMAP_APP.jump('fish-first'));assert.equal(await counterPage.locator('#search').isVisible(),false);await counter('t11','(0/3)');
   assert.equal(await counterPage.locator('[data-group="trophyEarned"][data-id="t11"]').count(),3);
-  await counterPage.locator('[data-group="trophyEarned"][data-id="t11"]').first().check();await counterPage.waitForFunction(()=>ROADMAP_APP.store.data.trophyEarned.t11===true);await counter('t11','(0/3)');assert.equal((await state(counterPage)).stepDone['fish-first'],undefined);
-  await counterPage.locator('[data-group="trophyEarned"][data-id="t11"]').first().uncheck();await counterPage.waitForFunction(()=>ROADMAP_APP.store.data.trophyEarned.t11===false);
+  await counterPage.locator('[data-group="trophyEarned"][data-id="t11"]:visible').first().check();await counterPage.waitForFunction(()=>ROADMAP_APP.store.data.trophyEarned.t11===true);await counter('t11','(0/3)');assert.equal((await state(counterPage)).stepDone['fish-first'],undefined);
+  await counterPage.locator('[data-group="trophyEarned"][data-id="t11"]:visible').first().uncheck();await counterPage.waitForFunction(()=>ROADMAP_APP.store.data.trophyEarned.t11===false);
   await counterPage.locator('[data-group="stepDone"][data-id="fish-first"]').check();await counterPage.waitForFunction(()=>ROADMAP_APP.store.data.stepDone['fish-first']===true);await counter('t11','(1/3)');
   await edit(counterPage,'stepDone','fish-second',true);await counter('t11','(2/3)');await edit(counterPage,'stepDone','fish-first',false);await counter('t11','(1/3)');
-  await counterPage.reload();await ready(counterPage);await counterPage.locator('#search').fill('魚滿盆滿');await counter('t11','(1/3)');
+  await counterPage.reload();await ready(counterPage);await counterPage.evaluate(()=>ROADMAP_APP.jump('fish-first'));await counter('t11','(1/3)');
   const counterOther=await counterContext.newPage();await counterOther.goto(url);await ready(counterOther);await edit(counterOther,'stepDone','fish-final',true);await counterPage.waitForFunction(()=>ROADMAP_APP.store.data.stepDone['fish-final']===true);await counter('t11','(2/3)');
-  await counterPage.locator('#search').fill('森林之友');await counter('t12','(0/5)');await edit(counterPage,'stepDone','worm-first',true);await edit(counterPage,'stepDone','worm-second',true);await counter('t12','(0/5)');
+  await counterPage.evaluate(()=>ROADMAP_APP.jump('rats-park'));await counter('t12','(0/5)');await edit(counterPage,'stepDone','worm-first',true);await edit(counterPage,'stepDone','worm-second',true);await counter('t12','(0/5)');
   for(const id of ['rats-park','mole-invite','stoat','owl','ducks'])await edit(counterPage,'stepDone',id,true);await edit(counterPage,'stepDone','future-synthetic-animal',true);await counter('t12','(5/5)');assert.equal((await state(counterPage)).trophyEarned.t12,undefined);
-  await counterPage.locator('#search').fill('');await counter('t16','(1/3)');await edit(counterPage,'stepDone','spill',true);await counter('t25','(0/4)');
+  await counter('t16','(1/3)');await edit(counterPage,'stepDone','spill',true);await counter('t25','(0/4)');
   assert.match(await counterPage.locator('[data-trophy-progress="t19"]').first().textContent(),/回訪檢查 \(0\/6\)/);assert.match(await counterPage.locator('[data-trophy-progress="t28"]').first().textContent(),/回訪檢查 \(0\/7\)/);assert.match(await counterPage.locator('[data-trophy-progress="t14"]').first().textContent(),/路線檢查 \(0\/9\)/);
   await counterPage.locator('[data-view="trackers"]').click();await counterPage.locator('#filter').selectOption('all');await counterPage.locator('.tracker summary').first().click();await counter('t11','(2/3)');
   await counterPage.locator('[data-view="trophies"]').click();await counterPage.locator('#filter').selectOption('all');assert.equal(await counterPage.locator('.trophy-row label[for^="trophy-"] > .cf-name > .cf-original').count(),33);assert.equal(await counterPage.locator('.trophy-row label[for^="trophy-"] > .cf-name > .cf-zh').count(),33);await counter('t12','(5/5)');
   assert.match(await counterPage.locator('label[for="trophy-t13"]').textContent(),/週餓不送信.*No Post on Thuesdays/);assert.match(await counterPage.locator('label[for="trophy-t19"]').textContent(),/臉難中打.*Think F.A.S.T/);
-  await counterPage.locator('#search').fill('魚滿盆滿');assert.equal(await counterPage.locator('.trophy-row').count(),1);await counter('t11','(2/3)');await counterPage.locator('.trophy-row [data-jump]').first().click();await counterPage.locator('#search').fill('魚滿盆滿');await counter('t11','(2/3)');
+  await counterPage.locator('#search').fill('魚滿盆滿');assert.equal(await counterPage.locator('.trophy-row').count(),1);await counter('t11','(2/3)');await counterPage.locator('.trophy-row [data-jump]').first().click();assert.equal(await counterPage.locator('#search').isVisible(),false);await counter('t11','(2/3)');
   for(const width of [1440,768,390]){await counterPage.setViewportSize({width,height:width===390?844:1000});assert.equal(await counterPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await counterPage.screenshot({path:`outputs/thank-goodness/trophy-progress-${width}.png`,fullPage:true});}
   await counterContext.close();checks.push('33 獎盃繁中／英文並列與搜尋；12 組計數跨章、篩選、取消、重整與跨分頁更新；排除蚯蚓、未知項目與另一獎盃步驟；滿格不代勾跳盃');
  }
@@ -92,14 +92,14 @@ try{
  const openingStep=await page.evaluate(()=>ROADMAP_APP.guide.stages[0].steps[0]),openingRow=page.locator('[data-step-row="'+openingStep.id+'"]');
  assert.equal(await page.locator('.step details').count(),0);assert.equal(await openingRow.locator('.step-trigger').first().isVisible(),true);assert.equal(await primaryText(openingRow.locator('.step-trigger').first()),'時機：'+cf.plain(openingStep.trigger));assert.equal(await primaryText(openingRow.locator('.step-location')),cf.plain(openingStep.location));assert.equal(await openingRow.locator('a').count(),0);assert.match(await openingRow.locator('.warning').textContent(),/容易錯過/);assert.equal(await page.locator('[data-route-check="office-exit"] .route-check').isVisible(),true);assert.match(await page.locator('[data-step-row="main-run"] .warning').textContent(),/待查證/);
  assert.equal(Object.values((await state(page)).trophyEarned).filter(Boolean).length,0);
- const beforePortraits=await state(page);await page.locator('#search').fill('Larry');
+ const beforePortraits=await state(page);await page.evaluate(()=>ROADMAP_APP.jump('pub-first'));
  const pub=page.locator('[data-step-row="pub-first"]');assert.equal(await pub.locator('.step-action [data-character="larry"]').count(),1);assert.equal(await pub.locator('.step-action [data-character="ronny"]').count(),1);
  assert.equal(await primaryText(pub.locator('.step-action')),cf.plain(await page.evaluate(()=>ROADMAP_APP.guide.stages.flatMap(stage=>stage.steps).find(step=>step.id==='pub-first').action)));
  const avatar=pub.locator('[data-character="larry"] svg').first();assert.equal(await avatar.getAttribute('aria-hidden'),'true');assert.equal(await avatar.getAttribute('focusable'),'false');assert.equal(await avatar.evaluate(node=>node.getBoundingClientRect().width),24);
  assert.equal((await page.request.get(url+'characters.svg')).ok(),true);
  await pub.locator('.step-head label').click();await page.waitForFunction(()=>ROADMAP_APP.store.data.stepDone['pub-first']===true);assert.deepEqual((await state(page)).trophyEarned,beforePortraits.trophyEarned);await pub.locator('.step-head label').click();await page.waitForFunction(()=>ROADMAP_APP.store.data.stepDone['pub-first']===false);
  for(const width of [1440,390]){await page.setViewportSize({width,height:1000});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await page.screenshot({path:`outputs/thank-goodness/characters-${width}.png`,fullPage:true});}
- await page.setViewportSize({width:1440,height:1000});await page.locator('#search').fill('');checks.push('19 組極簡角色圖、名字文字保留、搜尋、24px／手機換行、點名字勾選且獎盃獨立');
+ await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>ROADMAP_APP.jump('reception-wait'));checks.push('19 組極簡角色圖、名字文字保留、24px／手機換行、點名字勾選且獎盃獨立');
  await page.locator('[data-group="stepDone"][data-id="reception-wait"]').check();
  await page.waitForFunction(()=>ROADMAP_APP.store.data.stepDone['reception-wait']===true);
  assert.equal((await state(page)).trophyEarned.t09,undefined);
@@ -107,7 +107,7 @@ try{
  await page.reload();await ready(page);assert.equal((await state(page)).stepDone['reception-wait'],true);assert.equal((await state(page)).trophyEarned.t09,true);assert.equal((await state(page)).stepDone['leave-reception'],undefined);
  await openingRow.locator('[data-step-details]').click();await page.locator('[data-group="trophyEarned"][data-id="t09"]').uncheck();await page.waitForFunction(()=>ROADMAP_APP.store.data.trophyEarned.t09===false);
  assert.equal((await state(page)).stepDone['reception-wait'],true);checks.push('步驟與獎盃獨立、重整與取消勾選');
- await page.locator('#search').fill('synthetic-no-match-834');assert.equal(await page.locator('.empty').isVisible(),true);await page.locator('#search').fill('');
+ await page.locator('[data-view="trophies"]').click();await page.locator('#search').fill('synthetic-no-match-834');assert.equal(await page.locator('.empty').isVisible(),true);await page.locator('#search').fill('');
  await page.locator('[data-view="trackers"]').click();await page.locator('#filter').selectOption('all');assert.equal(await page.locator('.tracker').count(),13);assert.equal(await page.locator('.tracker').first().evaluate(el=>el.open),true);assert.equal(await page.locator('.tracker').first().locator('[data-group="stepDone"]').count(),3);assert.equal(await page.locator('.tracker').first().locator('.step-trigger').first().isVisible(),true);assert.equal(await page.locator('.step details').count(),0);
  await page.locator('[data-view="trophies"]').click();await page.locator('#filter').selectOption('all');assert.equal(await page.locator('.trophy-row').count(),33);await page.locator('#trophy-t18').check();assert.equal((await state(page)).stepDone.mow,undefined);
  const beforeAudit=await state(page);await page.locator('[data-view="sources"]').click();assert.equal(await page.locator('.source').count(),11);assert.equal(await page.locator('.source-step').count(),100);await page.locator('.source-audit>summary').click();const openingAudit=page.locator('[data-source-step="'+openingStep.id+'"]');assert.equal(await openingAudit.locator('dd').first().isVisible(),true);assert.equal(await primaryText(openingAudit.locator('dd').first()),cf.plain(openingStep.verification));assert.equal(await openingAudit.locator('a').count(),openingStep.sourceRefs.length);assert.deepEqual(await state(page),beforeAudit);checks.push('操作／地點／時機與本章提醒直接顯示，保留風險與待查警示，逐步驗證／來源移至查證頁且不改進度');

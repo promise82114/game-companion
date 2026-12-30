@@ -116,8 +116,8 @@
   function render() {
     expandedSteps.clear();
     document.querySelectorAll('[data-view]').forEach(button=>{if(button.dataset.view===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
-    $('view-title').textContent={roadmap:'遊玩 Roadmap',trackers:'跨階段追蹤',trophies:'獎盃清單',sources:'來源與查證'}[view];
-    $('chapter-picker').hidden=view!=='roadmap';$('checkpoint').hidden=view!=='roadmap';$('search').closest('.toolbar').hidden=view==='sources';$('continue').hidden=view!=='roadmap';
+    $('view-title').textContent={roadmap:'遊玩 Roadmap',trackers:'跨階段追蹤',trophies:'獎盃列表',sources:'來源與查證'}[view];
+    $('chapter-picker').hidden=view!=='roadmap';$('checkpoint').hidden=view!=='roadmap';$('search').closest('.toolbar').hidden=view==='sources';$('search').closest('label').hidden=!['trackers','trophies'].includes(view);$('continue').hidden=view!=='roadmap';
     $('chapter-select').innerHTML=guide.stages.map(stage=>'<option value="'+stage.id+'" '+(activeStage===stage.id?'selected':'')+'>'+escape(stage.title)+'</option>').join('');
     $('section-select').innerHTML='<option value="">本章步驟…</option>'+roadmap.forStage(activeStage).map(item=>'<option value="'+item.id+'">'+escape(item.title)+'</option>').join('');
     $('stage-nav').innerHTML=guide.stages.map(stage=>'<button data-stage="'+stage.id+'" aria-label="'+escape(stage.title)+'" '+(activeStage===stage.id?'aria-current="step"':'')+'>'+stage.title.slice(0,2)+'</button>').join('');
@@ -135,11 +135,12 @@
         return '<details class="tracker" '+(!tracker.stepIds.every(id=>store.data.stepDone[id])?'open':'')+'><summary><strong>'+characterText(tracker.title)+'</strong><span class="count" data-tracker-count="'+tracker.id+'"></span></summary><div class="tracker-body"><p class="meta">'+characterText(tracker.note)+'</p>'+visible.map(item=>stepHtml(item,true)).join('')+'</div></details>';
       }).join('');
     }else if(view==='trophies'){
-      $('content').innerHTML='<p class="meta">攻略步驟與獎盃分別記錄；勾完步驟不會自動勾選獎盃，白金也需手動確認。</p>'+guide.trophies.filter(trophy=>matches(trophy,'trophyEarned')).map(trophy=>'<article class="trophy-row"><input id="trophy-'+trophy.id+'" type="checkbox" data-group="trophyEarned" data-id="'+trophy.id+'" '+(store.data.trophyEarned[trophy.id]?'checked':'')+'><div><label for="trophy-'+trophy.id+'">'+trophyNameHtml(trophy)+' '+trophyProgressHtml(trophy)+'</label>'+(trophy.progress?'<p class="trophy-progress-note">'+escape(trophy.progress.note)+'</p>':'')+'<p>'+characterText(trophy.description)+'</p><div class="links">'+[...new Set(steps.filter(step=>step.trophyIds.includes(trophy.id)).map(step=>roadmap.byStep.get(step.id)))].map(item=>'<button data-jump="'+item.id+'">'+characterText(item.title)+'</button>').join('')+'</div></div><small>'+{platinum:'白金',story:'主線',optional:'支線／收集'}[trophy.category]+'</small></article>').join('');
+      const trophies=guide.trophies.filter(trophy=>matches(trophy,'trophyEarned'));
+      $('content').innerHTML='<p class="meta">攻略步驟與獎盃分別記錄；勾完步驟不會自動勾選獎盃，白金也需手動確認。</p>'+trophies.map(trophy=>'<article class="trophy-row"><input id="trophy-'+trophy.id+'" type="checkbox" data-group="trophyEarned" data-id="'+trophy.id+'" '+(store.data.trophyEarned[trophy.id]?'checked':'')+'><div><label for="trophy-'+trophy.id+'">'+trophyNameHtml(trophy)+' '+trophyProgressHtml(trophy)+'</label>'+(trophy.progress?'<p class="trophy-progress-note">'+escape(trophy.progress.note)+'</p>':'')+'<p>'+characterText(trophy.description)+'</p><div class="links">'+[...new Set(steps.filter(step=>step.trophyIds.includes(trophy.id)).map(step=>roadmap.byStep.get(step.id)))].map(item=>'<button data-jump="'+item.id+'">'+characterText(item.title)+'</button>').join('')+'</div></div><small>'+{platinum:'白金',story:'主線',optional:'支線／收集'}[trophy.category]+'</small></article>').join('');
     }else{
       $('content').innerHTML='<h2>資料查證範圍</h2><p>'+escape(guide.verificationNote)+'</p><p>'+escape(guide.estimatedTime)+'</p><p>九扇門、每門三下、17 塊肉、七隻蝸牛的位置與固定回訪次數，都不能視為本工具已實測。動物以五組來源共識列出；蚯蚓另保留提醒。未宣稱「22 個可錯過」為確定總數。</p><p>工具資料備份與主機遊戲存檔不同；本工具不提供遊戲內回溯。</p>'+guide.sources.map(source=>'<article class="source"><a href="'+escape(source.url)+'" target="_blank" rel="noopener">'+escape(source.title)+' ↗</a><p>'+escape(source.limitation)+'</p><small>查閱 '+source.accessedAt+'</small></article>').join('')+sourceAuditHtml();
     }
-    if(!$('content').children.length)$('content').innerHTML='<p class="empty">沒有符合條件的項目。請清除搜尋或改回「全部」。</p>';
+    if(!$('content').children.length || view==='trophies'&&!$('content').querySelector('.trophy-row'))$('content').innerHTML='<p class="empty">沒有符合條件的項目。請清除搜尋或改回「全部」。</p>';
     if(view!=='sources'&&!$('content').querySelector('.empty'))$('content').insertAdjacentHTML('afterbegin','<p class="trophy-progress-hint">每個步驟各自勾選；攻略完成與實際跳盃分別記錄。回訪／路線計數滿格不代表已跳盃。</p>');
     converge();stats();cf.decorate(document.querySelector('.topbar'));cf.decorate($('handbook-nav'));cf.decorate($('view-title'));cf.decorate($('summary'));cf.decorate($('content'));cf.decorate($('chapter-picker'));cf.decorate($('checkpoint'));cf.notice($('content'));
   }
@@ -170,7 +171,7 @@
   $('section-select').onchange=event=>{const id=event.target.value;if(id){jump(id);$('section-select').value=id;}};
   $('resume-progress').onclick=()=>{const next=milestones.find(item=>!done(item))||roadmap.byStep.get(guide.routeChecks.find(check=>roadmap.pending(check,store.data).length)?.beforeStepId);if(next)jump(next.id);else message('所有攻略步驟已記錄，可展開標題回看；獎盃仍以 PS5 為準。');};
   $('continue').onclick=()=>{const start=guide.stages.findIndex(stage=>stage.id===activeStage),remaining=guide.stages.slice(start),next=remaining.flatMap(stage=>roadmap.forStage(stage.id)).find(item=>!done(item))||roadmap.byStep.get(remaining.flatMap(stage=>pendingChecks(stage))[0]?.beforeStepId);if(next)jump(next.id);else message('本章與後續步驟已記錄，可從章節選單回看。');};
-  window.addEventListener('popstate',()=>{view=new URL(location.href).searchParams.get('view')||'roadmap';activeStage=guide.stages.find(stage=>stage.id===location.hash.slice(1))?.id||activeStage;render();});
+  window.addEventListener('popstate',()=>{const nextView=new URL(location.href).searchParams.get('view')||'roadmap';if(nextView!==view){$('search').value='';$('filter').value='pending';}view=nextView;activeStage=guide.stages.find(stage=>stage.id===location.hash.slice(1))?.id||activeStage;render();});
   $('platinum-name').innerHTML=trophyNameHtml(trophyMap.get('t00'));
   $('guide-version').textContent='攻略 v'+guide.guideVersion+' · 文獻核對 '+guide.lastVerifiedAt;
   function download(value,name) {

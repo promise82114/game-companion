@@ -201,6 +201,8 @@ html body [data-gc-panel] [hidden] { display: none !important; }
 }
 .gc-progress-notice button, .gc-empty-actions button, .gc-filter-tools button { cursor: pointer; }
 .gc-filter-tools { display: none; }
+.gc-checklist-overview { display: none; }
+[data-gc-optional-note]:not([data-gc-compact-note]) > summary { display: none; }
 .gc-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
 .gc-empty-actions button, .gc-filter-tools button { min-height: 36px; font-size: var(--gc-type-ui); }
 .gc-progress-notice :focus-visible, .gc-empty-actions :focus-visible, .gc-filter-tools :focus-visible {
@@ -218,6 +220,80 @@ html body [data-gc-sidebar] nav :is([aria-current="page"], [aria-current="locati
   html body [data-gc-sidebar] #nav-toggle { display: none !important; }
 }
 @media (max-width: 720px) {
+  html body [data-gc-backup-trigger] { min-height: 44px !important; }
+  html body [data-gc-checklist] :is(.collection-tabs, .pills, .report-tabs, .weapon-scope-tabs, .chapter-counts, .collection-groups) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-block: 2px 5px;
+    scroll-padding-inline: 4px;
+  }
+  html body [data-gc-checklist] :is(.collection-tabs, .pills, .report-tabs, .weapon-scope-tabs, .chapter-counts, .collection-groups) > * {
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+  html body [data-gc-checklist] :is(.toolbar, .filter-panel, .weapon-filters):not([data-gc-filters-open="true"]):has(input[type="search"]) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 8px;
+  }
+  html body [data-gc-checklist] :is(.toolbar, .filter-panel)[data-gc-filters-open="false"]:has(> :is(#clear-filters, [data-reset])) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-gc-checklist] :is(.toolbar, .filter-panel, .weapon-filters):not([data-gc-filters-open="true"]) > :is(input[type="search"], .search-field, .weapon-search, .weapon-filter-checks, :has(input[type="search"])) {
+    grid-column: 1 / -1;
+  }
+  [data-gc-checklist] :is(.toolbar, .filter-panel, .weapon-filters) :is(input, select, button) { max-width: 100%; }
+  html body [data-gc-checklist] :is(.page-heading, .arsenal-intro, .section-heading, .progress-note) { margin-block: 4px 6px; }
+  [data-gc-checklist] .gc-list-notes summary { min-height: 44px; align-content: center; cursor: pointer; }
+  html body:has([data-gc-checklist]) [data-gc-identity] { margin-bottom: 8px; }
+  html body:has([data-gc-checklist]) [data-gc-identity] .gc-portal { margin-bottom: 4px; }
+  html body [data-gc-checklist] [id="page-heading"] { padding-block: 8px; margin-block: 4px 8px; }
+  html body [data-gc-checklist]:has(.collection-groups) :is(#breadcrumbs, #eyebrow, #catalogue-view > .section-heading) { display: none; }
+  html body [data-gc-checklist]:has(#weaponLevelStats) :is(header.topbar, #sectionNote) { margin-block: 4px 8px; }
+  html body [data-gc-checklist]:has(#weaponLevelStats) .list-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-block: 4px;
+  }
+  html body [data-gc-checklist] .list-controls > .display-info {
+    display: flex;
+    width: auto;
+    gap: 4px;
+  }
+  html body [data-gc-checklist] .toolbar > #collection-status {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+  html body [data-gc-checklist] #collection-status > div { display: flex; gap: 4px; }
+  html body [data-gc-checklist] .arsenal-intro > .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+  html body [data-gc-checklist] .arsenal-intro h2 { display: none; }
+  html body [data-gc-checklist] .catalog-notice { margin-block: 6px; }
+  html body [data-gc-checklist] .weapon-filter-checks > button { margin-left: auto; }
+  html body [data-gc-checklist] .weapon-row .weapon-ticks { align-self: start; }
+  html body [data-gc-content] [data-gc-overview-collapsed] { display: none !important; }
+  html body [data-gc-content] .gc-checklist-overview {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    margin-block: 2px 4px;
+    font-size: var(--gc-type-ui);
+  }
   [data-gc-filters-open="false"] [data-gc-extra-filter] { display: none !important; }
   .gc-filter-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
   .gc-progress-notice button, .gc-filter-tools button, .gc-empty-actions button { min-height: 44px; }
@@ -236,6 +312,9 @@ html body [data-gc-sidebar] nav :is([aria-current="page"], [aria-current="locati
   html body #nav-dialog [data-gc-sidebar] { padding: 16px !important; }
   html body [data-gc-content] { padding-top: 16px !important; }
   html body [data-gc-toolbar] { min-height: 56px; }
+  html body [data-gc-content][data-gc-checklist] { padding-top: 8px !important; }
+  html body:has([data-gc-checklist]) [data-gc-toolbar] { padding-block: 6px !important; }
+  html body:has([data-gc-checklist]) [data-gc-sidebar]:not(#nav-dialog *) { padding-block: 8px !important; }
   html body dialog[data-gc-panel] { padding: 16px !important; }
   html body [data-gc-panel] button { min-height: 44px; }
 }

@@ -69,7 +69,7 @@ export function reportReferenceHtml({filter,select,search,escape,statusOf,scopeL
  <a href="?view=roadmap&amp;stage=audit" data-audit>前往路線圖查漏</a></div>
  ${condition?`<p>查漏條件 · ${escape(condition.title)} <button data-clear-condition>清除條件</button></p>`:''}
  <p class="muted collection-counts" aria-live="polite">顯示 ${rows.length} 項 · 本範圍<button id="report-total-obtained" data-report-status="obtained">已勾選 ${obtained}／${categoryItems.length}</button><button id="report-total-pending" data-report-status="pending">缺 ${categoryItems.length-obtained} 項</button> · ${escape(scopeLabel)}</p>
- <p class="muted">乳牙、野外配色、晶片與部分鑰匙／配方直接列出抵達路線與前置工具。完整牙殼需昆蟲鎚或黑牛甲蟲鎚，水下濕根需二階以上水下匕首。</p>
+ <details class="gc-list-notes"><summary>收集路線與前置工具</summary><p class="muted">乳牙、野外配色、晶片與部分鑰匙／配方直接列出抵達路線與前置工具。完整牙殼需昆蟲鎚或黑牛甲蟲鎚，水下濕根需二階以上水下匕首。</p></details>
  <div id="collection-results" tabindex="-1">
  ${sections.map(({g,items})=>`<section class="report-section"><div class="report-section-title"><h2>${g.name}</h2><button data-group-missing="${g.id}">缺 ${categoryItems.filter(i=>i.group===g.id&&statusOf(i)!=='obtained').length}／${categoryItems.filter(i=>i.group===g.id).length}</button></div>
  <p>${escape(g.hint)}</p>

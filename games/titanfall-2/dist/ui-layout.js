@@ -278,13 +278,96 @@
     window.addEventListener('popstate', hide);
     window.addEventListener('hashchange', hide);
 
-    const searchSelector = 'input[type=search]:not(#home-query), input[data-filter=search], input[data-filter=query]';
+    const searchSelector = 'input[type=search], input[data-filter=search], input[data-filter=query]';
+    const compositions = new WeakMap();
+    // Hold the original field and results until the IME commits, as in Origins.
+    main.addEventListener('compositionstart', ({target}) => {
+      if (target.matches?.(searchSelector)) compositions.set(target, {composing: true, before: target.value});
+    }, true);
+    main.addEventListener('compositionend', ({target}) => {
+      const state = compositions.get(target);
+      if (!state?.composing) return;
+      state.composing = false;
+      // Some browsers emit their final input after compositionend and some do not.
+      setTimeout(() => {
+        if (compositions.get(target) !== state || state.applied || !target.isConnected) return;
+        if (target.value === state.before) return;
+        target.dispatchEvent(new InputEvent('input', {bubbles: true, inputType: 'insertText'}));
+      }, 0);
+    }, true);
+    main.addEventListener('input', event => {
+      const {target} = event;
+      if (!target.matches?.(searchSelector)) return;
+      const state = compositions.get(target);
+      if (event.isComposing || state?.composing || (state && !state.applied && target.value === state.before) ||
+        (state?.applied && target.value === state.value)) {
+        event.stopImmediatePropagation();
+        return;
+      }
+      if (state?.applied) compositions.delete(target);
+      else if (state) { state.applied = true; state.value = target.value; }
+    }, true);
+
+    const overviewButton = button('查看完成度');
+    overviewButton.className = 'gc-checklist-overview';
+    let overviewBlocks = [];
+    let overviewOpen = false;
+    let checklistView;
+    const shownCategories = new WeakMap();
+    const viewKey = () => {
+      const hash = location.hash;
+      if (hash.startsWith('#/')) return hash.split('/')[1];
+      if (hash.startsWith('#view=')) return new URLSearchParams(hash.slice(1)).get('view');
+      return new URLSearchParams(location.search).get('view') || hash.slice(1).split('/')[0];
+    };
+    const updateOverview = () => {
+      overviewButton.setAttribute('aria-expanded', String(overviewOpen));
+      overviewButton.textContent = overviewOpen ? '收起完成度' : '查看完成度';
+      for (const block of overviewBlocks) block.toggleAttribute('data-gc-overview-collapsed', !overviewOpen);
+    };
+    overviewButton.onclick = () => { overviewOpen = !overviewOpen; updateOverview(); };
+    function prepareChecklistOverview() {
+      const view = viewKey();
+      const isList = ['collections', 'collectibles', 'collection', 'collect', 'checklist', 'trophies', 'trackers', 'ancestors', 'buildings', 'weapons', 'drones', 'characters', 'materials', 'skills'].includes(view) ||
+        (slug === 'musou-orochi-z' && !view) || (['edf-wb', 'edf-wb2'].includes(slug) && document.body.dataset.section !== 'missions');
+      main.toggleAttribute('data-gc-checklist', Boolean(isList));
+      if (isList && mobile.matches) {
+        for (const strip of main.querySelectorAll('.collection-tabs, .pills, .report-tabs, .weapon-scope-tabs, .collection-groups')) {
+          const current = strip.querySelector(':scope > :is([aria-current]:not([aria-current="false"]), [aria-pressed="true"])');
+          if (!current || strip.scrollWidth <= strip.clientWidth || shownCategories.get(strip) === current) continue;
+          shownCategories.set(strip, current);
+          const {left, right} = strip.getBoundingClientRect();
+          const item = current.getBoundingClientRect();
+          if (item.left < left || item.right > right) strip.scrollLeft += item.left - left - 4;
+        }
+      }
+      const optionalNote = main.querySelector('[data-gc-optional-note]');
+      const compactNote = Boolean(optionalNote && isList && mobile.matches);
+      if (optionalNote && optionalNote.hasAttribute('data-gc-compact-note') !== compactNote) {
+        optionalNote.toggleAttribute('data-gc-compact-note', compactNote);
+        optionalNote.open = !compactNote;
+      }
+      const blocks = isList && mobile.matches ? [...main.querySelectorAll(
+        '.stats, .collection-stats, .summary-grid, #accessoryCategoryStats, #weaponLevelStats' +
+        (slug === 'mycopunk' ? ', .collection-summary' : '')
+      )].filter(block => !block.closest('dialog, .row, .step, .puzzle') && !block.hidden) : [];
+      if (checklistView === view && blocks.length === overviewBlocks.length &&
+        blocks.every((block, index) => block === overviewBlocks[index])) return;
+      for (const block of overviewBlocks) block.removeAttribute('data-gc-overview-collapsed');
+      if (checklistView !== view) overviewOpen = false;
+      checklistView = view;
+      overviewBlocks = blocks;
+      if (!blocks.length) { overviewButton.remove(); return; }
+      blocks[0].before(overviewButton);
+      updateOverview();
+    }
     const scopeSelector = 'select:is(#status, #filter, #trophy-filter, #status-filter, #filter-status, [data-filter=status])';
     const moreSelector = 'select:not(:is(#status, #filter, #trophy-filter, #status-filter, #filter-status, [data-filter=status], #chapter-select, #section-select))';
     const emptySelector = '.empty, .empty-state, #no-results, #recommendedEmpty, #favoriteEmpty, [data-gc-empty]';
     const missingValues = ['missing', 'pending', 'unfinished', 'unearned', 'unobtained', 'incomplete', 'open'];
     const doneChoice = select => [...select.options].find(option => /^(done|obtained|owned|earned|complete|completed|collected)$/.test(option.value));
-    const neutralChoice = select => [...select.options].find(option => option.value === '' || option.value === 'all');
+    const neutralChoice = select => [...select.options].find(option =>
+      option.value === '' || option.value === 'all' || (select.id === 'sort-filter' && option.value === 'source'));
     const apply = (control, value, type) => {
       const id = control.id;
       control.value = value;
@@ -300,7 +383,7 @@
       const filterBar = search?.closest('.toolbar, .filter-panel, #filters, .weapon-filters, .filter-row, .filters');
       const scope = filterBar?.querySelector(scopeSelector) || [...main.querySelectorAll(scopeSelector)].find(visible);
       const more = filterBar ? [...filterBar.querySelectorAll(moreSelector)].filter(select =>
-        neutralChoice(select) && !select.closest('[hidden]') && !select.disabled) : [];
+        neutralChoice(select) && !select.closest('[hidden], details') && !select.disabled) : [];
       const active = more.filter(select => select.value !== neutralChoice(select).value);
       if (filterBar && more.length) {
         const key = search.id || search.dataset.filter;
@@ -380,6 +463,7 @@
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = null;
+        prepareChecklistOverview();
         enhanceFilters();
         const control = find(undoSelector);
         undo.hidden = !control || control.disabled || control.hidden;
@@ -408,7 +492,7 @@
   }
 
   function install() {
-    document.documentElement.dataset.gcLayoutVersion = '20261227.2';
+    document.documentElement.dataset.gcLayoutVersion = '20261227.3';
     const sidebar = find('aside');
     const main = find('main');
     sidebar.dataset.gcSidebar = '';
@@ -427,6 +511,7 @@
     const backup = find(slug === 'talos2' ? '#backup-tools-dialog' : '#backup-dialog, #backupDialog');
     const openBackup = find('#open-backup, #backupOpen, #backup');
     openBackup.textContent = '備份與還原';
+    openBackup.dataset.gcBackupTrigger = '';
     openBackup.setAttribute('aria-haspopup', 'dialog');
     openBackup.setAttribute('aria-controls', backup.id);
     const sync = cloudEnabled ? find('#sync-dialog, #cloudDialog') : null;

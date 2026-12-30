@@ -19,7 +19,7 @@ const {missions,trophies}=catalog,{drones}=droneCatalog,{weapons}=equipmentCatal
 const allSources=[...catalog.sources,...droneCatalog.sources,...equipmentCatalog.sources,...adviceData.sources];
 const core=window.SideProjectSync,$=id=>document.getElementById(id);
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const names={platinum:'白金路線圖',roadmap:'52關 關卡內容',drones:'無人機收集中心',trophies:'獎盃中心',advice:'出擊與養成',weapons:'武器圖鑑',equipment:'裝備與挑戰',resources:'資源規劃器',sources:'來源與查證'};
+const names={platinum:'白金路線圖',roadmap:'52關 關卡內容',drones:'無人機收集中心',trophies:'獎盃列表',advice:'出擊與養成',weapons:'武器圖鑑',equipment:'裝備與挑戰',resources:'資源規劃器',sources:'來源與查證'};
 const categoryNames={story:'主線',incidental:'順路',challenge:'特殊挑戰',collection:'收集',grind:'作業',online:'線上／多人',difficulty:'高難度'};
 const resourceNames={credits:'Credits',red:'紅色 Energy Gems',blue:'藍色 Energy Gems',yellow:'黃色 Energy Gems'};
 const defaultStatus=()=>{const url=new URL(location.href),status=url.searchParams.get('status');return ['all','pending','completed'].includes(status)?status:['drones','trophies','equipment'].includes(url.searchParams.get('view'))?'pending':'all';};
