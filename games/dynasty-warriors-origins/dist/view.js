@@ -87,15 +87,19 @@ function rowControls(progress,row,single=false,omitGroup='') {
 }
 const directLinks=(row,showPerson)=>{
   const battle=byId.get(row.battleId);
+  const before=byId.get(row.beforeId);
   const replay=replayUnitFor(row.id);
   const stage=stageOf(row);
-  const inChapter=stage&&chapters.get(stage.id)?.overview.some(group=>group.rows.some(item=>item.id===row.id));
+  const placements=chapterPlacements.get(row.id)||[];
+  const preferred=placements.find(item=>item.stage===stage);
+  const destinations=preferred?[preferred]:placements.length===1?placements:placements.filter(item=>item.battle);
   const returns=replay?link(replayLink(replay,row.id),replayLabels[replay]):
-    battle?link(inChapter?roadLink(stage,row.id):rowHref(battle),battle.nameZh+' · Roadmap'):'';
-  const before=byId.get(row.beforeId);
+    destinations.length?destinations.map(item=>link(roadLink(item.stage,row.id),
+      (destinations.length>1?stageTitle(item.stage)+' · ':'')+item.label+' · Roadmap')).join(''):
+    battle?link(rowHref(battle),battle.nameZh+' · Roadmap'):
+    stage&&!before?link(roadLink(stage),'前往章節'):'';
   return '<div class="links">'+returns+
-    (!replay&&!battle&&!row.beforeId&&stage?link(roadLink(stage,inChapter?row.id:''),'前往章節'):'')+
-    (before?link(roadLink(stageOf(before),row.id),'出戰前查 '+before.nameZh):'')+
+    (before&&!replay&&!destinations.some(item=>item.battle===before)?link(rowHref(before),'出戰前查 '+before.nameZh):'')+
     (row.extraWindows||[]).map(id=>{
       const battle=byId.get(id.replace(/^!/,''));
       return go(battle.id,routeNames[stageOf(battle).route]+'・'+battle.nameZh);
@@ -402,6 +406,15 @@ function chapterContent(stage) {
   return {segments,overview};
 }
 const chapters=new Map(stages.map(stage=>[stage.id,chapterContent(stage)]));
+const chapterPlacements=new Map();
+for (const stage of stages) {
+  for (const {label,battle,rows} of chapters.get(stage.id).overview) {
+    for (const row of rows) {
+      if (!chapterPlacements.has(row.id)) chapterPlacements.set(row.id,[]);
+      chapterPlacements.get(row.id).push({stage,battle,label});
+    }
+  }
+}
 
 function chapterOverview(progress,stage,groups,filters,target) {
   const {count,total}=phaseSummary(progress,groups.flatMap(group=>group.rows));

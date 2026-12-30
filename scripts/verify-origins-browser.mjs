@@ -389,6 +389,12 @@ try {
   assert.equal(await xuGroup.locator('[data-id="bond-event-xu-shu-1"]').count(),1);
   const flexGroup=overview.getByRole('heading',{name:'全章與回溯補查',exact:true}).locator('..');
   assert.equal(await flexGroup.locator('[data-id="bond-event-xiahou-yuan-3"]').count(),1);
+  await navigate(other,'#/collections/bond/bond-event-xu-shu-1','收藏清單');
+  const xuDetails=other.locator('#entry-bond-event-xu-shu-1 .collection-detail');
+  await xuDetails.locator('a[href="#/roadmap/shu-ch03/bond-event-xu-shu-1"]').waitFor();
+  await xuDetails.locator('a[href="#/roadmap/wei-ch03/bond-event-xu-shu-1"]').click();
+  await other.waitForFunction(()=>document.activeElement?.dataset.inline==='bond-event-xu-shu-1');
+  assert.equal(await other.locator('[data-road-phase="after-wei-ch03-xu"] [data-inline="bond-event-xu-shu-1"]').isVisible(),true);
   cases.push('徐庶交流及修練排徐州戰後／未定位項目留在章首補查');
 
   await navigate(tab,'#/roadmap/shu-ch04','劉備');
