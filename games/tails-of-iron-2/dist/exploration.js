@@ -108,8 +108,12 @@ export function drawExploration({region,world,selected,zoom=100,pin,sourceLink,c
  const nodes=diagram?diagram.nodes:world.map((row,index)=>[row.id,129+(index%4)*250,index<4?93:222]);
  const locations=new Map(nodes.map(([id,x,y])=>[id,[x,y]]));
  const width=1000;
+ const minWidth=zoom*8;
+ // SVG contents scale with the viewBox. Reserve 44 CSS pixels at the smallest rendered width.
+ const markerHeight=Math.max(55,Math.ceil(44*width/minWidth));
+ const markerStackHeight=ids=>ids.length*(markerHeight+1);
  const height=diagram?Math.max(345,...nodes.map(([, ,y])=>y+72),
-  ...diagram.markers.map(([, ,y,ids])=>y+ids.length*56+16)):290;
+  ...diagram.markers.map(([, ,y,ids])=>y+markerStackHeight(ids)+16)):290;
  const lanes=(diagram?.bands??[]).map(([y,label])=>'<path d="M20 '+(y+51)+'h960"/><text x="20" y="'+(y+43)+'">'+label+'</text>').join('');
  const pathHtml=(diagram?.paths??[]).map(row=>{
   const points=[locations.get(row.from),...row.via,locations.get(row.to)];
@@ -124,11 +128,11 @@ export function drawExploration({region,world,selected,zoom=100,pin,sourceLink,c
   const [px,py]=locations.get(poi);
   const rows=ids.map(markerControl).join('');
   return '<path class="marker-tether" d="M '+px+' '+(py+34)+' L '+(x+markerWidth/2)+' '+y+'"/>'+
-   '<foreignObject class="map-collectibles" x="'+x+'" y="'+y+'" width="'+markerWidth+'" height="'+(ids.length*56)+'">'+
+   '<foreignObject class="map-collectibles" x="'+x+'" y="'+y+'" width="'+markerWidth+'" height="'+markerStackHeight(ids)+'">'+
    '<div xmlns="http://www.w3.org/1999/xhtml" class="map-collectible-list">'+rows+'</div></foreignObject>';
  }).join('');
  const drawing='<div class="map-overflow" tabindex="0" aria-label="2D 地圖，可水平捲動">'+
-  '<svg class="relationship side-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" style="--map-zoom:'+zoom+'%;--map-min-width:'+(zoom*8)+'px" aria-label="'+
+  '<svg class="relationship side-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" style="--map-zoom:'+zoom+'%;--map-min-width:'+minWidth+'px;--marker-height:'+markerHeight+'px" aria-label="'+
   (region?'區域 2D 路線圖':'世界區域索引')+'"><rect width="'+width+'" height="'+height+'" class="map-paper"/>'+
   '<g class="map-lanes" aria-hidden="true">'+lanes+'</g><g class="surveyed-paths">'+pathHtml+'</g>'+
   nodes.map(([id,x,y])=>pin(id,x,y,id===selected)).join('')+markers+

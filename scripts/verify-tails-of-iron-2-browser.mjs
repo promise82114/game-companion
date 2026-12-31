@@ -142,17 +142,23 @@ try{
  await page.locator('#tier').selectOption('gold');
  assert.equal(await page.locator('.trophy-row').count(),6);
  await page.locator('#tier').selectOption('all');
+ await write(page,'buildings','b-builder',2);
+ await write(page,'inventory','mat-stone',10);
  await open('#trophies/base/t-builder');
  const builderLevel=page.locator('#t-builder input[data-key="b-builder"]');
- await builderLevel.fill('2');
- await builderLevel.press('Tab');
- await page.waitForFunction(()=>document.querySelector('#t-builder .trophy-metric')?.innerText.includes('2 / 3'));
+ assert.match(await page.locator('#t-builder .trophy-metric').innerText(),/2 \/ 3/);
+ await builderLevel.check();
+ await page.waitForFunction(()=>document.querySelector('#t-builder .trophy-metric')?.innerText.includes('3 / 3'));
+ await assertCheck('t-builder',false);
  await open('#town');
- assert.equal(await page.locator('#b-builder input[data-key="b-builder"]').inputValue(),'2');
- assert.match(await page.locator('#b-builder-3').innerText(),/缺 10/);
- await page.locator('#mat-stone input').fill('10');
- await page.locator('#mat-stone input').press('Tab');
- await page.waitForFunction(()=>document.querySelector('#b-builder-3').innerText.includes('已備齊'));
+ for(const id of ['b-builder-1','b-builder-2','b-builder-3'])await assertCheck(id,true);
+ assert.match(await page.locator('#b-builder-3').innerText(),/石頭 × 10/);
+ assert.match(await page.locator('#mat-stone').innerText(),/先前庫存記錄 10/);
+ await checked('b-builder-3').uncheck();
+ await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('已儲存'));
+ await open('#roadmap/r04/b-builder');
+ await assertCheck('b-builder',false);
+ assert.equal(await page.locator('#query, main input[type="number"]').count(),0);
  assert.deepEqual((await snapshot(page)).buildings,{'b-builder':2});
  for(const id of ['card-farmer','card-beggar','card-knight','card-council','card-death','card-druid','card-king']){
   await write(page,'acquired',id,true);
@@ -238,11 +244,41 @@ try{
  await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('已匯入'));
  assert.equal((await snapshot(page)).counts['enemy-frogs'],20);
  assert.equal((await snapshot(page)).acquired['future-card'],true);
+ assert.equal((await snapshot(page)).inventory['mat-stone'],10);
+ assert.equal((await snapshot(page)).buildings['b-builder'],2);
  await page.locator('#open-backup').click();
+ const progressDownload=page.waitForEvent('download');
+ await page.locator('#export-progress').click();
+ const exported=JSON.parse(await fs.readFile(await (await progressDownload).path(),'utf8')).progress;
+ assert.deepEqual(exported.buildings,{'b-builder':2});
+ assert.equal(exported.inventory['mat-stone'],10);
+ assert.equal(exported.counts['enemy-frogs'],20);
  await page.keyboard.press('Escape');
  assert.equal(await page.locator('#open-backup').evaluate(el=>el===document.activeElement),true);
 
  await page.setViewportSize({width:390,height:844});
+ await open('#roadmap/r04');
+ assert.match(await page.locator('.chapter-nav a[href="#roadmap/r04"][aria-current]').textContent(),/主線 \d+\/8/);
+ assert.match(await page.locator('.chapter-tools').innerText(),/本章核對 \d+ \/ 29/);
+ await page.locator('#roadmap-section').selectOption('route-card-druid');
+ await page.waitForFunction(()=>document.activeElement?.id==='route-card-druid');
+ assert.equal(await page.locator('#card-druid input[data-key="card-druid"]').isVisible(),true);
+ await open('#collection/base/tarot');
+ assert.equal(await page.locator('.collection-categories').isVisible(),false);
+ assert.equal(await page.locator('#collection-category').isVisible(),true);
+ await page.locator('#collection-category').selectOption('all');
+ await page.waitForURL('**/#collection/base');
+ await page.locator('#collection-category').selectOption('tarot');
+ await page.waitForURL('**/#collection/base/tarot');
+ await open('#collection/base/tarot/card-farmer');
+ const layout=await page.locator('#card-farmer').evaluate(row=>{
+  const bounds=selector=>row.querySelector(selector).getBoundingClientRect();
+  const check=bounds('th .check');
+  const details=bounds('.collection-action button');
+  return {sameLine:Math.abs(check.top-details.top)<4,hitHeight:details.height,
+   hintBelow:bounds('.collection-condition').top>=check.bottom};
+ });
+ assert.deepEqual(layout,{sameLine:true,hitHeight:44,hintBelow:true});
  await open('#roadmap/r01');
  const heading=page.locator('#mq-chef .record-check-heading label');
  const headingLayout=await heading.evaluate(label=>({
@@ -274,6 +310,40 @@ try{
  await wait(page,'.map-list a[href="#map/region-golden/poi-lake"][aria-current="location"]');
  await page.goBack();
  await wait(page,'.map-list a[href="#map/region-golden/poi-mushroom"][aria-current="location"]');
+
+ const touch=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+ await serve(touch);
+ const phone=await touch.newPage();
+ const mapUrl='#map/region-golden/poi-mushroom/card-farmer';
+ const marker=phone.locator('[data-map-item="card-farmer"] .check');
+ for(const [selected,metric] of [[true,'1 / 8'],[false,'0 / 8']]){
+  await open(mapUrl,phone);
+  await phone.getByRole('button',{name:'縮小',exact:true}).tap();
+  assert.ok(await marker.evaluate(el=>el.getBoundingClientRect().height)>=44);
+  await marker.tap();
+  await phone.waitForFunction(expected=>document.querySelector('[data-map-item="card-farmer"] input')?.checked===expected,selected);
+  await phone.waitForFunction(()=>document.querySelector('#save-status')?.textContent.includes('已儲存'));
+  await open('#roadmap/r01/card-farmer',phone);
+  await assertCheck('card-farmer',selected,phone);
+  await open('#collection/base/tarot/card-farmer',phone);
+  await assertCheck('card-farmer',selected,phone);
+  await open('#trophies/base/t-tarot',phone);
+  await phone.waitForFunction(expected=>document.querySelector('#t-tarot .trophy-metric')?.textContent.includes(expected),metric);
+  await assertCheck('t-tarot',false,phone);
+  assert.equal(await phone.locator('main input[type="number"]').count(),0);
+ }
+ await open('#map/region-golden',phone);
+ await phone.locator('#query').fill('無符合項目-review');
+ assert.equal(await phone.locator('.empty').isVisible(),true);
+ assert.equal(await marker.isVisible(),true);
+ assert.match(await phone.locator('#map-checklist + p').innerText(),/只套用於下方清單/);
+ await open('#hunts/enemy-frogs',phone);
+ assert.match(await phone.locator('#enemy-frogs p.verification').innerText(),/擊殺 25 次.*到遊戲/);
+ await write(phone,'counts','enemy-frogs',20);
+ await phone.waitForFunction(()=>document.querySelector('#enemy-frogs p.verification')?.textContent.includes('先前記錄 20 次'));
+ assert.match(await phone.locator('#enemy-frogs p.verification').innerText(),/先前記錄 20 次/);
+ assert.equal(await phone.locator('main input[type="number"]').count(),0);
+ await touch.close();
 
  const failure=await browser.newContext();
  await serve(failure);

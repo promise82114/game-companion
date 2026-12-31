@@ -2,7 +2,7 @@ import {createStore} from '../../shared/roadmap-store.js';
 import {installUndo} from '../../shared/progress-undo.js';
 import {chapters} from './world.js';
 import {steps} from './route.js';
-import {byId,fresh,isDone,nextStep,numeric,groups,storeConfig,value} from './model.js';
+import {byId,fresh,isDone,nextStep,groups,storeConfig,value} from './model.js';
 import {defaultRoute,h,makeViews,pages} from './views.js';
 import {setupBackup} from './backup.js';
 
@@ -47,7 +47,7 @@ function buildNav(){
   const chaptersHtml=chapters.filter(row=>row.scope===scope).map(row=>{
    const task=steps.filter(step=>step.chapterId===row.id);
    return '<a href="#roadmap/'+row.id+'" '+(active===row.id?'aria-current="location"':'')+'>'+h(row.nameZh)+
-    '<small>'+task.filter(step=>isDone(state.progress,step.id)).length+'/'+task.length+'</small></a>';
+    '<small>主線 '+task.filter(step=>isDone(state.progress,step.id)).length+'/'+task.length+'</small></a>';
   }).join('');
   return link+'<div class="chapter-nav">'+chaptersHtml+'</div>';
  }).join('');
@@ -94,7 +94,7 @@ function render({navigate=false,replaceFocused=false}={}){
    const markerBounds=point.getBoundingClientRect();
    diagram.scrollLeft+=(markerBounds.left+markerBounds.width/2)-(bounds.left+bounds.width/2);
   }
-  const target=id&&byId.has(id)?$(id):id==='coverage'?$(id):null;
+  const target=id&&(byId.has(id)||id==='coverage'||(state.route.page==='roadmap'&&id.startsWith('route-')))?$(id):null;
   const landing=target??main.querySelector('h1');
   if(landing){landing.tabIndex=-1;landing.focus({preventScroll:true});landing.scrollIntoView({block:'start'});}
   return;
@@ -202,19 +202,31 @@ main.addEventListener('compositionend',search);
 main.addEventListener('change',event=>{
  const input=event.target;
  const {group,key}=input.dataset;
- if(group&&key){
+ if(group&&key&&input.type==='checkbox'){
   if(writing){render();return;}
-  const max=numeric[group];
-  const after=max===undefined?input.checked:input.valueAsNumber;
-  if(max!==undefined&&(!Number.isSafeInteger(after)||after<0||after>max)){
-   say('請輸入 0 到 '+max+' 的整數。');
-   render();
-   return;
+  if(group==='buildings'){
+   const row=byId.get(key);
+   const buildingId=row.buildingId??row.id;
+   const level=row.level??row.minimum;
+   const before=value(state.progress,group,buildingId);
+   const after=input.checked?Math.max(before??0,level):level-1;
+   void applyEdit({group,key:buildingId,before,after});
+  }else{
+   void applyEdit({group,key,before:value(state.progress,group,key),after:input.checked});
   }
-  void applyEdit({group,key,before:value(state.progress,group,key),after});
   return;
  }
  if(input.id==='chapter'){location.hash='roadmap/'+input.value;return;}
+ if(input.id==='roadmap-section'){
+  const chapter=$('chapter').value;
+  location.hash='roadmap/'+chapter+(input.value?'/'+input.value:'');
+  return;
+ }
+ if(input.id==='collection-category'){
+  const category=input.value==='all'?'':'/'+input.value;
+  location.hash='collection/'+state.route.scope+category;
+  return;
+ }
  if(input.id==='map-region'){location.hash=input.value==='world'?'map':'map/'+input.value;return;}
  if(Object.hasOwn(state.filters,input.id)){
   state.filters[input.id]=input.value;
@@ -228,8 +240,11 @@ main.addEventListener('click',event=>{
  if(action==='collection-detail'){
   state.collectionDetails.set(button.dataset.collectionKey,button.getAttribute('aria-expanded')==='false');
  }
- if(action==='reset-filters')state.filters=initialFilters(state.route.page);
- if(action==='show-all')state.filters={...initialFilters(state.route.page),status:'all'};
+ if(action==='reset-filters'||action==='show-all'){
+  state.filters=initialFilters(state.route.page);
+  state.filters.category=state.route.category??'all';
+  if(action==='show-all')state.filters.status='all';
+ }
  if(action==='clear-target'){
   const parts=location.hash.split('/');
   if(parts.at(-1)===state.route.target)history.replaceState(null,'',parts.slice(0,-1).join('/')||'#home');

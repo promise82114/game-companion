@@ -51,7 +51,7 @@ export const buildings=[
  ]],
 ].map(([key,nameZh,nameOriginal,levels])=>({
  id:'b-'+key,nameZh,nameOriginal,group:'buildings',minimum:3,chapterId:'r04',scope:'base',priority:'required',
- regionId:'region-hub',poiIds:['poi-town'],actions:'依遊戲建物選單回填目前等級。材料需求與取得線索見重建與製作。',...evidence('S03 S05'),
+ regionId:'region-hub',poiIds:['poi-town'],actions:'在遊戲建物選單確認已升到三級。各級勾選、材料與取得線索見重建與製作。',...evidence('S03 S05'),
  levels:levels.map(([quest,requirements],index)=>({id:'b-'+key+'-'+(index+1),buildingId:'b-'+key,level:index+1,
   questPrereqIds:quest?[quest]:[],materials:Object.entries(requirements).map(([id,qty])=>({itemId:'mat-'+id,qty})),...evidence('S03 S05')})),
 }));

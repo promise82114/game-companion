@@ -37,7 +37,7 @@ h3 { font-size: var(--gc-type-ui, 14px); margin: 0; line-height: 1.5; }
 p { line-height: 1.65; max-width: 85ch; margin: 8px 0; }
 a { color: #205467; text-underline-offset: 3px; }
 button, input, select { font: inherit; font-size: var(--gc-type-ui, 14px); }
-button, select, input[type="search"], input[type="number"] { background: var(--snow); border: 1px solid #90a6af; border-radius: 5px; color: var(--ink); padding: 7px 10px; min-height: 38px; }
+button, select, input[type="search"] { background: var(--snow); border: 1px solid #90a6af; border-radius: 5px; color: var(--ink); padding: 7px 10px; min-height: 38px; }
 button, summary, .check { cursor: pointer; }
 button:hover, button:focus-visible { background: #edf3f1; }
 button:disabled { cursor: default; opacity: .62; }
@@ -68,16 +68,11 @@ input[type="checkbox"] { accent-color: #225d66; width: 18px; height: 18px; margi
 .filters input, .filters select, .chapter-tools select, .map-controls select { max-width: 100%; }
 .target-note { font-size: var(--gc-type-secondary, 13px); }
 .record { background: var(--snow); border: 1px solid var(--line); border-radius: 6px; margin-block: 8px; padding: 11px 13px; overflow-wrap: anywhere; }
-.record-header { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
-.record-header :is(h2,h3) { min-width: 0; }
-.record-header label { flex-shrink: 0; }
 .record-check-heading .check { align-items: start; max-width: 100%; gap: 10px; }
 .record-check-heading input { margin-top: 2px; }
 .record-check-heading .check span { min-width: 0; }
 .record.focused { border: 2px solid #a65e34; background: #fffaf1; }
 .check { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; font-size: var(--gc-type-ui, 14px); }
-.number { display: inline-flex; align-items: center; gap: 6px; font-size: var(--gc-type-ui, 14px); }
-.number input { width: 86px; }
 .links, .refs { font-size: var(--gc-type-secondary, 13px); margin-block-start: 8px; }
 .links a { display: inline-flex; align-items: center; min-height: 28px; }
 .ref { display: inline-block; margin: 3px 7px 3px 0; }
@@ -104,7 +99,7 @@ input[type="checkbox"] { accent-color: #225d66; width: 18px; height: 18px; margi
 .map-node .map-meta { font-size: 13px; }
 .marker-tether { fill: none; stroke: #78938c; stroke-width: 1.1; pointer-events: none; }
 .map-collectible-list { display: grid; gap: 1px; }
-.map-collectible .check { display: flex; background: #fcfcf5; border: 1px solid #a4b6ad; border-radius: 6px; min-height: 55px; padding: 4px 8px; line-height: 1.25; }
+.map-collectible .check { display: flex; background: #fcfcf5; border: 1px solid #a4b6ad; border-radius: 6px; min-height: var(--marker-height, 55px); padding: 4px 8px; line-height: 1.25; }
 .map-collectible .check:has(:checked) { background: #d5e9db; border-color: #537b67; }
 .map-collectible-target .check, .map-collectible .check:focus-within { outline: 2px solid #a15b2b; outline-offset: -2px; }
 .map-directions { margin-block: 10px; font-size: var(--gc-type-meta); }
@@ -156,6 +151,7 @@ thead th { position: sticky; top: 0; background: #e7eeeb; }
 .collection-categories { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 10px; }
 .collection-categories a { display: inline-flex; align-items: center; gap: 7px; padding: 5px 8px; min-height: 36px; background: var(--snow); border: 1px solid var(--line); border-radius: 5px; text-decoration: none; }
 .collection-categories a[aria-current] { background: #e7eeeb; border-color: #2c5863; }
+.collection-filters > label, .collection-mobile-location { display: none; }
 .collection-table-frame { overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--snow); }
 .collection-table-frame.long-list { max-height: 72vh; }
 .collection-table th:first-child { width: 28%; }
@@ -179,8 +175,7 @@ thead th { position: sticky; top: 0; background: #e7eeeb; }
  aside details > summary { display: list-item; min-height: 44px; padding-block: 10px; }
  h1 { font-size: var(--gc-type-page-mobile, 22px); }
  .record { padding: 9px 10px; }
- .record-header { align-items: center; }
- .links a, button, select, input[type="search"], input[type="number"], .switch a, .map-list a, .check { min-height: 44px; }
+ .links a, button, select, input[type="search"], .switch a, .map-list a, .check { min-height: 44px; }
  .chapter-tools label { max-width: 100%; }
  .filters label:has(input) { flex-basis: 100%; }
  .tile strong { font-size: var(--gc-type-metric-mobile, 20px); }
@@ -193,14 +188,24 @@ thead th { position: sticky; top: 0; background: #e7eeeb; }
  .trophy-table :is(th,td):is(:first-child,:nth-child(2),:last-child) { display: block; width: 100%; padding: 2px 4px; border: 0; }
  .trophy-table .trophy-condition, .trophy-table .trophy-tracking { padding-inline-start: 54px !important; }
  .trophy-tracking summary, .check-links a { min-height: 44px; align-content: center; }
- .collection-categories a { min-height: 44px; }
+ .collection-categories { display: none; }
+ .collection-filters { margin-block: 12px; }
+ .collection-filters > label { display: grid; gap: 3px; font-size: var(--gc-type-secondary, 13px); color: var(--muted); }
+ .collection-filters .filters { gap: 8px; margin-block: 8px; }
+ .collection-filters .filters label:not(:has(input)) { flex: 1 1 85px; }
  .collection-table-frame, .collection-table-frame.long-list { max-height: none; overflow: visible; }
  .collection-table, .collection-table tbody, .collection-table tr, .collection-table td, .collection-table th { display: block; }
  .collection-table th:first-child, .collection-table th:nth-child(2), .collection-table th:last-child { width: 100%; }
  .collection-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
  .collection-record { margin: 0; padding: 5px 8px; border-bottom: 1px solid var(--line); }
  .collection-record :is(th,td) { padding: 2px 4px 2px 32px; border: 0; }
- .collection-record th[scope="row"] { padding-inline-start: 4px; }
+ .collection-table .collection-item { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; }
+ .collection-item th[scope="row"] { grid-column: 1; grid-row: 1; padding-inline-start: 4px; }
+ .collection-item .collection-location { display: none; }
+ .collection-item .collection-condition { grid-column: 1 / -1; }
+ .collection-item .collection-action { grid-column: 2; grid-row: 1; padding-inline: 4px; }
  .collection-action button { min-height: 44px; }
+ .collection-mobile-location { display: block; padding-block: 4px; }
+ .collection-mobile-location a { display: inline-flex; align-items: center; min-height: 44px; }
  .linked-trophies li { grid-template-columns: 44px minmax(0,1fr); }
 }
