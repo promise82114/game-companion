@@ -420,6 +420,9 @@ try{
   party.on('pageerror',error=>errors.push(error.message));
   await go(party,'room');
   await saved(party);
+  assert.deepEqual(await party.locator('#main > section h2').allTextContents(),
+    ['參與者','目前配隊 1 人參與','模式提醒','地圖成就']);
+  assert.equal(await party.locator('[data-view=roomPlayer]').count(),0);
   const roster=party.getByRole('group',{name:'本次參與者'});
   for(const nickname of ['合成甲','合成乙']){
     await party.getByLabel('隊員暱稱').fill(nickname);
@@ -429,10 +432,11 @@ try{
   const alpha=party.locator('[data-room-player]').filter({hasText:'合成甲'});
   await alpha.locator('.room-player-handle').dragTo(party.locator('[data-drop-team=two]'));
   await party.locator('[data-drop-team=two] [data-room-player]').filter({hasText:'合成甲'}).waitFor();
-  const scopedGoal=party.locator('.room-goal').filter({has:party.locator('[aria-controls="detail-'+testId+'"]')});
+  const scopedGoal=party.locator('#room-'+testId);
   assert.equal(await party.locator('.room-goal-columns').isVisible(),true);
-  await scopedGoal.getByRole('button',{name:/多人解法/}).click();
+  assert.deepEqual(await party.locator('.room-goal-columns span').allTextContents(),['成就','取得條件','模式與進度']);
   await scopedGoal.locator('.room-goal-detail').waitFor();
+  assert.equal(await scopedGoal.getByRole('button',{name:/多人解法/}).count(),0);
   assert.match(await scopedGoal.locator('.room-guide-roles').textContent(),/輪流主攻/);
   await scopedGoal.getByRole('link',{name:/巴哈姆特第 3 樓/}).waitFor();
   const alphaCheck=scopedGoal.getByRole('checkbox',{name:'合成甲'});
@@ -450,12 +454,18 @@ try{
   await party.locator('[data-view=roomMap]').selectOption('ichiban');
   await wait(party,'#room-map-progress','本圖已取得 1 / 12');
   assert.equal(await scopedGoal.getByRole('checkbox',{name:'合成甲'}).isChecked(),true);
+  await party.locator('[data-view=roomMap]').selectOption('all');
+  assert.equal(await party.locator('.room-map-group').count(),19);
+  assert.equal(await party.locator('.room-goal').count(),66);
+  assert.equal(await party.locator('.room-goal-detail:visible').count(),66);
+  await wait(party,'#room-map-progress','全部地圖已取得 1 / 198');
+  assert.equal(await scopedGoal.getByRole('checkbox').count(),3);
   await party.locator('[data-view=status]').selectOption('open');
   await scopedGoal.getByRole('checkbox',{name:'合成甲'}).waitFor({state:'detached'});
   assert.equal(await scopedGoal.getByRole('checkbox',{name:'合成乙'}).isChecked(),false);
-  await party.locator('[data-view=roomPlayer]').selectOption({label:'合成甲'});
   await party.locator('[data-view=status]').selectOption('done');
   assert.equal(await party.locator('.room-goal').count(),1);
+  assert.equal(await party.locator('.room-map-group').count(),1);
   await party.locator('[data-view=roomMap]').selectOption('gator-valley');
   assert.equal(await party.locator('.room-goal').count(),0);
   await party.locator('[data-view=roomMap]').selectOption('ichiban');
@@ -471,6 +481,10 @@ try{
   await party.reload();
   await party.locator('[data-drop-team=one] [data-room-player]').filter({hasText:'合成甲'}).waitFor();
   assert.equal(await scopedGoal.getByRole('checkbox',{name:'合成甲'}).isChecked(),true);
+  await party.locator('[data-view=roomMap]').selectOption('all');
+  assert.equal(await party.locator('.room-goal-detail:visible').count(),66);
+  assert.equal(await party.evaluate(()=>document.documentElement.scrollWidth),390);
+  await party.locator('[data-view=roomMap]').selectOption('ichiban');
   const selfCheck=scopedGoal.getByRole('checkbox',{name:'我',exact:true});
   assert.ok((await selfCheck.boundingBox()).height>=44);
   await selfCheck.check();

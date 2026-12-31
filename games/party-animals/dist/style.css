@@ -153,16 +153,16 @@ details > summary { padding:8px 0; font-weight:650; }
 .room-player-handle { cursor:grab; }
 .room-player-handle:active { cursor:grabbing; }
 .room-player select { width:100%; min-height:44px; }
+.room-map-group + .room-map-group { margin-top:18px; }
 .room-goal-list { border:1px solid var(--line); border-radius:9px; background:var(--field); }
 .room-goal { padding:7px 10px 8px; border-top:1px solid var(--line); }
 .room-goal-head {
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr) 82px;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr);
   align-items:center; gap:4px 12px; overflow-wrap:anywhere;
 }
 .room-goal-columns { padding:7px 10px; border-radius:8px 8px 0 0; background:var(--sidebar); font-weight:650; }
-html body [data-gc-content] .room-goal-head h3 { margin:0; font-size:var(--gc-type-ui); }
+.room-goal-head h4 { margin:0; font-size:var(--gc-type-ui); }
 .room-goal-head p { margin:0; }
-.room-goal-head button { min-height:34px; padding:4px 8px; }
 .room-player-toggles { gap:4px 6px; margin-top:6px; }
 .room-player-toggle { position:relative; min-width:0; max-width:100%; cursor:pointer; }
 .room-player-toggle input[type=checkbox] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
@@ -223,9 +223,8 @@ dialog::backdrop { background:#33231566; }
   .stage-goals .trophy-row .trophy-condition:empty { display:none; }
   .room-add input,.room-add button,.room-session select,.room-goals select { min-height:44px; }
   .room-goal-columns { display:none; }
-  .room-goal-head { grid-template-columns:minmax(0,1fr) auto; }
-  .room-goal-head button { grid-area:1 / 2; min-height:44px; }
-  .room-goal-condition,.room-goal-mode { grid-column:1 / -1; }
+  .room-goal-head { grid-template-columns:minmax(0,1fr); }
+  .room-goal-columns + .room-goal { border-top:0; }
   .room-player-toggle span { min-height:44px; }
   .checklist-group,.checklist-group tr,.checklist-group th { display:block; }
 }

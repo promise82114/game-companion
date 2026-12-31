@@ -13,7 +13,7 @@ stageShortcuts.innerHTML=data.stages.map(stage=>'<li>'+link('roadmap',stage.titl
 const pages={home,roadmap,trophies,planner,maps:mapView,room,missions,sources};
 const retiredRoutes={weekly:'t-keep-on-keeping-on',custom:'t-fight-everywhere'};
 const newView=(target,page)=>({target,query:'',status:['planner','maps','room'].includes(page)?'all':'open',category:'',
-  roadStage:'',roomPlayer:'',openStages:new Map(),openDetails:new Map()});
+  roadStage:'',openStages:new Map(),openDetails:new Map()});
 const historyEntries=[];
 let state=fresh(), route='home', view=newView(''), ready=false, saving=false, pendingRefresh=false;
 let retry=null, draggedPlayer='';
