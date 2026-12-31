@@ -8,7 +8,7 @@ export const achievements = new Map(catalog.achievements.map(item => [item.id,it
 export const trophyIds = new Set(catalog.trophies.map(item=>item.id));
 export const stageIds = new Set(catalog.stages.map(item=>item.id));
 export const groups = ['achievements','trophies','steps','weeks','custom','settings'];
-export const defaults = {minutes:10, winRate:50, teammates:0, gameCount:null, gameTotal:null, version:'', goalMode:'all'};
+export const defaults = {minutes:10, winRate:50, goalMode:'all'};
 export const fresh = () => ({
   gameId,schema:1,moduleVersion:'1.1.0',catalogVersion:catalog.dataVersion,revision:0,updatedAt:Date.now(),
   achievements:{},trophies:{},steps:{},weeks:{},custom:{},settings:{},keyRevision:{}
@@ -84,68 +84,23 @@ export function validateProgress(state) {
 }
 
 export const progress = (state,id) => state.achievements[id] || {};
-export function eligibility(state,id){
-  const row=progress(state,id), version=settings(state).version;
-  if(version&&row.version!==version)return 'unknown';
-  return row.eligible||'unknown';
-}
-export const planned = (state,item,plan) => Boolean(item.trophyId || (plan?plan.has(item.id):progress(state,item.id).plan==='planned'));
-export function totals(state,plan){
-  const result={earned:catalog.trophies.filter(t=>state.trophies[t.id]).length,obtained:0,acquiredEligible:0,acquiredUnknown:0,excluded:0,
-    projected:0,projectedUnknown:0,reserves:0,blocked:0,hardRemaining:0};
-  for(const item of candidates){
-    const row=progress(state,item.id),status=eligibility(state,item.id),isPlanned=planned(state,item,plan);
-    if(row.obtained){
-      result.obtained++;
-      if(status==='yes') result.acquiredEligible++;
-      if(status==='unknown') result.acquiredUnknown++;
-      if(status==='no') result.excluded++;
-    }
-    if(status==='yes'&&(row.obtained||isPlanned)) result.projected++;
-    if(status==='unknown'&&(row.obtained||isPlanned)) result.projectedUnknown++;
-    if(!row.obtained&&!isPlanned&&status!=='no') result.reserves++;
-    if(item.trophyId&&!state.trophies[item.trophyId]){
-      result.hardRemaining++;
-      if(row.blocked) result.blocked++;
-    }
-  }
-  return result;
+const approachable = item => item.priority<=2&&!item.coOp&&!item.target;
+export const achievementGroups = [
+  {title:'全獎盃必做',items:candidates.filter(item=>item.trophyId)},
+  {title:'優先推薦',items:candidates.filter(item=>!item.trophyId&&approachable(item))
+    .sort((a,b)=>a.priority-b.priority)},
+  {title:'較難或需累積',items:candidates.filter(item=>!item.trophyId&&!approachable(item))}
+];
+export function totals(state){
+  return {
+    earned:catalog.trophies.filter(t=>state.trophies[t.id]).length,
+    obtained:candidates.filter(item=>progress(state,item.id).obtained).length
+  };
 }
 export function mapMinutes(state,item){
   const profile=settings(state),rates=state.settings.encounters?.[item.mapId]||{};
   const remaining=Math.max(0,item.target-(progress(state,item.id).counter||0));
   return remaining*profile.minutes/((rates.win||profile.winRate)/100)/((rates.appear||100/catalog.maps.length)/100);
-}
-export function rankItem(state,item){
-  const row=progress(state,item.id);
-  let cost=item.priority*24;
-  if(item.mapId&&item.target) cost=24+Math.log2(1+mapMinutes(state,item))*6;
-  if(item.mapId&&!item.target) cost+=Math.max(0,Math.log2(10/(state.settings.encounters?.[item.mapId]?.appear||100/catalog.maps.length)))*8;
-  if(item.coOp&&!settings(state).teammates) cost+=25;
-  if(item.target&&!item.mapId) cost+=Math.max(0,item.target-(row.counter||0))*2;
-  const status=eligibility(state,item.id);
-  if(status==='unknown') cost+=20;
-  if(status==='no'||row.blocked) cost+=1000;
-  return cost;
-}
-export function recommend(state){
-  const confirmed=new Set();
-  const entries=candidates.filter(item=>!item.trophyId&&!progress(state,item.id).obtained&&
-    !progress(state,item.id).blocked&&eligibility(state,item.id)!=='no').sort((a,b)=>rankItem(state,a)-rankItem(state,b));
-  let counts=totals(state,confirmed);
-  for(const item of entries.filter(item=>eligibility(state,item.id)==='yes')){
-    if(counts.projected>=goal) break;
-    confirmed.add(item.id);
-    counts.projected++;
-  }
-  const provisional=new Set(confirmed);
-  counts=totals(state,provisional);
-  for(const item of entries.filter(item=>eligibility(state,item.id)==='unknown')){
-    if(counts.projected+counts.projectedUnknown>=goal) break;
-    provisional.add(item.id);
-    counts.projectedUnknown++;
-  }
-  return provisional;
 }
 export const keyFor = (group,id) => group+'/'+id;
 export function diff(before,after){

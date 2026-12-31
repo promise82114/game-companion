@@ -32,7 +32,7 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 let html=await fs.readFile(path.join(root,'portal/index.html'),'utf8');
 const presentation={
  'tails-of-iron-2':{kind:'roadmap',features:['PS5 本體 27 座與擴充 6 座','原創探索圖與跨頁收藏','研究預覽，逐項標記資料缺口']},
- 'party-animals':{kind:'roadmap',features:['28 座 PS5 獎盃','115 候選的 92 成就規劃','19 張地圖賽前速查']},
+ 'party-animals':{kind:'roadmap',features:['28 座 PS5 獎盃','116 項成就分組查閱與勾選','19 張地圖賽前速查']},
  'dynasty-warriors-origins':{kind:'roadmap',features:['PS5 本篇 44 座與 DLC 12 座','逐章攻略、改命與收藏查漏','研究預覽，逐項標記資料缺口']},
  'tails-noir':{kind:'roadmap',features:['27座PS5本體獎盃','三輪章節路線與TC動態分流','35張對話卡與獨立條件核對']},
  'tin-hearts':{kind:'roadmap',features:['逐關文字解答與原創SVG','L44兩配置／L51跨房路線','30盃、全員及雞查漏']},

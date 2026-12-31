@@ -86,7 +86,8 @@ const stageRoutes = ['sources','missions','trophies','trophies','missions','maps
 const stageActions = {
   R02:'在遊戲內確認週任務與重置倒數。先完成 4 項，再在同一週清完全部。每週結束前回遊戲核對，累計三次連續全清。',
   R06:'私房先安排 7–8 名真人並保留至結算。先贏一張測試圖並核對遊戲內是否計入，再替換不同地圖、輪流安排隊伍，直到遊戲確認 20 勝。可順做觀戰投擲與頒獎台；分割畫面和修改設定杯另依獎盃條件完成。',
-  R07:'邊玩邊領等級、成就及週任務獎勵。在遊戲內查看目前等級、已解鎖的角色、造型和頭像。若等級落後，繼續快速對戰；自訂 XP 可能有每日上限。'
+  R07:'邊玩邊領等級、成就及週任務獎勵。在遊戲內查看目前等級、已解鎖的角色、造型和頭像。若等級落後，繼續快速對戰；自訂 XP 可能有每日上限。',
+  R08:'先對照遊戲內已取得的成就，在 92 成就清單逐項勾選。全獎盃必做列於最前，其他項目可從優先推薦開始，再依個人擅長的地圖或模式挑選較難項目。'
 };
 const stages = rows(section('## 3.','## 4.')).map(([time,actions,warnings],i) => ({
   id:time.split(' / ')[0],time:time.split(' / ')[1],title:stageNames[i],actions:stageActions[time.split(' / ')[0]]||actions,warnings,route:stageRoutes[i],

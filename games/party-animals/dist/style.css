@@ -98,8 +98,6 @@ details > summary { padding:8px 0; font-weight:650; }
 .stage .stage-body { padding:6px 0; }
 .stage:has(input:checked) > summary { color:var(--ok); }
 .step-complete { margin-left:9px; min-height:36px; font-size:14px; cursor:pointer; vertical-align:middle; }
-.overview { border-block:1px solid var(--line); margin:10px 0 12px; }
-.overview[open] > .metrics { margin-bottom:10px; }
 .trophy-summary { max-width:300px; }
 .trophy-frame { max-height:72dvh; overflow:auto; border:1px solid var(--line); border-radius:10px; background:var(--field); }
 .trophy-table { width:100%; table-layout:fixed; border-spacing:0; text-align:left; }
@@ -119,7 +117,8 @@ details > summary { padding:8px 0; font-weight:650; }
 .trophy-icon.bronze { color:#904b35; }
 .trophy-metric { font-variant-numeric:tabular-nums; }
 .planner-frame { scroll-padding-top:40px; }
-.planner-frame .trophy-metric .chip + .chip { margin-inline-start:5px; }
+.planner-group th { position:static; background:var(--paper); color:var(--accent-dark); }
+.planner-group th .meta { margin-inline-start:6px; font-weight:400; }
 .planner-frame .trophy-record:focus-within > .trophy-row { background:#fff6eb; }
 .trophy-mobile { display:none; }
 .trophy-detail td { padding:10px 14px; background:var(--paper); }
@@ -128,7 +127,6 @@ details > summary { padding:8px 0; font-weight:650; }
 .inline input[type="number"] { width:76px; }
 .section-list { margin-top:20px; }
 .section-list + .section-list { margin-top:24px; }
-.batch-list { overflow:auto; max-height:40dvh; border-block:1px solid var(--line); margin-top:12px; }
 .error:not(:empty) { color:var(--accent-dark); margin-top:12px; }
 .sources { display:flex; flex-wrap:wrap; gap:7px 13px; margin:7px 0 0; font-size:13px; }
 .notice { position:fixed; z-index:12; bottom:14px; left:max(16px,calc(var(--gc-sidebar) + 16px)); right:16px; width:max-content; max-width:calc(100% - var(--gc-sidebar) - 32px); display:flex; align-items:center; flex-wrap:wrap; gap:8px; border:1px solid var(--line); border-radius:10px; padding:8px 12px; background:#fffaf2; box-shadow:0 3px 20px #47351e24; font-size:14px; }
@@ -170,5 +168,6 @@ dialog::backdrop { background:#33231566; }
   .trophy-row .trophy-condition,.trophy-row .trophy-metric { display:none; }
   .trophy-row .trophy-mobile { display:block; grid-column:1 / -1; padding:0 10px 8px 56px; color:var(--muted); font-size:var(--gc-type-meta); }
   .planner-frame .trophy-mobile { padding-inline-start:37px; }
+  .planner-group,.planner-group tr,.planner-group th { display:block; }
 }
 @media(max-width:340px){ .hero-mark { display:none; } .hero { grid-template-columns:1fr; } }

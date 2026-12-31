@@ -1,16 +1,14 @@
 import {createStore} from '../../shared/roadmap-store.js';
-import {achievements,applyEdits,candidates,diff,eligibility,fresh,gameId,keyFor,
-  prefix,progress,recommend,revert,settings,validateProgress} from './model.js';
-import {h,home,mapView,missions,num,planner,roadmap,recommendationPreview,
-  selectField,sources,textField,titles,trophies} from './views.js';
+import {applyEdits,diff,fresh,gameId,keyFor,prefix,progress,revert,validateProgress} from './model.js';
+import {home,mapView,missions,num,planner,roadmap,sources,titles,trophies} from './views.js';
 import {setupBackup} from './backup.js';
 
 const $=id=>document.getElementById(id);
 const main=$('main'), menu=$('menu'), tool=$('tool-dialog'), toolBody=$('tool-body');
 const pages={home,roadmap,trophies,planner,maps:mapView,missions,sources};
 const retiredRoutes={weekly:'t-keep-on-keeping-on',custom:'t-fight-everywhere'};
-const newView=(target,page)=>({target,query:'',status:page==='planner'?'all':'open',category:'',planFilter:'',vote:['','',''],
-  closedStages:new Set(),openStages:new Set(),openDetails:new Map(),overviewOpen:false});
+const newView=target=>({target,query:'',status:'open',category:'',vote:['','',''],
+  closedStages:new Set(),openStages:new Set(),openDetails:new Map()});
 const historyEntries=[];
 let state=fresh(), route='home', view=newView(''), ready=false, saving=false, pendingRefresh=false;
 let toolModel=null, retry=null;
@@ -90,9 +88,9 @@ function readRoute(initial=false){
   const next=Object.hasOwn(pages,page)?page:'home';
   let id='';
   try{id=decodeURIComponent(target);}catch{}
-  if(next!==route||initial) view=newView(id,next);
+  if(next!==route||initial) view=newView(id);
   else if(id!==view.target){
-    if(next==='trophies'||next==='planner')view=newView(id,next);
+    if(next==='trophies'||next==='planner')view=newView(id);
     else view.target=id;
   }
   route=next;
@@ -150,7 +148,7 @@ async function run(write,again=null){
     if(pendingRefresh){pendingRefresh=false;await refresh();}
   }
 }
-async function edit(mutate,base=state,{message='已儲存。',globalRevision=false,close=false}={}){
+async function edit(mutate,base=state,{message='已儲存。',close=false}={}){
   let edits;
   try{
     const next=structuredClone(base);
@@ -165,7 +163,6 @@ async function edit(mutate,base=state,{message='已儲存。',globalRevision=fal
   if(!edits.length){if(close)tool.close();return;}
   const write=async()=>{
     const result=await store.update(current=>{
-      if(globalRevision&&current.revision!==base.revision)throw Error('推薦預覽已過期，請關閉後重新預覽。');
       for(const {group,id} of edits){
         const key=keyFor(group,id);
         if(current.keyRevision[key]!==base.keyRevision[key]) throw Error('這項紀錄已在其他分頁或後續操作更新，請重新核對。');
@@ -187,43 +184,23 @@ function patchAchievement(state,id,patch){
 }
 function resetView(){
   const target=route==='maps'?view.target:'';
-  view=newView(target,route);
+  view=newView(target);
   if(route!=='maps'&&location.hash.includes('/'))location.hash=route;
   else render(true,{resetTable:true});
 }
-function openTool(title,markup,details={}){
+function openTool(title,markup){
   $('tool-title').textContent=title;
   toolBody.innerHTML=markup+'<p role="alert" class="error"></p>';
-  toolModel={base:state,...details};
+  toolModel={base:state};
   if(!tool.open)tool.showModal();
 }
 $('close-tool').onclick=()=>tool.close();
 
 function need(condition,message){if(!condition)throw Error(message);}
-function verifyEligibility(next,id,fields){
-  const eligible=fields.get('eligible');
-  const version=fields.get('version').trim();
-  need(eligible==='unknown'||version,'請填入你核對的 PS5 版本。');
-  patchAchievement(next,id,{eligible,version,blocked:fields.get('blocked').trim(),verifiedAt:eligible==='unknown'?null:new Date().toISOString()});
-  if(eligible==='unknown')delete next.achievements[id].verifiedAt;
-}
-function batch(next,fields){
-  const chosen=fields.getAll('items');
-  need(chosen.length,'請先勾選已核對的成就。');
-  const version=fields.get('version').trim();
-  need(version,'請填入你核對的 PS5 版本。');
-  const eligible=fields.get('eligible');
-  for(const id of chosen)patchAchievement(next,id,{eligible,version,verifiedAt:new Date().toISOString()});
-}
 const formActions={
   profile(next,id,fields){
-    next.settings.profile={...next.settings.profile,version:fields.get('version').trim(),goalMode:fields.get('goalMode'),minutes:Number(fields.get('minutes')),
-      winRate:Number(fields.get('winRate')),teammates:Number(fields.get('teammates')),
-      gameCount:fields.get('gameCount')===''?null:Number(fields.get('gameCount')),
-      gameTotal:fields.get('gameTotal')===''?null:Number(fields.get('gameTotal'))};
+    next.settings.profile={...next.settings.profile,goalMode:fields.get('goalMode'),minutes:Number(fields.get('minutes')),winRate:Number(fields.get('winRate'))};
   },
-  eligibility:verifyEligibility,
-  batch(next,id,fields){batch(next,fields);},
   rates(next,id,fields){
     next.settings.encounters??={};
     const rates={...next.settings.encounters[id]};
@@ -299,46 +276,6 @@ const actions={
     document.getElementById('detail-'+id).hidden=!open;
   },
   bookmark(id){edit(next=>{next.settings.reading=id;},state,{message:'已記為首頁續讀位置。'});},
-  plan(id){edit(next=>{
-    const item=achievements.get(id),row=progress(next,id);
-    need(item&&!item.excludedFromTarget&&!item.trophyId&&!row.obtained&&eligibility(next,id)!=='no','此成就的計畫目前不能變更。');
-    patchAchievement(next,id,{plan:row.plan==='planned'?'reserve':'planned'});
-  });},
-  recommend(){
-    const plan=recommend(state);
-    openTool('動態推薦預覽',recommendationPreview(state,plan),{plan});
-  },
-  'apply-plan'(){
-    const {base,plan}=toolModel;
-    edit(next=>{
-      for(const item of candidates){
-        const row=progress(next,item.id);
-        if(item.trophyId||row.obtained)continue;
-        if(plan.has(item.id))patchAchievement(next,item.id,{plan:'planned'});
-        else if(row.plan==='planned')patchAchievement(next,item.id,{plan:'reserve'});
-      }
-    },base,{close:true,globalRevision:true,message:'已套用推薦計畫。'});
-  },
-  eligibility(id){
-    const item=achievements.get(id),row=progress(state,id);
-    openTool(item.nameZh+' · 計入與障礙',
-      '<p><strong>PS5 計入</strong>用於統計已核對可算進 Platinum Animal 的 92 項。沒有把握時可留在「待核對」。</p>'+
-      '<p><strong>障礙</strong>可選填，例如缺隊友或暫時無法遊玩。自動推薦會略過有障礙的候補，清空後可再次推薦。</p>'+
-      '<p>遊戲內是否已取得，由清單的勾選框單獨記錄。</p>'+
-      '<form data-form="eligibility" data-id="'+id+'"><div class="form-grid">'+
-      selectField('PS5 計入狀態','eligible',[['unknown','待核對'],['yes','可計入'],['no','不計入']],row.eligible||'unknown')+
-      textField('核對版本','version',row.version||settings(state).version,80)+textField('目前障礙（選填）','blocked',row.blocked,200)+
-      '</div><div class="controls"><button class="primary">儲存核對</button></div></form>');
-  },
-  batch(){
-    const version=settings(state).version;
-    openTool('批次核對 PS5 計入','<p>只勾選該版本中已逐項核對計入結果的成就。這裡只修改計入狀態，不會標成已取得。</p>'+
-      '<form data-form="batch"><div class="form-grid">'+textField('核對版本','version',version,80,true)+
-      selectField('PS5 計入結果','eligible',[['yes','可計入'],['no','不計入']],'yes')+'</div>'+
-      '<div class="batch-list">'+candidates.map(item=>'<label class="check"><input type="checkbox" name="items" value="'+item.id+'"><span>'+h(item.nameZh)+
-      ' <span class="meta">'+h(item.nameEn)+'</span>'+ (item.updateId==='base'?'':' · '+h(item.updateId))+'</span></label>').join('')+
-      '</div><div class="controls"><button class="primary">儲存勾選項目</button></div></form>');
-  },
   'map-rates'(id){
     const rates=state.settings.encounters?.[id]||{};
     openTool('這張圖的估時','<p>遇到率以所有快速對戰為分母，勝率只以實際進場的該圖場次計。留白沿用整體估計。</p>'+
@@ -356,7 +293,6 @@ document.addEventListener('click',event=>{
     if(stage.open){view.openStages.delete(id);view.closedStages.add(id);}
     else{view.closedStages.delete(id);view.openStages.add(id);}
   }
-  if(event.target.closest('#planner-overview > summary'))view.overviewOpen=!document.getElementById('planner-overview').open;
 });
 
 setupBackup(store,message=>{
