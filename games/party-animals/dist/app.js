@@ -1,14 +1,17 @@
 import {createStore} from '../../shared/roadmap-store.js';
-import {applyEdits,diff,fresh,gameId,keyFor,prefix,progress,revert,validateProgress} from './model.js';
-import {home,mapView,missions,planner,roadmap,sources,titles,trophies} from './views.js';
+import data from './catalog.js';
+import {applyEdits,diff,fresh,gameId,keyFor,prefix,progress,revert,stageIds,validateProgress} from './model.js';
+import {home,link,mapView,missions,planner,roadmap,sources,titles,trophies} from './views.js';
 import {setupBackup} from './backup.js';
 
 const $=id=>document.getElementById(id);
 const main=$('main'), menu=$('menu');
+const stageShortcuts=$('roadmap-shortcuts');
+stageShortcuts.innerHTML=data.stages.map(stage=>'<li>'+link('roadmap',stage.title,stage.id)+'</li>').join('');
 const pages={home,roadmap,trophies,planner,maps:mapView,missions,sources};
 const retiredRoutes={weekly:'t-keep-on-keeping-on',custom:'t-fight-everywhere'};
 const newView=target=>({target,query:'',status:'open',category:'',
-  openStages:new Map(),openDetails:new Map()});
+  roadStage:'',openStages:new Map(),openDetails:new Map()});
 const historyEntries=[];
 let state=fresh(), route='home', view=newView(''), ready=false, saving=false, pendingRefresh=false;
 let retry=null;
@@ -39,6 +42,10 @@ $('undo').onclick=async()=>{
       }
     }
     state=newState;
+    if(route==='roadmap')for(const {group,id} of entry.edits){
+      if(group==='steps')view.openStages.delete(id);
+      else view.openDetails.delete(id);
+    }
     say('已撤銷上一步。');
     render(true);
   });
@@ -46,21 +53,24 @@ $('undo').onclick=async()=>{
 
 function identity(element){
   if(!element||!main.contains(element))return null;
-  for(const key of ['check','counter','view','action']){
+  for(const key of ['check','view','action']){
     if(element.dataset[key])return {key,value:element.dataset[key],id:element.dataset.id};
   }
   return null;
 }
-function render(preserve=false,{resetTable=false}={}){
+function render(preserve=false,{resetTable=false,pinFocus=false}={}){
   const focused=document.activeElement, marker=preserve?identity(focused):null;
   const oldChecks=marker?.key==='check'?[...main.querySelectorAll('[data-check="'+marker.value+'"]:not(:disabled)')]:[];
   const oldIndex=oldChecks.indexOf(focused);
   const selection=focused?.type==='search'?[focused.selectionStart,focused.selectionEnd]:null;
-  const top=window.scrollY;
+  let top=window.scrollY;
+  const focusTop=pinFocus&&marker?focused.getBoundingClientRect().top:null;
   const tableTop=resetTable?0:main.querySelector('.trophy-frame')?.scrollTop;
   main.innerHTML=pages[route](state,view);
+  stageShortcuts.hidden=route!=='roadmap';
   for(const a of $('navigation').querySelectorAll('a')){
     if(a.hash==='#'+route)a.setAttribute('aria-current','page');
+    else if(route==='roadmap'&&a.hash==='#roadmap/'+view.roadStage)a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   }
   if(!preserve)return;
@@ -73,9 +83,15 @@ function render(preserve=false,{resetTable=false}={}){
     const next=match&&!match.disabled&&match.getClientRects().length?match:
       similar[Math.min(oldIndex,similar.length-1)]||main.querySelector('[data-view="status"], [data-view="query"]')||main;
     next.focus({preventScroll:true});
+    if(focusTop!==null)top=window.scrollY+next.getBoundingClientRect().top-focusTop;
     if(selection&&next.type==='search')next.setSelectionRange(...selection);
   }
   window.scrollTo({top,behavior:'instant'});
+}
+function focusStage(id){
+  const stage=document.getElementById(id);
+  stage.scrollIntoView();
+  stage.querySelector('.stage-toggle').focus({preventScroll:true});
 }
 function readRoute(initial=false){
   let [page,target='']=location.hash.slice(1).split('/');
@@ -93,12 +109,14 @@ function readRoute(initial=false){
   }
   if(next!==route||initial||id!==view.target)view=newView(id);
   route=next;
-  if(route==='roadmap'&&id)view.openStages.set(id,true);
+  if(route==='roadmap'){
+    view.roadStage=stageIds.has(id)?id:data.stages.find(stage=>!state.steps[stage.id])?.id??data.stages.at(-1).id;
+    if(stageIds.has(id))view.openStages.set(id,true);
+  }
+  if(matchMedia('(max-width:720px)').matches)menu.open=false;
   render();
-  const destination=route==='roadmap'?document.getElementById(view.target):null;
-  if(destination?.matches('.stage')) {
-    destination.scrollIntoView();
-    destination.querySelector('.stage-toggle').focus({preventScroll:true});
+  if(route==='roadmap'&&stageIds.has(id)) {
+    focusStage(id);
   }else{
     window.scrollTo({top:0,behavior:'instant'});
     if(!initial)main.focus({preventScroll:true});
@@ -113,14 +131,16 @@ function readRoute(initial=false){
       mapHeading.scrollIntoView({block:'start'});
     }
   }
-  if(matchMedia('(max-width:720px)').matches)menu.open=false;
   document.title=titles[route]+'｜猛獸派對 PS5 攻略';
 }
 addEventListener('hashchange',()=>readRoute());
 matchMedia('(max-width:720px)').addEventListener('change',()=>render(true));
 document.querySelector('.skip').onclick=event=>{event.preventDefault();main.focus();};
 $('navigation').addEventListener('click',event=>{
-  if(event.target.closest('a')?.hash===location.hash&&matchMedia('(max-width:720px)').matches)menu.open=false;
+  const anchor=event.target.closest('a');
+  if(anchor?.hash!==location.hash)return;
+  if(matchMedia('(max-width:720px)').matches)menu.open=false;
+  if(stageShortcuts.contains(anchor))focusStage(view.roadStage);
 });
 
 async function refresh(){
@@ -190,7 +210,6 @@ function resetView(){
   if(route!=='maps'&&location.hash.includes('/'))location.hash=route;
   else render(true,{resetTable:true});
 }
-function need(condition,message){if(!condition)throw Error(message);}
 document.addEventListener('submit',event=>{
   const form=event.target.closest('[data-form="profile"]');
   if(!form)return;
@@ -229,14 +248,10 @@ main.addEventListener('change',event=>{
     const {check,id}=input.dataset,value=input.checked;
     const activeView=view;
     edit(next=>checkActions[check](next,id,value),state,{
-      onSaved:check==='steps'?()=>activeView.openStages.delete(id):undefined
-    });
-  }
-  if(input.dataset.counter){
-    const id=input.dataset.counter,value=input.valueAsNumber;
-    edit(next=>{
-      need(input.validity.valid&&Number.isSafeInteger(value),'請輸入有效的整數勝場或次數。');
-      patchAchievement(next,id,{counter:value});
+      onSaved:()=> {
+        if(check==='steps')activeView.openStages.set(id,!value);
+        else if(activeView.roadStage)activeView.openDetails.delete(id);
+      }
     });
   }
 });
@@ -248,14 +263,19 @@ const actions={
     const open=button.getAttribute('aria-expanded')!=='true';
     view.openDetails.set(id,open);
     button.setAttribute('aria-expanded',String(open));
-    document.getElementById('detail-'+id).hidden=!open;
+    document.getElementById(button.getAttribute('aria-controls')).hidden=!open;
   },
   'stage-detail'(id,button){
     const open=button.getAttribute('aria-expanded')!=='true';
+    if(open&&view.roadStage!==id){
+      view.openStages.delete(view.roadStage);
+      view.roadStage=id;
+      view.target=id;
+      window.history.replaceState(null,'','#roadmap/'+id);
+    }
     view.openStages.set(id,open);
-    button.setAttribute('aria-expanded',String(open));
-    button.querySelector('[data-stage-toggle-label]').textContent=open?'收合攻略':'展開攻略';
-    document.getElementById(button.getAttribute('aria-controls')).hidden=!open;
+    button.focus({preventScroll:true});
+    render(true,{pinFocus:true});
   }
 };
 document.addEventListener('click',event=>{

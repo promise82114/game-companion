@@ -30,6 +30,9 @@ aside nav { display:grid; gap:3px; }
 aside nav a { display:block; padding:10px 11px; border-radius:8px; color:var(--ink); text-decoration:none; font-weight:600; }
 aside nav a:hover { background:#f2dfca; }
 aside nav a[aria-current="page"] { color:var(--accent-dark); background:var(--warm); }
+.roadmap-shortcuts { list-style:none; margin:0 0 4px; padding:0 0 0 10px; }
+aside nav .roadmap-shortcuts a { padding:6px 9px; font-size:var(--gc-type-meta); font-weight:500; }
+aside nav .roadmap-shortcuts a[aria-current="location"] { color:var(--accent-dark); background:var(--warm); font-weight:700; }
 #menu > summary { display:none; }
 .workspace-bar { border-bottom:1px solid var(--line); background:#fffaf2; }
 #save-status, .meta { color:var(--muted); font-size:var(--gc-type-meta); }
@@ -56,7 +59,7 @@ main > .metrics { margin-top:16px; }
 .action-card:hover { border-color:var(--accent); }
 .action-card span { color:var(--muted); }
 .panel,.record,.stage { min-width:0; border:1px solid var(--line); border-radius:11px; background:var(--field); padding:14px 16px; }
-.record:target,.stage:target,.focused { border-color:var(--accent); }
+.record:target,.stage-current,.focused { border-color:var(--accent); }
 .record:hover { border-color:#c5a78c; }
 .list { display:grid; gap:8px; }
 .item-head { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:start; }
@@ -104,6 +107,7 @@ details > summary { padding:8px 0; font-weight:650; }
 .stage-toggle > .meta { flex:none; }
 .stage-check:has(input:checked) + h2 .stage-toggle { color:var(--ok); }
 .stage .stage-body { padding:8px 0; }
+.stage-warning { margin:8px 0; }
 .stage-goals { margin-top:12px; }
 .stage-goals h3 { margin-bottom:4px; }
 .stage-goals h3 .meta { margin-inline-start:5px; font-weight:400; }
@@ -111,8 +115,7 @@ details > summary { padding:8px 0; font-weight:650; }
 .stage-goals .trophy-table th { position:static; }
 .stage-goals th:first-child { border-start-start-radius:9px; }
 .stage-goals th:last-child { border-start-end-radius:9px; }
-.stage-goals tr:last-child td { border-bottom:0; }
-.stage-goals .trophy-action a { display:inline-flex; min-height:44px; align-items:center; }
+.stage-goals tr:last-child td,.stage-goals tr:has(+ tr:last-child[hidden]) td { border-bottom:0; }
 .stage-finish { margin:10px 8px 0; }
 .trophy-summary { max-width:300px; }
 .trophy-frame { max-height:72dvh; overflow:auto; border:1px solid var(--line); border-radius:10px; background:var(--field); }
@@ -138,8 +141,6 @@ details > summary { padding:8px 0; font-weight:650; }
 .trophy-record:focus-within > .trophy-row { background:#fff6eb; }
 .trophy-detail td { padding:10px 14px; background:var(--paper); }
 .trophy-detail p { margin:0 0 5px; }
-.inline { display:inline-flex; gap:6px; align-items:center; }
-.inline input[type="number"] { width:76px; }
 .section-list { margin-top:20px; }
 .section-list + .section-list { margin-top:24px; }
 .sources { display:flex; flex-wrap:wrap; gap:7px 13px; margin:7px 0 0; font-size:13px; }
@@ -160,6 +161,8 @@ dialog::backdrop { background:#33231566; }
   aside [data-gc-identity] { margin-bottom:6px; }
   #menu > summary { display:list-item; min-height:40px; }
   aside nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .roadmap-shortcuts { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; }
+  aside nav .roadmap-shortcuts a { display:flex; align-items:center; min-height:44px; }
   .workspace-bar { gap:5px !important; }
   .hero { gap:10px; }
   .item-head { grid-template-columns:minmax(0,1fr); gap:0; }
@@ -181,6 +184,7 @@ dialog::backdrop { background:#33231566; }
   :is(.planner-frame,.map-frame) .trophy-row :is(.trophy-condition,.trophy-metric) { padding-inline-start:37px; }
   .stage-goals tbody { display:block; }
   .stage-goals .trophy-row .trophy-condition { padding:0 10px 8px 37px; }
+  .stage-goals .trophy-row .trophy-condition:empty { display:none; }
   .checklist-group,.checklist-group tr,.checklist-group th { display:block; }
 }
 @media(max-width:340px){ .hero-mark { display:none; } .hero { grid-template-columns:1fr; } }

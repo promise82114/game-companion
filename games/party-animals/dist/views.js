@@ -68,7 +68,11 @@ export function home(state){
       link('roadmap',next?'前往下一步':'回顧畢業核對',focus.id)+'</div>')+'</section>';
 }
 
-function stageGoals(label,items,group,state){
+const detailButton = (item,open) => '<button type="button" data-action="trophy-detail" data-id="'+item.id+
+  '" aria-controls="detail-'+item.id+'" aria-expanded="'+open+'" aria-label="'+h(item.nameZh)+'・詳情">詳情</button>';
+const stageHasGoals = (stage,state) => stage.trophyIds.some(id=>!state.trophies[id])||
+  stage.achievementIds.some(id=>!progress(state,id).obtained);
+function stageGoals(label,items,group,state,view){
   if(!items.length)return '';
   const trophy=group==='trophies';
   const obtained=item=>trophy?state.trophies[item.id]:progress(state,item.id).obtained;
@@ -78,29 +82,38 @@ function stageGoals(label,items,group,state){
     '<thead><tr><th scope="col">'+label+'</th><th scope="col">取得條件</th>'+
     '<th scope="col" class="trophy-action">攻略</th></tr></thead><tbody role="rowgroup">'+
     items.map(item=>{
-      const detail=trophy?link('trophies','詳情',item.id):sectionLink(item,'詳情');
-      return '<tr role="row" class="trophy-row"><td role="cell" class="trophy-name">'+check(name(item),group,item.id,obtained(item))+
-        '</td><td role="cell" class="trophy-condition">'+h(item.requirementZh)+
-        '</td><td role="cell" class="trophy-action">'+detail+'</td></tr>';
+      const completed=obtained(item);
+      const open=view.openDetails.get(item.id)??false;
+      const detail=trophy?link('trophies','查看獎盃列表',item.id):sectionLink(item,'查看遊戲成就清單');
+      return '<tr role="row" class="trophy-row"><td role="cell" class="trophy-name">'+check(name(item),group,item.id,completed)+
+        '</td><td role="cell" class="trophy-condition">'+(completed?'':h(item.requirementZh))+
+        '</td><td role="cell" class="trophy-action">'+detailButton(item,open)+'</td></tr>'+
+        '<tr role="row" class="trophy-detail" id="detail-'+item.id+'"'+(open?'':' hidden')+'><td role="cell" colspan="3">'+
+        (completed?'<p>'+h(item.requirementZh)+'</p>':'')+
+        (item.methodZh?'<p class="instruction-text">'+h(item.methodZh)+'</p>':'')+
+        '<div class="controls">'+detail+'</div>'+refs(item.sourceIds)+'</td></tr>';
     }).join('')+'</tbody></table></div></section>';
 }
 export function roadmap(state,view){
   return title('roadmap','至少跨三個連續週期，未必滿 21 天。可先花 2–3 小時體驗配對，並評估能否湊到 7–8 名真人。估計固定隊友約 60–100 小時，單排約 100–150 小時以上。階段完成勾在標題左側，PSN 實際跳盃後再勾該座獎盃。')+
-    '<nav class="controls" aria-label="階段捷徑">'+data.stages.map(stage=>link('roadmap',stage.title,stage.id)).join('')+'</nav><div class="list">'+
+    '<div class="list">'+
     data.stages.map(stage=>{
       const done=Boolean(state.steps[stage.id]);
-      const open=view.openStages.get(stage.id)??!done;
+      const current=view.roadStage===stage.id;
+      const open=view.openStages.get(stage.id)??(current&&!done);
+      const showWarning=open||current||(done&&stageHasGoals(stage,state));
       const body='stage-body-'+stage.id;
-      return '<article class="stage" id="'+stage.id+'"><header class="stage-header">'+
+      return '<article class="stage'+(current?' stage-current':'')+'" id="'+stage.id+'"><header class="stage-header">'+
         '<label class="stage-check" title="階段完成"><input type="checkbox" data-check="steps" data-id="'+stage.id+'"'+
         checked(done)+' aria-label="'+h(stage.title)+'・階段完成"></label>'+
         '<h2><button type="button" class="stage-toggle" data-action="stage-detail" data-id="'+stage.id+'" aria-controls="'+body+
         '" aria-expanded="'+open+'"><span>'+h(stage.title)+'<small>'+h(stage.time)+'</small></span>'+
-        '<span class="meta" data-stage-toggle-label>'+ (open?'收合攻略':'展開攻略')+'</span></button></h2></header>'+
+        '<span class="meta">'+(open?'收合攻略':'展開攻略')+'</span></button></h2></header>'+
+        '<p class="warning stage-warning"'+(showWarning?'':' hidden')+'>'+h(stage.warnings)+'</p>'+
         '<div class="stage-body" id="'+body+'"'+(open?'':' hidden')+'><p>'+h(stage.actions)+'</p>'+
-        '<p class="warning">'+h(stage.warnings)+'</p><div class="controls">'+link(stage.route,titles[stage.route])+'</div>'+refs(stage.sourceIds)+'</div>'+
-        stageGoals('PSN 獎盃',stage.trophyIds.map(id=>trophyById.get(id)),'trophies',state)+
-        stageGoals('遊戲成就',stage.achievementIds.map(id=>achievements.get(id)),'achievements',state)+
+        '<div class="controls">'+link(stage.route,titles[stage.route])+'</div>'+refs(stage.sourceIds)+'</div>'+
+        stageGoals('PSN 獎盃',stage.trophyIds.map(id=>trophyById.get(id)),'trophies',state,view)+
+        stageGoals('遊戲成就',stage.achievementIds.map(id=>achievements.get(id)),'achievements',state,view)+
         (stage.id==='R09'?'<p class="stage-finish">'+link('trophies','PSN 已跳 '+totals(state).earned+' / '+data.trophies.length+'，查看獎盃列表')+'</p>':'')+
         '</article>';
     }).join('')+'</div>';
@@ -113,8 +126,7 @@ function checklistRow(item,view,{group,value,label,icon='',condition,metric,deta
     '<label class="check"><input type="checkbox" data-check="'+group+'" data-id="'+id+'" aria-label="'+
     h(label)+'"'+checked(value)+'>'+icon+'<span>'+name(item)+'</span></label></td>'+
     '<td role="cell" class="trophy-condition">'+h(condition)+'</td><td role="cell" class="trophy-metric">'+metric+'</td>'+
-    '<td role="cell" class="trophy-action"><button type="button" data-action="trophy-detail" data-id="'+id+'" aria-controls="detail-'+id+
-    '" aria-expanded="'+open+'" aria-label="'+h(item.nameZh)+'・詳情">詳情</button></td></tr>'+
+    '<td role="cell" class="trophy-action">'+detailButton(item,open)+'</td></tr>'+
     '<tr role="row" class="trophy-detail" id="detail-'+id+'"'+(open?'':' hidden')+'><td role="cell" colspan="4">'+details+'</td></tr></tbody>';
 }
 function checklistTable(label,nameLabel,metricLabel,rows,variant=''){
@@ -151,18 +163,13 @@ export function trophies(state,view){
 function achievementEstimate(item){
   return item.estimatedRange?'估計 '+item.estimatedRange:'';
 }
-function achievementCounter(item,row){
-  return item.target?'<label class="inline">'+(item.mapId?'整場勝數':'計數')+' <input type="number" min="0" max="'+item.target+
-    '" value="'+(row.counter??0)+'" data-counter="'+item.id+'"> / '+item.target+'</label>':'';
-}
 function achievementCard(state,item){
   const row=progress(state,item.id),estimate=achievementEstimate(item);
   return '<article class="record" id="'+item.id+'"><h3>'+check(name(item),'achievements',item.id,row.obtained)+'</h3>'+
     '<p>'+h(item.requirementZh)+'</p>'+(item.methodZh?'<p class="instruction-text">'+h(item.methodZh)+'</p>':'')+
-    '<div class="chips">'+chip(item.modeConstraint)+chip(scope[item.scope])+(item.urgent?chip('留意時間窗口'):'')+(item.updateId!=='base'?chip('更新 '+item.updateId):'')+
-    (row.blocked?chip('障礙：'+row.blocked):'')+'</div>'+
+    '<div class="chips">'+chip(item.modeConstraint)+chip(scope[item.scope])+(item.urgent?chip('留意時間窗口'):'')+(item.updateId!=='base'?chip('更新 '+item.updateId):'')+'</div>'+
     (estimate?'<p class="meta">'+h(estimate)+'</p>':'')+
-    '<div class="controls">'+achievementCounter(item,row)+sectionLink(item,'查看'+titles.planner)+
+    '<div class="controls">'+sectionLink(item,'查看'+titles.planner)+
     (item.trophyId?link('trophies','對應 PSN 獎盃',item.trophyId):'')+'</div>'+refs(item.sourceIds)+'</article>';
 }
 
