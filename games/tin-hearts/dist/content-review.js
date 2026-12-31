@@ -7,6 +7,17 @@ export function reviewContent(levels,operations){
  const replay=levels[1].phases[1];operations(replay,[[replay.title,replay.action,'解法二、三各完整進洞，核對Strategist；重播不代清遊戲內提示或主章進度。','19:20']]);
  const firstStrategy=levels[1].phases[0].operations[0];
  Object.assign(replay.operations[0],{timeControl:'每次確認士兵進洞後才回書房重播。',fallback:firstStrategy.fallback});
+ // 到 L8 碰到第一個寶箱裡的懷錶後，才可暫停及倒帶士兵。
+ const beforePocketWatch=levels.filter(l=>l.n<8&&l.n!==2).flatMap(l=>l.phases.flatMap(p=>p.operations??[p]));
+ beforePocketWatch.push(levels[7].phases[0].operations[0]);
+ for(const step of beforePocketWatch){
+  step.timeControl='先擺好再開箱，用正常速度看第一兵走向。暫停和倒帶在取得懷錶後才可用。';
+  step.fallback='先檢查木塊是否插對位置，再確認士兵會碰到哪一面。走錯時可用起始兵箱收兵，再重新放行。';
+ }
+ for(const step of levels[0].phases[0].operations){
+  step.timeControl='用正常速度跟著第一名士兵，等他走進鼠洞。';
+  step.fallback='找不到可操作的兵箱時，先等開場演出結束，依畫面高亮選取箱子。';
+ }
  for(const n of [28,35,38]){const l=levels[n-1],p=l.phases[0];operations(p,[[p.title,p.action,p.expected,l.videoTime]]);}
  const garden=levels[22];
  garden.exitRule='普通隊伍及自由兵全部返回起點風磨';

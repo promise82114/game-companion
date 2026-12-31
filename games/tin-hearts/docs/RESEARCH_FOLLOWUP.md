@@ -4,6 +4,15 @@
 
 依玩家實際卡關回報，對照 [序章流程](https://www.trueachievements.com/game/tin-hearts/walkthrough/3) 與 [Strategist 詳解](https://www.trueachievements.com/a392033/strategist-achievement)。解法一需旋轉對準左右插點；解法二在士兵轉向上方寶箱後、折返到左點之前，上下翻兩格再水平轉兩格，放回左點；解法三先收兵，翻轉與水平旋轉後先放右點，才開箱放兵。已同步修正操作文、查漏文字、圖解和重播說明。旋轉格數由 Xbox 攻略交叉核對，PS5 確切按鍵與本輪跳盃仍未實機驗證。
 
+## 其他關卡的操作順序複查
+
+- 掃描其餘 51 個導航單元的操作資料，優先比對會卡住的機關前置、暫停時機和多隊切換。這一輪針對 L8、L24、L32 做來源比對及修改。
+- **L1–L8 懷錶前**：移除步驟內共用的暫停、倒帶和自由兵指令。L8 第一個寶箱給懷錶，第二箱前要等隊尾越過兵箱旁的紅色固定塊，再把這一塊搬到第一箱附近導向第二箱。[Into Indie Games 序章及第一幕](https://intoindiegames.com/walkthroughs/tin-hearts-walkthrough-prologue-and-act-1/)
+- **L24**：分清炮彈擊碎藍花瓶與普通兵過雙鼓兩次配置。取塊後重新用投影調列車及鼓，再放行。[Into Indie Games L24](https://intoindiegames.com/walkthroughs/tin-hearts-walkthrough-act-2-levels-24-25/)
+- **L32**：固定核對順序為五兵離開舊橋、單兵踩一次跑步機、新橋伸出、五兵過橋。單兵踩完再次困住。[Into Indie Games L32](https://intoindiegames.com/walkthroughs/tin-hearts-walkthrough-act-3-levels-32/)
+
+其餘關卡的每個擺位與 PS5 控制方式尚未逐一實玩核對。這批複查與序章發布分開。
+
 ## 2026-12-16：L23 與台灣 PS5／Enlightened 補查
 
 - **可確認的台灣商品身分**：[台灣 PlayStation Store](https://store.playstation.com/zh-hant-tw/product/HP5249-PPSA15719_00-0942113618876530) 明列 PS5 Standard Edition、GAME SOURCE ENTERTAINMENT、2023-09-27 發售；螢幕語言含繁中、簡中、英文、日文、韓文。URL 商品 ID 為 `HP5249-PPSA15719_00-0942113618876530`，其中應用程式識別碼為 `PPSA15719`。這項已加入攻略來源頁。
