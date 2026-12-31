@@ -1,5 +1,5 @@
 export const retrievedAt = '2026-12-31';
-export const dataVersion = '1.1.1';
+export const dataVersion = '1.2.0';
 
 const sourceRows = [
  ['S01','PlayStation Blog｜Blood & Brine','https://blog.playstation.com/2026/08/21/tails-of-iron-2-blood-brine-free-expansion/','PS5 / PS4','通關門檻、版本總量、合作主題和官方圖像'],
@@ -30,6 +30,9 @@ const sourceRows = [
  ['S31','Gamer Social Club｜蒼鷺的釣竿','https://gamersocialclub.ca/2025/02/02/find-the-herons-fishing-rod-in-tails-of-iron-2-whiskers-of-winter/','跨平台','湖畔在營地以左，聖巢村往右前往農場，地下通道可找鼴鼠'],
  ['S32','Next Level Trophies｜PS5 獎盃等級','https://www.nextleveltrophies.com/Games/32332/Tails-of-Iron-2-Whiskers-of-Winter/KaGiEN','PS5','本體與擴充逐杯金屬等級'],
  ['S33','Digital Phablet｜郊區電擊強化路線','https://digitalphablet.com/upgrading-the-electric-elementa-in-tails-of-iron-2-winters-whiskers/','跨平台','從農場向左，過橋後進黑足洞穴，下降途中向左找電擊強化'],
+ ['S34','SuperSoluce｜鼴鼠外送支線','https://www.supersoluce.com/soluce/tails-iron-2-whiskers-winter/le-repas-disparu-des-taupes?support=xbox-one','跨平台','城堡入口右一區下方破障，下礦坑後用鉤索抵達掩體；外賣在城堡左方地下'],
+ ['S35','SuperSoluce｜尋找盟友','https://www.supersoluce.com/soluce/tails-iron-2-whiskers-winter/la-recherche-de-compagnons?support=pc','跨平台','抵達緋紅城堡後跟隨羅賓，覲見瑞基，再參加競技場三戰'],
+ ['S36','HappenStanceGaming｜鍋爐山實機','https://www.youtube.com/watch?v=lmbtitpDckw','PC','01:04 西端飛行器營地與往右的山道；16:39 堡壘內部，後續依章標到山頂'],
 ];
 export const sources = sourceRows.map(([id,name,url,platform,evidenceSummary])=>({
  id,name,url,platform,evidenceSummary,retrievedAt,version:'公開頁面，遊戲建置號未核對',
@@ -53,9 +56,14 @@ export const regions = [
 export const pois = [
  ['throne','hub','基地王座廳','Throne Room','通關後查看造船任務。','S05 S10'],
  ['town','hub','重建工坊與商店','Winter Threshold','在基地各工坊確認建物現況。','S03 S05'],
+ ['hub-departure','hub','王座廳左側出發點','West departure','招募鐵匠時從王座廳向左找海盜，再由路標前往峽谷。','S24'],
  ['mushroom','golden','蘑菇農場','Mushroom Farm','協助獾兄弟後可和商人交易。','S06'],
  ['lake','golden','湖畔蒼鷺','Ernest’s Lake','可從廢棄遊俠營地向左到河岸，依釣竿標誌找厄內斯特。','S03 S05 S31'],
  ['mole','golden','地下鼴鼠','Mole Underground','帶蜂蜜去交換釣竿。','S03 S05'],
+ ['farm-well','golden','農場旁水井','Well near the farm','從井梯下行。肩甲支路往上層鉤索，釣竿支路留在右側向下。','S16 S31'],
+ ['forest-crawl','golden','下層矮洞','Crawl tunnel','沿右側下第二段梯，從梯底附近的矮洞爬進掩體，再走右側梯往上。','S31'],
+ ['pauldron-altar','golden','井下肩甲祭壇','Pauldrons altar','下井後鉤往高處，向左鑿開礦脈，再爬往祭壇。','S16 S09'],
+ ['farm-cellar','golden','農舍深處洞窟','Farm cellar','用農舍鑰匙進入新區域，穿越洞窟並爬上平台開箱。','S23'],
  ['nest','golden','聖巢村','Nestminster','找希格莉或查看獵人委託。','S03 S05'],
  ['hollow','golden','空心樹','Hollow Tree','擴充嘶鳴教派任務由此往左救援。','S05'],
  ['pit','golden','滑鱗坑','Slither Scale Pit','擴充嘶鳴教派任務由此往右追擊。','S05'],
@@ -63,20 +71,33 @@ export const pois = [
  ['earth-altar','golden','森林地下頭骨祭壇','Underground skull altar','取得長老夜鴞的頭骨後，回地下祭壇開通道。','S25'],
  ['merlin','rift','梅林小屋',"Merlin’s Hut",'小屋供塔羅交付與購買；右側梯上方另有探索路線。','S03 S06 S05'],
  ['merlin-upper','rift','小屋上層','Above Merlin’s Hut','從小屋右側梯上行。向左可查缺口另一側的騎士牌；上層左方另有頭盔祭壇。','S06 S16'],
+ ['merlin-ladder','rift','小屋右梯','Ladder right of Merlin’s Hut','由小屋右側登梯，向左留意上方鉤點。','S06 S16'],
+ ['helmet-altar','rift','上層頭盔祭壇','Helmet altar','爬到梅林小屋入口上方，往左查找放有頭盔的祭壇。','S16 S09'],
+ ['rift-fire','rift','東側遺跡前祭壇','Fire altar before the ruins','往峽谷最東側，在進遺跡前留意祭壇。','S17 S09'],
  ['forge','rift','沼澤鐵匠鋪','Bogmire Forge','向瑪姬與短舌接任務。','S03 S05'],
  ['bridge','rift','鍛造所右方橋下','Bridge near Bogmire Forge','接眼鏡任務後往右一區，下到橋底。','S03 S05'],
  ['farm','outskirts','莫斯巴格農場','Mossbug Farm','找長老或接擴充墜落任務。','S03 S05'],
  ['blackfoot','outskirts','黑足洞穴','Blackfoot Caverns','跟塔克由農場向左過橋。從小洞進入並下降，在最後一段下滑前查左側小房間。','S33'],
  ['broken-bridge','outskirts','斷橋下','Below the broken bridge','橋下用雙手武器破障礙，往右穿過小洞到祭壇。','S16'],
+ ['armor-altar','outskirts','橋下護甲祭壇','Armour altar','通過斷橋下的障礙後，鑽右側小洞，護甲在祭壇前。','S16 S09'],
+ ['highrock-entrance','outskirts','城門右一區的礦坑入口','Entrance to the mines','入口在城門右一區下方，使用雙手武器破開路障。','S34'],
+ ['meal-remains','outskirts','城堡左方地下遺骸','Underground remains west of the castle','在建設者任務期間，到城堡左方的地下遺骸拾取外送餐點。','S34'],
  ['tomb','outskirts','古代帝王陵','Tomb of the Old King','入口下方查找銀符石，集齊四符石再進墓。','S03'],
  ['bunker','outskirts','鼴鼠地下掩體','Mole Bunker','依外賣袋標誌找麥特和納斯。','S03 S05'],
  ['marlin','outskirts','郊區西側目擊','Western Outskirts','依當前馬林魚目擊任務標記前往。','S05 S11'],
  ['warren','white','兔子窟','The Warren','灰耳提供兩場狩獵。','S03 S05'],
  ['ice','white','冰原','The Ice Field','河豚目擊任務的交戰區。','S05 S11'],
+ ['snow-sword','white','雪地劍祭壇','Dark Crusader sword altar','雪地戶外石壇一帶，參照 5:02:10 附近畫面辨位。','S16 S09'],
+ ['snow-poison','white','地穴前毒素祭壇','Poison altar before the Warren','去地穴以前留意沿路祭壇。','S17 S09'],
  ['arena','crimson','緋紅城堡競技場','Crimson Keep Arena','依主線挑戰三輪。','S03'],
  ['docks','crimson','碼頭鐵匠旁','Docks near the Forge','找鐵匠附近的商人。','S03 S06'],
+ ['crimson-entry','crimson','緋紅城堡抵達點','Crimson Keep arrival','抵達後跟隨羅賓走向城堡。','S35'],
+ ['crimson-audience','crimson','瑞基覲見處','Audience with Redgi','見瑞基並依要求完成競技場挑戰。','S35'],
  ['summit','cauldron','鍋爐山頂','Mount Cauldron Summit','主線終戰。','S03'],
+ ['mount-landing','cauldron','西側飛行器營地','Mount Cauldron landing','著陸後從飛行器旁沿山道向右。','S36'],
+ ['mount-interior','cauldron','堡壘內部','Fortress interior','通過堡壘入口後依主線進城，繼續往高處前進。','S36'],
  ['aquarium','hardshell','水族館','Aquarium','接罕見目擊，完成後回來交付。','S01 S05 S10'],
+ ['harbour-dock','hardshell','水族館右方碼頭','Dock east of the aquarium','獵殺海怪開放後，影片從水族館沿右側通道走到臨水碼頭。','S10'],
  ['ship','hardshell','船上競技場','Ship Arena','接到獵殺海怪後登船。','S01 S05 S10'],
 ].map(([key,region,nameZh,nameOriginal,relativeHint,ids])=>({
  id:'poi-'+key,regionId:'region-'+region,nameZh,nameOriginal,relativeHint,

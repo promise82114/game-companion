@@ -30,12 +30,13 @@ const check=(group,id,label,checked,accessibleLabel='')=>'<label class="check"><
  (accessibleLabel?'aria-label="'+h(accessibleLabel)+'" ':'')+(checked?'checked':'')+'>'+label+'</label>';
 const count=(list,progress)=>list.filter(row=>isDone(progress,row.id)).length;
 const wiki=(row)=>row.sourceIds.map(id=>link('#sources/'+id,id)).join(' · ');
-const video=(row)=>{
- if(!row.video)return '';
- const [id,seconds]=row.video;
- const time=[Math.floor(seconds/60),seconds%60].map(part=>String(part).padStart(2,'0')).join(':');
+const videoLink=(id,seconds)=>{
+ const minutes=Math.floor(seconds/60);
+ const tail=[minutes%60,seconds%60].map(part=>String(part).padStart(2,'0')).join(':');
+ const time=minutes>=60?Math.floor(minutes/60)+':'+tail:tail;
  return external(byId.get(id).url+'&t='+seconds+'s','影片 '+time);
 };
+const video=row=>row.video?videoLink(...row.video):'';
 const chapterScope=scope=>chapters.filter(row=>row.scope===scope);
 
 export function defaultRoute(hash){
@@ -159,8 +160,9 @@ export function makeViews(state){
   if(!matches.length)return '';
   return '<ul class="linked-trophies" aria-label="相關 PS5 獎盃">'+matches.map(trophy=>{
    const {metric,confirmation}=trophyStatus(trophy);
-   return '<li><div>'+link(destination(trophy.id),trophy.nameZh)+'<small>'+h(metric)+
-    (confirmation?' · '+h(confirmation):'')+'</small></div>'+progressInput(trophy)+'</li>';
+   return '<li>'+progressInput(trophy,'<span class="visually-hidden">確認 PS5 跳盃</span>')+
+    '<div>'+link(destination(trophy.id),trophy.nameZh)+'<small>'+h(metric)+
+    (confirmation?' · '+h(confirmation):'')+'</small></div></li>';
   }).join('')+'</ul>';
  };
  const rowLinks=(row,context)=>{
@@ -184,7 +186,7 @@ export function makeViews(state){
   }
   return '<details class="refs" data-detail="related-'+row.id+'"><summary>相關核對</summary>'+refs(ids)+'</details>';
  };
- const recordBody=(row,context)=>'<p>'+h(row.actions)+'</p>'+
+ const recordBody=(row,context,showActions=true)=>(showActions?'<p>'+h(row.actions)+'</p>':'')+
    (row.verification?'<p class="verification"><strong>完成核對</strong> '+h(row.verification)+'</p>':'')+
    references(row,context)+
    (context==='roadmap'?'':relatedChecks(row,context))+
@@ -198,10 +200,11 @@ export function makeViews(state){
    '<div class="record-header"><h3>'+names(row)+'</h3>'+progressInput(row)+'</div>':
    '<h3 class="record-check-heading">'+progressInput(row,'<span>'+names(row)+'</span>')+'</h3>';
   return '<article class="record'+(focused?' focused':'')+'" id="'+row.id+'" tabindex="-1">'+heading+
+   (context==='roadmap'?relatedTrophies(row):'')+
    (row.warning?'<p class="callout">'+h(row.warning)+'</p>':'')+
    (reduced?'<details data-detail="'+row.id+'"><summary>查看完成步驟</summary>'+recordBody(row,context)+'</details>':recordBody(row,context))+
    (context==='roadmap'?relatedChecks(row,context):'')+
-   relatedTrophies(row)+'</article>';
+   (context==='roadmap'?'':relatedTrophies(row))+'</article>';
  };
  const listed=(rows,fields,context)=>rows.filter(row=>matches(row,fields)).map(row=>rowView(row,context)).join('');
  const section=(heading,body)=>'<section><h2>'+h(heading)+'</h2>'+body+'</section>';
@@ -254,17 +257,40 @@ export function makeViews(state){
   const fields={category:true,status:true,region:true};
   const rows=collectibles.filter(row=>row.scope===route.scope);
   const keys=Object.keys(categories).filter(key=>rows.some(row=>row.category===key));
+  const categoriesNav='<nav class="collection-categories" aria-label="收藏分類">'+['all',...keys].map(key=>{
+   const category=key==='all'?rows:rows.filter(row=>row.category===key);
+   return '<a href="#collection/'+route.scope+(key==='all'?'':'/'+key)+'" '+(filters.category===key?'aria-current="page"':'')+'>'+
+    h(categories[key]??'全部')+' <small>'+count(category,progress)+' / '+category.length+'</small></a>';
+  }).join('')+'</nav>';
+  const renderRow=row=>{
+   const focus=target===row.id;
+   const expanded=state.collectionDetails?.get(row.id)??focus;
+   const detailId='collection-detail-'+row.id;
+   const location=row.poiIds?.[0]?labelOf(row.poiIds[0]):labelOf(row.regionId)+'・位置待核';
+   const place=link(mapDestination(row),location);
+   const timing=row.chapterId?'<small class="original">'+textName(row.chapterId)+'</small>':'';
+   return '<tbody class="record collection-record'+(focus?' focused':'')+'" id="'+row.id+'" tabindex="-1">'+
+    '<tr class="collection-item"><th scope="row">'+progressInput(row,'<span>'+names(row)+'</span>')+'</th>'+
+    '<td class="collection-location">'+place+timing+'</td><td class="collection-condition">'+h(row.actions)+'</td>'+
+    '<td class="collection-action"><button type="button" id="collection-toggle-'+row.id+'" data-action="collection-detail" data-collection-key="'+
+    row.id+'" aria-expanded="'+expanded+'" aria-controls="'+detailId+'" aria-label="'+h(row.nameZh)+'・詳情">詳情</button></td></tr>'+
+    '<tr class="collection-extras" id="'+detailId+'" '+(expanded?'':'hidden')+'><td colspan="4">'+relatedTrophies(row)+
+    recordBody(row,'collection',false)+'</td></tr></tbody>';
+  };
+  const renderTable=(key,label,list)=>'<div class="collection-table-frame'+(list.length>9?' long-list':'')+'" data-collection-frame="'+key+'">'+
+   '<table class="collection-table" aria-label="'+h(label)+'"><thead><tr><th scope="col">收集項目</th>'+
+   '<th scope="col">地點／章節</th><th scope="col">取得條件</th><th scope="col">詳情</th></tr></thead>'+list.map(renderRow).join('')+'</table></div>';
   return title('收藏圖鑑')+scopeSwitch('collection','#collection/base','#collection/blood-brine')+
-   '<p>勾選取得會保留歷史紀錄。交付、任務完成及 PS5 獎盃各自確認。</p>'+
-   filterBar(fields)+
+   '<p>收錄 '+rows.length+' 項。分類數字以本站收錄項目計算。</p>'+categoriesNav+
+   filterBar({status:true,region:true})+
    (route.scope==='blood-brine'?'<p class="callout">官方列有 32 種水生生物。目前可追蹤四種罕見目擊；是否納入 32 種及普通魚名錄待核。攻略影片有提到區域魚抓齊後可開附近獎勵箱。 '+link('#sources/S10','查看影片來源')+'</p>':'')+
    (keys.map(key=>{
-    const body=listed(rows.filter(row=>row.category===key),fields,'collection');
+    const visible=rows.filter(row=>row.category===key&&matches(row,fields));
     const trophy=key==='tarot'?byId.get('t-tarot'):key==='fish'?byId.get('t-dlc-fish'):null;
-    if(!body&&(!trophy||filters.category!==key))return '';
+    if(!visible.length&&(!trophy||filters.category!==key))return '';
     const progressNote=trophy?'<p class="collection-metric">'+h(trophyStatus(trophy).metric)+' · '+
      link(destination(trophy.id),'查看獎盃缺項與交付')+'</p>':'';
-    return section(categories[key],progressNote+(body||empty()));
+    return section(categories[key],progressNote+(visible.length?renderTable(key,categories[key],visible):empty()));
    }).join('')||empty(rows.some(row=>filters.category==='all'||row.category===filters.category)));
  }
  function trophyPage(){
@@ -296,10 +322,12 @@ export function makeViews(state){
  function mapPin(id,x,y,selected){
   const point=byId.get(id);
   const world=regions.includes(point);
-  const rows=[...roadmapRows,...enemies].filter(row=>world?row.regionId===id:row.poiIds?.includes(id));
+  const diagram=diagrams[world?id:point.regionId];
+  const markerIds=diagram?.markers.filter(([poi])=>world||poi===id).flatMap(([, , ,items])=>items)??[];
+  const rows=markerIds.map(key=>byId.get(key));
   const complete=count(rows,progress);
   const revisit=world?pois.some(poi=>poi.regionId===id&&value(progress,'revisit',poi.id)):value(progress,'revisit',id);
-  const label=point.nameZh+'，已核對 '+complete+' / '+rows.length+(revisit?'，待回訪':'');
+  const label=point.nameZh+(rows.length?'，已勾選 '+complete+' / '+rows.length:'')+(revisit?'，待回訪':'');
   const href=world?'#map/'+id:'#map/'+point.regionId+'/'+id;
   const allDone=rows.length>0&&complete===rows.length;
   return '<a class="map-node" href="'+href+'" role="link" aria-label="'+h(label)+'" '+
@@ -307,7 +335,8 @@ export function makeViews(state){
    '<circle class="map-pin-hit" r="28"/><circle class="map-pin-dot" r="10"/>'+
    (allDone?'<path class="map-pin-check" d="m-4 0 3 3 6-6"/>':'<path class="map-pin-check" d="M-3 0h6"/>')+
    '<text class="map-pin-name" y="-25" text-anchor="middle">'+h(point.nameZh)+'</text>'+
-   '<text class="map-meta" y="31" text-anchor="middle">'+complete+' / '+rows.length+(revisit?' · 回訪':'')+'</text></a>';
+   (rows.length||revisit?'<text class="map-meta" y="30" text-anchor="middle">'+
+    (rows.length?complete+' / '+rows.length:'')+(revisit?' · 回訪':'')+'</text>':'')+'</a>';
  }
  function mapPage(){
   const region=byId.get(route.region);
@@ -326,12 +355,15 @@ export function makeViews(state){
   const locationLinks=points=>points.map(row=>'<a '+(row.id===poi?.id?'aria-current="location" ':'')+
    'href="'+(region?'#map/'+region.id+'/'+row.id:'#map/'+row.id)+'">'+names(row)+'</a>').join('');
   return title(region?.nameZh??'探索地圖',region?.nameOriginal)+
-   '<p>'+(region?'以地表、上層與地下分段呈現。實線有方向來源，線長與間距為示意。':'選擇區域，查看 2D 行進圖與可勾選的蒐集品。')+'</p>'+
+   '<p>'+(region?'點圖上的收藏名稱可勾選或取消。實線標示已核對走向，虛線表示流程順序；線段與圖釘依相對位置排版。':'選擇區域，查看 2D 行進圖與可勾選的蒐集品。')+'</p>'+
    '<div class="map-controls"><button data-action="zoom-out">縮小</button><button data-action="zoom-in">放大</button>'+
    '<button data-action="zoom-reset" aria-label="還原地圖縮放">還原 '+state.zoom+'%</button>'+
    select('map-region','區域',{world:'世界區域',...Object.fromEntries(regions.map(row=>[row.id,row.nameZh]))},region?.id??'world')+'</div>'+
    (region?link('#map','← 世界區域'):'')+
-   drawExploration({region,world:regions,selected:poi?.id,zoom:state.zoom,pin:mapPin,sourceLink:id=>link('#sources/'+id,id)})+
+   drawExploration({region,world:regions,selected:poi?.id,zoom:state.zoom,pin:mapPin,
+    sourceLink:id=>link('#sources/'+id,id),clipLink:videoLink,
+    markerControl:id=>'<div class="map-collectible'+(target===id?' map-collectible-target':'')+'" data-map-item="'+id+'">'+
+     progressInput(byId.get(id),h(labelOf(id)))+'</div>'})+
    '<nav class="map-list" aria-label="'+(region?'已繪地點':'區域')+'文字列表">'+
    locationLinks(region?locations.filter(row=>plotted.has(row.id)):regions)+'</nav>'+
    (locations.some(row=>!plotted.has(row.id))?'<div><h2>位置待核的地標</h2><nav class="map-list" aria-label="位置待核的地標">'+

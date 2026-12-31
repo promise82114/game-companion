@@ -84,20 +84,34 @@ input[type="checkbox"] { accent-color: #225d66; width: 18px; height: 18px; margi
 .tag { display: inline-block; background: #e8efe8; color: #325545; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
 .callout { border-inline-start: 4px solid #a45a32; background: #faeee0; padding: 9px 12px; }
 .map-overflow { max-width: 960px; overflow: auto; background: var(--map-fill); border: 1px solid #9ab2b5; border-radius: 7px; }
-.relationship { display: block; width: var(--map-zoom, 100%); min-width: 660px; color: var(--ink); }
+.relationship { display: block; width: max(var(--map-zoom, 100%), var(--map-min-width, 800px)); color: var(--ink); }
 .map-paper { fill: #edf1e8; }
-.terrain { fill: none; stroke: #7e9690; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.map-lanes path { fill: none; stroke: #91a8a2; stroke-width: 1; stroke-dasharray: 2 6; }
+.map-lanes text { fill: #36535c; font-size: 14px; }
 .surveyed-paths { fill: none; stroke: #205467; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.surveyed-paths [data-travel="sequence"] { stroke: #6a7779; stroke-dasharray: 7 7; }
+.surveyed-paths [data-travel="climb"] { stroke: #7b4c27; }
+.surveyed-paths [data-travel="grapple"] { stroke: #664f7d; stroke-width: 4; }
+.surveyed-paths [data-travel="crawl"] { stroke: #376450; }
 .direction-arrow { stroke-width: 2.5; }
 .map-pin-hit { fill: transparent; stroke: transparent; }
 .map-pin-dot { fill: #fcfcf3; stroke: #254c58; stroke-width: 2; }
 .map-pin-check { fill: none; stroke: #254c58; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .map-node[data-complete] .map-pin-dot { fill: #c3e0cb; }
 .map-node:is(:hover,:focus-visible,[aria-current]) .map-pin-dot { fill: #ffdeb6; stroke: var(--accent); stroke-width: 3; }
-.map-node text, .terrain-caption { fill: var(--ink); font-size: 15px; paint-order: stroke; stroke: #edf1e8; stroke-width: 4px; stroke-linejoin: round; }
+.map-node text { fill: var(--ink); font-size: 15px; paint-order: stroke; stroke: #edf1e8; stroke-width: 4px; stroke-linejoin: round; }
 .map-pin-name { font-weight: 650; }
-.map-node .map-meta, .terrain-caption { font-size: 13px; }
+.map-node .map-meta { font-size: 13px; }
+.marker-tether { fill: none; stroke: #78938c; stroke-width: 1.1; pointer-events: none; }
+.map-collectible-list { display: grid; gap: 1px; }
+.map-collectible .check { display: flex; background: #fcfcf5; border: 1px solid #a4b6ad; border-radius: 6px; min-height: 55px; padding: 4px 8px; line-height: 1.25; }
+.map-collectible .check:has(:checked) { background: #d5e9db; border-color: #537b67; }
+.map-collectible-target .check, .map-collectible .check:focus-within { outline: 2px solid #a15b2b; outline-offset: -2px; }
 .map-directions { margin-block: 10px; font-size: var(--gc-type-meta); }
+.map-directions h2 { margin-bottom: 6px; }
+.map-directions ol { padding-inline-start: 25px; margin-block: 6px; line-height: 1.55; }
+.map-directions li { margin-block: 6px; }
+.route-evidence { white-space: nowrap; }
 .map-location { max-width: 960px; background: var(--snow); border: 1px solid var(--line); padding: 12px; margin-block: 14px; border-radius: 7px; }
 .map-location h3 { margin-block-start: 10px; }
 .map-list { display: flex; flex-wrap: wrap; gap: 7px; margin-block: 12px 16px; }
@@ -122,8 +136,10 @@ thead th { position: sticky; top: 0; background: #e7eeeb; }
 .trophy-metric { font-size: var(--gc-type-ui); margin: 0 0 5px; }
 .trophy-confirmation { display: block; color: var(--muted); }
 .linked-trophies { list-style: none; margin: 8px 0 0; padding: 0; font-size: var(--gc-type-ui); }
-.linked-trophies li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; border-top: 1px solid var(--line); padding-top: 6px; }
+.linked-trophies li { display: grid; grid-template-columns: 24px minmax(0,1fr); align-items: start; gap: 8px; padding-block: 5px; }
+.linked-trophies .check { min-width: 24px; }
 .linked-trophies li small { display: block; color: var(--muted); }
+.record-check-heading + .linked-trophies { margin-block: 4px 8px; background: #edf2ee; border-radius: 5px; padding: 0 6px; }
 .route-window { margin: 12px 0 20px; padding-inline-start: 12px; border-inline-start: 2px solid #92a9ab; }
 .route-window h2 { margin: 0 0 6px; }
 .roadmap-inline, .collection-metric { background: #edf2ee; padding: 6px 10px; border-radius: 4px; }
@@ -137,6 +153,24 @@ thead th { position: sticky; top: 0; background: #e7eeeb; }
 .check-links { list-style: none; padding: 0; margin: 4px 0; }
 .check-links li { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; padding: 3px 0; border-bottom: 1px solid var(--line); }
 .check-links .check { word-break: normal; }
+.collection-categories { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 10px; }
+.collection-categories a { display: inline-flex; align-items: center; gap: 7px; padding: 5px 8px; min-height: 36px; background: var(--snow); border: 1px solid var(--line); border-radius: 5px; text-decoration: none; }
+.collection-categories a[aria-current] { background: #e7eeeb; border-color: #2c5863; }
+.collection-table-frame { overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--snow); }
+.collection-table-frame.long-list { max-height: 72vh; }
+.collection-table th:first-child { width: 28%; }
+.collection-table th:nth-child(2) { width: 24%; }
+.collection-table th:last-child { width: 72px; }
+.collection-table :is(th,td) { vertical-align: top; }
+.collection-table thead { position: sticky; top: 0; z-index: 1; }
+.collection-record { border: 0; border-radius: 0; }
+.collection-record .check { align-items: start; }
+.collection-record .check input { margin-block-start: 2px; }
+.collection-record:has(.collection-extras:not([hidden])) .collection-item > :is(th,td) { border-bottom: 0; }
+.collection-action button { min-height: 32px; }
+.collection-extras > td { padding-block-start: 0; background: #f1f4ee; }
+.collection-extras .linked-trophies { margin: 0 0 2px; }
+.collection-extras summary { color: #205467; }
 .visually-hidden { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; position: absolute; white-space: nowrap; }
 [hidden] { display: none !important; }
 @media (max-width: 720px) {
@@ -159,5 +193,14 @@ thead th { position: sticky; top: 0; background: #e7eeeb; }
  .trophy-table :is(th,td):is(:first-child,:nth-child(2),:last-child) { display: block; width: 100%; padding: 2px 4px; border: 0; }
  .trophy-table .trophy-condition, .trophy-table .trophy-tracking { padding-inline-start: 54px !important; }
  .trophy-tracking summary, .check-links a { min-height: 44px; align-content: center; }
- .relationship { min-width: 630px; }
+ .collection-categories a { min-height: 44px; }
+ .collection-table-frame, .collection-table-frame.long-list { max-height: none; overflow: visible; }
+ .collection-table, .collection-table tbody, .collection-table tr, .collection-table td, .collection-table th { display: block; }
+ .collection-table th:first-child, .collection-table th:nth-child(2), .collection-table th:last-child { width: 100%; }
+ .collection-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+ .collection-record { margin: 0; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+ .collection-record :is(th,td) { padding: 2px 4px 2px 32px; border: 0; }
+ .collection-record th[scope="row"] { padding-inline-start: 4px; }
+ .collection-action button { min-height: 44px; }
+ .linked-trophies li { grid-template-columns: 44px minmax(0,1fr); }
 }

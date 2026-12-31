@@ -20,19 +20,39 @@ assert.equal(byId.get('t-platinum').prereqIds.length,26);
 for(const [scope,counts] of [['base',[1,6,10,10]],['blood-brine',[0,1,2,3]]]){
  assert.deepEqual(['platinum','gold','silver','bronze'].map(tier=>trophies.filter(row=>row.scope===scope&&row.tier===tier).length),counts);
 }
+const marked=new Set();
+let routeLinks=0;
 for(const region of regions){
  const diagram=diagrams[region.id];
  const plotted=new Set(diagram.nodes.map(([id])=>id));
  assert.equal(plotted.size,diagram.nodes.length);
  for(const [id,x,y] of diagram.nodes){
   assert.equal(byId.get(id).regionId,region.id);
-  assert.ok(x>45&&x<755&&y>50&&y<290,id);
+  assert.ok(x>45&&x<955&&y>50&&y<520,id);
  }
  for(const path of diagram.paths){
+  routeLinks++;
   assert.ok(plotted.has(path.from)&&plotted.has(path.to));
   assert.ok(path.sourceIds.length&&path.sourceIds.every(id=>sources.some(source=>source.id===id)));
+  if(path.clip)assert.ok(path.sourceIds.includes(path.clip[0])&&Number.isInteger(path.clip[1]));
+ }
+ for(const [poi,x,y,ids] of diagram.markers){
+  assert.ok(plotted.has(poi)&&x>=0&&x<=812&&y>80&&ids.length,poi);
+  for(const id of ids){
+   const row=byId.get(id);
+   assert.ok(row.poiIds.includes(poi),id);
+   assert.ok(['acquired','delivered'].includes(row.group),id);
+   assert.ok(!marked.has(id),id);
+   marked.add(id);
+  }
+ }
+ for(const [index,[,x,y,ids]] of diagram.markers.entries()){
+  const overlap=diagram.markers.slice(index+1).find(([,otherX,otherY,otherIds])=>
+   Math.abs(x-otherX)<188&&y<otherY+otherIds.length*56&&otherY<y+ids.length*56);
+  assert.equal(overlap,undefined,region.id+' overlapping collectible controls');
  }
 }
+assert.ok(tarotIds.every(id=>marked.has(id)));
 assert.deepEqual(['outskirts','golden','rift','white'].map(region=>hunts.filter(row=>row.regionId==='region-'+region).length),[4,7,6,2]);
 assert.equal(tarotIds.length,8);
 assert.equal(collectibles.filter(row=>row.category==='rune').length,4);
@@ -100,4 +120,5 @@ for(const page of Object.keys(pages)){
  assert.match(html,/<h1>/);
  assert.doesNotMatch(html,/(undefined|<iframe|<audio|<video)/);
 }
-console.log(JSON.stringify({slug:config.slug,trophies:[27,6],hunts:19,tarot:8,runes:4,chapters:16,pois:pois.length,records:records.length}));
+console.log(JSON.stringify({slug:config.slug,trophies:[27,6],hunts:19,tarot:8,runes:4,chapters:16,pois:pois.length,
+ routeLinks,mapChecks:marked.size,records:records.length}));

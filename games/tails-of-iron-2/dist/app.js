@@ -12,7 +12,7 @@ const media=matchMedia('(max-width:720px)');
 const initialFilters=page=>({
  query:'',status:page==='roadmap'?'all':'pending',priority:'all',category:'all',region:'all',gate:'all',period:'all',tier:'all',
 });
-const state={progress:fresh(),route:defaultRoute(location.hash),filters:initialFilters('home'),zoom:100};
+const state={progress:fresh(),route:defaultRoute(location.hash),filters:initialFilters('home'),zoom:100,collectionDetails:new Map()};
 state.filters=initialFilters(state.route.page);
 state.filters.category=state.route.category??'all';
 let ready=false,writing=false,retryEdit=null,opening=false,readToken=0;
@@ -31,6 +31,9 @@ function readRoute(){
  const route=defaultRoute(location.hash);
  const previous=state.route;
  if(previous.page!==route.page||previous.scope!==route.scope)state.filters=initialFilters(route.page);
+ if(previous.page!==route.page||previous.scope!==route.scope||previous.category!==route.category||previous.target!==route.target){
+  state.collectionDetails.clear();
+ }
  if(route.page==='collection'&&(route.category||previous.category))state.filters.category=route.category??'all';
  if(route.page==='map'&&previous.region!==route.region)state.zoom=100;
  state.route=route;
@@ -51,13 +54,15 @@ function buildNav(){
 }
 function render({navigate=false,replaceFocused=false}={}){
  const active=document.activeElement;
- const control=main.contains(active)?{id:active.id,key:active.dataset.key,group:active.dataset.group,action:active.dataset.action,href:active.getAttribute('href')}:{};
+ const control=main.contains(active)?{id:active.id,key:active.dataset.key,group:active.dataset.group,action:active.dataset.action,
+  href:active.getAttribute('href'),mapMarker:!!active.closest('.map-collectible')}:{};
  const position=active.id==='query'?active.selectionStart:null;
  const visibleRows=[...main.querySelectorAll('.record[id]')].map(row=>row.id);
  const oldRow=active.closest?.('.record[id]')?.id;
  const detailStates=new Map([...main.querySelectorAll('details[data-detail]')].map(el=>[el.dataset.detail,el.open]));
  const detailKey=active.closest?.('details[data-detail]')?.dataset.detail;
  const oldMapScroll=main.querySelector('.map-overflow')?.scrollLeft??0;
+ const collectionScrolls=new Map([...main.querySelectorAll('[data-collection-frame]')].map(el=>[el.dataset.collectionFrame,el.scrollTop]));
  const oldTop=scrollY;
  main.innerHTML=makeViews(state);
  if(!navigate){
@@ -66,6 +71,9 @@ function render({navigate=false,replaceFocused=false}={}){
   }
   const diagram=main.querySelector('.map-overflow');
   if(diagram)diagram.scrollLeft=oldMapScroll;
+  for(const frame of main.querySelectorAll('[data-collection-frame]')){
+   frame.scrollTop=collectionScrolls.get(frame.dataset.collectionFrame)??0;
+  }
  }
  const navScroll=nav.parentElement.scrollTop;
  const navHref=nav.contains(active)?active.getAttribute('href'):null;
@@ -73,6 +81,19 @@ function render({navigate=false,replaceFocused=false}={}){
  nav.parentElement.scrollTop=navScroll;
  if(navigate){
   const id=state.route.target??state.route.poi;
+  const diagram=main.querySelector('.map-overflow');
+  const pin=id&&byId.has(id)?diagram?.querySelector('[data-map-item="'+id+'"] input'):null;
+  if(pin){
+   pin.focus({preventScroll:true});
+   pin.scrollIntoView({block:'nearest',inline:'center'});
+   return;
+  }
+  const point=diagram?.querySelector('.map-node[aria-current="location"]');
+  if(point){
+   const bounds=diagram.getBoundingClientRect();
+   const markerBounds=point.getBoundingClientRect();
+   diagram.scrollLeft+=(markerBounds.left+markerBounds.width/2)-(bounds.left+bounds.width/2);
+  }
   const target=id&&byId.has(id)?$(id):id==='coverage'?$(id):null;
   const landing=target??main.querySelector('h1');
   if(landing){landing.tabIndex=-1;landing.focus({preventScroll:true});landing.scrollIntoView({block:'start'});}
@@ -81,7 +102,7 @@ function render({navigate=false,replaceFocused=false}={}){
  if(active===main)main.focus({preventScroll:true});
  const candidate=control.id?$(control.id):[...main.querySelectorAll('input[data-key],button[data-action],a[href],summary')].find(el=>{
   if(el.closest('details[data-detail]')?.dataset.detail!==detailKey||el.closest('.record[id]')?.id!==oldRow)return false;
-  if(control.key)return el.dataset.key===control.key&&el.dataset.group===control.group;
+  if(control.key)return el.dataset.key===control.key&&el.dataset.group===control.group&&!!el.closest('.map-collectible')===control.mapMarker;
   if(control.action)return el.dataset.action===control.action;
   if(control.href)return el.getAttribute('href')===control.href;
   return active.tagName==='SUMMARY'&&el.tagName==='SUMMARY';
@@ -147,7 +168,8 @@ async function applyEdit(edit){
   state.progress=saved;
   retryEdit=null;
   retry.hidden=true;
-  if(state.route===editRoute&&state.filters.status==='pending'&&state.route.target===edit.key&&isDone(saved,edit.key)){
+  const onMap=editRoute.page==='map'&&main.querySelector('[data-map-item="'+edit.key+'"]');
+  if(state.route===editRoute&&state.filters.status==='pending'&&state.route.target===edit.key&&!onMap&&isDone(saved,edit.key)){
    state.route.target=null;
    const parts=location.hash.split('/');
    if(parts.at(-1)===edit.key)history.replaceState(null,'',parts.slice(0,-1).join('/'));
@@ -203,6 +225,9 @@ main.addEventListener('click',event=>{
  const button=event.target.closest('[data-action]');
  if(!button)return;
  const action=button.dataset.action;
+ if(action==='collection-detail'){
+  state.collectionDetails.set(button.dataset.collectionKey,button.getAttribute('aria-expanded')==='false');
+ }
  if(action==='reset-filters')state.filters=initialFilters(state.route.page);
  if(action==='show-all')state.filters={...initialFilters(state.route.page),status:'all'};
  if(action==='clear-target'){
