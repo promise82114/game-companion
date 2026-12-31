@@ -91,7 +91,10 @@ assert.deepEqual(estimate('t42',baseWild,data),{done:109,total:null});
 assert.equal(estimate('t41',state,data).done,1);
 assert.ok(!state.trophies.t41);
 state.counters.quests=100;
-assert.equal(estimate('t11',state,data).done,100);
+state.counters.wins=500;
+state.quests[data.quests[0].id]=true;
+assert.deepEqual(estimate('t11',state,data),{done:1,total:100,inGame:true});
+assert.deepEqual(estimate('t24',state,data),{done:null,total:500,inGame:true});
 assert.ok(!state.trophies.t11);
 
 const cell={name:'示範',type:'Power',element:'Fire',locked:false};

@@ -1,10 +1,9 @@
 import {createStore} from '../../shared/roadmap-store.js';
 import {assign,download,setupBackup} from './backup.js';
-import {books} from './guide.js';
-import {catalogVersion,counterInfo,firstStep,fresh,gameId,groups,reached,storagePrefix,validateProgress} from './model.js';
+import {catalogVersion,firstStep,fresh,gameId,groups,reached,storagePrefix,validateProgress} from './model.js';
 import {fillParty,geneKey,party,showTransfer} from './party.js';
 import {stages} from './story.js';
-import {battle,bestiary,collection,end,home,quests,roadmap,settings,titles,trophies} from './views.js';
+import {battle,bestiary,chapterLinks,collection,end,home,quests,roadmap,settings,titles,trophies} from './views.js';
 
 const $ = id=>document.getElementById(id);
 const main=$('main'), menu=$('menu');
@@ -12,6 +11,8 @@ const changed = (a,b)=>JSON.stringify(a)!==JSON.stringify(b);
 const pageViews = {home,roadmap,battle,collection,quests,party,trophies,sources:settings,endgame:end,
   monsters:(s,v)=>bestiary(s,v,'monsters'),monsties:(s,v)=>bestiary(s,v,'monsties'),eggs:(s,v)=>bestiary(s,v,'eggs')};
 const history=[];
+const revealedChapters=new Set();
+let chaptersOpen=false;
 let state=fresh(), route='home', view=null, ready=false, pendingWrite=0, retry=null;
 const store=createStore({gameId,storagePrefix,fresh,validateProgress,exportSyncState:false},
   {clone:value=>structuredClone(value)},()=>refresh());
@@ -64,7 +65,7 @@ async function commit(update,stamp,undoable=true) {
     status('已儲存到這台裝置');
     const edit=edits[0];
     const rowLeavesFilter=undoable&&stamp===undefined&&view===activeView&&edits.length===1&&
-      (route==='collection'||route==='trophies')&&edit.group===route&&
+      edit.group===({roadmap:'steps',collection:'collection',trophies:'trophies',monsters:'defeated',quests:'quests'})[route]&&
       (view.status==='open'&&edit.after===true||view.status==='done'&&edit.after===false);
     if (rowLeavesFilter&&view.target===edit.id) view.target='';
     render(true);
@@ -109,19 +110,27 @@ $('undo').onclick=async()=>{
 };
 
 function defaultView(page,target) {
-  const tab = page==='collection'?(target.startsWith('b-')||target==='books'?'books':target.startsWith('area-')?'map':'poogies'):page==='party'?'story':'';
+  const scope=(page==='collection'&&['books-missing','poogies-missing'].includes(target))||
+    (page==='monsters'&&target==='t42-missing')||(page==='trophies'&&target==='platinum-missing')?target:'';
+  const grade=page==='trophies'&&/^grade-(白金|金|銀|銅)$/.test(target)?target.slice(6):'';
+  const tab = page==='collection'?(target.startsWith('b-')||target==='books'||scope==='books-missing'?'books':
+    target.startsWith('area-')||target==='map'?'map':target==='extra'?'extra':target==='formulas'?'formulas':'poogies'):page==='party'?'story':'';
+  if (scope||grade) target='';
   const chapter=page==='roadmap'?(stages.find(c=>target.startsWith(c.id))?.id||firstStep(state)?.chapter.id||stages.at(-1).id):'';
-  return {target,tab,chapter,query:'',category:'',region:'',element:'',ability:'',rarity:'',available:'',stage:'',profile:'',
-    status:['roadmap','battle','monsties','eggs','endgame'].includes(page)?'all':'open',expanded:new Set(),collapsed:new Set(),
+  return {target,tab,chapter,scope,query:'',category:grade,region:'',element:'',ability:'',rarity:'',available:'',stage:'',profile:'',
+    status:['roadmap','battle','endgame'].includes(page)?'all':'open',expanded:new Set(),collapsed:new Set(),revealed:revealedChapters,
     batchMode:false,batch:new Set()};
 }
 
 function routeFromHash() {
   const [page,raw=''] = location.hash.slice(1).split('/');
+  const previousRoute=route, previousView=view;
   route=Object.hasOwn(pageViews,page)?page:'home';
+  if (route!==previousRoute) showChapters(route==='roadmap');
   let target='';
   try { target=decodeURIComponent(raw); } catch {}
   view=defaultView(route,target);
+  if (route==='roadmap'&&previousRoute===route&&previousView&&/^r\d{2}$/.test(target)) view.status=previousView.status;
   render();
   menu.open=!matchMedia('(max-width:720px)').matches;
   $('more').setAttribute('aria-expanded',String(menu.open));
@@ -147,17 +156,29 @@ function render(preserve=false) {
   const selector=mark?'[data-'+mark+']':'';
   const peers=mark?[...main.querySelectorAll(selector)].filter(x=>mark!=='check'||x.dataset.check===keyValue):[];
   const index=peers.indexOf(focus);
+  const rowId=mark&&focus.closest('.row[id]')?.id;
   const y=window.scrollY;
+  const scrollTop=preserve?main.querySelector('[data-list-scroll]')?.scrollTop:0;
   const caret=mark==='view'&&keyValue==='query'?[focus.selectionStart,focus.selectionEnd]:null;
+  const chapterNav=$('roadmap-chapters');
+  const chapters=chapterLinks(state,route==='roadmap'?view.chapter:'');
+  if (chapterNav.innerHTML!==chapters) {
+    const active=chapterNav.contains(focus)?focus.hash:null;
+    chapterNav.innerHTML=chapters;
+    if (active) [...chapterNav.querySelectorAll('a')].find(link=>link.hash===active)?.focus({preventScroll:true});
+  }
   main.innerHTML=pageViews[route](state,view);
-  for (const link of document.querySelectorAll('#navigation a,.mobile-shortcuts a')) {
+  for (const link of document.querySelectorAll('#navigation > a,.roadmap-navigation > a,.mobile-shortcuts a')) {
     if (link.hash==='#'+route) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
   if (!preserve) return;
+  const listScroll=main.querySelector('[data-list-scroll]');
+  if (listScroll&&scrollTop) listScroll.scrollTop=scrollTop;
   if (mark) {
     const now=[...main.querySelectorAll(selector)].filter(x=>mark!=='check'||x.dataset.check===keyValue);
-    const node=now.find(x=>x.dataset[mark]===keyValue&&x.dataset.id===focusId&&x.dataset.part===part)||
+    const node=now.find(x=>x.dataset[mark]===keyValue&&x.dataset.id===focusId&&x.dataset.part===part&&
+      (!rowId||x.closest('.row[id]')?.id===rowId))||
       now[Math.max(0,Math.min(index,now.length-1))]||main.querySelector('[data-view="status"]')||main;
     node.focus({preventScroll:true});
     if (caret&&node.type==='search') node.setSelectionRange(...caret);
@@ -203,6 +224,8 @@ main.addEventListener('input',event=>{
   view.query=field.value;
   view.target='';
   view.batch.clear();
+  const scroller=main.querySelector('[data-list-scroll]');
+  if (scroller) scroller.scrollTop=0;
   render(true);
 });
 main.addEventListener('change',event=>{
@@ -210,7 +233,14 @@ main.addEventListener('change',event=>{
   const {check,value,id,view:key,gene,part,pick}=field.dataset;
   if (key&&key!=='query') {
     if (key==='chapter') location.hash='roadmap/'+field.value;
-    else {view[key]=field.value;view.target='';view.batch.clear();render(true);}
+    else {
+      view[key]=field.value;
+      view.target='';
+      view.batch.clear();
+      const scroller=main.querySelector('[data-list-scroll]');
+      if (scroller) scroller.scrollTop=0;
+      render(true);
+    }
     return;
   }
   if (pick) {
@@ -231,16 +261,32 @@ main.addEventListener('change',event=>{
     status('此欄位尚未儲存');
     return;
   }
-  const input=value==='counters'?(field.value===''?undefined:field.valueAsNumber):field.value;
-  if (value==='counters'&&!counterInfo.has(id)) return;
-  if (!changed(state[value][id],input)) return;
-  persist([change(value,id,input)]);
+  if (!changed(state[value][id],field.value)) persist([change(value,id,field.value)]);
 });
 
 main.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if (link&&link.hash===location.hash) {
+    event.preventDefault();
+    routeFromHash();
+    return;
+  }
   const button=event.target.closest('button');
   if (!button) return;
-  const {tab,expand,preset,batch}=button.dataset;
+  const {tab,expand,preset,batch,reveal,clearScope}=button.dataset;
+  if (reveal) {
+    revealedChapters.add(reveal);
+    render(true);
+    $(reveal)?.focus({preventScroll:true});
+    return;
+  }
+  if (clearScope!==undefined) {
+    view.scope='';
+    window.history.replaceState(null,'','#'+route+(route==='collection'?'/'+view.tab:''));
+    render(true);
+    main.querySelector('input[type="search"]')?.focus({preventScroll:true});
+    return;
+  }
   if (batch==='toggle') {
     view.batchMode=!view.batchMode;
     view.batch.clear();
@@ -257,6 +303,10 @@ main.addEventListener('click',event=>{
   }
   if (tab) {
     if (tab===view.tab) return;
+    if (route==='collection') {
+      location.hash='collection/'+tab;
+      return;
+    }
     const stage=view.stage, profile=view.profile;
     view=defaultView(route,'');
     view.tab=tab;
@@ -296,6 +346,13 @@ main.addEventListener('submit',event=>{
   showTransfer(event.target,state,view);
 });
 window.addEventListener('hashchange',routeFromHash);
+function showChapters(open) {
+  chaptersOpen=open;
+  $('roadmap-chapters').hidden=!open;
+  $('toggle-chapters').setAttribute('aria-expanded',String(open));
+  $('toggle-chapters').setAttribute('aria-label',open?'收起故事階段':'展開故事階段');
+}
+$('toggle-chapters').onclick=()=>showChapters(!chaptersOpen);
 document.querySelector('.skip').onclick=event=>{event.preventDefault();main.focus();};
 $('more').onclick=()=>{
   menu.open=!menu.open;
@@ -305,7 +362,11 @@ $('more').onclick=()=>{
 menu.addEventListener('toggle',()=>$('more').setAttribute('aria-expanded',String(menu.open)));
 matchMedia('(max-width:720px)').addEventListener('change',event=>{menu.open=!event.matches;});
 $('navigation').onclick=event=>{
-  if (matchMedia('(max-width:720px)').matches&&event.target.closest('a')) menu.open=false;
+  const link=event.target.closest('a');
+  if (link&&link.hash===location.hash) {
+    event.preventDefault();
+    routeFromHash();
+  } else if (link&&matchMedia('(max-width:720px)').matches) menu.open=false;
 };
 setupBackup(store,(update,stamp)=>commit(update,stamp,false),say);
 try {

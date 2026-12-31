@@ -1,4 +1,4 @@
-import {abilities, books, counters, friendship} from './guide.js';
+import {abilities, books, friendship} from './guide.js';
 import {stages} from './story.js';
 
 export const gameId = 'monster-hunter-stories';
@@ -63,7 +63,7 @@ const thresholds = {
   t50:['catavan',10],t51:['fishing',10],
 };
 const ends = {t18:'floor-50',t19:'labyrinth-boss',t43:'cup-bronze',t44:'cup-silver',t45:'cup-gold',t46:'cup-platinum'};
-const storyConditions = {t02:'r02-01',t03:'r03-01',t05:'r04-03',t06:'r05-01',t07:'r06-01',t08:'r09-04',t17:'r04-04',t28:'r02-02'};
+const storyConditions = {t02:'r02-01',t03:'r03-01',t04:'r04-01',t05:'r04-03',t06:'r05-01',t07:'r06-01',t08:'r09-04',t17:'r04-04',t28:'r02-02'};
 const count = (map, rows) => rows.filter(row=>map[row.id]).length;
 export function estimate(id,state,data) {
   if (id==='t01') return {done:data.trophies.filter(t=>t.id!=='t01'&&state.trophies[t.id]).length, total:50};
@@ -72,7 +72,8 @@ export function estimate(id,state,data) {
   if (id==='t42') return {done:data.monsters.filter(m=>m.required!==false&&state.defeated[m.id]).length, total:null};
   if (thresholds[id]) {
     const [key,total] = thresholds[id];
-    return {done:state.counters[key]||0,total};
+    // The checklist records distinct quests. The in-game counter can include repeat completions.
+    return {done:key==='quests'?count(state.quests,data.quests):null,total,inGame:true};
   }
   if (ends[id]) return {done:Number(Boolean(state.endgame[ends[id]])),total:1};
   if (storyConditions[id]) return {done:Number(Boolean(state.steps[storyConditions[id]])),total:1};
@@ -106,5 +107,4 @@ export function previewTransfer(cells,donor,target,mode) {
 }
 export const isManualCondition = id => !['t01','t40','t41','t42'].includes(id) &&
   !Object.hasOwn(thresholds,id) && !Object.hasOwn(ends,id) && !Object.hasOwn(storyConditions,id);
-export const counterInfo = new Map(counters.map(([id,name,total])=>[id,{id,name,total,max:maxCounter[id]||999999}]));
 export const abilityEntries = Object.entries(abilities).filter(([name])=>['Jump','Fly','Swim','Ground Dive','Ivy Climb','Rock Breaker','Mega Breaker','Lava Dive'].includes(name));

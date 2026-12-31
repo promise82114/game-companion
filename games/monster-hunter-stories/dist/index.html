@@ -24,12 +24,19 @@
       <details id="menu" open>
         <summary>功能選單</summary>
         <nav id="navigation" aria-label="攻略功能">
-          <a href="#home">繼續遊玩</a><a href="#roadmap">故事路線</a>
+          <a href="#home">繼續遊玩</a>
+          <div class="roadmap-navigation">
+            <a href="#roadmap">故事路線</a>
+            <button id="toggle-chapters" type="button" aria-label="展開故事階段" aria-controls="roadmap-chapters" aria-expanded="false">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+            </button>
+          </div>
+          <div id="roadmap-chapters" role="group" aria-label="故事階段" hidden></div>
           <a href="#battle">戰鬥速查</a><a href="#monsters">討伐圖鑑</a>
           <a href="#monsties">隨行獸圖鑑</a><a href="#eggs">蛋圖鑑</a>
           <a href="#collection">收藏清單</a><a href="#quests">支線任務</a>
           <a href="#party">隊伍與培養</a><a href="#endgame">終局攻略</a>
-          <a href="#trophies">51 座獎盃</a><a href="#sources">來源與設定</a>
+          <a href="#trophies">獎盃列表</a><a href="#sources">來源與設定</a>
         </nav>
       </details>
     </aside>

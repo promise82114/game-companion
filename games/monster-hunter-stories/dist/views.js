@@ -1,11 +1,11 @@
 import data,{bookById,eggHabit,eggPattern,formulaByName,itemName,monsterRegion,monstersById,regionName} from './catalog.js';
 import {abilities,attacks,books,counterTo,elements,endgame} from './guide.js';
 import {behaviors,sources,stages,variants} from './story.js';
-import {abilityEntries,abilityState,catalogVersion,counterInfo,estimate,firstStep,isManualCondition,reached} from './model.js';
-import {expansionMonsterIds,finalBossPhases,lateHuntIds,limitedEggs,specialEggVariants,wildCountNote,wildCountSources,wildMonsterCount} from './ps4-evidence.js';
+import {abilityEntries,abilityState,catalogVersion,estimate,firstStep,isManualCondition,reached,stepList} from './model.js';
+import {expansionMonsterIds,finalBossPhases,lateHuntIds,limitedEggs,specialEggVariants,wildCountNote,wildCountSources} from './ps4-evidence.js';
 
 export const titles = {home:'繼續遊玩',roadmap:'故事路線',battle:'戰鬥速查',monsters:'討伐圖鑑',monsties:'隨行獸圖鑑',
-  eggs:'蛋圖鑑',collection:'收藏清單',quests:'支線任務',party:'隊伍與培養',endgame:'終局攻略',trophies:'51 座獎盃',sources:'來源與設定'};
+  eggs:'蛋圖鑑',collection:'收藏清單',quests:'支線任務',party:'隊伍與培養',endgame:'終局攻略',trophies:'獎盃列表',sources:'來源與設定'};
 export const h = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normal = value => String(value??'').normalize('NFKC').toLowerCase();
 export const internal = (page,id,label) => '<a href="#'+page+(id?'/'+encodeURIComponent(id):'')+'">'+h(label)+'</a>';
@@ -23,8 +23,8 @@ export function options(values,value) {
 export const select = (label,key,values,value) => '<label class="field">'+h(label)+'<select data-view="'+key+'"'+
   (key==='status'?' data-filter="status"':key==='chapter'?' id="chapter-select"':'')+'>'+options(values,value)+'</select></label>';
 const search = (view,placeholder) => '<label class="field search">搜尋<input type="search" data-view="query" value="'+h(view.query)+'" placeholder="'+h(placeholder)+'"></label>';
-const status = view => select('進度','status',[['open','未完成'],['all','全部'],['done','已完成']],view.status);
-const tabbar = (tabs,view) => '<div class="tabbar">'+tabs.map(([id,name])=>'<button type="button" data-tab="'+id+'" aria-pressed="'+(id===view.tab)+'">'+h(name)+'</button>').join('')+'</div>';
+const status = (view,missing='未完成',done='已完成') => select('進度','status',[['open',missing],['all','全部'],['done',done]],view.status);
+const tabbar = (tabs,view) => '<div class="tabbar collection-tabs">'+tabs.map(([id,name])=>'<button type="button" data-tab="'+id+'" aria-pressed="'+(id===view.tab)+'">'+h(name)+'</button>').join('')+'</div>';
 const filters = (...fields) => '<div class="filters">'+fields.join('')+'</div>';
 const list = contents => '<div class="list">'+contents+'</div>';
 const check = (group,id,text,checked,aria=text) =>
@@ -54,8 +54,84 @@ const related = ids => '<div class="actions">'+ids.map(id=>{
   return item?internal(linkedPage(id),id,id.startsWith('p')?'#'+item.no+' '+item.en:item.zh):'';
 }).join('')+'</div>';
 const getCount = (rows,map) => rows.filter(x=>map[x.id]).length;
-const stat = (page,id,label,current,max) => '<a class="metric" href="#'+page+(id?'/'+id:'')+'"><span>'+h(label)+'</span><strong>'+current+' / '+max+'</strong></a>';
+const meter = (current,max) => '<progress value="'+current+'" max="'+max+'" aria-hidden="true"></progress>';
+const stat = (page,id,label,current,max,active=false) => '<a class="metric" href="#'+page+(id?'/'+encodeURIComponent(id):'')+'"'+
+  (active?' aria-current="true"':'')+'><span>'+h(label)+'</span><strong>'+current+' / '+max+'</strong><span class="meta">'+
+  Math.floor(current/max*100)+'%</span>'+meter(current,max)+'</a>';
 const stagesOptions = stages.map(s=>[s.id,s.zh]);
+const gradeOptions = ['白金','金','銀','銅'];
+const trophiesById = new Map(data.trophies.map(t=>[t.id,t]));
+const poogiesById = new Map(data.poogies.map(p=>[p.id,p]));
+const scopeNotice = label => label?'<div class="scope-notice actions"><span>'+h(label)+'</span><button type="button" data-clear-scope>移除查漏條件</button></div>':'';
+const trophyTerms = {
+  Hakum:'哈庫木村','Darj 雪原':'寒冰雪原','Darj 山小屋':'寒冰雪原的山小屋',Gildegaran:'公會城',
+  Oasum:'奧薩姆',Albarax:'阿爾布拉克斯','Geo-Fulkright':'吉歐弗庫萊特',Koapni:'科普尼村','Pondry Hills':'波爾德丘陵',
+  Debli:'德布利',Avinia:'亞尤利婭',Reverto:'李維特',Simone:'斯蒙娜',Scriveners:'王立書士隊廳',Catavan:'計程貓站',
+};
+const trophyCondition = item => item.condition.replace(/Hakum|Darj (?:雪原|山小屋)|Gildegaran|Oasum|Albarax|Geo-Fulkright|Koapni|Pondry Hills|Debli|Avinia|Reverto|Simone|Scriveners|Catavan/g,
+  name=>trophyTerms[name]);
+
+function checklistTable(label,headers,rows,long=false) {
+  return '<div class="checklist-frame'+(long?' table-scroll':'')+'" data-list-scroll><table class="checklist-table" role="table" aria-label="'+h(label)+'">'+
+    '<thead><tr>'+headers.map(name=>'<th scope="col">'+h(name)+'</th>').join('')+'<th scope="col">詳情</th></tr></thead>'+
+    '<tbody role="rowgroup">'+rows.join('')+'</tbody></table></div>';
+}
+
+function checklistRow(view,id,label,mark,fields,summary,details) {
+  const open=!view.collapsed.has(id)&&(view.target===id||view.expanded.has(id));
+  return '<tr role="row" tabindex="-1" id="'+h(id)+'" class="row checklist-item'+(view.target===id?' target':'')+'">'+
+    '<td role="cell" class="checklist-name">'+mark+'</td>'+
+    fields.map(field=>'<td role="cell" class="checklist-field">'+field+'</td>').join('')+
+    '<td role="cell" class="checklist-action"><button type="button" class="plain" data-expand="'+h(id)+'" aria-expanded="'+open+
+    '" aria-controls="detail-'+h(id)+'" aria-label="'+(open?'收合 ':'詳情 ')+h(label)+'">'+(open?'收合':'詳情')+'</button></td>'+
+    '<td role="cell" class="checklist-mobile">'+summary+'</td></tr>'+
+    '<tr role="row" id="detail-'+h(id)+'" class="checklist-detail"'+(open?'':' hidden')+'><td role="cell" colspan="'+(fields.length+2)+'">'+
+    (open?body(details):'')+'</td></tr>';
+}
+
+function routeItems(step) {
+  return step.links.flatMap(id=>{
+    const item=poogiesById.get(id)||bookById.get(id);
+    if (item) return [{group:'collection',item}];
+    const trophy=trophiesById.get(id);
+    if (trophy) return [{group:'trophies',item:trophy}];
+    const monster=monstersById.get(id);
+    return monster&&monster.required!==false&&id!=='m020'?[{group:'defeated',item:monster}]:[];
+  });
+}
+
+function chapterCount(chapter,state) {
+  const entries=new Map();
+  for (const step of chapter.steps) {
+    entries.set('steps:'+step.id,Boolean(state.steps[step.id]));
+    for (const {group,item} of routeItems(step)) entries.set(group+':'+item.id,Boolean(state[group][item.id]));
+  }
+  return {done:[...entries.values()].filter(Boolean).length,total:entries.size};
+}
+
+export function chapterLinks(state,active) {
+  return stages.map(chapter=>{
+    const {done,total}=chapterCount(chapter,state);
+    return '<a href="#roadmap/'+chapter.id+'"'+(chapter.id===active?' aria-current="location"':'')+
+      '><span>'+h(chapter.zh)+'</span><small>'+done+' / '+total+'</small></a>';
+  }).join('');
+}
+
+function routeChecklist(step,state) {
+  const items=routeItems(step);
+  if (!items.length) return '';
+  return '<ul class="route-checklist" aria-label="順路核對">'+items.map(({group,item})=>{
+    const done=state[group][item.id];
+    const poogie=poogiesById.has(item.id);
+    const label=group==='collection'?(poogie?noLabel(item.no)+' 噗吱豬':item.zh):item.zh;
+    const caption=group==='trophies'?'確認 PSN ':group==='collection'?'取得 ':'已討伐 ';
+    const hint=group==='trophies'?'PSN 跳盃後確認。'+trophyCondition(item):
+      group==='collection'?collectionPlace(item,poogie)+' · '+item.directions:'';
+    return '<li>'+check(group,item.id,title(label,item.en),done,caption+label)+
+      (!done&&hint?'<p>'+h(hint)+'</p>':'')+
+      internal(linkedPage(item.id),item.id,group==='defeated'?'戰鬥速查':'詳情')+'</li>';
+  }).join('')+'</ul>';
+}
 
 function nearby(rows,state,page) {
   return rows.length?'<ul>'+rows.slice(0,6).map(x=>'<li>'+internal(page,x.id,x.id.startsWith('p')?'#'+x.no+' '+x.en:x.zh)+' <span class="meta">'+h(x.zh&&x.id.startsWith('p')?x.zh:x.region)+'</span></li>').join('')+'</ul>':'<p class="lead">這個階段暫無未完成項目。</p>';
@@ -73,7 +149,7 @@ export function home(state) {
     '<p class="lead">'+h(step?step.action:'進終局頁面選擇塔、迷宮、競技場，或用獎盃手帳查漏。')+'</p>'+
     button(step?'roadmap':'endgame',step?.id,step?'回到第一個未完成步驟':'查看終局攻略')+'</section>'+
     '<section aria-labelledby="progress-title"><h2 id="progress-title">遊玩進度</h2><div class="dash">'+
-    stat('trophies','','PSN 獎盃',getCount(data.trophies,state.trophies),51)+
+    stat('trophies','','獎盃列表',getCount(data.trophies,state.trophies),51)+
     stat('collection','poogies','噗吱豬',getCount(data.poogies,state.collection),100)+
     stat('collection','books','調合書',getCount(books,state.collection),books.length)+
     stat('roadmap',step?.id,'故事步驟',stages.reduce((n,s)=>n+getCount(s.steps,state.steps),0),stages.flatMap(s=>s.steps).length)+
@@ -90,25 +166,27 @@ export function roadmap(state,view) {
   const active = stages.find(s=>s.id===view.chapter)||first?.chapter||stages.at(-1);
   const chapters = view.query ? stages : [active];
   const items = chapters.map(chapter=>{
-    const unlocked = chapter.stage<=reached(state)||state.settings.spoilers;
+    const unlocked = chapter.stage<=reached(state)||state.settings.spoilers||view.revealed.has(chapter.id);
     const shown = chapter.steps.filter(s=>visible(view,s.id,state.steps[s.id],[s.zh,s.action,s.success,chapter.zh,chapter.en]));
-    if (!shown.length) return '';
-    const nearbyItems = [...data.poogies,...books].filter(x=>x.stage===chapter.stage&&!state.collection[x.id]);
-    return '<section id="'+chapter.id+'"><h2>'+title(chapter.zh,chapter.en)+'</h2>'+
-      '<p class="meta">'+getCount(chapter.steps,state.steps)+' / '+chapter.steps.length+' 步'+
-      (!unlocked?' · 後段劇情已遮蔽，可在 來源與設定 開啟。':'')+'</p>'+
-      (unlocked?'<details><summary>本段附近的噗吱豬與書</summary>'+nearby(nearbyItems,state,'collection')+'</details>':'')+
+    if (view.query&&!shown.length) return '';
+    const {done,total}=chapterCount(chapter,state);
+    const placed=new Set(chapter.steps.flatMap(s=>s.links));
+    const nearbyItems = [...data.poogies,...books].filter(x=>x.stage===chapter.stage&&!placed.has(x.id)&&!state.collection[x.id]);
+    return '<section id="'+chapter.id+'" tabindex="-1"><h2>'+title(chapter.zh,chapter.en)+'</h2>'+
+      '<p class="meta">'+getCount(chapter.steps,state.steps)+' / '+chapter.steps.length+' 步 · '+done+' / '+total+' 核對項</p>'+
+      '<div class="chapter-meter">'+meter(done,total)+'</div>'+
+      (!unlocked?'<button type="button" data-reveal="'+chapter.id+'">顯示本段劇透</button>':'')+
       list(shown.map(s=>{
         const done=state.steps[s.id], reveal=unlocked||view.target===s.id, expanded=!done||view.expanded.has(s.id);
         const label = reveal?s.zh:'尚未到達的故事步驟';
         const mark = check('steps',s.id,h(label),done,label);
-        const sharedDefeats=s.links.map(id=>monstersById.get(id)).filter(m=>m&&m.required!==false&&m.id!=='m020');
-        const content = '<p>'+h(s.action)+'</p><p><strong>確認</strong> '+h(s.success)+'</p>'+
-          (s.warning?'<p class="warning">'+h(s.warning)+'</p>':'')+related(s.links)+
-          (sharedDefeats.length?'<div class="check-group">'+sharedDefeats.map(m=>manual('defeated',m.id,'已討伐 '+m.zh,state.defeated[m.id])).join('')+'</div>':'');
-        return row(view,s.id,reveal?mark:rowTitle(label),reveal&&expanded?body(content):'',
-          done&&reveal?'<button class="plain" type="button" data-expand="'+s.id+'">'+(expanded?'收合':'詳情')+'</button>':'');
-      }).join(''))+ (unlocked?refs(...chapter.sourceIds):'')+'</section>';
+        const warning=s.warning?'<p class="warning route-warning">'+h(s.warning)+'</p>':'';
+        const content=expanded?body('<p>'+h(s.action)+'</p><p><strong>確認</strong> '+h(s.success)+'</p>'):'';
+        return row(view,s.id,reveal?mark:rowTitle(label),reveal?warning+content+routeChecklist(s,state):'',
+          done&&reveal?'<button class="plain" type="button" data-expand="'+s.id+'" aria-expanded="'+expanded+'">'+(expanded?'收合':'詳情')+'</button>':'');
+      }).join('')||empty('沒有符合條件的可見步驟。'))+
+      (unlocked&&nearbyItems.length?'<details><summary>同區其他收藏</summary>'+nearby(nearbyItems,state,'collection')+'</details>':'')+
+      (unlocked?refs(...chapter.sourceIds):'')+'</section>';
   }).join('');
   return head(titles.roadmap,'按故事推進，遇到能力門檻可先記下回收。已完成的步驟會收合。')+
     filters(search(view,'章節、地區或主線動作'),select('行進段落','chapter',stagesOptions,active.id),status(view))+
@@ -176,6 +254,7 @@ export function bestiary(state,view,page) {
   const collect = page==='monsters'?'defeated':page==='monsties'?'hatched':'eggs';
   const candidates = page==='monsters'?data.monsters:data.monsties;
   const result = candidates.filter(m=>showSpoiler(m,state,view)&&
+    (!view.scope||m.required!==false)&&
     (view.target===m.id||(!view.region||view.region===m.region)&&(!view.element||[m.element,m.weak].includes(view.element))&&
     (!view.ability||m.monstie?.ride.includes(view.ability))&&(!view.rarity||+view.rarity===m.monstie?.rarity)&&
     (!view.available||available(m,state))&&(!view.category||(
@@ -205,6 +284,7 @@ export function bestiary(state,view,page) {
     page==='monsties'?'可搜尋、篩選與勾選已孵化的物種。到隊伍頁依故事進展找可用成員。':'紀錄已帶回的蛋。比較同族蛋紋、顏色與巢穴來源，再依實際內容確認種類。')+
     (page==='monsters'?'<p class="warning">'+h(wildCountNote)+'</p><p class="meta">追加編號 #110–112 已記錄 '+
       expansionMonsterIds.filter(id=>state.defeated[id]).length+' / '+expansionMonsterIds.length+'</p>'+refs(...wildCountSources):'')+
+    scopeNotice(view.scope&&'討伐獎盃查漏 · 可討伐的圖鑑項目（PSN 跳盃分母待核）')+
     filters(search(view,'繁中、英文、編號或委託名'),select('區域','region',regionOptions(candidates),view.region),status(view),
       select('查漏範圍','category',[['','全部'],['focus',page==='monsters'?'高優先缺格':'限定蛋與特殊騎乘']],view.category),
       select('攻擊／弱點屬性','element',[['','全部'],...Object.entries(elements).filter(([k])=>k!=='None')],view.element),
@@ -218,20 +298,23 @@ export function bestiary(state,view,page) {
 }
 
 const collectionTabs = [['poogies','噗吱豬'],['books','調合書'],['formulas','調合材料'],['map','區域索引'],['extra','拼蛋與其他']];
-const collectionStats = state => '<div class="dash collection-stats">'+stat('collection','poogies','噗吱豬',getCount(data.poogies,state.collection),100)+
-  stat('collection','books','調合書',getCount(books,state.collection),books.length)+'</div>';
-function collectionMap(state) {
+const collectionStats = (state,view) => '<div class="dash collection-stats">'+stat('collection','poogies','噗吱豬',getCount(data.poogies,state.collection),100,view.tab==='poogies')+
+  stat('collection','books','調合書',getCount(books,state.collection),books.length,view.tab==='books')+'</div>';
+const collectionPlace = (item,poogie) => poogie?item.zh:regionName(item.region);
+function collectionMap(state,view) {
   const map = '<svg class="map" viewBox="0 0 640 172" role="group" aria-label="按故事順序的區域索引，連線表示章節相接">'+
     '<path d="M64 44h512v83H64" fill="none" stroke="#a6b7a9" stroke-width="3"/>'+
     stages.map((s,i)=>{
       const x=(i<5?i:9-i)*128+4, y=i<5?20:103;
       const label = ['丘陵','雪原','公會','沙漠','火山','島嶼','遺跡','霧徑','終章','終局'][i];
-      return '<a href="#collection/area-'+s.stage+'" aria-label="'+h(s.zh)+'"><rect x="'+x+'" y="'+y+'" rx="9" width="120" height="46" fill="#edf3e8" stroke="#a6b7a9"/>'+
+      const active=view.target==='area-'+s.stage;
+      return '<a href="#collection/area-'+s.stage+'" aria-label="'+h(s.zh)+'"'+(active?' aria-current="location"':'')+
+        '><rect x="'+x+'" y="'+y+'" rx="9" width="120" height="46" fill="#edf3e8" stroke="#a6b7a9"/>'+
         '<text x="'+(x+60)+'" y="'+(y+28)+'">'+label+'</text></a>';
     }).join('')+'</svg>';
   return map+stages.map(s=>{
     const entries=[...data.poogies,...books].filter(x=>x.stage===s.stage);
-    return '<section id="area-'+s.stage+'" class="row" tabindex="-1"><h2>'+h(s.zh)+'</h2><p class="meta">'+getCount(entries,state.collection)+' / '+entries.length+' 已取得</p><ul>'+
+    return '<section id="area-'+s.stage+'" class="row'+(view.target==='area-'+s.stage?' target':'')+'" tabindex="-1"><h2>'+h(s.zh)+'</h2><p class="meta">'+getCount(entries,state.collection)+' / '+entries.length+' 已取得</p><ul>'+
       entries.map(x=>'<li>'+internal('collection',x.id,x.id.startsWith('p')?noLabel(x.no)+' '+x.en:x.zh)+' · '+h(x.id.startsWith('p')?x.zh:x.region)+
         (state.collection[x.id]?' <span class="meta">已取得</span>':'')+'</li>').join('')+'</ul></section>';
   }).join('');
@@ -239,16 +322,16 @@ function collectionMap(state) {
 
 export function collection(state,view) {
   const top = head(titles.collection,'按地區和騎乘能力安排回收。配方書使用道具欄的重點道具核對。')+
-    collectionStats(state)+tabbar(collectionTabs,view);
-  if (view.tab==='map') return top+'<p class="meta">節點依故事相接，地圖用於導覽各區清單。</p>'+collectionMap(state);
-  if (view.tab==='extra') return top+'<section class="reading"><h2>蛋碎片與探索計數</h2><p>攜採集護符往波爾德舊礦及岔路採骨塚，找不同形狀的碎片，湊九種可在獸欄拼成一顆蛋。其他探索計數在獎盃頁手動核對。</p>'+
-    number(state,'fragments')+refs('fragments')+monsterLinks(monstersById.get('m109'),'collection')+'</section>';
+    collectionStats(state,view)+tabbar(collectionTabs,view);
+  if (view.tab==='map') return top+'<p class="meta">節點依故事相接，地圖用於導覽各區清單。</p>'+collectionMap(state,view);
+  if (view.tab==='extra') return top+'<section class="reading"><h2>蛋碎片</h2><p>攜採集護符往波爾德舊礦及岔路採骨塚，找不同形狀的碎片，湊九種可在獸欄拼成一顆蛋。請在遊戲內核對種類。</p>'+
+    refs('fragments')+internal('trophies','t38','前往相關獎盃')+'</section>';
   if (view.tab==='formulas') {
     const items = data.recipes.filter(r=>visible({...view,status:'all'},r.id,false,[r.en,r.zh,r.materials,bookById.get(r.book)?.en]));
     return top+filters(search(view,'成品、材料或調合書名'))+'<p class="meta">'+items.length+' 筆調合公式</p>'+
-      '<div class="table-scroll"><table><thead><tr><th scope="col">成品</th><th scope="col">材料</th><th scope="col">調合書</th></tr></thead><tbody>'+
+      (items.length?'<div class="table-scroll"><table><thead><tr><th scope="col">成品</th><th scope="col">材料</th><th scope="col">調合書</th></tr></thead><tbody>'+
       items.map(r=>'<tr><td>'+title(r.zh,r.en)+'</td><td>'+r.materials.map(x=>h(itemName(x))).join(' ＋ ')+'</td><td>'+
-        (r.book?internal('collection',r.book,bookById.get(r.book).zh):'待核')+'</td></tr>').join('')+'</tbody></table></div>'+refs('recipes','bookItems');
+        (r.book?internal('collection',r.book,bookById.get(r.book).zh):'待核')+'</td></tr>').join('')+'</tbody></table></div>':empty('沒有符合條件的調合公式。'))+refs('recipes','bookItems');
   }
   const poogie = view.tab==='poogies';
   const all = poogie?data.poogies:books;
@@ -256,25 +339,30 @@ export function collection(state,view) {
     (!view.ability||x.gate.includes(view.ability))&&(!view.available||abilityState(x,state)===view.available)&&
     (!view.category||view.category===x.kind))&&visible(view,x.id,state.collection[x.id],[x.no,x.no&&noLabel(x.no),x.zh,x.en,x.ja,x.directions,x.region,x.formula]));
   const render = x => {
-    const area = poogie?x.zh:x.region;
+    const area = collectionPlace(x,poogie);
+    const ability = abilityState(x,state);
+    const step = stepList.find(s=>s.links.includes(x.id));
     const label = poogie?noLabel(x.no)+' 噗吱豬':x.zh;
     const details = title(label,poogie?x.en+' · '+x.ja:x.en);
     const mark = view.batchMode?'<label class="check"><input type="checkbox" data-pick="'+x.id+'" aria-label="選取 '+h(label)+'"'+
       (view.batch.has(x.id)?' checked':'')+'><span>'+details+'</span></label>':
       check('collection',x.id,details,state.collection[x.id],'取得 '+label);
-    return row(view,x.id,mark,
-      body('<div class="tags">'+tag(area)+tag(poogie?'':x.kind)+tag(abilityState(x,state),abilityState(x,state)==='待回收'?'warn':'accent')+
-        tag(x.gate.map(a=>abilities[a]||a).join('／'))+'</div>'+
+    const hint=tag(ability,ability==='待回收'?'warn':'accent');
+    return checklistRow(view,x.id,label,mark,
+      [h(stages[x.stage-1]?.zh||'時期待核'),h(area)+(poogie?'':' · '+h(x.kind)),hint],
+      h(area)+(poogie?'':' · '+h(x.kind))+' '+hint,
+      '<div class="tags">'+tag(stages[x.stage-1]?.zh)+tag(x.gate.map(a=>abilities[a]||a).join('／'))+'</div>'+
         '<p>'+h(x.directions)+'</p>'+
         (poogie?'':'<p class="meta">解鎖 '+x.formula.map(n=>h(formulaByName(n)?.zh||n)).join('、')+'</p>')+
         '<div class="source-links">'+video(poogie?'poogieVideo':'books',x.seconds)+
+        (step?internal('roadmap',step.id,'前往故事段落'):'')+
         (x.id==='b-frigid-jewel'?external(sources.books[1]+'&t=683s','開箱取得 11:23'):'')+
         (x.id==='b-flashing-jewel'?external(sources.books[1]+'&t=789s','開箱取得 13:09'):'')+
         (x.quest?internal('quests',x.id==='b-trapper'?'q-simone':'q-recipe-'+x.id.slice(2),'查看委託'):'')+
-        (x.id==='b-frigid-jewel'?internal('collection','p065','附近 #065 噗吱豬'):'')+'</div>'));
+        (x.id==='b-frigid-jewel'?internal('collection','p065','附近 #065 噗吱豬'):'')+'</div>');
   };
-  return top+filters(search(view,poogie?'噗吱豬編號、地區或名稱':'調合書、任務或配方'),
-    select('區域','region',regionOptions(all,x=>poogie?(all.find(p=>p.region===x)?.zh||x):x),view.region),status(view),
+  return top+scopeNotice(view.scope&&'獎盃查漏 · '+ (poogie?'噗吱豬':'調合書'))+filters(search(view,poogie?'噗吱豬編號、地區或名稱':'調合書、任務或配方'),
+    select('區域','region',regionOptions(all,x=>poogie?(all.find(p=>p.region===x)?.zh||x):regionName(x)),view.region),status(view,'未取得','已取得'),
     select('能力需求','ability',[['','全部'],...abilityEntries],view.ability),
     select('回收時點','available',[['','全部'],['能力已就緒','能力已就緒'],['待回收','待回收'],['待到達','待到達']],view.available),
     ...(!poogie?[select('入手方式','category',[['','全部'],['紅箱','紅箱'],['故事','故事'],['NPC 委託','NPC 委託']],view.category)]:[]))+
@@ -282,7 +370,7 @@ export function collection(state,view) {
     '<button type="button" data-batch="toggle">'+(view.batchMode?'取消批次選取':'批次選取')+'</button>'+
     (view.batchMode?'<button type="button" data-batch="apply"'+(!view.batch.size?' disabled':'')+'>'+
       (view.status==='done'?'標為未取得':'標為已取得')+'（'+view.batch.size+'）</button>':'')+'</div>'+
-    list(rows.length?rows.map(render).join(''):empty('沒有符合條件的收藏。'))+
+    (rows.length?checklistTable(poogie?'噗吱豬':'調合書',['收藏','故事階段','地點／取得方式','回收時點'],rows.map(render),true):empty('沒有符合條件的收藏。'))+
     (poogie?refs('poogie','poogieText','poogieVideo'):refs('trophy','booksXbox','bookItems'));
 }
 
@@ -292,16 +380,11 @@ function boardZh(q) {
   return match?q.objective.startsWith('Deliver')?'交付'+match.zh+'素材':'討伐'+match.zh:
     q.objective?.startsWith('Deliver')?'交付任務素材':q.objective?.startsWith('Slay')?'討伐委託目標':'完成委託';
 }
-export function number(state,id) {
-  const info=counterInfo.get(id);
-  return '<label class="field">'+h(info.name)+'（目標 '+info.total.toLocaleString()+'）<input type="number" min="0" step="1" max="'+info.max+
-    '" data-value="counters" data-id="'+id+'" value="'+(state.counters[id]??'')+'" placeholder="手動填寫"></label>';
-}
 export function quests(state,view) {
   const rows = data.quests.filter(q=>(view.target===q.id||(!view.category||view.category===q.kind)&&
     (!view.region||view.region===q.region))&&visible(view,q.id,state.quests[q.id],[q.zh,q.en,q.npc,q.region,regionName(q.region),q.objective]));
   return head(titles.quests,'先做配方和友情線。白銀獎章以遊戲內完成 100 次為目標，這裡逐筆記已回報的委託。')+
-    '<div class="filters">'+number(state,'quests')+'<p class="meta">手帳紀錄 '+getCount(data.quests,state.quests)+' / '+data.quests.length+' 項 · 此數與遊戲內計數分開</p></div>'+
+    '<p class="meta">手帳已記錄 '+getCount(data.quests,state.quests)+' / '+data.quests.length+' 種委託。獎盃次數請在遊戲內核對。</p>'+
     filters(search(view,'任務名、地區或委託人'),status(view),
       select('種類','category',[['','全部'],...['配方','友情','任務板','裝備交付'].map(x=>[x,x])],view.category),
       select('區域','region',regionOptions(data.quests),view.region))+
@@ -342,43 +425,57 @@ export function end(state,view) {
     '<details class="reading"><summary>其他練級方法的驗證狀態</summary><p>白一角龍 Vital Stabs 在特定任務的即死打法是跨平台社群經驗。PS4 目標是否可即死、成功率及報酬仍待核。可先用塔內桶艾路。</p>'+refs('xp')+'</details>';
 }
 
-export function trophies(state,view) {
-  const getLink = id => ({t40:['collection','books','查調合書'],t41:['collection','poogies','查噗吱豬'],
-    t42:['monsters','','查討伐圖鑑'],t18:['endgame','floor-50','查塔頂'],t19:['endgame','labyrinth-boss','查影之迷宮'],
+function trophyLink(id) {
+  const link = ({t01:['trophies','platinum-missing','查其他獎盃'],t40:['collection','books-missing','查調合書'],t41:['collection','poogies-missing','查噗吱豬'],
+    t42:['monsters','t42-missing','查討伐缺項'],t18:['endgame','floor-50','查塔頂'],t19:['endgame','labyrinth-boss','查影之迷宮'],
     t38:['collection','extra','查離線碎蛋'],t11:['quests','','查支線'],t12:['quests','q-debli','查友情委託'],
     t13:['quests','q-avinia1','查友情委託'],t14:['quests','q-reverto','查友情委託'],t15:['quests','q-simone','查友情委託'],
     t16:['quests','q-show-apceros','查傳承師九問'],t46:['endgame','cup-platinum','查競技場']})[id];
-  const groups = [...new Set(data.trophies.map(t=>t.group))];
-  const items = data.trophies.filter(t=>{
-    if (view.target===t.id) return true;
-    const calc=estimate(t.id,state,data);
-    return (!view.category||t.grade===view.category)&&(!view.available||!state.trophies[t.id]&&calc.total!==null&&calc.done>=calc.total)&&
-      visible(view,t.id,state.trophies[t.id],[t.zh,t.en,t.condition,t.grade,t.id]);
+  if (link) return link;
+  const step=stepList.find(s=>s.links.includes(id));
+  return step?['roadmap',step.id,'前往故事段落']:null;
+}
+
+function gradeLabel(grade) {
+  return '<span class="trophy-grade"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">'+
+    '<path d="M5 3h8v4a4 4 0 0 1-8 0V3ZM5 4H2v2a3 3 0 0 0 3 3m8-5h3v2a3 3 0 0 1-3 3m-4 2v4m-3 0h6"/>'+
+    '</svg>'+h(grade)+'</span>';
+}
+
+export function trophies(state,view) {
+  const rows = data.trophies.flatMap(t=>{
+    const earned=state.trophies[t.id], calc=estimate(t.id,state,data);
+    const ready=!calc.inGame&&calc.total!==null&&calc.done>=calc.total;
+    const condition=trophyCondition(t);
+    if (view.target!==t.id&&(
+      (view.scope&&t.id==='t01')||(view.category&&t.grade!==view.category)||
+      (view.available&&(earned||!ready))||!visible(view,t.id,earned,[t.zh,t.en,condition,t.condition,t.grade,t.id,t.group])
+    )) return [];
+    const link=trophyLink(t.id);
+    const progress=earned?'已確認 PSN':calc.total===null?'手帳已討伐 '+calc.done+' · 跳盃分母待核':
+      calc.inGame?(calc.done===null?'請在遊戲內核對':'已記錄 '+calc.done+' 種委託 · 次數以遊戲為準'):
+      ready?'條件已記錄 · 待確認 PSN':calc.done+' / '+calc.total+' 條件';
+    const checkText='<span class="trophy-progress">'+h(progress)+'</span>';
+    const missing=link?internal(...link):'';
+    const mobile=gradeLabel(t.grade)+' '+h(condition)+'<br>'+checkText+(missing?' · '+missing:'');
+    return [checklistRow(view,t.id,t.zh,check('trophies',t.id,title(t.zh,t.en),earned,'確認 PSN '+t.zh),
+      [gradeLabel(t.grade),h(condition),checkText+(missing?'<br>'+missing:'')],mobile,
+      '<p class="meta">'+h(t.group)+'</p>'+
+      (condition!==t.condition?'<p class="meta">'+h(t.condition)+'</p>':'')+
+      (t.id==='t42'?'<p class="warning">'+h(wildCountNote)+'</p>'+refs(...wildCountSources):'')+
+      (isManualCondition(t.id)?manual('conditions',t.id,t.id>='t12'&&t.id<='t16'?'已確認友情事件完成':'已達成遊戲內條件',state.conditions[t.id]):'')+
+      (missing?'<div class="source-links">'+missing+'</div>':'')+refs('psn','trophy'))];
   });
-  const earned=getCount(data.trophies,state.trophies);
-  return head(titles.trophies,'遊戲內跳盃後，手動在這裡確認 PSN。達到手帳條件時會提示待確認。')+
-    '<div class="dash summary-grid">'+stat('trophies','','已確認',earned,51)+['白金','金','銀','銅'].map(grade=>{
-      const rows=data.trophies.filter(t=>t.grade===grade);
-      return '<div class="metric"><span>'+grade+'</span><strong>'+getCount(rows,state.trophies)+' / '+rows.length+'</strong></div>';
+  return head(titles.trophies,'51 座 PS4 獎盃。遊戲內跳盃後，在這裡確認 PSN；手帳可追蹤的條件會提示待確認。')+
+    '<div class="dash summary-grid">'+stat('trophies','','已確認',getCount(data.trophies,state.trophies),data.trophies.length,!view.category&&!view.scope)+gradeOptions.map(grade=>{
+      const tier=data.trophies.filter(t=>t.grade===grade);
+      return stat('trophies','grade-'+grade,grade,getCount(tier,state.trophies),tier.length,view.category===grade);
     }).join('')+'</div>'+
-    '<section>'+filters(search(view,'獎盃名稱或條件'),status(view),
-      select('品級','category',[['','全部'],...['白金','金','銀','銅'].map(x=>[x,x])],view.category),
+    '<section>'+scopeNotice(view.scope&&'白金查漏 · 其他 50 座獎盃')+filters(search(view,'獎盃名稱或條件'),status(view,'未跳盃','已跳盃'),
+      select('品級','category',[['','全部'],...gradeOptions.map(x=>[x,x])],view.category),
       select('核對','available',[['','所有條件狀態'],['yes','達條件、待確認 PSN']],view.available))+
-    (items.length?groups.map(group=>{
-      const rows=items.filter(t=>t.group===group);
-      if (!rows.length) return '';
-      return '<section><h2>'+group+'</h2>'+list(rows.map(t=>{
-        const calc=estimate(t.id,state,data), link=getLink(t.id), earned=state.trophies[t.id];
-        const checkText=earned?'已確認 PSN':calc.total===null?'手帳已討伐 '+calc.done+' · 遊戲圖鑑分母 '+wildMonsterCount+' · 跳盃分母待核':
-          calc.done>=calc.total?'條件已記錄 · 待確認 PSN':calc.done+' / '+calc.total+' 條件';
-        return row(view,t.id,check('trophies',t.id,title(t.zh,t.en),earned,'確認 PSN '+t.zh),
-          body('<div class="tags">'+tag(t.grade)+tag(checkText,earned?'accent':'')+'</div><p>'+h(t.condition)+'</p>'+
-            (t.id==='t42'?'<p class="warning">'+h(wildCountNote)+'</p>'+refs(...wildCountSources):'')+
-            (isManualCondition(t.id)?manual('conditions',t.id,t.id>='t12'&&t.id<='t16'?'已確認友情事件完成':'已達成遊戲內條件',state.conditions[t.id]):'')+
-            (link?'<div class="actions">'+internal(...link)+'</div>':'')));
-      }).join(''))+'</section>';
-    }).join(''):empty('目前沒有符合條件的獎盃。'))+'</section>'+
-    '<section><h2>遊戲內手動計數</h2><div class="grid">'+Array.from(counterInfo.keys(),key=>number(state,key)).join('')+'</div>'+refs('psn','trophy')+'</section>';
+    '<p class="meta">'+rows.length+' 座符合</p>'+
+    (rows.length?checklistTable('PS4 獎盃',['獎盃','品級','達成條件','追蹤進度'],rows,true):empty('目前沒有符合條件的獎盃。'))+'</section>';
 }
 
 export function settings(state) {

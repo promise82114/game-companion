@@ -50,6 +50,29 @@ try {
   await a.locator('#save-status').getByText('已連接本機進度').waitFor();
   await a.getByRole('link',{name:'回到第一個未完成步驟'}).click();
   await a.locator('#r01-01 .row-body').waitFor();
+  await a.locator('#roadmap-chapters a[href="#roadmap/r02"]').click();
+  await a.locator('#r02 [data-reveal]').click();
+  await a.locator('#r02-02 .warning').waitFor();
+  await check(a,'r02-02','steps').check();
+  await saved(a);
+  await a.locator('#r02-02 .warning').waitFor();
+  assert.equal(await a.locator('#r02-02 .row-body').count(),0);
+  await check(a,'r02-02','steps').uncheck();
+  await saved(a);
+  await go(a,'roadmap/r01-02');
+  await check(a,'p001','collection').check();
+  await saved(a);
+  await check(a,'t26','trophies').check();
+  await saved(a);
+  await go(a,'trophies/t26');
+  await expectChecked(check(a,'t26','trophies'));
+  await check(a,'t26','trophies').uncheck();
+  await saved(a);
+  await go(a,'collection/p001');
+  await expectChecked(check(a,'p001','collection'));
+  await check(a,'p001','collection').uncheck();
+  await saved(a);
+  await go(a,'roadmap/r01-01');
   await check(a,'r01-01','steps').check();
   await saved(a);
   assert.equal(await a.locator('#r01-01 .row-body').count(),0);
@@ -84,12 +107,12 @@ try {
   await a.locator('#p002').waitFor();
   await expectChecked(check(a,'p002','collection'),false);
   await go(a,'collection/p003');
-  await a.locator('#p003').getByText('待回收',{exact:true}).waitFor();
+  await a.locator('#p003 .checklist-field:visible').getByText('待回收',{exact:true}).waitFor();
   await go(a,'roadmap/r05-01');
   await check(a,'r05-01','steps').check();
   await saved(a);
   await go(a,'collection/p003');
-  await a.locator('#p003').getByText('能力已就緒',{exact:true}).waitFor();
+  await a.locator('#p003 .checklist-field:visible').getByText('能力已就緒',{exact:true}).waitFor();
   await go(a,'collection/b-frigid-jewel');
   await a.getByRole('link',{name:/開箱取得 11:23/}).waitFor();
   await go(a,'battle');
@@ -108,11 +131,18 @@ try {
   await expectChecked(check(a,'m039','eggs'),false);
   await go(a,'trophies/t40');
   await expectChecked(check(a,'t40','trophies'),false);
+  await a.locator('#t40 .checklist-field a[href="#collection/books-missing"]').click();
+  await a.getByText('獎盃查漏 · 調合書',{exact:true}).waitFor();
+  await a.getByRole('button',{name:'移除查漏條件'}).click();
+  assert.equal(await a.locator('.scope-notice').count(),0);
   await go(a,'battle');
   assert.equal(await search(a).inputValue(),'');
   await go(a,'trophies/t42');
-  assert.match(await a.locator('#t42 p.warning').textContent(),/108\/108.*#111/);
+  assert.match(await a.locator('#detail-t42 p.warning').textContent(),/108\/108.*#111/);
   await expectChecked(check(a,'t42','trophies'),false);
+  await a.locator('#t42 .checklist-field a[href="#monsters/t42-missing"]').click();
+  await a.locator('.scope-notice').getByText(/PSN 跳盃分母待核/).waitFor();
+  assert.equal(await a.locator('#m109, #m039').count(),0);
   await go(a,'monsters');
   await a.locator('[data-view="category"]').selectOption('focus');
   await a.locator('#m111').waitFor();
@@ -162,6 +192,8 @@ try {
   const state=fresh();
   state.collection['p-future']=true;
   state.trophies.t06=true;
+  state.counters.wins=497;
+  state.counters.quests=100;
   const incoming={gameId:state.gameId,schemaVersion:1,catalogVersion:'0.1.0',exportedAt:new Date().toISOString(),progress:state};
   await pickedFile(a,JSON.stringify({...incoming,schemaVersion:2}));
   await a.locator('#backup-status').getByText(/schema 1/).waitFor();
@@ -182,6 +214,7 @@ try {
   await a.locator('#export-progress').click();
   const raw=await fs.readFile(await (await exported).path(),'utf8');
   assert.equal(JSON.parse(raw).progress.collection['p-future'],true);
+  assert.deepEqual(JSON.parse(raw).progress.counters,{wins:497,quests:100});
   assert.equal(JSON.parse(raw).catalogVersion,'0.1.1');
   await pickedFile(a,raw);
   await a.locator('#compare-dialog[open]').getByText(/0 筆差異/).waitFor();
@@ -206,7 +239,7 @@ try {
   await expectChecked(check(a,'t02','trophies'),false);
   await a.locator('#dismiss').click();
   await a.reload();
-  await a.getByRole('heading',{name:'51 座獎盃',exact:true}).waitFor();
+  await a.getByRole('heading',{name:'獎盃列表',exact:true}).waitFor();
   await expectChecked(check(a,'t02','trophies'),false);
   await go(a,'trophies/t06');
   await expectChecked(check(a,'t06','trophies'));
@@ -228,6 +261,7 @@ try {
   await saved(a);
   await a.locator('#p009').waitFor({state:'detached'});
   await go(a,'collection');
+  await a.locator('.checklist-table thead').waitFor();
   await go(a,'collection/p009');
   await expectChecked(check(a,'p009','collection'));
 
@@ -254,6 +288,7 @@ try {
   await noOverflow(a);
   await screenshot(a,'mhst-mobile-battle');
   await go(a,'collection');
+  await a.locator('.checklist-table thead').waitFor({state:'hidden'});
   await a.getByRole('button',{name:'查看完成度'}).click();
   await a.locator('.collection-stats').waitFor();
   await a.getByRole('button',{name:'收起完成度'}).click();
@@ -276,11 +311,17 @@ try {
   await search(a).fill('合成查無此獎盃');
   await a.getByRole('button',{name:'清除搜尋',exact:true}).click();
   assert.equal(await search(a).inputValue(),'');
+  await a.getByRole('button',{name:'查看完成度'}).click();
+  await a.locator('a[href="#trophies/grade-%E9%87%91"]').click();
+  await a.waitForURL('**/#trophies/grade-%E9%87%91');
+  await a.waitForFunction(()=>document.querySelector('select[data-view="category"]')?.value==='金');
+  await a.locator('.checklist-mobile').first().waitFor();
   await go(a,'roadmap/r01');
   await a.locator('#chapter-select').waitFor();
   for (const hash of ['roadmap/r01','collection/poogies','collection/books','collection/area-1','quests','monsters/m039','monsties/monstie-glavenus','eggs/m039','party','endgame/floor-50','trophies','sources']) {
     await go(a,hash);
     await noOverflow(a);
+    assert.equal(await a.locator('input[data-value="counters"]').count(),0);
   }
   await go(a,'party');
   await a.getByRole('button',{name:'填入候選至空位'}).click();
