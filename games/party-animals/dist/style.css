@@ -80,7 +80,7 @@ button:hover:not(:disabled) { border-color:var(--accent); background:#fff6eb; }
 button.primary,.primary-link { background:var(--accent-dark); color:white; border:1px solid var(--accent-dark); border-radius:7px; padding:8px 12px; font-weight:650; }
 button.primary:hover:not(:disabled),.primary-link:hover { background:#63250f; }
 .primary-link { text-decoration:none; display:inline-flex; align-items:center; min-height:40px; }
-.controls,.toolbar,.chips { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+.controls,.toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
 .toolbar { padding:10px 0; }
 .toolbar label,.form-grid label:not(.check) { display:grid; gap:4px; font-size:14px; min-width:0; }
 .toolbar input[type=search] { width:min(100%,280px); }
@@ -89,11 +89,6 @@ button.primary:hover:not(:disabled),.primary-link:hover { background:#63250f; }
 form .controls,.panel > .controls { margin-top:10px; }
 .form-grid input,.form-grid select { width:100%; }
 .form-grid .check input { width:19px; }
-.chip { padding:3px 8px; border-radius:99px; background:#f7efe4; color:#5b4232; font-size:12px; }
-.chip.gold { background:#fbe7aa; color:#584309; }
-.chip.silver { background:#eaecef; color:#42494e; }
-.chip.bronze { background:#f3dfd4; color:#633628; }
-.chip.yes { background:#e1f1e6; color:var(--ok); }
 .warning { color:#6b3018; border-left:3px solid #c76c33; background:#fff3e1; padding:9px 12px; border-radius:4px; }
 summary { cursor:pointer; }
 details > summary { padding:8px 0; font-weight:650; }
@@ -135,14 +130,12 @@ details > summary { padding:8px 0; font-weight:650; }
 .trophy-icon.silver { color:#565e69; }
 .trophy-icon.bronze { color:#904b35; }
 .trophy-metric { font-variant-numeric:tabular-nums; }
-.planner-frame,.map-frame { scroll-padding-top:40px; }
+.planner-frame,.map-frame,.mission-frame { scroll-padding-top:40px; }
 .checklist-group th { position:static; background:var(--paper); color:var(--accent-dark); }
 .checklist-group th .meta { margin-inline-start:6px; font-weight:400; }
 .trophy-record:focus-within > .trophy-row { background:#fff6eb; }
 .trophy-detail td { padding:10px 14px; background:var(--paper); }
 .trophy-detail p { margin:0 0 5px; }
-.section-list { margin-top:20px; }
-.section-list + .section-list { margin-top:24px; }
 .sources { display:flex; flex-wrap:wrap; gap:7px 13px; margin:7px 0 0; font-size:13px; }
 .notice { position:fixed; z-index:12; bottom:14px; left:max(16px,calc(var(--gc-sidebar) + 16px)); right:16px; width:max-content; max-width:calc(100% - var(--gc-sidebar) - 32px); display:flex; align-items:center; flex-wrap:wrap; gap:8px; border:1px solid var(--line); border-radius:10px; padding:8px 12px; background:#fffaf2; box-shadow:0 3px 20px #47351e24; font-size:14px; }
 dialog { border:1px solid var(--line); color:var(--ink); background:var(--paper); }
@@ -166,7 +159,6 @@ dialog::backdrop { background:#33231566; }
   .workspace-bar { gap:5px !important; }
   .hero { gap:10px; }
   .item-head { grid-template-columns:minmax(0,1fr); gap:0; }
-  .item-head > .chips { margin-left:27px; }
   .toolbar > label { flex:1 1 min(130px,100%); }
   .toolbar input[type=search] { width:100%; }
   .panel,.record,.stage { padding:11px; }
@@ -181,7 +173,7 @@ dialog::backdrop { background:#33231566; }
   .trophy-table .trophy-action button { min-height:44px; min-width:44px; }
   .trophy-row .trophy-condition,.trophy-row .trophy-metric { grid-column:1 / -1; padding:0 10px 3px 56px; font-size:var(--gc-type-meta); }
   .trophy-row .trophy-metric { padding-bottom:8px; color:var(--muted); }
-  :is(.planner-frame,.map-frame) .trophy-row :is(.trophy-condition,.trophy-metric) { padding-inline-start:37px; }
+  :is(.planner-frame,.map-frame,.mission-frame) .trophy-row :is(.trophy-condition,.trophy-metric) { padding-inline-start:37px; }
   .stage-goals tbody { display:block; }
   .stage-goals .trophy-row .trophy-condition { padding:0 10px 8px 37px; }
   .stage-goals .trophy-row .trophy-condition:empty { display:none; }

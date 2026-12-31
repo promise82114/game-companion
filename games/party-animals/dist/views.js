@@ -5,7 +5,6 @@ export const titles={home:'首頁',roadmap:'時程 Roadmap',trophies:'獎盃列�
 export const h = value => String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export const selected = (a,b) => a===b?' selected':'';
 export const checked = value => value?' checked':'';
-export const chip = (text,kind='') => '<span class="chip '+kind+'">'+h(text)+'</span>';
 export const name = item => h(item.nameZh)+'<small lang="en">'+h(item.nameEn)+'</small>';
 export const button = (text,action,id='',classes='') => '<button type="button" class="'+classes+'" data-action="'+action+'" data-id="'+h(id)+'">'+h(text)+'</button>';
 export const link = (route,text,id='') => '<a href="#'+route+(id?'/'+encodeURIComponent(id):'')+'">'+h(text)+'</a>';
@@ -34,15 +33,6 @@ const search = (value,text='搜尋名稱或條件') => '<label>'+h(text)+'<input
 const statusSelect = value => viewSelect('取得狀態','status',[['open','尚未取得'],['all','全部'],['done','已取得']],value);
 const clear = () => button('清除搜尋與篩選','clear');
 const empty = view => '<div class="panel"><p>目前沒有符合條件的項目。</p>'+(view.status==='open'?button('查看已取得','show-done'):'')+' '+clear()+'</div>';
-function grouped(list,key,render){
-  const groups = new Map();
-  for(const item of list){
-    const group=key(item);
-    if(!groups.has(group)) groups.set(group,[]);
-    groups.get(group).push(item);
-  }
-  return [...groups].map(([group,items])=>'<section class="section-list"><h2>'+h(group)+'</h2><div class="list">'+items.map(render).join('')+'</div></section>').join('');
-}
 const targetBanner = (route,target) => target?'<p class="warning">目前以連結定位指定項目。 '+link(route,'查看完整清單')+'</p>':'';
 const sectionLink = (a,text) => link('planner',text,a.id);
 
@@ -163,16 +153,6 @@ export function trophies(state,view){
 function achievementEstimate(item){
   return item.estimatedRange?'估計 '+item.estimatedRange:'';
 }
-function achievementCard(state,item){
-  const row=progress(state,item.id),estimate=achievementEstimate(item);
-  return '<article class="record" id="'+item.id+'"><h3>'+check(name(item),'achievements',item.id,row.obtained)+'</h3>'+
-    '<p>'+h(item.requirementZh)+'</p>'+(item.methodZh?'<p class="instruction-text">'+h(item.methodZh)+'</p>':'')+
-    '<div class="chips">'+chip(item.modeConstraint)+chip(scope[item.scope])+(item.urgent?chip('留意時間窗口'):'')+(item.updateId!=='base'?chip('更新 '+item.updateId):'')+'</div>'+
-    (estimate?'<p class="meta">'+h(estimate)+'</p>':'')+
-    '<div class="controls">'+sectionLink(item,'查看'+titles.planner)+
-    (item.trophyId?link('trophies','對應 PSN 獎盃',item.trophyId):'')+'</div>'+refs(item.sourceIds)+'</article>';
-}
-
 function plannerRow(state,item,view){
   const row=progress(state,item.id),estimate=achievementEstimate(item);
   const condition=item.trophyId||item.mapId?item.requirementZh:item.modeConstraint+' · '+scope[item.scope];
@@ -230,13 +210,32 @@ export function mapView(state,view){
       '<div class="panel"><p>沒有符合搜尋的地圖或成就。</p>'+clearSearch+'</div>');
 }
 
+function missionRow(state,item,view){
+  const notes=[
+    scope[item.scope],achievementEstimate(item),
+    item.urgent?'留意時間窗口':'',item.updateId!=='base'?'更新 '+item.updateId:''
+  ].filter(Boolean);
+  return checklistRow(item,view,{
+    group:'achievements',value:progress(state,item.id).obtained,label:item.nameZh+'・遊戲內已取得',
+    condition:item.requirementZh,metric:h(item.modeConstraint),
+    details:(item.methodZh?'<p class="instruction-text">'+h(item.methodZh)+'</p>':'')+
+      '<p class="meta">'+h(notes.join(' · '))+'</p>'+
+      '<div class="controls">'+sectionLink(item,'查看'+titles.planner)+
+      (item.trophyId?link('trophies','對應 PSN 獎盃',item.trophyId):'')+'</div>'+refs(item.sourceIds)
+  });
+}
 export function missions(state,view){
   const categories=['實驗室','黑帆','荒島求生','卡丁車','太空危機','工廠危機'];
-  const list=candidates.filter(item=>categories.includes(item.category)&&visible(progress(state,item.id).obtained,view.status)&&found(item,view.query));
+  const rows=categories.flatMap(category=>{
+    const items=candidates.filter(item=>item.category===category&&visible(progress(state,item.id).obtained,view.status)&&found(item,view.query));
+    if(!items.length)return [];
+    const heading='<tbody class="checklist-group"><tr><th scope="rowgroup" colspan="4">'+h(category)+'</th></tr></tbody>';
+    return [heading,...items.map(item=>missionRow(state,item,view))];
+  });
   return title('missions','實驗室第一輪通關、找畫像與石碑，第二輪再挑戰三星。黑帆和荒島先熟悉流程，以現版結算星級為準。危機模式先讀角色目標，房型與計入方式待核。')+
     '<p class="warning">黑帆雙人 Beast 通關後，請分別核對 Beast 與 Hard 或 Beast 兩個成就。卡丁車漂移以成功加速計次。</p>'+
     '<div class="toolbar">'+search(view.query)+statusSelect(view.status)+clear()+'</div>'+
-    (list.length?grouped(list,item=>item.category,item=>achievementCard(state,item)):empty(view));
+    (rows.length?checklistTable('任務成就清單','成就','模式',rows,'mission-frame'):empty(view));
 }
 export function sources(state){
   const p=settings(state);

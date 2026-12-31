@@ -304,8 +304,19 @@ try{
   await go(page,'home');
   await wait(page,'main','享受遊戲');
   await go(page,'missions');
-  await page.locator('#a-lab-welcome').waitFor();
-  assert.equal(await page.locator('main article').count(),22);
+  const lab=page.locator('.mission-frame #a-lab-welcome');
+  await lab.waitFor();
+  assert.equal(await page.locator('.mission-frame .trophy-row').count(),22);
+  assert.deepEqual(await page.locator('.mission-frame .checklist-group th').allTextContents(),
+    ['實驗室','黑帆','荒島求生','卡丁車','太空危機','工廠危機']);
+  assert.match(await lab.locator('.trophy-condition').textContent(),/The Lab/);
+  assert.equal(await lab.locator('.trophy-detail').isVisible(),false);
+  await lab.getByRole('button',{name:'歡迎來到派對・詳情'}).click();
+  await lab.locator('.trophy-detail').waitFor();
+  await assertTableWidth(page);
+  await page.locator('[type=search]').fill('Infinity And Beyond');
+  assert.equal(await page.locator('.mission-frame .trophy-row').count(),1);
+  assert.equal(await page.locator('.mission-frame .checklist-group th').textContent(),'太空危機');
 
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   await configure(mobile);
@@ -352,6 +363,9 @@ try{
   const missionRow=phone.locator('#'+missionId);
   await missionRow.waitFor();
   assert.equal(await phone.locator('main input[type=number], main [data-counter]').count(),0);
+  await missionRow.getByRole('button',{name:'飛向無限・詳情'}).click();
+  await missionRow.locator('.trophy-detail').waitFor();
+  assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth),390);
   await checkItem(phone,missionId).check();
   await missionRow.waitFor({state:'detached'});
   await go(phone,'planner/'+missionId);
