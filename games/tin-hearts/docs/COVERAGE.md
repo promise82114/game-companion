@@ -13,7 +13,7 @@
 |導航單元／地標|操作|SVG|出口／本段目標|主要來源|
 |---|---:|---:|---|---|
 |L1 打開第一個兵箱|2|0|1|ta3、iig1、video|
-|L2 兩插點的三種路線|4|3|1|ta3、iig1、video|
+|L2 兩插點的三種路線|4|3|1|ta3、iig1、video、strategist-guide|
 |L3 固定塊與時鐘|2|0|3|ta3、iig1、video|
 |L4 遠距操作與Helen相片|2|1|4|ta3、iig1、video|
 |L5 四個固定插點|2|0|5|ta3、iig1、video|

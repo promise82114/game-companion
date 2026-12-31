@@ -78,15 +78,23 @@ export function enrichGuide(levels,checks,trophies,sources){
  const locations={1:'床旁鼓跳到高處木架；雞在架上的球拍旁。先在床上城堡困住普通隊伍，再讓自由兵走鼓支路，踢後回到床與城堡。',2:'戲偶舞台的鼓→氣球，飛往棋盤旁椅子；雞在椅上。踢完藉同一段氣球回到桌面主線。',3:'綠沙發背後；氣球上沙發，落到靠牆背面，踢後返回沙發坐墊再走主線。',4:'落地鐘頂；鋼琴氣球配合豎琴旁風車，把自由兵吹到鐘頂。踢完返回鋼琴／風車桌，垃圾桶支路另做。',5:'起始士兵箱背後；先讓普通兵在城堡等待，再以自由兵繞過箱背踢雞，返回飛船操舵路。',7:'供能機右側的牆上木架；沿漆罐、尺與梯爬高，到架上後先踢，再跳回供能桌。',8:'中央平台的書堆上；自由兵乘船到橋右桌後，先沿書堆取雞，再飛往出口雙炮台。',9:'兩座供能機之間、末段閥門旁的架上；停壓機後先踢，再回氣球／鼓主線。',11:'第一房間、自由兵城堡右側的書架上；先困住普通隊伍，沿自由兵登架支路取雞，回到船與尺橋。',12:'出口門旁桌面木箱頂；以氣球到桌，雞在門左側，踢後返回桌面普通隊伍。'};
  for(const [n,locator] of Object.entries(locations)){const c=checks.find(c=>c.id==='th.chicken.'+n.padStart(2,'0'));c.locator=locator;c.coverage='source-located';c.sourceIds.push('psthc');}
  const strategies=[
-  ['先右後左','拿起左側黃色方向塊，保持初始面向，插到右插點。放行士兵；等他越過左插點，再暫停，把黃色塊搬回左插點。','士兵由左點改向進出口；重新進教學才做下一解。'],
-  ['原插點翻面','保留黃色塊在左插點。讓士兵向上方箱子走並撞箱折返；立即暫停，拿起黃色塊，按方向鍵上兩次翻面，放回原插點。','折返的士兵碰翻面的塊，直接走向出口。'],
-  ['翻面後換到右點','保留黃色塊在左插點，先讓士兵折返回起始箱的方向；暫停後拿起黃色塊，按方向鍵上兩次翻面，再插到右插點。','返回的士兵由右插點改向出口；三次各以進洞成功驗收。']
+  ['解法一：先右後左','① 先讓士兵走到上方寶箱，拿到能搬木塊的能力。把留在路上的士兵收回起始兵箱。\n② 拿起左插點的黃色T形塊，左右轉到能插進右插點，再放兵。\n③ 等士兵越過空的左插點，立刻把塊拿起，轉到能插回左插點的角度並放下。','士兵碰左點的木塊轉向鼠洞，走進去才算完成。'],
+  ['解法二：上下翻，再左右轉，放回左點','① 重播到雙插點，先解鎖搬木塊。收兵後保留黃塊在左點，再放兵。\n② 等士兵碰到左點黃塊、轉向上方寶箱，趁他還沒折返回左點，拿起黃塊。\n③ 上下翻兩格，再左右轉兩格，對準原本的左插點放回。面向桌面看，斜面應朝右。','看折返的士兵碰到黃塊後轉向鼠洞。如果往回走或走偏，收兵再核對斜面。'],
+  ['解法三：先擺右點，再放兵','① 重播、解鎖搬木塊後，把路上的士兵收回起始兵箱。\n② 士兵還在箱內時，拿起左點原始姿勢的黃塊，上下翻兩格，再左右轉到能插入右點。Xbox 成就攻略的參考是向左轉一格。\n③ 插好右點再放兵。','士兵會走過右點，直接到鼠洞。若撞木塊掉頭，先收兵再核對右點擺法。']
  ];
  const l2=levels[1];l2.landmarks='同一黃色方向塊、左右兩個固定插點、上方箱子與出口；Extended Tutorial 首個路徑題。';
- operations(l2.phases[0],strategies.map(([title,action,expected],i)=>[title,action,expected,'1:30',i===0?['S 左插點黃色塊','① 搬到右插點','士兵越過左點','② 暫停搬回左點','E 出口']:['S 起始箱','等待士兵折返','暫停：上鍵 ×2 翻面',i===1?'回原左插點':'改放右插點','E 出口']]));
+ const strategyRoutes=[
+  ['轉到能插入右點 → 放兵','越過左點 → 轉回左點','進鼠洞'],
+  ['左點放兵 → 轉向上方寶箱','上下翻兩格 → 左右轉兩格','原左插點，斜面朝右 → 進鼠洞'],
+  ['先把士兵收回箱','上下翻兩格 → 左右轉到右點能放','先放右點 → 開箱讓士兵直走']
+ ];
+ const timeControl='這題先用正常速度。解法二、三的轉動格數依 Xbox 來源；PS5 請用畫面上的翻轉／旋轉提示，核對插點與走向。';
+ const recovery='擺錯或錯過時機就用起始兵箱收兵，再照該解法的起始擺法放兵。要做下一解，先確認本次已進鼠洞，再回書房重播。';
+ operations(l2.phases[0],strategies.map(([title,action,expected],i)=>[title,action,expected,'1:30',strategyRoutes[i]]));
+ l2.phases[0].operations.forEach(step=>Object.assign(step,{timeControl,fallback:recovery,sourceIds:['video','ta3','strategist-guide']}));
  l2.phases[0].action='以下三種解法分三次重播完成；不要把同一次中途倒帶的三次擺法當成三次已通關。先做解法一，第一次抵達書房就用製造機重播另外兩解。';
- l2.phases[1].action='在書房角落的 Marvelous Fabricator 選 Extended Tutorial，重播至這個雙插點場景。按照上一段的解法二、三各完成一次；每次看到士兵進洞才記錄。晚期重播前先保護主機遊戲存檔。';
- strategies.forEach(([title,action,expected],i)=>Object.assign(checks.find(c=>c.id==='th.strategy.0'+(i+1)),{locator:title,action,verify:expected,recovery:'面向有誤就暫停倒帶到碰塊前；重新以黃色塊的碰撞面和投影確認。完整進洞後再重播下一解。',coverage:'source-located',sourceIds:['psthc','video','ta3']}));
+ l2.phases[1].action='到書房角落的紅色製造機（Marvelous Fabricator），選擇設定檔，再選「重播序章」（Replay Prologue）→「完整教學」（Extended Tutorial）。回到雙插點場景後做解法二。進鼠洞完成後，回書房用同一路徑重播解法三。晚期重播前先保護主機遊戲存檔。';
+ strategies.forEach(([title,action,expected],i)=>Object.assign(checks.find(c=>c.id==='th.strategy.0'+(i+1)),{locator:title,action,verify:expected,recovery,coverage:'source-located',sourceIds:['video','ta3','strategist-guide']}));
  const l=levels[50];l.landmarks='前廳娃娃屋→二樓走廊左臥室→走廊盡頭鋼琴音樂室→粉紅臥室；自由兵另去一樓餐廳啟動跑步機。';
  l.videoTime='5:58:03';l.videoPrecision='本關起點；各操作另有事件時間戳';l.exitTarget=18;l.exitNote='娃娃屋累計18/18；來源進L51時已12/18，本關最後一批6名。不要要求起始箱一次出18兵；分流供能及複製後依最終累計驗收。';
  l.sourceIds=['video','ta7','psthc'];l.gaps=['路線已補至娃娃屋18/18；台灣PS5安裝build與實際跳盃仍未實機驗收。'];

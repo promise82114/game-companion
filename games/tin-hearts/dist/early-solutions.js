@@ -12,7 +12,7 @@ export function enrichEarly(levels,trophies,operations){
  ]]);l.exitTarget=1;l.exitNote='首個開箱教學為1名士兵；下一個黃色T塊雙插點才是三解題。';
  levels[1].videoTime='3:58';levels[1].sourceLabels.push('完整影片序章首題，3:58–9:35');
  const strategyTimes=['8:54','5:16','6:57'];levels[1].phases[0].operations.forEach((p,i)=>{p.videoTime=strategyTimes[i];p.videoUrl='https://www.youtube.com/watch?v=h1Vh9Iw8rwI&t='+strategyTimes[i].split(':').reduce((a,v)=>a*60+Number(v),0)+'s';});
- levels[1].exitTarget=1;levels[1].exitNote='每種方法均讓1名士兵進洞；看見右上存檔圖示完成後才Restart下一解。三種方法共用同一題，不合計成3名出口。';
+ levels[1].exitTarget=1;levels[1].exitNote='每種解法各讓1名士兵進洞。確認完成後回書房，從紅色製造機重播完整教學再做下一解。';
  l=set(3,'固定塊與時鐘','同桌T形、三角形木塊及兩個鼓；寶箱解鎖桌上時鐘。這不是Helen相片房。','9:35',[[
   ['先取T塊與三角塊','把可選T塊放到同形狀插點，使出箱兵轉向鼓；三角塊接鼓後落點，將兵導向發光寶箱。固定插點只有相同底形才可落下，先用投影確認沒有直走桌緣。','士兵撞開寶箱，出現時鐘能力。','9:43'],
   ['觸碰時鐘後完成三兵出口','選取寶箱能力，再選桌上時鐘，使用快轉讓餘隊通過已排好的固定塊路徑。第一兵未走通前維持正常速度。','來源11:33明說出口3/3；確認三兵均進洞。','11:00']

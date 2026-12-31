@@ -5,6 +5,8 @@ export function reviewContent(levels,operations){
  const split=(n,from,to,index)=>{const l=levels[n-1],a=l.phases[from-1],b=l.phases[to-1];b.operations=a.operations.splice(index);b.operations.forEach((op,i)=>op.number=i+1);b.action='接續前段，依下面操作完成；原段落與操作ID保持相容。';b.expected=b.operations.at(-1).expected;};
  split(6,1,2,1);split(30,1,2,3);split(32,2,3,3);split(33,2,3,2);
  const replay=levels[1].phases[1];operations(replay,[[replay.title,replay.action,'解法二、三各完整進洞，核對Strategist；重播不代清遊戲內提示或主章進度。','19:20']]);
+ const firstStrategy=levels[1].phases[0].operations[0];
+ Object.assign(replay.operations[0],{timeControl:'每次確認士兵進洞後才回書房重播。',fallback:firstStrategy.fallback});
  for(const n of [28,35,38]){const l=levels[n-1],p=l.phases[0];operations(p,[[p.title,p.action,p.expected,l.videoTime]]);}
  const garden=levels[22];
  garden.exitRule='普通隊伍及自由兵全部返回起點風磨';

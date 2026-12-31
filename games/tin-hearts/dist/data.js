@@ -10,6 +10,7 @@ export const acts=[
  {id:'act4',title:'第四幕・救贖',start:49,end:52,limit:3}
 ];
 export const sources=[
+ ['strategist-guide','TrueAchievements・序章三解轉動與時機','https://www.trueachievements.com/a392033/strategist-achievement','Xbox 參考：上下翻與左右轉是兩個動作；PS5 實際按鍵未實機核對。'],
  ['spec','使用者研究規格','../../../tin-hearts_GAME_COMPANION_SPEC.md','研究交接；未實機；影片時間為進關索引'],
  ['ps5','Exophase PS5 獎盃','https://www.exophase.com/game/tin-hearts-psn-2/trophies/','PS5 清單；不能證明台灣目前 build 已修復'],
  ['twstore','台灣 PlayStation Store・PS5 商品辨識','https://store.playstation.com/zh-hant-tw/product/HP5249-PPSA15719_00-0942113618876530','官方商品頁：PS5 Standard Edition，發行商 GAME SOURCE ENTERTAINMENT，發售日2023-09-27；支援繁中等五種螢幕語言。商品ID HP5249-PPSA15719_00-0942113618876530（PPSA15719）不是安裝build，也不能證明Enlightened已修復或對應哪一套獎盃清單。','2026-12-16'],

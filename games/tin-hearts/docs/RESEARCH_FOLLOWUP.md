@@ -1,5 +1,9 @@
 > 歷史研究流水，保留當時缺口與修正；目前交付、來源限制及計數請以 [IMPLEMENTATION.md](IMPLEMENTATION.md) 和 [COVERAGE.md](COVERAGE.md) 為準。
 
+## 序章雙插點三解重新核對
+
+依玩家實際卡關回報，對照 [序章流程](https://www.trueachievements.com/game/tin-hearts/walkthrough/3) 與 [Strategist 詳解](https://www.trueachievements.com/a392033/strategist-achievement)。解法一需旋轉對準左右插點；解法二在士兵轉向上方寶箱後、折返到左點之前，上下翻兩格再水平轉兩格，放回左點；解法三先收兵，翻轉與水平旋轉後先放右點，才開箱放兵。已同步修正操作文、查漏文字、圖解和重播說明。旋轉格數由 Xbox 攻略交叉核對，PS5 確切按鍵與本輪跳盃仍未實機驗證。
+
 ## 2026-12-16：L23 與台灣 PS5／Enlightened 補查
 
 - **可確認的台灣商品身分**：[台灣 PlayStation Store](https://store.playstation.com/zh-hant-tw/product/HP5249-PPSA15719_00-0942113618876530) 明列 PS5 Standard Edition、GAME SOURCE ENTERTAINMENT、2023-09-27 發售；螢幕語言含繁中、簡中、英文、日文、韓文。URL 商品 ID 為 `HP5249-PPSA15719_00-0942113618876530`，其中應用程式識別碼為 `PPSA15719`。這項已加入攻略來源頁。
