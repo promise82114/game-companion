@@ -365,7 +365,7 @@ try{
   await checkItem(phone,'a-level-50').check();
   await wait(phone,'#planner-count','已勾 1 / 115');
   assert.equal(await phone.locator('.planner-frame .trophy-row').count(),116);
-  const phonePages=['home','roadmap/R06','planner','trophies','maps/gator-valley','missions','sources'];
+  const phonePages=['home','roadmap/R06','planner','trophies','maps/gator-valley','room','missions','sources'];
   await go(phone,'roadmap/R06');
   await phone.locator('#R06 .stage-header [data-check=steps]').waitFor();
   await phone.locator('#R06 [data-check=trophies][data-id=t-fight-everywhere]').waitFor();
@@ -414,6 +414,71 @@ try{
   await checkItem(phone,'t-level-50').waitFor();
   assert.equal(await checkItem(phone,'t-level-50').isChecked(),true);
 
+  const roomContext=await browser.newContext({viewport:{width:1440,height:950},acceptDownloads:true});
+  await configure(roomContext);
+  const party=await roomContext.newPage();
+  party.on('pageerror',error=>errors.push(error.message));
+  await go(party,'room');
+  await saved(party);
+  const roster=party.getByRole('group',{name:'本次參與者'});
+  for(const nickname of ['合成甲','合成乙']){
+    await party.getByLabel('隊員暱稱').fill(nickname);
+    await party.getByRole('button',{name:'新增隊員'}).click();
+    await roster.getByRole('checkbox',{name:nickname}).waitFor();
+  }
+  const alpha=party.locator('[data-room-player]').filter({hasText:'合成甲'});
+  await alpha.locator('.room-player-handle').dragTo(party.locator('[data-drop-team=two]'));
+  await party.locator('[data-drop-team=two] [data-room-player]').filter({hasText:'合成甲'}).waitFor();
+  const scopedGoal=party.locator('.room-goal').filter({has:party.locator('[aria-controls="detail-'+testId+'"]')});
+  await scopedGoal.getByRole('button',{name:/詳情/}).click();
+  await scopedGoal.locator('.room-goal-detail').waitFor();
+  await scopedGoal.getByRole('checkbox',{name:'合成甲'}).check();
+  await scopedGoal.getByRole('checkbox',{name:'合成甲'}).waitFor({state:'detached'});
+  assert.equal(await scopedGoal.getByRole('checkbox',{name:'合成乙'}).isChecked(),false);
+  await party.locator('[data-view=roomPlayer]').selectOption({label:'合成甲'});
+  await party.locator('[data-view=status]').selectOption('done');
+  assert.equal(await party.locator('.room-goal').count(),1);
+  await party.locator('[data-view=roomMap]').selectOption('gator-valley');
+  assert.equal(await party.locator('.room-goal').count(),0);
+  await party.locator('[data-view=roomMap]').selectOption('ichiban');
+  await scopedGoal.getByRole('checkbox',{name:'合成甲'}).waitFor();
+  await roster.getByRole('checkbox',{name:'合成甲'}).uncheck();
+  await alpha.waitFor({state:'detached'});
+  await roster.getByRole('checkbox',{name:'合成甲'}).check();
+  await party.locator('[data-drop-team=waiting] [data-room-player]').filter({hasText:'合成甲'}).waitFor();
+  await party.setViewportSize({width:390,height:844});
+  await party.getByLabel('移動 合成甲 到隊伍').selectOption('one');
+  await party.locator('[data-drop-team=one] [data-room-player]').filter({hasText:'合成甲'}).waitFor();
+  assert.equal(await party.evaluate(()=>document.documentElement.scrollWidth),390);
+  await party.reload();
+  await party.locator('[data-drop-team=one] [data-room-player]').filter({hasText:'合成甲'}).waitFor();
+  await scopedGoal.getByRole('checkbox',{name:'我',exact:true}).check();
+  await scopedGoal.getByRole('checkbox',{name:'我',exact:true}).waitFor({state:'detached'});
+  await go(party,'planner/'+testId);
+  await checkItem(party,testId).waitFor();
+  assert.equal(await checkItem(party,testId).isChecked(),true);
+  await party.locator('#open-backup').click();
+  const roomDownload=party.waitForEvent('download');
+  await party.locator('#export-progress').click();
+  const roomExport=JSON.parse(await fs.readFile(await (await roomDownload).path(),'utf8'));
+  const exportedPlayers=Object.values(roomExport.progress.settings);
+  assert.equal(exportedPlayers.find(player=>player.name==='合成甲').obtained[testId],true);
+  assert.equal(exportedPlayers.find(player=>player.name==='合成乙').obtained[testId],undefined);
+  await go(phone,'room');
+  await phone.locator('#open-backup').click();
+  await fileImport(phone,JSON.stringify(roomExport));
+  await confirmable(phone).waitFor();
+  await confirmable(phone).getByRole('checkbox',{name:'套用 好友開房 合成甲'}).waitFor();
+  const roomRecovery=phone.waitForEvent('download');
+  await phone.locator('#download-recovery').click();
+  await roomRecovery;
+  await phone.locator('#backup-confirmed').check();
+  await phone.locator('#apply-backup').click();
+  await confirmable(phone).waitFor({state:'detached'});
+  await phone.locator('[data-drop-team=one] [data-room-player]').filter({hasText:'合成甲'}).waitFor();
+  await phone.getByLabel('移動 合成甲 到隊伍').selectOption('three');
+  await phone.locator('[data-drop-team=three] [data-room-player]').filter({hasText:'合成甲'}).waitFor();
+
   const blocked=await browser.newContext();
   await configure(blocked);
   await blocked.addInitScript(()=>{
@@ -435,7 +500,7 @@ try{
   await saved(fault);
   assert.equal(await checkItem(fault,'t-level-50').isChecked(),true);
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({passed:true,geometry:dimensions.map(row=>row[0]),mobilePages:phonePages.length,checks:'portal, roadmap, trophy table, planner, map lookup, retired links, legacy recovery, persistence, storage failure'}));
+  console.log(JSON.stringify({passed:true,geometry:dimensions.map(row=>row[0]),mobilePages:phonePages.length,checks:'portal, roadmap, trophy table, planner, map lookup, room roster and teams, retired links, legacy recovery, persistence, storage failure'}));
 }catch(error){
   console.error(JSON.stringify({url:page.url(),errors,body:(await page.locator('body').innerText()).slice(0,700)}));
   throw error;

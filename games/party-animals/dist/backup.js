@@ -1,6 +1,7 @@
 import data from './catalog.js';
 import {achievements,applyEdits,collectionFields,diff,gameId,groups,localFields,parseBackup,stageIds,trophyIds,xpFields} from './model.js';
 import {h} from './views.js';
+import {isRoomPlayer} from './room-model.js';
 
 const $=id=>document.getElementById(id);
 const backup=$('backup-dialog'), compare=$('compare-dialog'), file=$('import-file'), saved=$('backup-confirmed'), apply=$('apply-backup');
@@ -38,6 +39,7 @@ function knownOnlyReset(current){
   next.weeks={};
   next.custom={};
   for(const id of [...Object.keys(collectionFields),...Object.keys(xpFields),...Object.keys(localFields),'reading','encounters','profile'])delete next.settings[id];
+  for(const id of Object.keys(next.settings).filter(isRoomPlayer))delete next.settings[id];
   return next;
 }
 export function setupBackup(store,onApplied){
@@ -82,9 +84,15 @@ export function setupBackup(store,onApplied){
       $('download-recovery').textContent=reset?'下載重設前備份':'下載本機與來源原文備份';
       $('differences').innerHTML='<p>'+edits.length+' 筆差異。勾選要套用的紀錄，下載復原備份後再確認。</p>'+
         (edits.length?'<div class="delta"><table><thead><tr><th scope="col">選擇</th><th scope="col">紀錄</th><th scope="col">此裝置</th><th scope="col">套用後</th></tr></thead><tbody>'+
-        edits.map((edit,index)=>'<tr><td><input class="pick" type="checkbox" value="'+index+'" checked aria-label="套用 '+h(groupNames[edit.group]+' '+edit.id)+'"></td>'+
-          '<td>'+h(groupNames[edit.group])+'<br>'+h(data.achievements.find(a=>a.id===edit.id)?.nameZh||data.trophies.find(t=>t.id===edit.id)?.nameZh||edit.id)+'</td>'+
-          '<td>'+h(previewText(edit.before))+'</td><td>'+h(previewText(edit.after))+'</td></tr>').join('')+'</tbody></table></div>':'');
+        edits.map((edit,index)=>{
+          const roomPlayer=edit.group==='settings'&&isRoomPlayer(edit.id);
+          const group=roomPlayer?'好友開房':groupNames[edit.group];
+          const label=roomPlayer?edit.after?.name??edit.before?.name??edit.id:
+            data.achievements.find(a=>a.id===edit.id)?.nameZh||data.trophies.find(t=>t.id===edit.id)?.nameZh||edit.id;
+          return '<tr><td><input class="pick" type="checkbox" value="'+index+'" checked aria-label="套用 '+h(group+' '+label)+'"></td>'+
+            '<td>'+h(group)+'<br>'+h(label)+'</td>'+
+            '<td>'+h(previewText(edit.before))+'</td><td>'+h(previewText(edit.after))+'</td></tr>';
+        }).join('')+'</tbody></table></div>':'');
       saved.checked=false;
       saved.disabled=true;
       say('',compare);

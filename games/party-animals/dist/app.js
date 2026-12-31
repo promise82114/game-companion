@@ -3,18 +3,20 @@ import data from './catalog.js';
 import {applyEdits,diff,fresh,gameId,keyFor,prefix,progress,revert,stageIds,validateProgress} from './model.js';
 import {home,link,mapView,missions,planner,roadmap,sources,titles,trophies} from './views.js';
 import {setupBackup} from './backup.js';
+import {addRoomPlayer,setRoomAttendance,setRoomObtained,setRoomTeam} from './room-model.js';
+import {room} from './room.js';
 
 const $=id=>document.getElementById(id);
 const main=$('main'), menu=$('menu');
 const stageShortcuts=$('roadmap-shortcuts');
 stageShortcuts.innerHTML=data.stages.map(stage=>'<li>'+link('roadmap',stage.title,stage.id)+'</li>').join('');
-const pages={home,roadmap,trophies,planner,maps:mapView,missions,sources};
+const pages={home,roadmap,trophies,planner,maps:mapView,room,missions,sources};
 const retiredRoutes={weekly:'t-keep-on-keeping-on',custom:'t-fight-everywhere'};
 const newView=(target,page)=>({target,query:'',status:page==='planner'||page==='maps'?'all':'open',category:'',
-  roadStage:'',openStages:new Map(),openDetails:new Map()});
+  roadStage:'',roomPlayer:'',openStages:new Map(),openDetails:new Map()});
 const historyEntries=[];
 let state=fresh(), route='home', view=newView(''), ready=false, saving=false, pendingRefresh=false;
-let retry=null;
+let retry=null, draggedPlayer='';
 const store=createStore({gameId,storagePrefix:prefix,fresh,validateProgress,exportSyncState:false}, {clone:value=>structuredClone(value)}, ()=>refresh());
 
 function say(message,again=null){
@@ -53,20 +55,23 @@ $('undo').onclick=async()=>{
 
 function identity(element){
   if(!element||!main.contains(element))return null;
-  for(const key of ['check','view','action']){
+  for(const key of ['check','view','action','team','field']){
     if(element.dataset[key])return {key,value:element.dataset[key],id:element.dataset.id};
   }
   return null;
 }
 function render(preserve=false,{resetTable=false,pinFocus=false}={}){
+  draggedPlayer='';
   const focused=document.activeElement, marker=preserve?identity(focused):null;
   const oldChecks=marker?.key==='check'?[...main.querySelectorAll('[data-check="'+marker.value+'"]:not(:disabled)')]:[];
   const oldIndex=oldChecks.indexOf(focused);
+  const rosterDraft=preserve?$('room-name')?.value:undefined;
   const selection=focused?.type==='search'?[focused.selectionStart,focused.selectionEnd]:null;
   let top=window.scrollY;
   const focusTop=pinFocus&&marker?focused.getBoundingClientRect().top:null;
   const tableTop=resetTable?0:main.querySelector('.trophy-frame')?.scrollTop;
   main.innerHTML=pages[route](state,view);
+  if(rosterDraft!==undefined&&$('room-name'))$('room-name').value=rosterDraft;
   stageShortcuts.hidden=route!=='roadmap';
   for(const a of $('navigation').querySelectorAll('a')){
     if(a.hash==='#'+route)a.setAttribute('aria-current','page');
@@ -216,6 +221,17 @@ function resetView(){
   else render(true,{resetTable:true});
 }
 document.addEventListener('submit',event=>{
+  const roster=event.target.closest('[data-form="room-player"]');
+  if(roster){
+    event.preventDefault();
+    const nickname=roster.elements.namedItem('name').value;
+    const id='room-player:'+crypto.randomUUID();
+    edit(next=>addRoomPlayer(next,id,nickname),state,{onSaved:()=>{
+      const input=$('room-name');
+      if(input?.value===nickname)input.value='';
+    }});
+    return;
+  }
   const form=event.target.closest('[data-form="profile"]');
   if(!form)return;
   event.preventDefault();
@@ -226,6 +242,12 @@ document.addEventListener('submit',event=>{
 function filters(input){
   if(route==='maps'&&input.dataset.view==='map'){
     location.hash=input.value?'maps/'+input.value:'maps';
+    return;
+  }
+  if(route==='room'&&input.dataset.view==='roomMap'){
+    view.target=input.value;
+    window.history.replaceState(null,'','#room/'+encodeURIComponent(input.value));
+    render(true);
     return;
   }
   view[input.dataset.view]=input.value;
@@ -244,11 +266,18 @@ main.addEventListener('compositionend',event=>{
 const checkActions={
   achievements(next,id,value){patchAchievement(next,id,{obtained:value});},
   steps(next,id,value){next.steps[id]=value;},
-  trophies(next,id,value){next.trophies[id]=value;}
+  trophies(next,id,value){next.trophies[id]=value;},
+  'room-attendance':setRoomAttendance,
+  'room-achievements'(next,id,value){
+    const [player,achievement]=id.split('|');
+    setRoomObtained(next,player,achievement,value);
+  }
 };
+const moveRoomPlayer=(id,team)=>edit(next=>setRoomTeam(next,id,team));
 main.addEventListener('change',event=>{
   const input=event.target;
   if(input.matches('select[data-view]'))filters(input);
+  if(input.dataset.team==='room')moveRoomPlayer(input.dataset.id,input.value);
   if(input.dataset.check){
     const {check,id}=input.dataset,value=input.checked;
     const activeView=view;
@@ -259,6 +288,38 @@ main.addEventListener('change',event=>{
       }
     });
   }
+});
+
+main.addEventListener('dragstart',event=>{
+  const player=event.target.closest('[data-room-player]');
+  if(!player)return;
+  draggedPlayer=player.dataset.roomPlayer;
+  event.dataTransfer.effectAllowed='move';
+  event.dataTransfer.setData('text/plain',player.querySelector('strong').textContent);
+});
+main.addEventListener('dragover',event=>{
+  const team=event.target.closest('[data-drop-team]');
+  if(!draggedPlayer||!team)return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect='move';
+  team.dataset.dropActive='';
+});
+main.addEventListener('dragleave',event=>{
+  const team=event.target.closest('[data-drop-team]');
+  if(team&&!team.contains(event.relatedTarget))delete team.dataset.dropActive;
+});
+main.addEventListener('drop',event=>{
+  const team=event.target.closest('[data-drop-team]');
+  if(!draggedPlayer||!team)return;
+  event.preventDefault();
+  delete team.dataset.dropActive;
+  const player=draggedPlayer;
+  draggedPlayer='';
+  moveRoomPlayer(player,team.dataset.dropTeam);
+});
+main.addEventListener('dragend',()=>{
+  draggedPlayer='';
+  for(const team of main.querySelectorAll('[data-drop-active]'))delete team.dataset.dropActive;
 });
 
 const actions={

@@ -1,7 +1,7 @@
 import data from './catalog.js';
 import {achievementGroups,achievements,candidates,goal,progress,settings,totals} from './model.js';
 
-export const titles={home:'首頁',roadmap:'時程 Roadmap',trophies:'獎盃列表',planner:'遊戲成就清單',maps:'地圖與賽前速查',missions:'任務與技巧',sources:'來源與設定'};
+export const titles={home:'首頁',roadmap:'時程 Roadmap',trophies:'獎盃列表',planner:'遊戲成就清單',maps:'地圖與賽前速查',room:'好友開房',missions:'任務與技巧',sources:'來源與設定'};
 export const h = value => String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export const selected = (a,b) => a===b?' selected':'';
 export const checked = value => value?' checked':'';
@@ -27,7 +27,7 @@ const found = (item,query) => match(query,item.id,item.nameEn,item.nameZh,item.c
 const visible = (value,status) => status==='all'||(status==='done'?Boolean(value):!value);
 const options = (items,current) => items.map(([value,text])=>'<option value="'+h(value)+'"'+selected(value,current)+'>'+h(text)+'</option>').join('');
 export const selectField = (label,field,items,current) => '<label>'+h(label)+'<select name="'+field+'">'+options(items,current)+'</select></label>';
-const viewSelect = (label,field,items,current,id='') => '<label>'+h(label)+'<select'+(id?' id="'+h(id)+'"':'')+
+export const viewSelect = (label,field,items,current,id='') => '<label>'+h(label)+'<select'+(id?' id="'+h(id)+'"':'')+
   ' data-view="'+field+'">'+options(items,current)+'</select></label>';
 const search = (value,text='搜尋名稱或條件') => '<label>'+h(text)+'<input type="search" data-view="query" value="'+h(value)+'" autocomplete="off"></label>';
 const statusSelect = value => viewSelect('取得狀態','status',[['open','尚未取得'],['all','全部'],['done','已取得']],value);
@@ -44,7 +44,8 @@ export function home(state){
   const cards=[['roadmap','現在要玩什麼','先看 '+focus.title+'。',focus.id],
     ['trophies','獎盃列表','查閱取得條件並核對實際跳盃。'],
     ['maps','地圖與賽前速查','按地圖查看條件，遊戲內解鎖後直接勾選。'],
-    ['planner',titles.planner,'按全獎盃必做、優先推薦及較難項目查看與勾選。']];
+    ['planner',titles.planner,'按全獎盃必做、優先推薦及較難項目查看與勾選。'],
+    ['room',titles.room,'安排參與者與隊伍，按地圖查看各人的成就缺項。']];
   return '<header class="hero"><div><h1>猛獸派對 PS5 全獎盃攻略</h1><p class="lead">從第一次上線到 PSN 28/28。先查看遊戲內的週任務倒數，再把地圖、等級和好友場一起累積。</p></div><div class="hero-mark" aria-hidden="true">'+emblem+'</div></header>'+
     '<section class="metrics" aria-label="個人進度">'+
     stat('PSN 實得',t.earned+' / 28','4 金、11 銀、13 銅',[t.earned,28])+
@@ -58,7 +59,7 @@ export function home(state){
       link('roadmap',next?'前往下一步':'回顧畢業核對',focus.id)+'</div>')+'</section>';
 }
 
-const detailButton = (item,open) => '<button type="button" data-action="trophy-detail" data-id="'+item.id+
+export const detailButton = (item,open) => '<button type="button" data-action="trophy-detail" data-id="'+item.id+
   '" aria-controls="detail-'+item.id+'" aria-expanded="'+open+'" aria-label="'+h(item.nameZh)+'・詳情">詳情</button>';
 const stageHasGoals = (stage,state) => stage.trophyIds.some(id=>!state.trophies[id])||
   stage.achievementIds.some(id=>!progress(state,id).obtained);

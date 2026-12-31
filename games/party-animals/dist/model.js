@@ -1,4 +1,5 @@
 import catalog from './catalog.js';
+import {validateRoom} from './room-model.js';
 
 export const gameId = 'party-animals';
 export const prefix = 'game-companion.party-animals.';
@@ -81,6 +82,7 @@ export function validateProgress(state) {
   if(state.settings.encounters!==undefined) require(object(state.settings.encounters)&&Object.values(state.settings.encounters).every(value=>
     object(value)&&optional(value.appear,v=>int(v,1,100))&&optional(value.win,v=>int(v,1,100))),'地圖估時計數格式不符。');
   if(state.settings.reading!==undefined) require(str(state.settings.reading,120),'閱讀位置格式不符。');
+  validateRoom(state);
 }
 
 export const progress = (state,id) => state.achievements[id] || {};
