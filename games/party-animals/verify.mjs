@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import data from './dist/catalog.js';
+import {roomGuides} from './dist/room-guides.js';
 import {achievementGroups,applyEdits,candidates,diff,fresh,mapKey,parseBackup,revert,totals,validateProgress} from './dist/model.js';
 import {addRoomPlayer,roomObtained,roomRoster,selfId,setRoomAttendance,setRoomObtained,setRoomTeam} from './dist/room-model.js';
 
@@ -97,6 +98,8 @@ assert.equal(original.steps.R01,true);
 assert.equal(original.steps.R00,undefined);
 assert.throws(()=>revert(original,changes,1),/撤銷已停止/);
 const room=fresh();
+assert.deepEqual(new Set(Object.keys(roomGuides)),new Set(data.maps.flatMap(map=>map.achievementIds.slice(1))));
+assert.ok(Object.values(roomGuides).every(([roles,steps,floor])=>roles&&steps&&(floor===undefined||[2,3].includes(floor))));
 const guest='room-player:11111111-2222-4333-8444-555555555555';
 const roomGoal=data.maps[0].achievementIds[0];
 addRoomPlayer(room,guest,'合成隊員');

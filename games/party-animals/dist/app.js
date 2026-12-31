@@ -12,7 +12,7 @@ const stageShortcuts=$('roadmap-shortcuts');
 stageShortcuts.innerHTML=data.stages.map(stage=>'<li>'+link('roadmap',stage.title,stage.id)+'</li>').join('');
 const pages={home,roadmap,trophies,planner,maps:mapView,room,missions,sources};
 const retiredRoutes={weekly:'t-keep-on-keeping-on',custom:'t-fight-everywhere'};
-const newView=(target,page)=>({target,query:'',status:page==='planner'||page==='maps'?'all':'open',category:'',
+const newView=(target,page)=>({target,query:'',status:['planner','maps','room'].includes(page)?'all':'open',category:'',
   roadStage:'',roomPlayer:'',openStages:new Map(),openDetails:new Map()});
 const historyEntries=[];
 let state=fresh(), route='home', view=newView(''), ready=false, saving=false, pendingRefresh=false;

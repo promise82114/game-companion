@@ -59,8 +59,8 @@ export function home(state){
       link('roadmap',next?'前往下一步':'回顧畢業核對',focus.id)+'</div>')+'</section>';
 }
 
-export const detailButton = (item,open) => '<button type="button" data-action="trophy-detail" data-id="'+item.id+
-  '" aria-controls="detail-'+item.id+'" aria-expanded="'+open+'" aria-label="'+h(item.nameZh)+'・詳情">詳情</button>';
+export const detailButton = (item,open,label='詳情') => '<button type="button" data-action="trophy-detail" data-id="'+item.id+
+  '" aria-controls="detail-'+item.id+'" aria-expanded="'+open+'" aria-label="'+h(item.nameZh+'・'+label)+'">'+h(label)+'</button>';
 const stageHasGoals = (stage,state) => stage.trophyIds.some(id=>!state.trophies[id])||
   stage.achievementIds.some(id=>!progress(state,id).obtained);
 function stageGoals(label,items,group,state,view){
