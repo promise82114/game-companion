@@ -1,16 +1,15 @@
-import catalog from './catalog.js';
 import {createStore} from '../../shared/roadmap-store.js';
-import {achievements,applyEdits,assign,candidates,collectionFields,diff,eligibility,fresh,gameId,keyFor,localFields,mapKey,
-  prefix,progress,recommend,revert,settings,validateProgress,xpFields} from './model.js';
-import {button,h,home,mapView,missions,num,planner,roadmap,recommendationPreview,
+import {achievements,applyEdits,candidates,diff,eligibility,fresh,gameId,keyFor,
+  prefix,progress,recommend,revert,settings,validateProgress} from './model.js';
+import {h,home,mapView,missions,num,planner,roadmap,recommendationPreview,
   selectField,sources,textField,titles,trophies} from './views.js';
-import {custom,customForm,settingsEdits,taskForm,weekForm,weekly} from './trackers.js';
 import {setupBackup} from './backup.js';
 
 const $=id=>document.getElementById(id);
 const main=$('main'), menu=$('menu'), tool=$('tool-dialog'), toolBody=$('tool-body');
-const pages={home,roadmap,trophies,planner,maps:mapView,weekly,custom,missions,sources};
-const newView=target=>({target,query:'',status:'open',category:'',planFilter:'',vote:['','',''],closedStages:new Set(),openStages:new Set(),overviewOpen:null});
+const pages={home,roadmap,trophies,planner,maps:mapView,missions,sources};
+const retiredRoutes={weekly:'t-keep-on-keeping-on',custom:'t-fight-everywhere'};
+const newView=target=>({target,query:'',status:'open',category:'',planFilter:'',vote:['','',''],closedStages:new Set(),openStages:new Set(),openTrophies:new Map(),overviewOpen:null});
 const historyEntries=[];
 let state=fresh(), route='home', view=newView(''), ready=false, saving=false, pendingRefresh=false;
 let toolModel=null, retry=null;
@@ -53,18 +52,21 @@ function identity(element){
   }
   return null;
 }
-function render(preserve=false){
+function render(preserve=false,{resetTable=false}={}){
   const focused=document.activeElement, marker=preserve?identity(focused):null;
   const oldChecks=marker?.key==='check'?[...main.querySelectorAll('[data-check="'+marker.value+'"]:not(:disabled)')]:[];
   const oldIndex=oldChecks.indexOf(focused);
   const selection=focused?.type==='search'?[focused.selectionStart,focused.selectionEnd]:null;
   const top=window.scrollY;
+  const tableTop=resetTable?0:main.querySelector('.trophy-frame')?.scrollTop;
   main.innerHTML=pages[route](state,view);
   for(const a of $('navigation').querySelectorAll('a')){
     if(a.hash==='#'+route)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
   if(!preserve)return;
+  const table=main.querySelector('.trophy-frame');
+  if(table&&tableTop!==undefined)table.scrollTop=tableTop;
   if(marker){
     const matches=[...main.querySelectorAll('[data-'+marker.key+']')];
     const match=matches.find(el=>el.dataset[marker.key]===marker.value&&el.dataset.id===marker.id);
@@ -78,7 +80,12 @@ function render(preserve=false){
   window.scrollTo({top,behavior:'instant'});
 }
 function readRoute(initial=false){
-  const [page,target='']=location.hash.slice(1).split('/');
+  let [page,target='']=location.hash.slice(1).split('/');
+  if(Object.hasOwn(retiredRoutes,page)){
+    target=retiredRoutes[page];
+    page='trophies';
+    window.history.replaceState(null,'','#trophies/'+target);
+  }
   const next=Object.hasOwn(pages,page)?page:'home';
   let id='';
   try{id=decodeURIComponent(target);}catch{}
@@ -176,7 +183,7 @@ function resetView(){
   const target=route==='maps'?view.target:'';
   view=newView(target);
   if(route!=='maps'&&location.hash.includes('/'))location.hash=route;
-  else render(true);
+  else render(true,{resetTable:true});
 }
 function openTool(title,markup,details={}){
   $('tool-title').textContent=title;
@@ -186,41 +193,7 @@ function openTool(title,markup,details={}){
 }
 $('close-tool').onclick=()=>tool.close();
 
-const countFields={collection:collectionFields,xp:xpFields,local:localFields};
-function updateCounters(next,values){
-  for(const [key,value] of Object.entries(values))assign(next.settings,key,value);
-}
 function need(condition,message){if(!condition)throw Error(message);}
-function updateWeek(next,id,fields){
-  const key=id||crypto.randomUUID(), before=next.weeks[key];
-  const startAt=fields.get('startAt')+'+08:00',endAt=fields.get('endAt')+'+08:00';
-  const taskTotal=Number(fields.get('taskTotal'));
-  need(taskTotal>=(before?.tasks.length||0),'任務總數不得少於已登錄的任務。');
-  const unchanged=before&&Date.parse(before.startAt)===Date.parse(startAt)&&Date.parse(before.endAt)===Date.parse(endAt)&&before.taskTotal===taskTotal;
-  next.weeks[key]={...before,startAt,endAt,taskTotal,sourceOfReset:fields.get('sourceOfReset').trim(),tasks:before?.tasks||[],allConfirmed:Boolean(unchanged&&before.allConfirmed)};
-}
-function updateTask(next,id,fields){
-  const [weekId,taskId]=id.split('/');
-  const week=next.weeks[weekId], tasks=week.tasks;
-  const existing=tasks.find(task=>task.id===taskId);
-  const current=Number(fields.get('current')),target=Number(fields.get('target'));
-  need(current<=target,'目前數值不得超過目標。');
-  const task={...existing,id:taskId||crypto.randomUUID(),title:fields.get('title').trim(),current,target,done:fields.has('done')};
-  const index=tasks.findIndex(row=>row.id===task.id);
-  if(index===-1)tasks.push(task);else tasks[index]=task;
-  week.allConfirmed=false;
-}
-function updateCustom(next,id,fields){
-  const map=catalog.maps.find(map=>map.id===fields.get('known'));
-  const mapName=map?.nameZh||fields.get('mapName').trim();
-  const mapId=mapKey(mapName);
-  need(mapId,'請選擇地圖或輸入遊戲內地圖名稱。');
-  const people=Number(fields.get('people')),win=fields.has('win'),confirmed=fields.has('confirmed');
-  need(!confirmed || win&&people>=7,'確認計入前須獲勝，且結算至少有 7 名真人。');
-  const key=id||crypto.randomUUID();
-  const previous=next.custom[key];
-  next.custom[key]={...previous,mapId,mapName,room:fields.get('room').trim(),people,win,confirmed,playedAt:previous?.playedAt||new Date().toISOString()};
-}
 function verifyEligibility(next,id,fields){
   const eligible=fields.get('eligible');
   const version=fields.get('version').trim();
@@ -243,13 +216,16 @@ const formActions={
       gameCount:fields.get('gameCount')===''?null:Number(fields.get('gameCount')),
       gameTotal:fields.get('gameTotal')===''?null:Number(fields.get('gameTotal'))};
   },
-  week:updateWeek,task:updateTask,custom:updateCustom,eligibility:verifyEligibility,
+  eligibility:verifyEligibility,
   batch(next,id,fields){batch(next,fields);},
   rates(next,id,fields){
-    const values=settingsEdits(fields,{appear:[1,100],win:[1,100]});
     next.settings.encounters??={};
     const rates={...next.settings.encounters[id]};
-    for(const [key,value] of Object.entries(values))assign(rates,key,value);
+    for(const key of ['appear','win']){
+      const value=fields.get(key);
+      if(value==='')delete rates[key];
+      else rates[key]=Number(value);
+    }
     next.settings.encounters[id]=rates;
   }
 };
@@ -259,10 +235,7 @@ document.addEventListener('submit',event=>{
   event.preventDefault();
   const action=form.dataset.form, id=form.dataset.id||'', fields=new FormData(form);
   const close=tool.contains(form), base=close?toolModel.base:state;
-  edit(next=>{
-    if(Object.hasOwn(countFields,action))updateCounters(next,settingsEdits(fields,countFields[action]));
-    else formActions[action](next,id,fields);
-  },base,{close});
+  edit(next=>formActions[action](next,id,fields),base,{close});
 });
 
 function filters(input){
@@ -277,7 +250,7 @@ function filters(input){
     view.target='';
     window.history.replaceState(null,'','#'+route);
   }
-  render(true);
+  render(true,{resetTable:true});
 }
 main.addEventListener('input',event=>{
   if(event.target.matches('[type=search][data-view]')&&!event.isComposing)filters(event.target);
@@ -288,14 +261,7 @@ main.addEventListener('compositionend',event=>{
 const checkActions={
   achievements(next,id,value){patchAchievement(next,id,{obtained:value});},
   steps(next,id,value){next.steps[id]=value;},
-  trophies(next,id,value){next.trophies[id]=value;},
-  task(next,id,value){
-    const [weekId,taskId]=id.split('/');
-    const week=next.weeks[weekId];
-    week.tasks.find(task=>task.id===taskId).done=value;
-    if(!value)week.allConfirmed=false;
-  },
-  'week-confirm'(next,id,value){next.weeks[id].allConfirmed=value;}
+  trophies(next,id,value){next.trophies[id]=value;}
 };
 main.addEventListener('change',event=>{
   const input=event.target;
@@ -319,7 +285,13 @@ main.addEventListener('change',event=>{
 
 const actions={
   clear:resetView,
-  'show-done'(){view.status='done';render(true);},
+  'show-done'(){view.status='done';render(true,{resetTable:true});},
+  'trophy-detail'(id,button){
+    const open=button.getAttribute('aria-expanded')!=='true';
+    view.openTrophies.set(id,open);
+    button.setAttribute('aria-expanded',String(open));
+    document.getElementById('detail-'+id).hidden=!open;
+  },
   bookmark(id){edit(next=>{next.settings.reading=id;},state,{message:'已記為首頁續讀位置。'});},
   plan(id){edit(next=>{
     const item=achievements.get(id),row=progress(next,id);
@@ -363,31 +335,11 @@ const actions={
     openTool('這張圖的估時','<p>遇到率以所有快速對戰為分母，勝率只以實際進場的該圖場次計。留白沿用整體估計。</p>'+
       '<form data-form="rates" data-id="'+id+'"><div class="form-grid">'+num('遇到率（%）','appear',rates.appear,1,100)+
       num('進到此圖的勝率（%）','win',rates.win,1,100)+'</div><div class="controls"><button class="primary">儲存地圖估時</button></div></form>');
-  },
-  'week-edit'(id){openTool(id?'編輯週期':'新增週期',weekForm(id,state.weeks[id]));},
-  'week-remove'(id){
-    openTool('移除這個週期','<p>此週的任務會一併移除。移除後可用撤銷恢復。</p>'+button('確認移除','week-delete',id,'primary'));
-  },
-  'week-delete'(id){edit(next=>{delete next.weeks[id];},toolModel.base,{close:true});},
-  'task-edit'(id){
-    const [weekId,taskId]=id.split('/');
-    const task=state.weeks[weekId].tasks.find(row=>row.id===taskId);
-    openTool(task?'編輯週任務':'新增週任務',taskForm(id,task));
-  },
-  'task-remove'(id){
-    const [weekId,taskId]=id.split('/');
-    edit(next=>{
-      const week=next.weeks[weekId];
-      week.tasks=week.tasks.filter(task=>task.id!==taskId);
-      week.allConfirmed=false;
-    },toolModel.base,{close:true});
-  },
-  'custom-edit'(id){openTool(id?'編輯自訂房結算':'記錄自訂房結算',customForm(id,state.custom[id]));},
-  'custom-remove'(id){edit(next=>{delete next.custom[id];},toolModel.base,{close:true});}
+  }
 };
 document.addEventListener('click',event=>{
   const target=event.target.closest('[data-action]');
-  if(target&&Object.hasOwn(actions,target.dataset.action))actions[target.dataset.action](target.dataset.id);
+  if(target&&Object.hasOwn(actions,target.dataset.action))actions[target.dataset.action](target.dataset.id,target);
   const summary=event.target.closest('[data-stage] > summary');
   if(summary&&!event.target.closest('label,input')){
     const stage=summary.parentElement;

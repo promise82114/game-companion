@@ -31,7 +31,7 @@ assert.ok(modules.length>0);assert.equal(new Set(modules.map(m=>m.gameId)).size,
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let html=await fs.readFile(path.join(root,'portal/index.html'),'utf8');
 const presentation={
- 'party-animals':{kind:'roadmap',features:['28 座 PS5 獎盃','115 候選的 92 成就規劃','19 張地圖速查與自訂勝場紀錄']},
+ 'party-animals':{kind:'roadmap',features:['28 座 PS5 獎盃','115 候選的 92 成就規劃','19 張地圖賽前速查']},
  'dynasty-warriors-origins':{kind:'roadmap',features:['PS5 本篇 44 座與 DLC 12 座','逐章攻略、改命與收藏查漏','研究預覽，逐項標記資料缺口']},
  'tails-noir':{kind:'roadmap',features:['27座PS5本體獎盃','三輪章節路線與TC動態分流','35張對話卡與獨立條件核對']},
  'tin-hearts':{kind:'roadmap',features:['逐關文字解答與原創SVG','L44兩配置／L51跨房路線','30盃、全員及雞查漏']},

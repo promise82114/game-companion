@@ -82,9 +82,14 @@ rows(section('### 5.4','### 5.5')).forEach(([id,nameEn,requirementZh],i) => achi
   coOp:true,modeConstraint:'危機模式 · 有效房型待核',sourceIds:['S2','S13','S15','S19']
 }));
 const stageNames = '確認版本與遊玩條件|實驗室通關與探索|啟動三週任務|好友組隊與快速對戰|黑帆與荒島求生|Classic 地圖與賽前投票|七人私房與分割畫面|領取獎勵與補等級|補到 92 項成就|確認全獎盃'.split('|');
-const stageRoutes = ['sources','missions','weekly','trophies','missions','maps','custom','weekly','planner','trophies'];
+const stageRoutes = ['sources','missions','trophies','trophies','missions','maps','trophies','trophies','planner','trophies'];
+const stageActions = {
+  R02:'在遊戲內確認週任務與重置倒數。先完成 4 項，再在同一週清完全部。每週結束前回遊戲核對，累計三次連續全清。',
+  R06:'私房先安排 7–8 名真人並保留至結算。先贏一張測試圖並核對遊戲內是否計入，再替換不同地圖、輪流安排隊伍，直到遊戲確認 20 勝。可順做觀戰投擲與頒獎台；分割畫面和修改設定杯另依獎盃條件完成。',
+  R07:'邊玩邊領等級、成就及週任務獎勵。在遊戲內查看目前等級、已解鎖的角色、造型和頭像。若等級落後，繼續快速對戰；自訂 XP 可能有每日上限。'
+};
 const stages = rows(section('## 3.','## 4.')).map(([time,actions,warnings],i) => ({
-  id:time.split(' / ')[0],time:time.split(' / ')[1],title:stageNames[i],actions,warnings,route:stageRoutes[i],
+  id:time.split(' / ')[0],time:time.split(' / ')[1],title:stageNames[i],actions:stageActions[time.split(' / ')[0]]||actions,warnings,route:stageRoutes[i],
   achievementIds: i===1?achievements.filter(a=>a.category==='實驗室').map(a=>a.id):i===4?achievements.filter(a=>['黑帆','荒島求生'].includes(a.category)).map(a=>a.id):[],
   trophyIds:[[],[],['週任務'],['好友組隊','快速對戰'],[],[],['自訂房','頒獎台'],['等級與收藏'],['總結'],[]][i].flatMap(category=>trophies.filter(t=>t.category===category).map(t=>t.id)),
   sourceIds:[['S17','S7'],['S11'],['S5'],['S5','S18'],['S10'],['S2','S5'],['S8','S16','S18'],['S5','S9'],['S4','S18'],['S18']][i]

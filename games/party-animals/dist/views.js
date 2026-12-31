@@ -1,7 +1,7 @@
 import data from './catalog.js';
-import {achievements,candidates,eligibility,goal,mapMinutes,planned,progress,rankItem,settings,totals,validCustomMaps,weekStreak} from './model.js';
+import {achievements,candidates,eligibility,goal,mapMinutes,planned,progress,rankItem,settings,totals} from './model.js';
 
-export const titles={home:'首頁',roadmap:'時程 Roadmap',trophies:'PS5 獎盃',planner:'92 成就規劃器',maps:'地圖與賽前速查',weekly:'每週、等級與收藏',custom:'約團與自訂房',missions:'任務與技巧',sources:'來源與設定'};
+export const titles={home:'首頁',roadmap:'時程 Roadmap',trophies:'獎盃列表',planner:'92 成就規劃器',maps:'地圖與賽前速查',missions:'任務與技巧',sources:'來源與設定'};
 export const h = value => String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export const selected = (a,b) => a===b?' selected':'';
 export const checked = value => value?' checked':'';
@@ -50,22 +50,19 @@ const targetBanner = (route,target) => target?'<p class="warning">目前以連�
 const sectionLink = (a,text) => link('planner',text,a.id);
 
 export function home(state){
-  const t=totals(state),w=weekStreak(state),maps=validCustomMaps(state).size,profile=settings(state);
+  const t=totals(state),profile=settings(state);
   const savedStage=data.stages.find(stage=>stage.id===state.settings.reading);
   const next=data.stages.find(stage=>!state.steps[stage.id]);
   const focus=next||data.stages.at(-1);
   const emblem=document.querySelector('.brand svg')?.outerHTML||'';
   const cards=[['roadmap','現在要玩什麼','先看 '+focus.title+'，或續讀上次的位置。',focus.id],
+    ['trophies','獎盃列表','查閱取得條件並核對實際跳盃。'],
     ['maps','選下一張地圖','用投票比較找出這場能補的成就。'],
     ['planner','打開 92 規劃器','核對已取得、可計入及可替換項目。']];
-  return '<header class="hero"><div><h1>猛獸派對 PS5 全獎盃攻略</h1><p class="lead">從第一次上線到 PSN 28/28。先記下每週倒數並確認能約到的同伴，再把地圖、等級和好友場一起累積。</p></div><div class="hero-mark" aria-hidden="true">'+emblem+'</div></header>'+
+  return '<header class="hero"><div><h1>猛獸派對 PS5 全獎盃攻略</h1><p class="lead">從第一次上線到 PSN 28/28。先查看遊戲內的週任務倒數，再把地圖、等級和好友場一起累積。</p></div><div class="hero-mark" aria-hidden="true">'+emblem+'</div></header>'+
     '<section class="metrics" aria-label="個人進度">'+
     stat('PSN 實得',t.earned+' / 28','4 金、11 銀、13 銅',[t.earned,28])+
     stat('可計入的成就',t.acquiredEligible+' / 92','差 '+Math.max(0,goal-t.acquiredEligible)+' 項 · 已得待核 '+t.acquiredUnknown,[t.acquiredEligible,92])+
-    stat('遊戲內手抄進度',profile.gameCount===null?'尚未填寫':profile.gameCount+' / 92',profile.gameTotal===null?'以 Platinum Animal 實際顯示為準':'遊戲內清單總量 '+profile.gameTotal)+
-    stat('連續週任務',Math.min(w.streak,3)+' / 3','最佳 '+w.best+' 週',[Math.min(w.streak,3),3])+
-    stat('動物等級',(state.settings.level??'—')+' / 100','和每週與地圖並行',[state.settings.level??0,100])+
-    stat('自訂房有效地圖',maps+' / 20',profile.teammates>=6?'可安排 7 人結算':'已約 '+profile.teammates+' 名同伴，結算需 7+ 真人',[Math.min(maps,20),20])+
     '</section><section><h2>接著去哪裡</h2><div class="actions-grid">'+cards.map(([route,label,detail,id])=>
       '<a class="action-card" href="#'+route+(id?'/'+id:'')+'"><strong>'+label+' →</strong><span>'+h(detail)+'</span></a>').join('')+
     '</div></section><section class="panel">'+(profile.goalMode==='casual'?
@@ -87,16 +84,39 @@ export function roadmap(state,view){
       refs(stage.sourceIds)+(state.steps[stage.id]?'':check('我已完成此階段','steps',stage.id,false))+'</div></details>').join('')+'</div>';
 }
 
+const trophyIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 1h8"/></svg>';
+function trophyRow(state,item,view,counts){
+  const id=item.id, open=view.openTrophies.get(id)??view.target===id;
+  const row=progress(state,item.achievementId);
+  const metric=item.achievementId==='a-platinum-animal'
+    ? link('planner',counts.acquiredEligible+' / 92 項已核可計入')
+    : link('planner',row.obtained?'遊戲內成就已取得':'核對遊戲內成就',item.achievementId);
+  return '<tbody role="rowgroup" class="trophy-record" id="'+id+'"><tr role="row" class="trophy-row"><td role="cell" class="trophy-name">'+
+    '<label class="check"><input type="checkbox" data-check="trophies" data-id="'+id+'" aria-label="'+
+    h(item.nameZh+'・'+item.grade+'盃・實際跳盃')+'"'+checked(state.trophies[id])+'>'+
+    '<span class="trophy-icon '+grade[item.grade]+'" title="'+item.grade+'盃">'+trophyIcon+'</span><span>'+name(item)+'</span></label></td>'+
+    '<td role="cell" class="trophy-condition">'+h(item.requirementZh)+'</td><td role="cell" class="trophy-metric">'+metric+'</td>'+
+    '<td role="cell" class="trophy-mobile">'+h(item.requirementZh)+'<div>'+metric+'</div></td>'+
+    '<td role="cell" class="trophy-action"><button type="button" data-action="trophy-detail" data-id="'+id+'" aria-controls="detail-'+id+
+    '" aria-expanded="'+open+'" aria-label="'+h(item.nameZh)+'・詳情">詳情</button></td></tr>'+
+    '<tr role="row" class="trophy-detail" id="detail-'+id+'"'+(open?'':' hidden')+'><td role="cell" colspan="5">'+
+    '<p class="instruction-text">'+h(item.methodZh)+'</p><p class="meta">估計 '+h(item.estimatedRange)+'</p>'+
+    refs(item.sourceIds)+'</td></tr></tbody>';
+}
 export function trophies(state,view){
   const list=data.trophies.filter(item=>view.target?view.target===item.id:
     visible(state.trophies[item.id],view.status)&&found(item,view.query)&&(!view.category||item.category===view.category));
+  const counts=totals(state), total=data.trophies.length;
   return title('trophies','共 28 座（4 金、11 銀、13 銅）。Platinum Animal 是金盃；各盃請在 PSN 實際解鎖後勾選。耗時均為估計，中文小標為本站參考譯名。')+
-    '<div class="metrics">'+stat('PSN 實得',totals(state).earned+' / 28')+'</div>'+targetBanner('trophies',view.target)+
-    '<div class="toolbar">'+search(view.query)+statusSelect(view.status)+viewSelect('分類','category',[['','全部'],...[...new Set(data.trophies.map(item=>item.category))].map(text=>[text,text])],view.category)+clear()+'</div>'+
-    (list.length?grouped(list,item=>item.category,item=>'<article class="record" id="'+item.id+'"><div class="item-head"><h3>'+
-      check(name(item),'trophies',item.id,state.trophies[item.id])+'</h3><div class="chips">'+chip(item.grade+'盃',grade[item.grade])+'</div></div>'+
-      '<p>'+h(item.requirementZh)+'</p><p class="instruction-text">'+h(item.methodZh)+'</p><p class="meta">估計 '+h(item.estimatedRange)+'</p>'+
-      '<div class="controls">'+sectionLink(achievements.get(item.achievementId),'核對遊戲內成就')+'</div>'+refs(item.sourceIds)+'</article>'):empty(view));
+    '<div class="metrics trophy-summary">'+stat('PS5 已跳盃',counts.earned+' / '+total,Math.round(counts.earned/total*100)+'%',[counts.earned,total])+'</div>'+
+    targetBanner('trophies',view.target)+
+    '<div class="toolbar">'+search(view.query)+viewSelect('跳盃狀態','status',[['open','未跳盃'],['all','全部'],['done','已跳盃']],view.status)+
+    viewSelect('分類','category',[['','全部'],...[...new Set(data.trophies.map(item=>item.category))].map(text=>[text,text])],view.category)+clear()+'</div>'+
+    (list.length?'<div class="trophy-frame" tabindex="0" role="region" aria-label="PS5 獎盃清單">'+
+      '<table role="table" class="trophy-table" aria-label="PS5 獎盃"><thead><tr><th scope="col">獎盃</th><th scope="col" class="trophy-condition">條件</th>'+
+      '<th scope="col" class="trophy-metric">追蹤進度</th><th scope="col" class="trophy-mobile">條件與追蹤進度</th>'+
+      '<th scope="col" class="trophy-action">詳情</th></tr></thead>'+list.map(item=>trophyRow(state,item,view,counts)).join('')+
+      '</table></div>':empty(view));
 }
 
 export function achievementCard(state,item,{planner=false,compact=false}={}){
@@ -220,7 +240,7 @@ export function sources(state){
     '<p class="meta">初始均以 10 分鐘、50% 勝率及 19 圖均勻遭遇作情境估計。可在地圖覆寫實測比率。各估時有重疊。</p></section>'+
     '<section class="panel"><h2>待查範圍</h2><ul><li>PS5 遊戲內清單、追加可計入的範圍與跳盃同步。Xbox 有含追加的 92 項案例，PlayStation 危機模式預告只證明模式存在。</li>'+
     '<li>自訂地圖及變體、房間設定與 AI 計數、觀戰擊暈跨場計數、拍照杯房型及人數。舊 Xbox 紀錄的 9 生存＋9 得分＋2 街機只能當找圖線索。</li>'+
-    '<li>現版週重置時間、週任務總數、三星精確門檻與 XP 曲線。請照遊戲倒數與結算抄錄。</li>'+
+    '<li>現版週重置時間、週任務總數、三星精確門檻與 XP 曲線。以遊戲內倒數及結算為準。</li>'+
     '<li>遊戲內官方繁中獎盃、地圖與成就名稱尚未逐項核實。本站以參考中文加原文顯示。</li></ul></section>'+
     '<section><h2>資料與外部攻略</h2><div class="list">'+data.sources.map(source=>'<article class="record"><h3>'+external(source,source.id+' · '+source.kind)+'</h3><p>'+h(source.note)+'</p></article>').join('')+'</div></section>';
 }

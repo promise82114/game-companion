@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import data from './dist/catalog.js';
-import {applyEdits,candidates,diff,fresh,mapKey,parseBackup,recommend,revert,totals,validCustomMaps,validateProgress,weekStreak} from './dist/model.js';
+import {applyEdits,candidates,diff,fresh,mapKey,parseBackup,recommend,revert,totals,validateProgress} from './dist/model.js';
 
 const generator=spawnSync(process.execPath,[fileURLToPath(new URL('./prepare-data.mjs',import.meta.url)),'--check'],{encoding:'utf8'});
 assert.equal(generator.status,0,generator.stderr);
@@ -32,6 +32,7 @@ for(const map of data.maps){
 }
 assert.equal(data.stages.length,10);
 for(const stage of data.stages){
+  assert.ok(!['weekly','custom'].includes(stage.route));
   assert.ok(stage.achievementIds.every(id=>achievementIds.has(id)));
   assert.ok(stage.trophyIds.every(id=>trophyIds.has(id)));
 }
@@ -59,13 +60,10 @@ delete state.achievements[entries[0].id].plan;
 const timestamp='2026-12-31T11:00:00+08:00';
 const rows=Array.from({length:20},(_,i)=>['test'+i,{mapId:'ichiban',mapName:i%2?'一番街':'Ichiban',room:'',people:7,win:true,confirmed:true,playedAt:timestamp}]);
 state.custom=Object.fromEntries(rows);
-assert.equal(validCustomMaps(state).size,1);
 state.custom.small={...state.custom.test0,mapName:'颱風',mapId:'typhoon',people:6,confirmed:false};
 state.custom.loss={...state.custom.small,mapName:'冬夜',mapId:'extra-冬夜',people:8,win:false};
 state.custom.pending={...state.custom.small,people:7};
-assert.equal(validCustomMaps(state).size,1);
 state.custom.pending.confirmed=true;
-assert.equal(validCustomMaps(state).size,2);
 state.custom.small.confirmed=true;
 assert.throws(()=>validateProgress(state),/至少 7/);
 state.custom.small.confirmed=false;
@@ -75,17 +73,14 @@ state.weeks={
   b:week('2026-12-17T00:00:00Z','2026-12-24T00:00:00Z'),
   c:week('2026-12-24T08:00:00+08:00','2026-12-31T08:00:00+08:00')
 };
-assert.equal(weekStreak(state,Date.parse('2026-12-30T08:00:00+08:00')).streak,3);
-assert.equal(weekStreak(state,Date.parse('2026-12-31T08:01:00+08:00')).streak,0);
-assert.equal(weekStreak(state,Date.parse('2026-12-31T08:01:00+08:00')).best,3);
 state.weeks.b.allConfirmed=false;
-assert.deepEqual(weekStreak(state,Date.parse('2026-12-30T08:00:00+08:00')),{streak:1,best:1});
 validateProgress(state);
 state.weeks.c.startAt='2026-12-23T08:00:00+08:00';
 assert.throws(()=>validateProgress(state),/重疊/);
 delete state.weeks.c;
 const fmt=progress=>JSON.stringify({gameId:'party-animals',schemaVersion:1,exportedAt:timestamp,dataVersion:'1.0.0',progress});
 assert.deepEqual(parseBackup(fmt(state)),state);
+assert.equal(totals(state).earned,0);
 assert.throws(()=>parseBackup(fmt(state).replace('"schema":1','"schema":1,"schema":1')),/重複/);
 assert.throws(()=>parseBackup(fmt({...state,schema:5})),/進度版本/);
 assert.deepEqual(parseBackup(fmt({...state,futureData:{key:42}})).futureData,{key:42});

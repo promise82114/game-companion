@@ -132,7 +132,7 @@ assert.equal(orochiData.stages.length,140);
 assert.ok((await fs.readFile(path.join(root,'index.html'),'utf8')).includes('href="games/musou-orochi-z/"'));
 
 const partyDir=path.join(root,'games/party-animals');
-for(const file of ['index.html','style.css','app.js','model.js','catalog.js','views.js','trackers.js','backup.js']){
+for(const file of ['index.html','style.css','app.js','model.js','catalog.js','views.js','backup.js']){
  const published=await fs.readFile(path.join(partyDir,file));
  assert.deepEqual(published,await fs.readFile(new URL('../games/party-animals/dist/'+file,import.meta.url)));
 }

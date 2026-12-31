@@ -10,7 +10,7 @@ export const stageIds = new Set(catalog.stages.map(item=>item.id));
 export const groups = ['achievements','trophies','steps','weeks','custom','settings'];
 export const defaults = {minutes:10, winRate:50, teammates:0, gameCount:null, gameTotal:null, version:'', goalMode:'all'};
 export const fresh = () => ({
-  gameId,schema:1,moduleVersion:'1.0.0',catalogVersion:catalog.dataVersion,revision:0,updatedAt:Date.now(),
+  gameId,schema:1,moduleVersion:'1.1.0',catalogVersion:catalog.dataVersion,revision:0,updatedAt:Date.now(),
   achievements:{},trophies:{},steps:{},weeks:{},custom:{},settings:{},keyRevision:{}
 });
 
@@ -22,6 +22,7 @@ const optional = (value,test) => value===undefined || test(value);
 const require = (condition,message) => { if(!condition) throw Error(message); };
 export const same = (a,b) => JSON.stringify(a)===JSON.stringify(b);
 export const settings = state => ({...defaults,...state.settings.profile});
+// Retired tracker records remain supported for backup and restore.
 export const collectionFields = {level:[1,100,'動物等級'],animals:[0,10000,'角色'],outfits:[0,10000,'造型'],avatars:[0,10000,'頭像']};
 export const xpFields = {sampleMatches:[1,1000,'樣本場數'],sampleXp:[1,1000000000,'樣本總 XP'],sampleMinutes:[1,100000,'樣本總分鐘'],remainingXp:[0,1000000000,'到 100 級剩餘 XP']};
 const localFields = {split:[0,2,'分割畫面自訂結算'],rules:[0,1,'修改規則後結算'],spectator:[0,5,'觀戰投擲擊暈'],podium:[0,1,'頒獎台擊暈'],photo:[0,1,'拍照時唯一站立']};
@@ -82,26 +83,6 @@ export function validateProgress(state) {
   if(state.settings.reading!==undefined) require(str(state.settings.reading,120),'閱讀位置格式不符。');
 }
 
-export function validCustomMaps(state){
-  return new Set(Object.values(state.custom).filter(row=>row.win&&row.people>=7&&row.confirmed).map(row=>row.mapId));
-}
-export function finishedWeek(week,now=Date.now()){
-  return Date.parse(week.startAt)<=now && week.allConfirmed && week.tasks.length===week.taskTotal && week.tasks.every(task=>task.done);
-}
-export function weekStreak(state,now=Date.now()){
-  const weeks=Object.values(state.weeks).filter(w=>Date.parse(w.startAt)<=now).sort((a,b)=>Date.parse(a.startAt)-Date.parse(b.startAt));
-  let streak=0,best=0,previousEnd=null;
-  for(const week of weeks){
-    const start=Date.parse(week.startAt),end=Date.parse(week.endAt);
-    if(start!==previousEnd) streak=0;
-    if(finishedWeek(week,now)) streak++;
-    else if(end<=now) streak=0;
-    best=Math.max(streak,best);
-    previousEnd=end;
-  }
-  if(previousEnd!==null&&now>previousEnd) streak=0;
-  return {streak,best};
-}
 export const progress = (state,id) => state.achievements[id] || {};
 export function eligibility(state,id){
   const row=progress(state,id), version=settings(state).version;
