@@ -23,7 +23,10 @@ const wrapper = (id,html,cl='row') => '<article class="'+cl+'" id="entry-'+esc(i
 const para = value => value?'<p>'+esc(value)+'</p>':'';
 const warning = value => value?'<p class="warning">'+esc(value)+'</p>':'';
 const labelFor = row => row.scope==='base'?categories[row.kind]||'本篇':scopeNames[row.scope];
-const iconFor = row => kindIcon(row.kind,esc(categories[row.kind]||{challenge:'究極挑戰',battle:'戰役',fate:'改命',trophy:'獎盃'}[row.kind]));
+const trophyTiers={bronze:'銅',silver:'銀',gold:'金',platinum:'白金'};
+const trophyTierLabel=row=>row.kind==='trophy'&&trophyTiers[row.tier]?trophyTiers[row.tier]+'獎盃':'';
+const iconFor = row => kindIcon(row.kind,esc(trophyTierLabel(row)||categories[row.kind]||
+  {challenge:'究極挑戰',battle:'戰役',fate:'改命',trophy:'獎盃'}[row.kind]),row.tier);
 const stageTitle = stage => (stage.chapter?'第 '+stage.chapter+' 章 · ':'')+(stage.route==='shared'?'':routeNames[stage.route]+' · ')+stage.title;
 const roadLink=(stage,target='')=>'#/'+(stage.scope==='visions'?'dlc':'roadmap')+'/'+stage.id+(target?'/'+target:'');
 const replayLink=(unit,target='')=>'#/roadmap/'+unit+(target?'/'+target:'');
@@ -557,7 +560,6 @@ function trophyGuide(row) {
 }
 function trophyPage(progress,route,filters) {
   const stats=trophyStats(progress);
-  const tier={bronze:'銅',silver:'銀',gold:'金',platinum:'白金'};
   const scope=route.unit==='visions'?'visions':'base';
   const rows=trophies.filter(row=>row.scope===scope&&row.id!==route.trophyCheck&&matches(progress,row,filters,route.target));
   const countersHtml='<nav class="summary trophy-scopes" aria-label="獎盃版本">'+
@@ -567,7 +569,7 @@ function trophyPage(progress,route,filters) {
     rows.map(row=>{
       const metric=trophyMetric(progress,row);
       return checklistRecord(row,route.target,{
-        name:checklistLabel(progress,row,'trophies','實際跳盃',{tier:tier[row.tier],original:row.nameEn}),
+        name:checklistLabel(progress,row,'trophies',trophyTierLabel(row)+'・實際跳盃',{original:row.nameEn}),
         fields:'<td class="collection-field trophy-condition">'+esc(row.objective)+'</td>'+
           '<td class="collection-field trophy-metric">'+(metric||'—')+'</td>',
         mobile:esc(row.objective)+(metric?' · '+metric:''),
@@ -695,11 +697,11 @@ export function collectionAddress(unit,value,detail) {
   return {unit:scope,collectionGroup:unit==='coin'?'coin':collectionGroupOf(unit),collectionKind:unit==='coin'?'':unit,target:value};
 }
 
-function checklistLabel(progress,row,group,status,{tier='',id=row.id,original=''}={}) {
+function checklistLabel(progress,row,group,status,{original=''}={}) {
   const originalName=original?'<small class="trophy-original" lang="en">'+esc(original)+'</small>':'';
-  return '<label class="check"><input type="checkbox" data-group="'+group+'" data-id="'+esc(id)+'" aria-label="'+
-    esc(row.nameZh+'・'+status)+'" '+(isChecked(progress,group,id)?'checked':'')+'>'+iconFor(row)+'<span>'+
-    esc(row.nameZh)+originalName+'</span>'+(tier?'<small class="trophy-tier">'+esc(tier)+'</small>':'')+'</label>';
+  return '<label class="check"><input type="checkbox" data-group="'+group+'" data-id="'+esc(row.id)+'" aria-label="'+
+    esc(row.nameZh+'・'+status)+'" '+(isChecked(progress,group,row.id)?'checked':'')+'>'+iconFor(row)+'<span>'+
+    esc(row.nameZh)+originalName+'</span></label>';
 }
 function checklistRecord(row,target,{name,fields,mobile,details,columns}) {
   const open=row.id===target;

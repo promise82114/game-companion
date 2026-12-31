@@ -142,7 +142,11 @@ main { padding: 6px 0 48px; min-width: 0; }
 .trophy-table th:first-child { width: 30%; }
 .trophy-table th:nth-child(2) { width: 39%; }
 .trophy-table th:nth-child(3) { width: auto; }
-.trophy-tier { color: var(--muted); flex: none; }
+.kind-icon[data-trophy-tier] { inline-size: 20px; block-size: 20px; }
+.kind-icon[data-trophy-tier="platinum"] { color: #396079; }
+.kind-icon[data-trophy-tier="gold"] { color: #79550e; }
+.kind-icon[data-trophy-tier="silver"] { color: #565e69; }
+.kind-icon[data-trophy-tier="bronze"] { color: #904b35; }
 .trophy-original { display: block; color: var(--muted); font-size: var(--gc-type-meta); font-weight: normal; }
 .trophy-metric { font-variant-numeric: tabular-nums; }
 .trophy-check-context { margin-block: 8px; }

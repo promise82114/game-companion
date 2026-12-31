@@ -29,10 +29,19 @@ const shapes = {
   fate:'<path d="M12 21v-7a5 5 0 0 0-5-5H4m3-3L4 9l3 3m5 3a6 6 0 0 1 6-6h2m-3-3 3 3-3 3"/>'
 };
 
+const trophyMarks = {
+  platinum:'<path d="m12 6 2.4 3-2.4 3-2.4-3z" fill="currentColor" stroke="none"/>',
+  gold:'<path d="m12 6 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/>',
+  silver:'<path d="M10.5 8h3m-3 2.5h3" stroke-width="1.25"/>',
+  bronze:'<circle cx="12" cy="9.5" r="1.4" fill="currentColor" stroke="none"/>'
+};
+
 export const hasKindIcon = kind => Object.hasOwn(shapes,kind);
-export function kindIcon(kind,label='') {
+export function kindIcon(kind,label='',tier='') {
   if (!hasKindIcon(kind)) return '';
-  return '<svg class="kind-icon" data-kind-icon="'+kind+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
+  const graded=kind==='trophy'&&Object.hasOwn(trophyMarks,tier);
+  return '<svg class="kind-icon" data-kind-icon="'+kind+'"'+(graded?' data-trophy-tier="'+tier+'"':'')+
+    ' viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
     'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" '+
-    (label?'role="img"><title>'+label+'</title>':'aria-hidden="true">')+shapes[kind]+'</svg>';
+    (label?'role="img"><title>'+label+'</title>':'aria-hidden="true">')+shapes[kind]+(graded?trophyMarks[tier]:'')+'</svg>';
 }
