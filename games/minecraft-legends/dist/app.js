@@ -85,6 +85,7 @@ function links(){
 const focusedKey=el=>[el.id,el.dataset.row,el.dataset.group,el.dataset.detailButton,el.dataset.criterion,el.getAttribute('href')].join('|');
 function paint({navigate=false,keepScroll=true,focusRow}={}){
  const active=document.activeElement,within=main.contains(active);
+ const focusedTarget=within&&active.id===state.route.target?active.id:null;
  const beforeRow=focusRow??active.closest?.('.record')?.id;
  const beforeRows=[...main.querySelectorAll('#results .record')].map(row=>row.id);
  const index=beforeRows.indexOf(beforeRow);
@@ -120,6 +121,10 @@ function paint({navigate=false,keepScroll=true,focusRow}={}){
  if(newFrame)newFrame.scrollTop=frame;
  let focusable;
  if(beforeRow&&focusRow)focusable=$(beforeRow)?.querySelector('input');
+ if(!focusable&&focusedTarget){
+  focusable=$(focusedTarget);
+  if(focusable)focusable.tabIndex=-1;
+ }
  if(within&&!focusable){
   const scope=beforeRow?$(beforeRow):main;
   focusable=[...scope?.querySelectorAll('input,select,button,a[href]')??[]].find(el=>focusedKey(el)===control);

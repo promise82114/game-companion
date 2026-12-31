@@ -45,6 +45,15 @@ async function screenshots(tab,name){
  }
 }
 try{
+ const deepLink=await open('#/roadmap/campaign/improvements');
+ assert.equal(await deepLink.evaluate(()=>document.activeElement.id),'improvements');
+ await deepLink.reload();
+ await status(deepLink,'本機進度已就緒');
+ assert.equal(await deepLink.evaluate(()=>document.activeElement.id),'improvements');
+ await deepLink.keyboard.press('Tab');
+ assert.equal(await deepLink.evaluate(()=>document.activeElement.dataset.row),'improvements');
+ await deepLink.close();
+
  await noSearch(page);
  assert.equal(await page.getByRole('heading',{name:'Minecraft 傳奇',level:1}).count(),1);
  assert.equal(await page.locator('[data-gc-sidebar]').evaluate(el=>el.getBoundingClientRect().width),244);
