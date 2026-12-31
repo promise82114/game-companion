@@ -73,13 +73,16 @@ function stageGoals(label,items,group,state){
   const trophy=group==='trophies';
   const obtained=item=>trophy?state.trophies[item.id]:progress(state,item.id).obtained;
   const done=items.filter(obtained).length;
-  return '<section class="stage-goals"><h3>'+label+' <span class="meta">'+done+' / '+items.length+'</span></h3><ul>'+
+  return '<section class="stage-goals"><h3>'+label+' <span class="meta">'+done+' / '+items.length+'</span></h3>'+
+    '<div class="trophy-frame stage-goals-frame"><table role="table" class="trophy-table" aria-label="'+label+'">'+
+    '<thead><tr><th scope="col">'+label+'</th><th scope="col">取得條件</th>'+
+    '<th scope="col" class="trophy-action">攻略</th></tr></thead><tbody role="rowgroup">'+
     items.map(item=>{
-      const completed=obtained(item);
-      const detail=trophy?link('trophies','查看獎盃攻略',item.id):sectionLink(item,'查看成就詳情');
-      return '<li>'+check(name(item),group,item.id,completed)+(completed?'':'<div class="stage-goal-detail"><p>'+
-        h(item.requirementZh)+'</p>'+detail+'</div>')+'</li>';
-    }).join('')+'</ul></section>';
+      const detail=trophy?link('trophies','詳情',item.id):sectionLink(item,'詳情');
+      return '<tr role="row" class="trophy-row"><td role="cell" class="trophy-name">'+check(name(item),group,item.id,obtained(item))+
+        '</td><td role="cell" class="trophy-condition">'+h(item.requirementZh)+
+        '</td><td role="cell" class="trophy-action">'+detail+'</td></tr>';
+    }).join('')+'</tbody></table></div></section>';
 }
 export function roadmap(state,view){
   return title('roadmap','至少跨三個連續週期，未必滿 21 天。可先花 2–3 小時體驗配對，並評估能否湊到 7–8 名真人。估計固定隊友約 60–100 小時，單排約 100–150 小時以上。階段完成勾在標題左側，PSN 實際跳盃後再勾該座獎盃。')+

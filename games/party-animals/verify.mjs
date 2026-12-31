@@ -37,7 +37,7 @@ for(const map of data.maps){
   assert.equal(map.achievementIds.filter(id=>data.achievements.find(item=>item.id===id)?.target===5).length,1);
   for(const id of map.achievementIds) assert.equal(data.achievements.find(item=>item.id===id)?.mapId,map.id);
 }
-assert.equal(data.stages.length,10);
+assert.deepEqual(data.stages.map(stage=>stage.id),['R01','R02','R03','R04','R05','R06','R07','R08','R09']);
 for(const stage of data.stages){
   assert.ok(!['weekly','custom'].includes(stage.route));
   assert.ok(stage.achievementIds.every(id=>achievementIds.has(id)));
@@ -95,4 +95,4 @@ revert(original,changes,1);
 assert.equal(original.steps.R01,true);
 assert.equal(original.steps.R00,undefined);
 assert.throws(()=>revert(original,changes,1),/撤銷已停止/);
-console.log(JSON.stringify({slug:'party-animals',trophies:28,achievements:116,candidates:115,maps:19,mapAchievements:66,stages:10,model:'passed'}));
+console.log(JSON.stringify({slug:'party-animals',trophies:28,achievements:116,candidates:115,maps:19,mapAchievements:66,stages:data.stages.length,model:'passed'}));

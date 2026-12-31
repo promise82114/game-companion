@@ -58,7 +58,7 @@ export function validateProgress(state) {
       '成就紀錄格式不符：'+id);
   }
   for(const [id,value] of Object.entries(state.trophies)) if(trophyIds.has(id)) require(bool(value),'獎盃紀錄格式不符：'+id);
-  for(const [id,value] of Object.entries(state.steps)) if(stageIds.has(id)) require(bool(value),'路線紀錄格式不符：'+id);
+  for(const [id,value] of Object.entries(state.steps)) if(stageIds.has(id)||id==='R00') require(bool(value),'路線紀錄格式不符：'+id);
   const weeks = Object.values(state.weeks);
   require(weeks.every(validateWeek),'週期、任務或重複任務 ID 格式不符。');
   weeks.sort((a,b)=>Date.parse(a.startAt)-Date.parse(b.startAt));

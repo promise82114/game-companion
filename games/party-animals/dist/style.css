@@ -107,11 +107,12 @@ details > summary { padding:8px 0; font-weight:650; }
 .stage-goals { margin-top:12px; }
 .stage-goals h3 { margin-bottom:4px; }
 .stage-goals h3 .meta { margin-inline-start:5px; font-weight:400; }
-.stage-goals ul { padding:0; margin:0; list-style:none; }
-.stage-goals li { border-top:1px solid var(--line); padding:3px 0; }
-.stage-goals .check { min-height:44px; margin-left:8px; font-weight:600; }
-.stage-goal-detail { margin:0 8px 6px 38px; }
-.stage-goal-detail p { margin:0 0 3px; }
+.stage-goals .stage-goals-frame { max-height:none; overflow:visible; }
+.stage-goals .trophy-table th { position:static; }
+.stage-goals th:first-child { border-start-start-radius:9px; }
+.stage-goals th:last-child { border-start-end-radius:9px; }
+.stage-goals tr:last-child td { border-bottom:0; }
+.stage-goals .trophy-action a { display:inline-flex; min-height:44px; align-items:center; }
 .stage-finish { margin:10px 8px 0; }
 .trophy-summary { max-width:300px; }
 .trophy-frame { max-height:72dvh; overflow:auto; border:1px solid var(--line); border-radius:10px; background:var(--field); }
@@ -178,6 +179,8 @@ dialog::backdrop { background:#33231566; }
   .trophy-row .trophy-condition,.trophy-row .trophy-metric { grid-column:1 / -1; padding:0 10px 3px 56px; font-size:var(--gc-type-meta); }
   .trophy-row .trophy-metric { padding-bottom:8px; color:var(--muted); }
   :is(.planner-frame,.map-frame) .trophy-row :is(.trophy-condition,.trophy-metric) { padding-inline-start:37px; }
+  .stage-goals tbody { display:block; }
+  .stage-goals .trophy-row .trophy-condition { padding:0 10px 8px 37px; }
   .checklist-group,.checklist-group tr,.checklist-group th { display:block; }
 }
 @media(max-width:340px){ .hero-mark { display:none; } .hero { grid-template-columns:1fr; } }

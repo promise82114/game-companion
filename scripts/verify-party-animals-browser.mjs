@@ -81,6 +81,11 @@ try{
     assert.deepEqual(metrics.map(Math.round),[x,size,left,0,width]);
   }
   await page.setViewportSize({width:1440,height:950});
+  await go(page,'roadmap/R00');
+  await page.waitForURL('**/#roadmap/R01');
+  await page.locator('#R01 .stage-goals table').waitFor();
+  assert.equal(await page.locator('.stage').count(),9);
+  assert.equal(await page.locator('#R00').count(),0);
   await go(page,'roadmap/R05');
   await page.locator('#stage-body-R05').waitFor();
   assert.equal(await page.locator('#R05 .stage-header [data-check=steps]').count(),1);
@@ -93,6 +98,8 @@ try{
   assert.equal(await checkItem(page,'t-piece-of-cake').isChecked(),false);
   await checkItem(page,'t-piece-of-cake').check();
   await wait(page,'#R05 .stage-goals h3','1 / 3');
+  await wait(page,'#R05 .stage-goals table','剛好3回合勝');
+  assert.equal(await page.locator('#R05 table tr:has([data-id=t-piece-of-cake]) td').count(),3);
   assert.equal(await checkItem(page,'R05').isChecked(),true);
   await go(page,'trophies/t-piece-of-cake');
   await page.locator('.trophy-table #t-piece-of-cake').waitFor();
@@ -227,8 +234,8 @@ try{
   assert.equal(originals.before.progress.settings.level,undefined);
   assert.equal(JSON.parse(originals.incomingRaw).progress.settings.level,53);
   await page.locator('#backup-confirmed').check();
-  await go(remote,'roadmap/R00');
-  await checkItem(remote,'R00').check();
+  await go(remote,'roadmap/R01');
+  await checkItem(remote,'R01').check();
   await saved(remote);
   await page.locator('#apply-backup').click();
   await wait(page,'#compare-status','預覽已過期');

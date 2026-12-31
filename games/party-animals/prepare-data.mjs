@@ -91,8 +91,8 @@ rows(section('### 5.4','### 5.5')).forEach(([id,nameEn,requirementZh],i) => achi
   estimatedRange:'每組數小時至十多小時，依角色與隊伍變動',updateId:'1.13.4.0',target:[20,15,5,3][i%4],
   coOp:true,modeConstraint:'危機模式 · 有效房型待核',sourceIds:['S2','S13','S15','S19']
 }));
-const stageNames = '確認版本與遊玩條件|實驗室通關與探索|啟動三週任務|好友組隊與快速對戰|黑帆與荒島求生|Classic 地圖與賽前速查|七人私房與分割畫面|領取獎勵與補等級|補到 92 項成就|確認全獎盃'.split('|');
-const stageRoutes = ['sources','missions','trophies','trophies','missions','maps','trophies','trophies','planner','trophies'];
+const stageNames = '實驗室通關與探索|啟動三週任務|好友組隊與快速對戰|黑帆與荒島求生|Classic 地圖與賽前速查|七人私房與分割畫面|領取獎勵與補等級|補到 92 項成就|確認全獎盃'.split('|');
+const stageRoutes = ['missions','trophies','trophies','missions','maps','trophies','trophies','planner','trophies'];
 const stageActions = {
   R02:'在遊戲內確認週任務與重置倒數。先完成 4 項，再在同一週清完全部。每週結束前回遊戲核對，累計三次連續全清。',
   R05:'進入快速對戰 Classic，投票或開場前按地圖名稱查閱成就條件，先做時間窗較短的項目。賽後在遊戲內確認成就已解鎖，再勾選該項；五勝條件以整場勝利為單位。',
@@ -103,10 +103,10 @@ const stageActions = {
 const mapTrophyIds = ['t-ohhhhhh','t-piece-of-cake','t-match-point'];
 const stages = rows(section('## 3.','## 4.')).map(([time,actions,warnings],i) => ({
   id:time.split(' / ')[0],time:time.split(' / ')[1],title:stageNames[i],actions:stageActions[time.split(' / ')[0]]||actions,warnings,route:stageRoutes[i],
-  achievementIds: i===1?achievements.filter(a=>a.category==='實驗室').map(a=>a.id):i===4?achievements.filter(a=>['黑帆','荒島求生'].includes(a.category)).map(a=>a.id):[],
-  trophyIds:i===5?mapTrophyIds:[[],[],['週任務'],['好友組隊','快速對戰'],[],[],['自訂房','頒獎台'],['等級與收藏'],['總結'],[]][i]
+  achievementIds: i===0?achievements.filter(a=>a.category==='實驗室').map(a=>a.id):i===3?achievements.filter(a=>['黑帆','荒島求生'].includes(a.category)).map(a=>a.id):[],
+  trophyIds:i===4?mapTrophyIds:[[],['週任務'],['好友組隊','快速對戰'],[],[],['自訂房','頒獎台'],['等級與收藏'],['總結'],[]][i]
     .flatMap(category=>trophies.filter(t=>t.category===category&&!mapTrophyIds.includes(t.id)).map(t=>t.id)),
-  sourceIds:[['S17','S7'],['S11'],['S5'],['S5','S18'],['S10'],['S2','S5'],['S8','S16','S18'],['S5','S9'],['S4','S18'],['S18']][i]
+  sourceIds:[['S11'],['S5'],['S5','S18'],['S10'],['S2','S5'],['S8','S16','S18'],['S5','S9'],['S4','S18'],['S18']][i]
 }));
 for(const achievement of achievements) {
   achievement.eligibleOnPS5 = 'unknown';

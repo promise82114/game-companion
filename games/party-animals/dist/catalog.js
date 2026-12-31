@@ -1,6 +1,6 @@
 export default {
   "dataVersion": "1.0.0",
-  "sourceHash": "cdb0f6d3f594bdde5035734e5a9caba975966863b890549970e817842efd874e",
+  "sourceHash": "0fed6b8855acc95603f89587c950b5210ead982156fbf8442a6a1881daa6e009",
   "sources": [
     {
       "id": "S1",
@@ -3523,20 +3523,6 @@ export default {
     }
   ],
   "stages": [
-    {
-      "id": "R00",
-      "time": "初次 10–30m",
-      "title": "確認版本與遊玩條件",
-      "actions": "確認 PS Plus、版本、伺服器、語言、第二手把、可組隊人數；開成就頁確認總數及 Platinum Animal 進度；記錄現行週任務倒數",
-      "warnings": "勿切換伺服器造成進度疑慮；未知不偽造；缺 7 人先約團，不阻塞其他體驗",
-      "route": "sources",
-      "achievementIds": [],
-      "trophyIds": [],
-      "sourceIds": [
-        "S17",
-        "S7"
-      ]
-    },
     {
       "id": "R01",
       "time": "Day1 0.5–1h",

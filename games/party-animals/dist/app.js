@@ -87,6 +87,10 @@ function readRoute(initial=false){
   const next=Object.hasOwn(pages,page)?page:'home';
   let id='';
   try{id=decodeURIComponent(target);}catch{}
+  if(next==='roadmap'&&id==='R00'){
+    id='R01';
+    window.history.replaceState(null,'','#roadmap/'+id);
+  }
   if(next!==route||initial||id!==view.target)view=newView(id);
   route=next;
   if(route==='roadmap'&&id)view.openStages.set(id,true);
