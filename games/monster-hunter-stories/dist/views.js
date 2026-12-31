@@ -15,12 +15,13 @@ export const refs = (...keys) => '<div class="source-links">'+keys.map(key=>exte
 export const title = (zh,en) => h(zh)+(en?'<span class="en">'+h(en)+'</span>':'');
 export const head = (name,lead='') => '<header class="page-head"><h1>'+h(name)+'</h1>'+(lead?'<p class="lead">'+h(lead)+'</p>':'')+'</header>';
 const tag = (name,kind='') => name?'<span class="tag '+kind+'">'+h(name)+'</span>':'';
-const empty = text => '<p class="lead">'+h(text)+'</p>';
+const empty = text => '<p class="lead empty">'+h(text)+'</p>';
 export const selected = (value,actual) => String(value)===String(actual)?' selected':'';
 export function options(values,value) {
   return values.map(([id,name])=>'<option value="'+h(id)+'"'+selected(id,value)+'>'+h(name)+'</option>').join('');
 }
-export const select = (label,key,values,value) => '<label class="field">'+h(label)+'<select data-view="'+key+'">'+options(values,value)+'</select></label>';
+export const select = (label,key,values,value) => '<label class="field">'+h(label)+'<select data-view="'+key+'"'+
+  (key==='status'?' data-filter="status"':key==='chapter'?' id="chapter-select"':'')+'>'+options(values,value)+'</select></label>';
 const search = (view,placeholder) => '<label class="field search">搜尋<input type="search" data-view="query" value="'+h(view.query)+'" placeholder="'+h(placeholder)+'"></label>';
 const status = view => select('進度','status',[['open','未完成'],['all','全部'],['done','已完成']],view.status);
 const tabbar = (tabs,view) => '<div class="tabbar">'+tabs.map(([id,name])=>'<button type="button" data-tab="'+id+'" aria-pressed="'+(id===view.tab)+'">'+h(name)+'</button>').join('')+'</div>';
@@ -57,7 +58,7 @@ const stat = (page,id,label,current,max) => '<a class="metric" href="#'+page+(id
 const stagesOptions = stages.map(s=>[s.id,s.zh]);
 
 function nearby(rows,state,page) {
-  return rows.length?'<ul>'+rows.slice(0,6).map(x=>'<li>'+internal(page,x.id,x.id.startsWith('p')?'#'+x.no+' '+x.en:x.zh)+' <span class="meta">'+h(x.zh&&x.id.startsWith('p')?x.zh:x.region)+'</span></li>').join('')+'</ul>':empty('這個階段暫無未完成項目。');
+  return rows.length?'<ul>'+rows.slice(0,6).map(x=>'<li>'+internal(page,x.id,x.id.startsWith('p')?'#'+x.no+' '+x.en:x.zh)+' <span class="meta">'+h(x.zh&&x.id.startsWith('p')?x.zh:x.region)+'</span></li>').join('')+'</ul>':'<p class="lead">這個階段暫無未完成項目。</p>';
 }
 
 export function home(state) {
@@ -217,7 +218,7 @@ export function bestiary(state,view,page) {
 }
 
 const collectionTabs = [['poogies','噗吱豬'],['books','調合書'],['formulas','調合材料'],['map','區域索引'],['extra','拼蛋與其他']];
-const collectionStats = state => '<div class="dash">'+stat('collection','poogies','噗吱豬',getCount(data.poogies,state.collection),100)+
+const collectionStats = state => '<div class="dash collection-stats">'+stat('collection','poogies','噗吱豬',getCount(data.poogies,state.collection),100)+
   stat('collection','books','調合書',getCount(books,state.collection),books.length)+'</div>';
 function collectionMap(state) {
   const map = '<svg class="map" viewBox="0 0 640 172" role="group" aria-label="按故事順序的區域索引，連線表示章節相接">'+
@@ -356,7 +357,7 @@ export function trophies(state,view) {
   });
   const earned=getCount(data.trophies,state.trophies);
   return head(titles.trophies,'遊戲內跳盃後，手動在這裡確認 PSN。達到手帳條件時會提示待確認。')+
-    '<div class="dash">'+stat('trophies','','已確認',earned,51)+['白金','金','銀','銅'].map(grade=>{
+    '<div class="dash summary-grid">'+stat('trophies','','已確認',earned,51)+['白金','金','銀','銅'].map(grade=>{
       const rows=data.trophies.filter(t=>t.grade===grade);
       return '<div class="metric"><span>'+grade+'</span><strong>'+getCount(rows,state.trophies)+' / '+rows.length+'</strong></div>';
     }).join('')+'</div>'+

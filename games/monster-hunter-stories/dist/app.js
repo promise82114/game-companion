@@ -1,7 +1,7 @@
 import {createStore} from '../../shared/roadmap-store.js';
 import {assign,download,setupBackup} from './backup.js';
 import {books} from './guide.js';
-import {catalogVersion,counterInfo,fresh,gameId,groups,reached,storagePrefix,validateProgress} from './model.js';
+import {catalogVersion,counterInfo,firstStep,fresh,gameId,groups,reached,storagePrefix,validateProgress} from './model.js';
 import {fillParty,geneKey,party,showTransfer} from './party.js';
 import {stages} from './story.js';
 import {battle,bestiary,collection,end,home,quests,roadmap,settings,titles,trophies} from './views.js';
@@ -45,6 +45,7 @@ function applyRevision(before,next,edits) {
 
 async function commit(update,stamp,undoable=true) {
   if (!ready) throw Error('本機資料庫尚未開啟。');
+  const activeView=view;
   pendingWrite++;
   status('正在儲存…');
   const edits=[];
@@ -61,7 +62,15 @@ async function commit(update,stamp,undoable=true) {
     if (next.revision>=state.revision) state=next;
     $('undo').hidden=!history.length;
     status('已儲存到這台裝置');
+    const edit=edits[0];
+    const rowLeavesFilter=undoable&&stamp===undefined&&view===activeView&&edits.length===1&&
+      (route==='collection'||route==='trophies')&&edit.group===route&&
+      (view.status==='open'&&edit.after===true||view.status==='done'&&edit.after===false);
+    if (rowLeavesFilter&&view.target===edit.id) view.target='';
     render(true);
+    if (rowLeavesFilter&&!document.getElementById(edit.id)) {
+      document.dispatchEvent(new CustomEvent('gc:progress-saved',{detail:[edit.id]}));
+    }
   } catch (error) {
     status('變更未套用');
     throw error;
@@ -101,7 +110,7 @@ $('undo').onclick=async()=>{
 
 function defaultView(page,target) {
   const tab = page==='collection'?(target.startsWith('b-')||target==='books'?'books':target.startsWith('area-')?'map':'poogies'):page==='party'?'story':'';
-  const chapter=page==='roadmap'?stages.find(c=>target.startsWith(c.id))?.id||'':'';
+  const chapter=page==='roadmap'?(stages.find(c=>target.startsWith(c.id))?.id||firstStep(state)?.chapter.id||stages.at(-1).id):'';
   return {target,tab,chapter,query:'',category:'',region:'',element:'',ability:'',rarity:'',available:'',stage:'',profile:'',
     status:['roadmap','battle','monsties','eggs','endgame'].includes(page)?'all':'open',expanded:new Set(),collapsed:new Set(),
     batchMode:false,batch:new Set()};

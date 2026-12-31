@@ -56,6 +56,18 @@ try {
   await check(a,'r01-01','steps').uncheck();
   await saved(a);
   await a.locator('#r01-01 .row-body').waitFor();
+  await go(a,'roadmap');
+  for (const id of ['r01-01','r01-02','r01-03']) {
+    await check(a,id,'steps').check();
+    await saved(a);
+  }
+  await expectChecked(check(a,'r01-03','steps'));
+  assert.equal(await a.locator('#chapter-select').inputValue(),'r01');
+  assert.equal(await a.getByRole('link',{name:'返回遊玩進度'}).getAttribute('href'),'#roadmap/r02-01');
+  for (const id of ['r01-01','r01-02','r01-03']) {
+    await check(a,id,'steps').uncheck();
+    await saved(a);
+  }
   await go(a,'collection');
   await a.locator('#p001').waitFor();
   await check(a,'p001','collection').check();
@@ -63,6 +75,14 @@ try {
   assert.equal(await a.evaluate(()=>document.activeElement.dataset.id),'p002');
   await go(a,'collection/p001');
   await expectChecked(check(a,'p001','collection'));
+  await go(a,'collection/p002');
+  await check(a,'p002','collection').check();
+  await a.locator('#p002').waitFor({state:'detached'});
+  const collectionNotice=a.locator('.gc-progress-notice');
+  await collectionNotice.getByText(/已勾選.*#002/).waitFor();
+  await collectionNotice.getByRole('button',{name:'撤銷',exact:true}).click();
+  await a.locator('#p002').waitFor();
+  await expectChecked(check(a,'p002','collection'),false);
   await go(a,'collection/p003');
   await a.locator('#p003').getByText('待回收',{exact:true}).waitFor();
   await go(a,'roadmap/r05-01');
@@ -206,6 +226,9 @@ try {
   });
   await a.locator('#retry').click();
   await saved(a);
+  await a.locator('#p009').waitFor({state:'detached'});
+  await go(a,'collection');
+  await go(a,'collection/p009');
   await expectChecked(check(a,'p009','collection'));
 
   for (const width of [390,720,768,1280,1920,2560]) {
@@ -231,6 +254,11 @@ try {
   await noOverflow(a);
   await screenshot(a,'mhst-mobile-battle');
   await go(a,'collection');
+  await a.getByRole('button',{name:'查看完成度'}).click();
+  await a.locator('.collection-stats').waitFor();
+  await a.getByRole('button',{name:'收起完成度'}).click();
+  await a.locator('.collection-stats').waitFor({state:'hidden'});
+  await a.locator('select[data-filter="status"]').waitFor();
   await a.getByRole('button',{name:'批次選取',exact:true}).click();
   await a.locator('[data-pick="p004"]').check();
   await a.locator('[data-pick="p005"]').check();
@@ -241,6 +269,15 @@ try {
   await a.locator('#undo').click();
   await a.locator('#p004').waitFor();
   await a.locator('#p005').waitFor();
+  await go(a,'trophies');
+  await a.getByRole('button',{name:'查看完成度'}).waitFor();
+  await a.locator('.summary-grid').waitFor({state:'hidden'});
+  await a.locator('select[data-filter="status"]').waitFor();
+  await search(a).fill('合成查無此獎盃');
+  await a.getByRole('button',{name:'清除搜尋',exact:true}).click();
+  assert.equal(await search(a).inputValue(),'');
+  await go(a,'roadmap/r01');
+  await a.locator('#chapter-select').waitFor();
   for (const hash of ['roadmap/r01','collection/poogies','collection/books','collection/area-1','quests','monsters/m039','monsties/monstie-glavenus','eggs/m039','party','endgame/floor-50','trophies','sources']) {
     await go(a,hash);
     await noOverflow(a);
