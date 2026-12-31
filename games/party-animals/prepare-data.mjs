@@ -54,6 +54,17 @@ const mapAchievementNames = [
 ];
 const roundIds = new Set('ice-block justice-rains-from-above superdry fireworks touch-down not-like-pat-roach man-vs-wild hot-dog chill-in-the-wind dog-behind-the-door wreck-it-ralph the-vortigaunts mission-impossible peace-elite tarzan still-waters surfer-dogs reservoir-dogs jack-and-rose smooth-operator the-klaw run-forrest-run roy-makaay nimble-as-a-cat iron-mike'.split(' '));
 const urgentIds = new Set('fireworks mission-impossible still-waters balloon-runner the-klaw run-forrest-run roy-makaay iron-mike'.split(' '));
+const commaBeforeMethod = new Set('superdry chill-in-the-wind dog-behind-the-door arthurs-dream jack-and-rose working-dog balloon-runner bowling-alley-cat run-forrest-run roy-makaay'.split(' '));
+function mapGuide(text,suffix,first){
+  if(first) return {requirementZh:'在本圖的快速對戰 Classic 贏 5 整場。'};
+  const separator=commaBeforeMethod.has(suffix)?'，':'；';
+  const offset=text.indexOf(separator);
+  const requirementZh=offset<0?text:text.slice(0,offset)+'。';
+  const tip=offset<0?'':text.slice(offset+1);
+  const knownMethod=suffix==='ice-block'?'Xbox 社群做法是在霧覆蓋場地後，以冰槍朝牆反彈凍住自己。先用一般遊玩確認冰槍機制與時機，PS5 未實測。':'';
+  const methodZh=knownMethod||tip;
+  return methodZh?{requirementZh,methodZh}:{requirementZh};
+}
 const maps = section('### 5.2','### 5.3').split('\n#### ').slice(1).map((block,i) => {
   const nameEn = block.split('\n')[0].replace(/\s*[（(]\d+[）)]$/, '');
   const id=slug(nameEn);
@@ -61,8 +72,7 @@ const maps = section('### 5.2','### 5.3').split('\n#### ').slice(1).map((block,i
     const suffix=slug(nameEn);
     const achievementId='a-'+id+'-'+suffix;
     achievements.push({id:achievementId,nameEn,nameZh:mapAchievementNames[i].split('|')[j],mapId:id,category:'地圖',
-      requirementZh:j===0?'在本圖的快速對戰 Classic 贏 5 整場。':requirementZh,
-      ...(suffix==='ice-block'?{methodZh:'Xbox 社群做法是在霧覆蓋場地後，以冰槍朝牆反彈凍住自己。先用一般遊玩確認冰槍機制與時機，PS5 未實測。'}:{}),
+      ...mapGuide(requirementZh,suffix,j===0),
       priority:Number(priority[1]),scope:j===0?'cumulative':roundIds.has(suffix)?'round':'match',
       ...(j===0?{target:5}:{}),urgent:urgentIds.has(suffix),updateId:i===18?'1.8.0.0':'base',
       modeConstraint:j===0?'快速對戰 Classic':'快速對戰',sourceIds:['S2','S13','S15',...(suffix==='ice-block'?['S22']:[])]});
@@ -81,10 +91,11 @@ rows(section('### 5.4','### 5.5')).forEach(([id,nameEn,requirementZh],i) => achi
   estimatedRange:'每組數小時至十多小時，依角色與隊伍變動',updateId:'1.13.4.0',target:[20,15,5,3][i%4],
   coOp:true,modeConstraint:'危機模式 · 有效房型待核',sourceIds:['S2','S13','S15','S19']
 }));
-const stageNames = '確認版本與遊玩條件|實驗室通關與探索|啟動三週任務|好友組隊與快速對戰|黑帆與荒島求生|Classic 地圖與賽前投票|七人私房與分割畫面|領取獎勵與補等級|補到 92 項成就|確認全獎盃'.split('|');
+const stageNames = '確認版本與遊玩條件|實驗室通關與探索|啟動三週任務|好友組隊與快速對戰|黑帆與荒島求生|Classic 地圖與賽前速查|七人私房與分割畫面|領取獎勵與補等級|補到 92 項成就|確認全獎盃'.split('|');
 const stageRoutes = ['sources','missions','trophies','trophies','missions','maps','trophies','trophies','planner','trophies'];
 const stageActions = {
   R02:'在遊戲內確認週任務與重置倒數。先完成 4 項，再在同一週清完全部。每週結束前回遊戲核對，累計三次連續全清。',
+  R05:'進入快速對戰 Classic，投票或開場前按地圖名稱查閱成就條件，先做時間窗較短的項目。賽後在遊戲內確認成就已解鎖，再勾選該項；五勝條件以整場勝利為單位。',
   R06:'私房先安排 7–8 名真人並保留至結算。先贏一張測試圖並核對遊戲內是否計入，再替換不同地圖、輪流安排隊伍，直到遊戲確認 20 勝。可順做觀戰投擲與頒獎台；分割畫面和修改設定杯另依獎盃條件完成。',
   R07:'邊玩邊領等級、成就及週任務獎勵。在遊戲內查看目前等級、已解鎖的角色、造型和頭像。若等級落後，繼續快速對戰；自訂 XP 可能有每日上限。',
   R08:'先對照遊戲內已取得的成就，在 92 成就清單逐項勾選。全獎盃必做列於最前，其他項目可從優先推薦開始，再依個人擅長的地圖或模式挑選較難項目。'

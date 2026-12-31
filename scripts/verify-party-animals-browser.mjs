@@ -40,6 +40,23 @@ const mapCounter='a-ichiban-hooray-the-earths-strongest-animal';
 const checkItem=(page,id)=>page.locator('input[type="checkbox"][data-id="'+id+'"]');
 const confirmable=page=>page.locator('#compare-dialog[open]');
 const fileImport=(page,raw)=>page.locator('#import-file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(raw)});
+async function assertTableWidth(page){
+  const columns=await page.locator('.trophy-table').evaluate(table=>{
+    const cells=[...table.tHead.rows[0].cells];
+    const right=table.getBoundingClientRect().right;
+    const wideCells=[...table.querySelectorAll('.checklist-group th, .trophy-detail:not([hidden]) td')];
+    return {
+      headers:cells.length,
+      rightGap:Math.abs(right-cells.at(-1).getBoundingClientRect().right),
+      spans:wideCells.map(cell=>cell.colSpan),
+      overflows:table.parentElement.scrollWidth>table.parentElement.clientWidth
+    };
+  });
+  assert.equal(columns.headers,4);
+  assert.ok(columns.rightGap<=1,'right-side table gap: '+columns.rightGap);
+  assert.ok(columns.spans.every(span=>span===4));
+  assert.equal(columns.overflows,false);
+}
 
 try{
   await go(page,'home');
@@ -83,6 +100,7 @@ try{
   assert.equal(await firstTrophy.locator('.trophy-detail').isVisible(),false);
   await firstTrophy.getByRole('button',{name:'動物 50 級・詳情'}).click();
   await firstTrophy.locator('.trophy-detail').waitFor();
+  await assertTableWidth(page);
   await checkItem(page,'t-level-50').click();
   await firstTrophy.waitFor({state:'detached'});
   await page.locator('#undo').click();
@@ -93,35 +111,48 @@ try{
   await page.locator('#navigation a[href="#maps"]').click();
   await page.locator('h1').getByText('地圖與賽前速查').waitFor();
   assert.equal(await page.locator('[type=search]').inputValue(),'');
-  await page.locator('[data-view=vote0]').selectOption('ichiban');
-  await page.locator('[data-view=vote1]').selectOption('typhoon');
-  await page.locator('[data-view=vote2]').selectOption('ichiban');
-  assert.equal(await page.locator('main ol li').count(),2);
-  await page.locator('main ol a[href="#maps/ichiban"]').click();
+  assert.equal(await page.locator('.map-group').count(),19);
+  assert.equal(await page.locator('.map-frame .trophy-row').count(),66);
+  assert.equal(await page.locator('main input[type=number]').count(),0);
+  await page.locator('[data-view=map]').selectOption('ichiban');
+  await page.waitForFunction(()=>document.activeElement?.closest('#map-ichiban'));
   await page.locator('#'+testId).waitFor();
-  await page.locator('[data-counter="'+mapCounter+'"]').fill('4');
-  await page.locator('[data-counter="'+mapCounter+'"]').press('Tab');
-  await wait(page,'main','4 / 5');
+  await wait(page,'#'+mapCounter+' .trophy-condition','贏 5 整場');
+  const mapRow=page.locator('#'+testId);
+  assert.match(await mapRow.locator('.trophy-condition').textContent(),/擊出場地造成淘汰/);
+  assert.doesNotMatch(await mapRow.locator('.trophy-condition').textContent(),/僅擊暈/);
+  assert.equal(await mapRow.locator('.trophy-detail').isVisible(),false);
+  await mapRow.locator('[data-action=trophy-detail]').click();
+  await mapRow.locator('.trophy-detail').waitFor();
+  await wait(page,'#detail-'+testId,'確認不是僅擊暈');
+  await assertTableWidth(page);
   const remote=await context.newPage();
-  await go(remote,'maps/ichiban');
-  await remote.locator('[data-counter="'+mapCounter+'"]').waitFor();
-  assert.equal(await remote.locator('[data-counter="'+mapCounter+'"]').inputValue(),'4');
-  await checkItem(page,testId).check();
-  await page.locator('#'+testId).waitFor({state:'detached'});
-  await page.locator('#undo').click();
-  await page.locator('#'+testId).waitFor();
-  await checkItem(page,testId).check();
-  await page.locator('#'+testId).waitFor({state:'detached'});
   await go(remote,'planner/'+testId);
   await checkItem(remote,testId).waitFor();
+  assert.equal(await checkItem(remote,testId).isChecked(),false);
+  await checkItem(page,testId).check();
+  await wait(page,'#map-ichiban','1 / 4');
+  await wait(remote,'#planner-count','已勾 1 / 115');
+  assert.equal(await checkItem(remote,testId).isChecked(),true);
+  assert.equal(await page.locator('.map-frame .trophy-row').count(),66);
+  await page.locator('#undo').click();
+  await wait(page,'#map-ichiban','0 / 4');
+  assert.equal(await checkItem(page,testId).isChecked(),false);
+  await checkItem(page,testId).check();
+  await wait(remote,'#planner-count','已勾 1 / 115');
   await checkItem(remote,testId).uncheck();
   await saved(remote);
-  await page.locator('#'+testId).waitFor();
+  await wait(page,'#map-ichiban','0 / 4');
   await page.locator('#undo').click();
   await wait(page,'#notice-text','撤銷已停止');
   await go(page,'planner');
   await page.locator('.planner-frame .trophy-row').first().waitFor();
   assert.equal(await page.locator('.planner-frame .trophy-row').count(),116);
+  for(const width of [721,768,1100,1440,1920,2560]){
+    await page.setViewportSize({width,height:950});
+    await assertTableWidth(page);
+  }
+  await page.setViewportSize({width:1440,height:950});
   assert.deepEqual((await page.locator('.planner-group th').allTextContents()).map(text=>text.replace(/ \d+ \/ \d+$/,'')),
     ['全獎盃必做','優先推薦','較難或需累積']);
   assert.equal(await page.locator('.planner-frame .trophy-record').last().getAttribute('id'),'a-platinum-animal');
@@ -131,6 +162,7 @@ try{
   await go(page,'planner/'+testId);
   const row=page.locator('#'+testId);
   await row.locator('.trophy-detail').waitFor();
+  await assertTableWidth(page);
   assert.equal(await page.locator('.planner-frame .trophy-row').count(),116,'deep link keeps the full checklist');
   const orderedIds=()=>page.locator('.planner-frame .trophy-record').evaluateAll(items=>items.map(item=>item.id));
   const beforeCheck=await orderedIds();
@@ -140,6 +172,7 @@ try{
   assert.equal(await checkItem(page,testId).isChecked(),true);
   await page.locator('[type=search]').fill('Sayonara');
   assert.equal(await page.locator('.planner-frame .trophy-row').count(),1);
+  await assertTableWidth(page);
   await action(page,'clear').click();
   await page.waitForFunction(()=>document.querySelectorAll('.planner-frame .trophy-row').length===116);
   await go(page,'trophies/t-platinum-animal');
@@ -170,6 +203,7 @@ try{
   envelope.progress.trophies['t-level-50']=true;
   const legacyAchievement={obtained:true,eligible:'no',blocked:'合成障礙',plan:'planned',version:'Synthetic-PS5'};
   envelope.progress.achievements[testId]=legacyAchievement;
+  envelope.progress.achievements[mapCounter]={counter:5};
   await fileImport(page,JSON.stringify(envelope));
   await confirmable(page).waitFor();
   assert.equal(await page.locator('#apply-backup').isDisabled(),true);
@@ -207,6 +241,7 @@ try{
   assert.equal(full.progress.extraFutureField.knownLater,5);
   assert.equal(full.progress.settings.level,53);
   assert.deepEqual(full.progress.achievements[testId],legacyAchievement);
+  assert.deepEqual(full.progress.achievements[mapCounter],{counter:5});
   assert.deepEqual(full.progress.weeks.legacy,envelope.progress.weeks.legacy);
   assert.deepEqual(full.progress.custom.legacy,envelope.progress.custom.legacy);
   assert.equal(full.progress.trophies['t-keep-on-keeping-on'],undefined);
@@ -236,21 +271,26 @@ try{
   const phone=await mobile.newPage();
   phone.on('pageerror',error=>errors.push(error.message));
   await phone.goto(url+'#maps');
-  await phone.locator('[data-view=vote0]').selectOption('gator-valley');
-  await phone.locator('[data-view=vote1]').selectOption('ring-of-garfat');
-  await phone.locator('main ol a[href="#maps/gator-valley"]').click();
-  await phone.locator('#a-gator-valley-still-waters').waitFor();
-  assert.match(await phone.locator('main .warning').textContent(),/分開嘗試/);
+  await phone.locator('[data-view=map]').selectOption('gator-valley');
+  await phone.waitForFunction(()=>document.activeElement?.closest('#map-gator-valley'));
+  const reservoir=phone.locator('#a-gator-valley-reservoir-dogs');
+  await reservoir.locator('.trophy-condition').waitFor();
+  await reservoir.locator('[data-action=trophy-detail]').click();
+  await wait(phone,'#detail-a-gator-valley-reservoir-dogs','分開試');
+  await phone.locator('[type=search]').fill('Gator Valley');
+  assert.equal(await phone.locator('.map-group').count(),1);
+  assert.equal(await phone.locator('.map-frame .trophy-row').count(),4);
+  assert.equal(await phone.locator('main input[type=number]').count(),0);
   await go(phone,'trophies');
-  await phone.locator('#t-level-50 .trophy-mobile').waitFor();
-  assert.equal(await phone.locator('#t-level-50 .trophy-condition').isVisible(),false);
+  await phone.locator('#t-level-50 .trophy-condition').waitFor();
+  assert.equal(await phone.locator('#t-level-50 .trophy-row td').count(),4);
   await phone.locator('#t-level-50 [data-action=trophy-detail]').click();
   await phone.locator('#t-level-50 .trophy-detail').waitFor();
   await go(phone,'planner');
   await phone.locator('.planner-frame').waitFor();
   assert.equal(await phone.locator('.planner-frame .trophy-row').count(),116);
   const phoneRow=phone.locator('#a-level-50');
-  await phoneRow.locator('.trophy-mobile').waitFor();
+  await phoneRow.locator('.trophy-condition').waitFor();
   await phoneRow.locator('[data-action=trophy-detail]').click();
   await phoneRow.locator('.trophy-detail').waitFor();
   await checkItem(phone,'a-level-50').check();

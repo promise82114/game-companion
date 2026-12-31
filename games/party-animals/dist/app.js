@@ -1,17 +1,17 @@
 import {createStore} from '../../shared/roadmap-store.js';
 import {applyEdits,diff,fresh,gameId,keyFor,prefix,progress,revert,validateProgress} from './model.js';
-import {home,mapView,missions,num,planner,roadmap,sources,titles,trophies} from './views.js';
+import {home,mapView,missions,planner,roadmap,sources,titles,trophies} from './views.js';
 import {setupBackup} from './backup.js';
 
 const $=id=>document.getElementById(id);
-const main=$('main'), menu=$('menu'), tool=$('tool-dialog'), toolBody=$('tool-body');
+const main=$('main'), menu=$('menu');
 const pages={home,roadmap,trophies,planner,maps:mapView,missions,sources};
 const retiredRoutes={weekly:'t-keep-on-keeping-on',custom:'t-fight-everywhere'};
-const newView=target=>({target,query:'',status:'open',category:'',vote:['','',''],
+const newView=target=>({target,query:'',status:'open',category:'',
   closedStages:new Set(),openStages:new Set(),openDetails:new Map()});
 const historyEntries=[];
 let state=fresh(), route='home', view=newView(''), ready=false, saving=false, pendingRefresh=false;
-let toolModel=null, retry=null;
+let retry=null;
 const store=createStore({gameId,storagePrefix:prefix,fresh,validateProgress,exportSyncState:false}, {clone:value=>structuredClone(value)}, ()=>refresh());
 
 function say(message,again=null){
@@ -88,11 +88,7 @@ function readRoute(initial=false){
   const next=Object.hasOwn(pages,page)?page:'home';
   let id='';
   try{id=decodeURIComponent(target);}catch{}
-  if(next!==route||initial) view=newView(id);
-  else if(id!==view.target){
-    if(next==='trophies'||next==='planner')view=newView(id);
-    else view.target=id;
-  }
+  if(next!==route||initial||id!==view.target)view=newView(id);
   route=next;
   render();
   const destination=route==='roadmap'?document.getElementById(view.target):null;
@@ -107,6 +103,11 @@ function readRoute(initial=false){
     if(achievement?.matches('.trophy-record')){
       achievement.querySelector('[data-check="achievements"]').focus({preventScroll:true});
       achievement.scrollIntoView({block:'nearest'});
+    }
+    const mapHeading=route==='maps'&&view.target?document.getElementById('map-'+view.target)?.querySelector('th'):null;
+    if(mapHeading){
+      mapHeading.focus({preventScroll:true});
+      mapHeading.scrollIntoView({block:'start'});
     }
   }
   if(matchMedia('(max-width:720px)').matches)menu.open=false;
@@ -140,7 +141,6 @@ async function run(write,again=null){
   catch(error){
     const conflict=error.message.includes('後續')||error.message.includes('其他分頁')||error.message.includes('預覽');
     say('未儲存。'+error.message,conflict?null:again);
-    if(tool.open) toolBody.querySelector('[role="alert"]').textContent=error.message;
     saveStatus('變更尚未儲存');
     render(true);
   }finally{
@@ -148,7 +148,7 @@ async function run(write,again=null){
     if(pendingRefresh){pendingRefresh=false;await refresh();}
   }
 }
-async function edit(mutate,base=state,{message='已儲存。',close=false}={}){
+async function edit(mutate,base=state,{message='已儲存。'}={}){
   let edits;
   try{
     const next=structuredClone(base);
@@ -156,11 +156,10 @@ async function edit(mutate,base=state,{message='已儲存。',close=false}={}){
     edits=diff(base,next).map(change=>({...change,beforeRevision:base.keyRevision[keyFor(change.group,change.id)]}));
   }catch(error){
     say(error.message);
-    if(tool.open) toolBody.querySelector('[role="alert"]').textContent=error.message;
     render(true);
     return;
   }
-  if(!edits.length){if(close)tool.close();return;}
+  if(!edits.length)return;
   const write=async()=>{
     const result=await store.update(current=>{
       for(const {group,id} of edits){
@@ -172,7 +171,6 @@ async function edit(mutate,base=state,{message='已儲存。',close=false}={}){
     historyEntries.push({edits,revision:result.revision});
     if(historyEntries.length>30)historyEntries.shift();
     state=result;
-    if(close&&tool.open)tool.close();
     say(message);
     render(true);
   };
@@ -188,37 +186,13 @@ function resetView(){
   if(route!=='maps'&&location.hash.includes('/'))location.hash=route;
   else render(true,{resetTable:true});
 }
-function openTool(title,markup){
-  $('tool-title').textContent=title;
-  toolBody.innerHTML=markup+'<p role="alert" class="error"></p>';
-  toolModel={base:state};
-  if(!tool.open)tool.showModal();
-}
-$('close-tool').onclick=()=>tool.close();
-
 function need(condition,message){if(!condition)throw Error(message);}
-const formActions={
-  profile(next,id,fields){
-    next.settings.profile={...next.settings.profile,goalMode:fields.get('goalMode'),minutes:Number(fields.get('minutes')),winRate:Number(fields.get('winRate'))};
-  },
-  rates(next,id,fields){
-    next.settings.encounters??={};
-    const rates={...next.settings.encounters[id]};
-    for(const key of ['appear','win']){
-      const value=fields.get(key);
-      if(value==='')delete rates[key];
-      else rates[key]=Number(value);
-    }
-    next.settings.encounters[id]=rates;
-  }
-};
 document.addEventListener('submit',event=>{
-  const form=event.target.closest('[data-form]');
+  const form=event.target.closest('[data-form="profile"]');
   if(!form)return;
   event.preventDefault();
-  const action=form.dataset.form, id=form.dataset.id||'', fields=new FormData(form);
-  const close=tool.contains(form), base=close?toolModel.base:state;
-  edit(next=>formActions[action](next,id,fields),base,{close});
+  const fields=new FormData(form);
+  edit(next=>{next.settings.profile={...next.settings.profile,goalMode:fields.get('goalMode')};});
 });
 
 function filters(input){
@@ -226,10 +200,8 @@ function filters(input){
     location.hash=input.value?'maps/'+input.value:'maps';
     return;
   }
-  const key=input.dataset.view;
-  if(key.startsWith('vote'))view.vote[Number(key.at(-1))]=input.value;
-  else view[key]=input.value;
-  if(view.target&&(route==='trophies'||route==='planner')){
+  view[input.dataset.view]=input.value;
+  if(view.target&&['trophies','planner','maps'].includes(route)){
     view.target='';
     window.history.replaceState(null,'','#'+route);
   }
@@ -275,13 +247,7 @@ const actions={
     button.setAttribute('aria-expanded',String(open));
     document.getElementById('detail-'+id).hidden=!open;
   },
-  bookmark(id){edit(next=>{next.settings.reading=id;},state,{message:'已記為首頁續讀位置。'});},
-  'map-rates'(id){
-    const rates=state.settings.encounters?.[id]||{};
-    openTool('這張圖的估時','<p>遇到率以所有快速對戰為分母，勝率只以實際進場的該圖場次計。留白沿用整體估計。</p>'+
-      '<form data-form="rates" data-id="'+id+'"><div class="form-grid">'+num('遇到率（%）','appear',rates.appear,1,100)+
-      num('進到此圖的勝率（%）','win',rates.win,1,100)+'</div><div class="controls"><button class="primary">儲存地圖估時</button></div></form>');
-  }
+  bookmark(id){edit(next=>{next.settings.reading=id;},state,{message:'已記為首頁續讀位置。'});}
 };
 document.addEventListener('click',event=>{
   const target=event.target.closest('[data-action]');

@@ -8,7 +8,7 @@ export const achievements = new Map(catalog.achievements.map(item => [item.id,it
 export const trophyIds = new Set(catalog.trophies.map(item=>item.id));
 export const stageIds = new Set(catalog.stages.map(item=>item.id));
 export const groups = ['achievements','trophies','steps','weeks','custom','settings'];
-export const defaults = {minutes:10, winRate:50, goalMode:'all'};
+export const defaults = {goalMode:'all'};
 export const fresh = () => ({
   gameId,schema:1,moduleVersion:'1.1.0',catalogVersion:catalog.dataVersion,revision:0,updatedAt:Date.now(),
   achievements:{},trophies:{},steps:{},weeks:{},custom:{},settings:{},keyRevision:{}
@@ -96,11 +96,6 @@ export function totals(state){
     earned:catalog.trophies.filter(t=>state.trophies[t.id]).length,
     obtained:candidates.filter(item=>progress(state,item.id).obtained).length
   };
-}
-export function mapMinutes(state,item){
-  const profile=settings(state),rates=state.settings.encounters?.[item.mapId]||{};
-  const remaining=Math.max(0,item.target-(progress(state,item.id).counter||0));
-  return remaining*profile.minutes/((rates.win||profile.winRate)/100)/((rates.appear||100/catalog.maps.length)/100);
 }
 export const keyFor = (group,id) => group+'/'+id;
 export function diff(before,after){
