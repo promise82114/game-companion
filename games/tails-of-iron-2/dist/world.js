@@ -1,5 +1,5 @@
 export const retrievedAt = '2026-12-31';
-export const dataVersion = '1.1.0';
+export const dataVersion = '1.1.1';
 
 const sourceRows = [
  ['S01','PlayStation Blog｜Blood & Brine','https://blog.playstation.com/2026/08/21/tails-of-iron-2-blood-brine-free-expansion/','PS5 / PS4','通關門檻、版本總量、合作主題和官方圖像'],

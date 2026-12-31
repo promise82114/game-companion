@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {chapters,dataVersion,regions,pois,sources} from './dist/world.js';
-import {steps,rareIds} from './dist/route.js';
+import {collectionWindows,steps,rareIds} from './dist/route.js';
 import {collectibles,coverage,hunts,tarotIds} from './dist/collections.js';
 import {buildings,crafting,trophies} from './dist/checklists.js';
 import {byId,envelope,fresh,isDone,mergeImport,nextStep,parseBackup,records,storagePrefix,verifyProgress} from './dist/model.js';
@@ -41,6 +41,19 @@ assert.equal(steps.filter(row=>row.id.startsWith('mq-')).length,16);
 assert.equal(collectibles.filter(row=>row.category==='request').length,17);
 assert.equal(rareIds.length,4);
 assert.deepEqual(byId.get('aquarium-turnin').prereqIds,rareIds);
+assert.deepEqual(byId.get('t-dlc-fish').prereqIds,[...rareIds,'aquarium-turnin']);
+assert.deepEqual(byId.get('t-tarot').prereqIds,[...tarotIds,'deliver-tarot']);
+const timedIds=new Set();
+for(const [anchor,label,ids] of collectionWindows){
+ const step=steps.find(row=>row.id===anchor);
+ assert.ok(step&&label,anchor);
+ for(const id of ids){
+  assert.equal(byId.get(id).chapterId,step.chapterId,id);
+  assert.ok(!timedIds.has(id),id);
+  timedIds.add(id);
+ }
+}
+assert.ok(tarotIds.every(id=>timedIds.has(id)));
 for(const hunt of hunts.filter(row=>row.id.endsWith('scorch')))assert.deepEqual(hunt.prereqIds,['base-clear']);
 for(const source of sources)assert.match(new URL(source.url).protocol,/^https?:$/);
 for(const row of [...byId.values(),...coverage].filter(row=>!row.url)){

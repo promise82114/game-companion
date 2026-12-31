@@ -1,5 +1,6 @@
 import {evidence} from './world.js';
 import {hunts,tarotIds} from './collections.js';
+import {rareIds} from './route.js';
 
 export const enemies=[
  ['frogs','青蛙','Frogs','golden','any','先看主線累積；仍不足就回黃金森林找青蛙。'],
@@ -88,7 +89,7 @@ const trophyRows=[
  ['harat','擊敗藍牙哈拉特','Defeat Harat Bluefang','解鎖古代帝王陵並擊敗屍鬼。',['boss-harat']],
  ...enemies.map((row,index)=>['kill-'+row.id.slice(6),'擊敗 25 '+['隻青蛙','隻鳥','條泥蟲','隻背刺者','條冥王蟲','名邪教徒','隻絲尾'][index],
   'Defeat 25 '+row.nameOriginal,'在戰鬥中累計 25 次擊殺。',[row.id]]),
- ['dlc-fish','魚來魚往','Here Fishy Fishy Fishy','完成四個罕見目擊後，回水族館交付。',['aquarium-turnin']],
+ ['dlc-fish','魚來魚往','Here Fishy Fishy Fishy','完成四個罕見目擊後，回水族館交付。',[...rareIds,'aquarium-turnin']],
  ['dlc-kraken','水下墓園','A Watery Grave','登船擊退海怪。',['dlc-kraken']],
  ['dlc-swamp','擊敗沼澤踐踏者','Axolotl Damage!','在鱘魚目擊任務中擊敗沼澤踐踏者。',['dlc-sturgeon']],
  ['dlc-moon','血月','Blood Moon','擊敗月織陷阱。',['dlc-moon']],
@@ -110,3 +111,12 @@ export const trophies=trophyRows.map(([key,nameZh,nameOriginal,actions,prereqIds
  ...evidence(key.startsWith('dlc-')?'S19 S10 S32':'S19 S20 S03 S32'),
 }));
 trophies[0].prereqIds=trophies.filter(row=>row.scope==='base'&&row.id!=='t-platinum').map(row=>row.id);
+
+export const trophyMilestones={
+ 't-tarot':{label:'塔羅牌',unit:'張',ids:tarotIds,handoff:'deliver-tarot',handoffLabel:'梅林交付'},
+ 't-dlc-fish':{label:'罕見目擊',unit:'個',ids:rareIds,handoff:'aquarium-turnin',handoffLabel:'水族館交付'},
+};
+export const trophyGuideLinks={
+ 't-tarot':['side-rod','deliver-rod','side-glasses','deliver-glasses'],
+ 't-harat':['rune-silver','rune-death','rune-earth','rune-life'],
+};

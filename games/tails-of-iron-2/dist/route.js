@@ -50,3 +50,26 @@ step('d05','aquarium-turnin','交付水族館罕見目擊','Aquarium hand-in','a
 step('d05','dlc-kraken','獵殺海怪','Hunt The Kraken','ship','在水族館附近接到獵殺海怪後登船。遭遇海怪時優先閃避攻擊預警，再於安全空檔輸出。','船戰完成，核對海怪杯。','S01 S05 S10',{group:'quests',prereqIds:['aquarium-turnin'],video:['S10',1580]});
 step('d06','dlc-krask','溺亡者克拉斯克｜遭遇定位','Krask The Drowned',null,'可用影片章標對照遭遇。與海怪船戰的分類與觸發關係仍待實機確認。','已對照遊戲內遭遇。','S11 S18',{group:'quests',priority:'optional',confidence:'partial',video:['S11',984]});
 step('d06','dlc-audit','核對擴充六杯','Blood & Brine review','aquarium','回看水族館與五場對應戰鬥的獎盃。普通魚與附近獎勵箱可依喜好另外追蹤。','PS5 擴充清單六杯逐一核對。','S10 S19',{priority:'recommended',relatedIds:['t-dlc-fish','t-dlc-kraken','t-dlc-swamp','t-dlc-hiss','t-dlc-satellite','t-dlc-moon']});
+
+// A window changes reading order while each row keeps its original ID.
+export const collectionWindows=[
+ ['mq-intro','序章打完背刺者母獸後',['chest-old-hunter']],
+ ['mq-chef','招募途中與折返蘑菇農場',['power-fire','chest-emerald','card-farmer']],
+ ['mq-chef','黃金森林主線後回湖畔',['sign-nestminster','sign-rangers','side-rod','deliver-rod','card-beggar']],
+ ['mq-chef','基地廚房開張後',['meal-1']],
+ ['mq-smith','招募鐵匠途中，前往遺跡前',['power-ice']],
+ ['mq-smith','沼澤鐵匠鋪開放後',['side-glasses','deliver-glasses','card-council','card-death']],
+ ['mq-smith','到梅林小屋上層時',['card-knight','dc-helmet']],
+ ['mq-builder','建設者任務途中與回報',['power-poison','side-food','deliver-food']],
+ ['mq-builder','經過古代帝王陵與斷橋時',['rune-silver','dc-armor']],
+ ['mq-farmer','農夫任務後取得長老夜鴞頭骨時',['rune-earth']],
+ ['mq-farmer','馬可開始交易後',['meal-2','meal-3']],
+ ['mq-tools','祝福工具任務後回梅林小屋',['card-druid']],
+ ['mq-tuck','塔克商店開張與升級後',['rune-death']],
+ ['mq-gear','鐵匠鋪升到三級後',['craft-weapon','craft-cuirass']],
+ ['mq-whisker','前往地穴途中',['altar-poison']],
+ ['mq-beasts','冰上洞口狩獵後',['paint-legs']],
+ ['arena-win','到緋紅城堡碼頭時',['card-king','card-smith']],
+ ['arena-win','集齊八張後回梅林小屋',['deliver-tarot','rune-life']],
+ ...sightings.map(([key])=>['dlc-'+key,'完成罕見目擊後核對',['fish-'+key]]),
+];

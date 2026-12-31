@@ -71,6 +71,9 @@ input[type="checkbox"] { accent-color: #225d66; width: 18px; height: 18px; margi
 .record-header { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
 .record-header :is(h2,h3) { min-width: 0; }
 .record-header label { flex-shrink: 0; }
+.record-check-heading .check { align-items: start; max-width: 100%; gap: 10px; }
+.record-check-heading input { margin-top: 2px; }
+.record-check-heading .check span { min-width: 0; }
 .record.focused { border: 2px solid #a65e34; background: #fffaf1; }
 .check { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; font-size: var(--gc-type-ui, 14px); }
 .number { display: inline-flex; align-items: center; gap: 6px; font-size: var(--gc-type-ui, 14px); }
@@ -116,6 +119,14 @@ thead th { position: sticky; top: 0; background: #e7eeeb; }
 .trophy-table .trophy-row.focused { border: none; }
 .trophy-row { scroll-margin-top: 50px; }
 .trophy-tracking summary { color: #205467; }
+.trophy-metric { font-size: var(--gc-type-ui); margin: 0 0 5px; }
+.trophy-confirmation { display: block; color: var(--muted); }
+.linked-trophies { list-style: none; margin: 8px 0 0; padding: 0; font-size: var(--gc-type-ui); }
+.linked-trophies li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; border-top: 1px solid var(--line); padding-top: 6px; }
+.linked-trophies li small { display: block; color: var(--muted); }
+.route-window { margin: 12px 0 20px; padding-inline-start: 12px; border-inline-start: 2px solid #92a9ab; }
+.route-window h2 { margin: 0 0 6px; }
+.roadmap-inline, .collection-metric { background: #edf2ee; padding: 6px 10px; border-radius: 4px; }
 .requirement-detail { margin-block: 6px; }
 .trophy-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .trophy-icon[data-tier="platinum"] { color: #335e7b; }
