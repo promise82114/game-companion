@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#192f3e">
+ <meta name="description" content="Tails of Iron 2 PS5 白金、Blood &amp; Brine 全獎盃、故事路線及原創 SVG 探索關係圖。">
+ <title>鋼鐵之尾 2｜PS5 攻略</title>
+ <link rel="stylesheet" href="../../shared/ui-layout.css">
+ <link rel="stylesheet" href="./style.css">
+ <script defer src="../../shared/ui-layout.js" data-game="tails-of-iron-2" data-title="鋼鐵之尾 2｜Whiskers of Winter" data-cloud="false"></script>
+ <script type="module" src="./app.js"></script>
+</head>
+<body>
+ <a href="#main" class="skip">跳到主要內容</a>
+ <div class="layout">
+  <aside>
+   <div class="brand" hidden><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 9 16 4l11 5v8c0 5-4 9-11 12C9 26 5 22 5 17Z"/><path d="m9 20 7-11 7 11m-11-4 4 2 4-2m-4 3v5"/></svg></div>
+   <details id="menu" open><summary>功能選單</summary><nav id="navigation" aria-label="攻略功能"></nav></details>
+  </aside>
+  <div class="workspace">
+   <header class="workspace-bar">
+    <span id="save-status" role="status">正在開啟本機進度…</span>
+    <div class="tools"><button type="button" id="undo-last" hidden>撤銷上一步</button><button id="retry" type="button" hidden>重試儲存</button><button id="open-backup" type="button">備份與還原</button></div>
+   </header>
+   <main id="main" tabindex="-1"><p>正在載入攻略…</p></main>
+   <footer>PS5 · 公開來源攻略 · 待實機核對</footer>
+  </div>
+ </div>
+ <dialog id="backup-dialog">
+  <h2>備份與還原</h2><button type="button" id="close-backup">關閉</button>
+  <div id="backup-tools-content">
+   <button type="button" id="export-progress">匯出進度 JSON</button>
+   <button type="button" id="import-open">匯入 JSON</button>
+   <input id="import-file" type="file" accept=".json,application/json" hidden>
+   <button type="button" id="export-all">匯出完整復原備份</button>
+   <p>一般 JSON 包含網站進度，完整備份另存封存的匯入原文。匯入限本模組 PS5 的 schema 1，檔案上限 10 MiB。PS5 遊戲存檔由主機管理。</p>
+   <p id="backup-status" role="status"></p>
+  </div>
+ </dialog>
+ <dialog id="compare-dialog" data-gc-panel aria-labelledby="compare-title">
+  <div class="gc-dialog-heading"><h2 id="compare-title">預覽匯入差異</h2><button id="close-compare" type="button">返回</button></div>
+  <div id="differences"></div>
+  <div class="tools">
+   <button id="download-originals" type="button">下載本機與來源原文備份</button>
+   <label class="check"><input id="confirm-originals" type="checkbox" disabled>我已確認下載完成</label>
+   <button id="confirm-import" type="button" disabled>確認匯入進度</button>
+  </div>
+  <p id="compare-status" role="status"></p>
+ </dialog>
+</body>
+</html>

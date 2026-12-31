@@ -87,4 +87,7 @@ results.push({slug:'cocoon',trophies:18,ancestors:11,cloudWrite:'not implemented
 const partyCheck=spawnSync(process.execPath,['games/party-animals/verify.mjs'],{cwd:root,encoding:'utf8'});
 assert.equal(partyCheck.status,0,partyCheck.stdout+partyCheck.stderr);
 results.push(JSON.parse(partyCheck.stdout));
+const ironCheck=spawnSync(process.execPath,['games/tails-of-iron-2/verify.mjs'],{cwd:root,encoding:'utf8'});
+assert.equal(ironCheck.status,0,ironCheck.stdout+ironCheck.stderr);
+results.push(JSON.parse(ironCheck.stdout));
 console.log(JSON.stringify({passed:true,modules:results}));

@@ -137,4 +137,9 @@ for(const file of ['index.html','style.css','app.js','model.js','catalog.js','vi
  assert.deepEqual(published,await fs.readFile(new URL('../games/party-animals/dist/'+file,import.meta.url)));
 }
 assert.match(await fs.readFile(path.join(root,'index.html'),'utf8'),/href="games\/party-animals\/"[^>]*>開啟全獎盃攻略/);
+const ironDir=path.join(root,'games/tails-of-iron-2');
+for(const file of await fs.readdir(new URL('../games/tails-of-iron-2/dist/',import.meta.url))){
+ assert.deepEqual(await fs.readFile(path.join(ironDir,file)),await fs.readFile(new URL('../games/tails-of-iron-2/dist/'+file,import.meta.url)));
+}
+assert.match(await fs.readFile(path.join(root,'index.html'),'utf8'),/href="games\/tails-of-iron-2\/"/);
 console.log(JSON.stringify({passed:true,files,localLinks:links,basePath:'/game-companion/',modules:moduleCount}));

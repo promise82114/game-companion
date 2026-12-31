@@ -1,0 +1,245 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {chromium} from './browser-runtime.mjs';
+
+const url=(process.env.TEST_BASE_URL||'http://127.0.0.1:4190/game-companion/').replace(/\/?$/,'/')+'games/tails-of-iron-2/';
+const browser=await chromium.launch({channel:'msedge',headless:true});
+const context=await browser.newContext({viewport:{width:1440,height:900},acceptDownloads:true});
+const site=fileURLToPath(new URL('../_site/',import.meta.url));
+async function serve(context){
+ if(process.env.TEST_BASE_URL)return;
+ // Route the generated site at a Pages-shaped URL in restricted test environments.
+ const origin=new URL(url).origin;
+ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'};
+ await context.route('**/*',async route=>{
+  const request=new URL(route.request().url());
+  if(request.origin!==origin||!request.pathname.startsWith('/game-companion/'))return route.abort();
+  const relative=request.pathname.slice('/game-companion/'.length);
+  const file=path.resolve(site,relative,relative.endsWith('/')?'index.html':'');
+  if(!file.startsWith(path.resolve(site)+path.sep))return route.abort();
+  try{await route.fulfill({body:await fs.readFile(file),contentType:(types[path.extname(file)]??'text/plain')+'; charset=utf-8'});}
+  catch{await route.fulfill({status:404,body:'Missing test asset'});}
+ });
+}
+await serve(context);
+const page=await context.newPage();
+page.setDefaultTimeout(12000);
+const errors=[];
+context.on('page',tab=>tab.on('pageerror',error=>errors.push(error.message)));
+page.on('pageerror',error=>errors.push(error.message));
+const open=async(hash='',tab=page)=>{
+ await tab.goto(url+hash);
+ try{await tab.waitForFunction(()=>/^已/.test(document.querySelector('#save-status').textContent),null,{timeout:5000});}
+ catch(error){throw new Error('Module did not start: '+await tab.locator('#save-status').innerText()+' '+errors.join(' | '),{cause:error});}
+};
+const wait=async(tab,selector)=>tab.locator(selector).waitFor({state:'visible'});
+const checked=(id,tab=page)=>tab.locator('#'+id+' input[data-key="'+id+'"]');
+const assertCheck=async(id,checkedState,tab=page)=>{
+ await tab.waitForFunction(([key,expected])=>document.querySelector('#'+key+' input[data-key="'+key+'"]')?.checked===expected,[id,checkedState]);
+};
+const write=async(tab,group,id,entry)=>tab.evaluate(async({group,id,entry})=>{
+ const {createStore}=await import('../../shared/roadmap-store.js');
+ const {storeConfig}=await import('./model.js');
+ const store=createStore(storeConfig,{clone:data=>structuredClone(data)});
+ await store.open();
+ await store.update(current=>{current[group][id]=entry;return current;});
+ store.close();
+ },{group,id,entry});
+const snapshot=async tab=>tab.evaluate(async()=>{
+ const {createStore}=await import('../../shared/roadmap-store.js');
+ const {storeConfig}=await import('./model.js');
+ const store=createStore(storeConfig,{clone:data=>structuredClone(data)});
+ const progress=await store.open();
+ store.close();
+ return progress;
+});
+try{
+ await open();
+ for(const [width,x,mainWidth,gutter] of [[390,0,390,16],[768,195,573,26],[1440,244,1196,46],[1920,244,1620,64],[2560,244,1620,64]]){
+  await page.setViewportSize({width,height:900});
+  const box=await page.locator('main').evaluate(main=>({
+   x:main.getBoundingClientRect().x,width:main.getBoundingClientRect().width,padding:parseFloat(getComputedStyle(main).paddingLeft),
+   overflow:document.documentElement.scrollWidth>innerWidth,reading:parseFloat(getComputedStyle(main.querySelector('p')).fontSize),
+  }));
+  assert.deepEqual(box,{x,width:mainWidth,padding:gutter,overflow:false,reading:16},String(width));
+ }
+ await page.setViewportSize({width:1440,height:900});
+ await open('#map');
+ assert.equal(await page.locator('.relationship .map-node').count(),8);
+ await page.locator('.relationship a[href="#map/region-golden"]').focus();
+ await page.keyboard.press('Enter');
+ await wait(page,'.relationship a[href="#map/region-golden/poi-mushroom"]');
+ await page.locator('.relationship a[href="#map/region-golden/poi-mushroom"]').click();
+ await wait(page,'#card-farmer');
+ await page.getByLabel('標記回訪').check();
+ await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('已儲存'));
+ await checked('card-farmer').check();
+ await page.locator('#card-farmer').waitFor({state:'detached'});
+ await open('#collection/base/tarot/card-farmer');
+ await assertCheck('card-farmer',true);
+ await page.locator('#card-farmer').getByRole('link',{name:'回到攻略步驟'}).click();
+ await assertCheck('card-farmer',true);
+ await page.waitForFunction(()=>location.hash==='#roadmap/r01/card-farmer'&&document.activeElement?.id==='card-farmer');
+ await checked('card-farmer').uncheck();
+ await assertCheck('card-farmer',false);
+ await open('#map/region-golden/poi-mushroom/card-farmer');
+ await assertCheck('card-farmer',false);
+ assert.equal(await page.getByLabel('標記回訪').isChecked(),true);
+ await open('#roadmap/r06');
+ assert.equal((await snapshot(page)).quests['mq-chef'],undefined);
+ await page.getByRole('link',{name:'回到下一個必要步驟'}).click();
+ await wait(page,'#mq-intro');
+ await open('#roadmap/d00');
+ assert.match(await page.locator('.callout').innerText(),/先完成本體主線/);
+ await open('#hunts/hunt-out-scorch');
+ assert.match(await page.locator('#hunt-out-scorch').innerText(),/主線通關/);
+ assert.match(await page.locator('#hunt-out-scorch').innerText(),/先核對/);
+ await open('#collection/base/tarot');
+ await page.locator('#query').fill('Mendicant');
+ assert.equal(await page.locator('.record').count(),1);
+ await page.locator('#navigation a[href="#trophies"]').click();
+ await page.getByRole('heading',{name:'獎盃列表 PS5'}).waitFor();
+ assert.equal(await page.locator('#query').inputValue(),'');
+ assert.equal(await page.locator('#status').inputValue(),'pending');
+ await open('#town');
+ assert.match(await page.locator('#b-builder-3').innerText(),/缺 10/);
+ await page.locator('#mat-stone input').fill('10');
+ await page.locator('#mat-stone input').press('Tab');
+ await page.waitForFunction(()=>document.querySelector('#b-builder-3').innerText.includes('已備齊'));
+ assert.deepEqual((await snapshot(page)).buildings,{});
+ for(const id of ['card-farmer','card-beggar','card-knight','card-council','card-death','card-druid','card-king','card-smith']){
+  await write(page,'acquired',id,true);
+ }
+ await open('#trophies/base/t-tarot');
+ assert.match(await page.locator('#t-tarot').innerText(),/待核對 1 項/);
+ await write(page,'delivered','deliver-tarot',true);
+ await open('#trophies/base/t-tarot');
+ assert.match(await page.locator('#t-tarot').innerText(),/可在 PS5 確認獎盃/);
+ await assertCheck('t-tarot',false);
+ assert.equal((await snapshot(page)).acquired['rune-life'],undefined);
+ await write(page,'steps','base-clear',true);
+ for(const id of ['dlc-marlin','dlc-salmon','dlc-sturgeon','dlc-puffer'])await write(page,'quests',id,true);
+ await open('#home/blood-brine');
+ assert.match(await page.locator('.continue').innerText(),/交付水族館/);
+ for(const id of ['t-dlc-fish','t-dlc-kraken','t-dlc-swamp','t-dlc-moon','t-dlc-hiss','t-dlc-satellite'])await write(page,'trophies',id,true);
+ await open('#trophies/blood-brine');
+ assert.match(await page.locator('.tile').innerText(),/6 \/ 6/);
+ await open('#collection/blood-brine/fish/fish-marlin');
+ await page.locator('#fish-marlin').getByLabel('已在水族館核對交付').check();
+ await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('已儲存'));
+ assert.equal((await snapshot(page)).delivered['fish-marlin'],true);
+ assert.equal((await snapshot(page)).acquired['fish-marlin'],undefined);
+
+ const second=await context.newPage();
+ await open('#collection/base/tarot/card-farmer',second);
+ await open('#collection/base/tarot/card-farmer');
+ await checked('card-farmer').uncheck();
+ await second.locator('#card-farmer input').waitFor();
+ await assertCheck('card-farmer',false,second);
+ await write(second,'counts','enemy-frogs',3);
+ await page.locator('#undo-last').click();
+ await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('撤銷已停止'));
+ assert.equal((await snapshot(page)).counts['enemy-frogs'],3);
+ assert.equal((await snapshot(page)).acquired['card-farmer'],undefined);
+
+ await second.close();
+ const current=await snapshot(page);
+ const upload=async payload=>page.locator('#import-file').setInputFiles({
+  name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(typeof payload==='string'?payload:JSON.stringify(payload)),
+ });
+ const envelope={gameId:current.gameId,platform:'PS5',schemaVersion:1,progress:{...current,counts:{'enemy-frogs':20},acquired:{...current.acquired,'future-card':true}}};
+ await page.locator('#open-backup').click();
+ await upload('{broken');
+ await page.waitForFunction(()=>document.querySelector('#backup-status').textContent.includes('無法建立'));
+ for(const wrong of [{...envelope,gameId:'other'},{...envelope,schemaVersion:0}]){
+  await upload(wrong);
+  assert.equal(await page.locator('#compare-dialog').isVisible(),false);
+ }
+ await upload(envelope);
+ await wait(page,'#compare-dialog');
+ assert.equal((await snapshot(page)).counts['enemy-frogs'],3);
+ assert.equal(await page.locator('#confirm-import').isDisabled(),true);
+ const firstDownload=page.waitForEvent('download');
+ await page.locator('#download-originals').click();
+ await firstDownload;
+ await page.locator('#confirm-originals').check();
+ await write(page,'counts','enemy-birds',5);
+ await page.locator('#confirm-import').click();
+ await page.waitForFunction(()=>document.querySelector('#compare-status').textContent.includes('過期'));
+ assert.equal((await snapshot(page)).counts['enemy-frogs'],3);
+ await page.locator('#close-compare').click();
+ await upload({...envelope,progress:{...envelope.progress,counts:{'enemy-frogs':20,'enemy-birds':5}}});
+ await wait(page,'#compare-dialog');
+ const download=page.waitForEvent('download');
+ await page.locator('#download-originals').click();
+ await download;
+ await page.locator('#confirm-originals').check();
+ await page.locator('#confirm-import').click();
+ await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('已匯入'));
+ assert.equal((await snapshot(page)).counts['enemy-frogs'],20);
+ assert.equal((await snapshot(page)).acquired['future-card'],true);
+ await page.locator('#open-backup').click();
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('#open-backup').evaluate(el=>el===document.activeElement),true);
+
+ await page.setViewportSize({width:390,height:844});
+ await open('#map/region-golden/poi-mushroom');
+ assert.equal(await page.locator('#menu').evaluate(el=>el.open),false);
+ assert.equal(await page.locator('[data-gc-identity]').isVisible(),true);
+ assert.equal(await page.locator('.map-list a[href="#map/region-golden/poi-lake"]').isVisible(),true);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.locator('.map-list a[href="#map/region-golden/poi-lake"]').click();
+ await wait(page,'.map-list a[href="#map/region-golden/poi-lake"][aria-current="location"]');
+ await page.goBack();
+ await wait(page,'.map-list a[href="#map/region-golden/poi-mushroom"][aria-current="location"]');
+
+ const failure=await browser.newContext();
+ await serve(failure);
+ await failure.addInitScript(()=>{
+  const put=IDBObjectStore.prototype.put;
+  IDBObjectStore.prototype.put=function(value,...args){
+   if(window.simulateQuota)throw new DOMException('Test quota','QuotaExceededError');
+   return put.call(this,value,...args);
+  };
+ });
+ const offline=await failure.newPage();
+ await open('#map/region-golden/poi-mushroom/card-farmer',offline);
+ await offline.evaluate(()=>window.simulateQuota=true);
+ await checked('card-farmer',offline).check();
+ await offline.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('儲存空間不足'));
+ assert.equal((await snapshot(offline)).acquired['card-farmer'],undefined);
+ await offline.locator('#open-backup').click();
+ const exportEvent=offline.waitForEvent('download');
+ await offline.locator('#export-progress').click();
+ await exportEvent;
+ await offline.keyboard.press('Escape');
+ await offline.evaluate(()=>window.simulateQuota=false);
+ await offline.locator('#retry').click();
+ await offline.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('已儲存'));
+ assert.equal((await snapshot(offline)).acquired['card-farmer'],true);
+ await failure.close();
+ const unavailable=await browser.newContext();
+ await serve(unavailable);
+ await unavailable.addInitScript(()=>{
+  const open=IDBFactory.prototype.open;
+  IDBFactory.prototype.open=function(...args){
+   if(!window.enableTestDatabase)throw new DOMException('Test storage disabled','SecurityError');
+   return open.apply(this,args);
+  };
+ });
+ const blocked=await unavailable.newPage();
+ await blocked.goto(url+'#roadmap/r01');
+ await blocked.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('儲存未完成'));
+ await wait(blocked,'#mq-chef');
+ await blocked.evaluate(()=>window.enableTestDatabase=true);
+ await blocked.locator('#retry').click();
+ await blocked.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('已開啟'));
+ await unavailable.close();
+ assert.deepEqual(errors,[]);
+ console.log('PASS PS5 module: geometry, subpath, SVG keyboard navigation, three-way tracking, trophy independence, cross-tab, backup, quota');
+}finally{
+ await context.close();
+ await browser.close();
+}

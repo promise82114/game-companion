@@ -1,0 +1,293 @@
+import {chapters,pois,regions,sources} from './world.js';
+import {steps,rareIds} from './route.js';
+import {categories,collectibles,coverage,extras,hunts,tarotIds} from './collections.js';
+import {buildings,crafting,enemies,materials,trophies} from './checklists.js';
+import {byId,isDone,nextStep,value} from './model.js';
+
+export const pages={home:'首頁',roadmap:'冒險路線',map:'探索地圖',collection:'收藏圖鑑',hunts:'狩獵與 Boss',town:'重建與製作',trophies:'獎盃列表',sources:'來源與設定'};
+export const scopeLabels={base:'本體', 'blood-brine':'Blood & Brine'};
+const priorityLabels={required:'獎盃路線',recommended:'順路推薦',optional:'額外探索'};
+export const h=text=>String(text??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const names=row=>h(row.nameZh)+(row.nameOriginal?'<small class="original">'+h(row.nameOriginal)+'</small>':'');
+const labelOf=id=>{
+ const row=byId.get(id);
+ return row?.nameZh??(row?.buildingId?byId.get(row.buildingId).nameZh+' 等級 '+row.level:id);
+};
+const textName=id=>h(labelOf(id));
+const external=(url,label)=>'<a href="'+h(url)+'" target="_blank" rel="noopener noreferrer">'+h(label)+'</a>';
+const select=(id,label,options,chosen)=>'<label>'+h(label)+'<select id="'+id+'">'+Object.entries(options).map(([key,text])=>
+ '<option value="'+h(key)+'"'+(key===chosen?' selected':'')+'>'+h(text)+'</option>').join('')+'</select></label>';
+const link=(href,label)=>'<a href="'+h(href)+'">'+h(label)+'</a>';
+const searchable=text=>String(text??'').normalize('NFKC').replace(/[‘’]/g,"'").toLowerCase().trim();
+const percent=(amount,total)=>Math.floor(amount/total*100);
+const number=(group,id,label,current,max=999999)=>'<label class="number">'+h(label)+' <input type="number" min="0" max="'+max+'" step="1" inputmode="numeric" data-group="'+group+'" data-key="'+id+'" value="'+current+'"></label>';
+const check=(group,id,label,checked)=>'<label class="check"><input type="checkbox" data-group="'+group+'" data-key="'+id+'" '+(checked?'checked':'')+'>'+label+'</label>';
+const count=(list,progress)=>list.filter(row=>isDone(progress,row.id)).length;
+const wiki=(row)=>row.sourceIds.map(id=>link('#sources/'+id,id)).join(' · ');
+const video=(row)=>{
+ if(!row.video)return '';
+ const [id,seconds]=row.video;
+ const time=[Math.floor(seconds/60),seconds%60].map(part=>String(part).padStart(2,'0')).join(':');
+ return external(byId.get(id).url+'&t='+seconds+'s','影片 '+time);
+};
+const chapterScope=scope=>chapters.filter(row=>row.scope===scope);
+
+export function defaultRoute(hash){
+ const [page,first,second,third]=hash.replace(/^#/,'').split('/');
+ if(!Object.hasOwn(pages,page))return {page:'home',scope:'base',target:null};
+ if(page==='roadmap'){
+  const chapter=chapters.find(row=>row.id===first);
+  return {page,chapter:chapter?.id,scope:chapter?.scope??'base',target:second??null};
+ }
+ if(page==='map'){
+  const region=regions.find(row=>row.id===first);
+  const poi=pois.find(row=>row.id===second&&row.regionId===region?.id);
+  return {page,scope:region?.scope??'base',region:region?.id,poi:poi?.id,target:third??null};
+ }
+ const scope=first==='blood-brine'?'blood-brine':'base';
+ if(['sources','town','hunts'].includes(page))return {page,scope,target:first??null};
+ if(page==='home')return {page,scope,target:null};
+ return {page,scope,category:page==='collection'&&Object.hasOwn(categories,second)?second:null,target:page==='collection'?(third??null):(second??null)};
+}
+export function destination(id){
+ const row=byId.get(id);
+ if(!row)return '#home';
+ if(row.group==='trophies')return '#trophies/'+row.scope+'/'+id;
+ if(row.category)return '#collection/'+row.scope+'/'+row.category+'/'+id;
+ if(hunts.includes(row)||enemies.includes(row))return '#hunts/'+id;
+ if(buildings.includes(row)||row.buildingId||crafting.includes(row)||materials.includes(row))return '#town/'+id;
+ return '#roadmap/'+(row.chapterId??row.id)+'/'+id;
+}
+export function mapDestination(row){
+ return row.regionId?'#map/'+row.regionId+'/'+(row.poiIds?.[0]??'region-notes')+'/'+row.id:'';
+}
+export function makeViews(state){
+ const {progress,route,filters}=state;
+ const done=id=>isDone(progress,id);
+ const target=route.target;
+ const next=nextStep(progress,route.scope);
+ const status=row=>done(row.id)?'done':'pending';
+ const scopeSwitch=(page,base,blood)=>'<nav class="switch" aria-label="攻略範圍">'+
+  [['base',base],['blood-brine',blood]].map(([scope,href])=>'<a href="'+href+'" '+(route.scope===scope?'aria-current="page"':'')+'>'+scopeLabels[scope]+'</a>').join('')+'</nav>';
+ const risk='<p class="callout">擴充入口需先完成本體主線。可以先閱讀，遊戲內開放後再回基地王座廳接「造船準備」。</p>';
+ const scopeNotice=()=>route.scope==='blood-brine'&&!done('base-clear')?risk:'';
+ const title=(name,original='')=>'<h1>'+h(name)+(original?'<small class="original">'+h(original)+'</small>':'')+'</h1>';
+ const badge=text=>'<span class="tag">'+h(text)+'</span>';
+ const targetNote=()=>target&&byId.has(target)?'<p class="target-note">目前定位 '+textName(target)+' <button data-action="clear-target">清除定位</button></p>':'';
+ const filterBar=(fields={})=>'<div class="filters"><label>搜尋<input id="query" type="search" value="'+h(filters.query)+'" placeholder="中文、原文或別名"></label>'+
+  (fields.status?select('status','顯示',{pending:'未完成',all:'全部',done:'已完成'},filters.status):'')+
+  (fields.priority?select('priority','路線範圍',{all:'全部內容',...priorityLabels},filters.priority):'')+
+  (fields.category?select('category','分類',{all:'全部分類',...categories},filters.category):'')+
+  (fields.region?select('region','區域',{all:'全部區域',...Object.fromEntries(regions.map(row=>[row.id,row.nameZh]))},filters.region):'')+
+  (fields.gate?select('gate','前置',{all:'全部前置',ready:'已符合本站紀錄',waiting:'需核對前置'},filters.gate):'')+
+  (fields.period?select('period','出沒',{all:'所有時段',day:'白日',night:'夜間',any:'不限／待核'},filters.period):'')+
+  '<button data-action="reset-filters">重設篩選</button></div>'+targetNote();
+ const pendingRefs=row=>(row.prereqIds??[]).filter(id=>!done(id));
+ const matches=(row,fields={})=>{
+  if(row.id===target)return true;
+  if(fields.status&&filters.status!=='all'&&filters.status!==status(row))return false;
+  if(fields.priority&&filters.priority!=='all'&&row.priority!==filters.priority)return false;
+  if(fields.category&&filters.category!=='all'&&row.category!==filters.category)return false;
+  if(fields.region&&filters.region!=='all'&&row.regionId!==filters.region)return false;
+  if(fields.period&&filters.period!=='all'&&(row.period??'any')!==filters.period)return false;
+  if(fields.gate&&filters.gate!=='all'&&(pendingRefs(row).length?'waiting':'ready')!==filters.gate)return false;
+  const query=searchable(filters.query);
+  return [row.nameZh,row.nameOriginal,row.id,...(row.aliases??[])].some(text=>searchable(text).includes(query));
+ };
+ const empty=(hasRows=true)=>'<p class="empty">'+(hasRows?'目前篩選沒有結果。 <button data-action="show-all">查看全部</button>':'此範圍尚無可列出的查證條目。 '+link('#sources/coverage','查看資料缺口'))+'</p>';
+ const refs=(list)=>list.map(id=>'<span class="ref">'+(done(id)?'✓ ':'○ ')+link(destination(id),labelOf(id))+'</span>').join(' ');
+ const references=(row,alreadyExpanded=false)=>{
+  const ids=pendingRefs(row);
+  if(!(row.prereqIds?.length))return '';
+  if(row.group==='trophies'){
+   const summary=ids.length?'待核對 '+ids.length+' 項':'可在 PS5 確認獎盃';
+   return '<details class="refs" '+(alreadyExpanded?'open':'')+'><summary>'+summary+'</summary>'+refs(ids.length?ids:row.prereqIds)+'</details>';
+  }
+  return '<div class="refs">'+(ids.length?'先核對 '+refs(ids):'前置 '+refs(row.prereqIds))+'</div>';
+ };
+ const rowLinks=(row,context)=>{
+  const links=[];
+  if(row.regionId&&context!=='map')links.push(link(mapDestination(row),row.poiIds?.length?'在地圖看':'查看區域線索'));
+  if(row.chapterId&&context!=='roadmap')links.push(link('#roadmap/'+row.chapterId+'/'+row.id,'回到攻略步驟'));
+  if(row.category&&context!=='collection')links.push(link(destination(row),'在圖鑑查看'));
+  if(row.relatedIds?.length)links.push(...row.relatedIds.map(id=>link(destination(id),labelOf(id))));
+  if(row.video)links.push(video(row));
+  links.push(wiki(row));
+  return '<div class="links">'+links.join('')+'</div>';
+ };
+ const labelFor=row=>row.group==='acquired'?'已取得':row.group==='delivered'?'已交付':row.group==='trophies'?'PS5 已跳杯':row.group==='meals'?'已製作':'已完成';
+ const recordBody=(row,context)=>'<p>'+h(row.actions)+'</p>'+
+   (row.verification?'<p class="verification"><strong>完成核對</strong> '+h(row.verification)+'</p>':'')+
+   (row.warning?'<p class="callout">'+h(row.warning)+'</p>':'')+references(row,row.id===target)+
+   (row.category==='fish'?'<div class="links">'+check('delivered',row.id,'已在水族館核對交付',value(progress,'delivered',row.id)===true)+
+    link('#map/region-hardshell/poi-aquarium/aquarium-turnin','水族館地圖')+'<small>時段未核對</small></div>':'')+rowLinks(row,context);
+ const rowView=(row,context)=>{
+  const completed=done(row.id);
+  const focused=target===row.id;
+  const reduced=context==='roadmap'&&completed&&!focused;
+  return '<article class="record'+(focused?' focused':'')+'" id="'+row.id+'" tabindex="-1"><div class="record-header"><h3>'+names(row)+'</h3>'+
+   check(row.group,row.id,labelFor(row),completed)+'</div>'+
+   (reduced?'<details data-detail="'+row.id+'"><summary>查看完成步驟</summary>'+recordBody(row,context)+'</details>':recordBody(row,context))+'</article>';
+ };
+ const listed=(rows,fields,context)=>rows.filter(row=>matches(row,fields)).map(row=>rowView(row,context)).join('');
+ const section=(heading,body)=>'<section><h2>'+h(heading)+'</h2>'+body+'</section>';
+ const tile=(href,label,amount,total)=>'<a class="tile" href="'+href+'"><span>'+h(label)+'</span><strong>'+amount+
+  (total?' / '+total:'')+'</strong>'+(total?'<span>'+percent(amount,total)+'%</span><progress value="'+amount+'" max="'+total+'" aria-label="'+h(label)+'"></progress>':'<span>已記錄 · 全量未查明</span>')+'</a>';
+ function home(){
+  const known=trophies.filter(row=>row.scope==='base');
+  const optional=collectibles.filter(row=>row.group==='acquired'&&row.priority==='optional');
+  const back=pois.filter(row=>value(progress,'revisit',row.id));
+  const upcoming=route.scope==='blood-brine'&&rareIds.every(done)&&!done('aquarium-turnin')?byId.get('aquarium-turnin'):next;
+  return '<div class="intro">'+title('北境冒險手冊','Tails of Iron 2: Whiskers of Winter')+
+   '<p>PS5 白金、Blood &amp; Brine 擴充與順路探索。攻略含完整劇透。</p>'+
+   scopeSwitch('home','#home/base','#home/blood-brine')+'</div>'+scopeNotice()+
+   (upcoming?'<section class="continue"><h2>繼續遊玩</h2><p>'+textName(upcoming.chapterId)+' · '+textName(upcoming.id)+'</p>'+
+     link(destination(upcoming.id),'前往下一個攻略步驟')+'</section>':section('繼續遊玩','<p>本範圍的必要故事步驟已完成。可前往獎盃列表或探索查漏。</p>'))+
+   '<div class="tiles">'+tile('#trophies/base','本體白金路線',count(known,progress),27)+
+   tile('#trophies/blood-brine','PS5 全獎盃',count(trophies,progress),33)+
+   tile('#collection/base/tarot','塔羅牌',tarotIds.filter(done).length,8)+
+   tile('#collection/base/gear','額外收藏',count(optional,progress),null)+'</div>'+
+   section('回訪清單',back.length?'<ul>'+back.map(row=>'<li>'+link('#map/'+row.regionId+'/'+row.id,row.nameZh)+'</li>').join('')+'</ul>':
+    '<p>可在探索地圖標記暫時進不去或打算稍後回來的地點。</p>'+link('#map','開啟探索地圖'));
+ }
+ const roadmapRows=[...steps,...collectibles,...hunts,...crafting];
+ function roadmap(){
+  const chapter=byId.get(route.chapter)??byId.get(next?.chapterId)??chapterScope(route.scope)[0];
+  const fields={priority:true};
+  const rows=roadmapRows.filter(row=>row.chapterId===chapter.id);
+  const list=listed(rows,fields,'roadmap')||empty();
+  const siblings=chapterScope(chapter.scope);
+  const index=siblings.indexOf(chapter);
+  return title(chapter.nameZh)+scopeSwitch('roadmap','#roadmap/r00','#roadmap/d00')+scopeNotice()+
+   (chapter.id==='d05'&&rareIds.every(done)&&!done('aquarium-turnin')?'<p class="callout">四個罕見目擊已完成，可以回水族館交付。</p>':'')+
+   '<p>'+h(chapter.trigger)+'</p><div class="chapter-tools">'+
+   select('chapter','章節',Object.fromEntries(siblings.map(row=>[row.id,row.nameZh])),chapter.id)+
+   '<span>'+count(rows,progress)+' / '+rows.length+' 已記錄</span>'+
+   (next?link(destination(next.id),'回到下一個必要步驟'):'')+'</div>'+filterBar(fields)+list+
+   '<nav class="switch" aria-label="前後章節">'+(siblings[index-1]?link('#roadmap/'+siblings[index-1].id,'← '+siblings[index-1].nameZh):'')+
+   (siblings[index+1]?link('#roadmap/'+siblings[index+1].id,siblings[index+1].nameZh+' →'):'')+'</nav>';
+ }
+ function collection(){
+  const fields={category:true,status:true,region:true};
+  const rows=collectibles.filter(row=>row.scope===route.scope);
+  const keys=Object.keys(categories).filter(key=>rows.some(row=>row.category===key));
+  return title('收藏圖鑑')+scopeSwitch('collection','#collection/base','#collection/blood-brine')+
+   '<p>勾選取得會保留歷史紀錄。交付、任務完成及 PS5 獎盃各自確認。</p>'+
+   filterBar(fields)+
+   (route.scope==='blood-brine'?'<p class="callout">官方列有 32 種水生生物。目前可追蹤四種罕見目擊；是否納入 32 種及普通魚名錄待核。攻略影片有提到區域魚抓齊後可開附近獎勵箱。 '+link('#sources/S10','查看影片來源')+'</p>':'')+
+   (keys.map(key=>{
+    const body=listed(rows.filter(row=>row.category===key),fields,'collection');
+    return body?section(categories[key],body):'';
+   }).join('')||empty(rows.some(row=>filters.category==='all'||row.category===filters.category)));
+ }
+ function trophyPage(){
+  const fields={status:true};
+  const rows=trophies.filter(row=>row.scope===route.scope);
+  return title('獎盃列表','PS5')+scopeSwitch('trophies','#trophies/base','#trophies/blood-brine')+
+   '<p>從 PS5 獎盃清單手動確認。'+(route.scope==='base'?'白金需要本體其他 26 杯。':'水族館杯依罕見目擊及交付，普通魚另外追蹤。')+'</p>'+
+   '<div class="tiles">'+tile('#trophies/'+route.scope,scopeLabels[route.scope]+' 獎盃',count(rows,progress),rows.length)+'</div>'+
+   filterBar(fields)+(listed(rows,fields,'trophies')||empty());
+ }
+ function mapGraphic(nodes,kind,selected='',parent){
+  const width=640,cardW=274,cardH=73,gap=92;
+  const coords=(index)=>[index%2===0?20:346,57+Math.floor(index/2)*gap];
+  const height=65+Math.ceil(nodes.length/2)*gap;
+  const pins=nodes.map((row,index)=>{
+   const [x,y]=coords(index);
+   const inRegion=item=>kind==='world'?item.regionId===row.id:item.poiIds?.includes(row.id);
+   const rows=roadmapRows.filter(inRegion);
+   const remain=rows.filter(item=>!done(item.id)).length;
+   const revisit=kind==='world'?pois.filter(poi=>poi.regionId===row.id&&value(progress,'revisit',poi.id)).length:Number(!!value(progress,'revisit',row.id));
+   const href=kind==='world'?'#map/'+row.id:'#map/'+parent+'/'+row.id;
+   return '<a class="map-node" href="'+href+'" role="link" aria-label="'+h(row.nameZh+'，待核 '+remain+' 項，回訪 '+revisit+' 處')+'" '+(selected===row.id?'aria-current="location"':'')+'>'+
+    '<rect x="'+x+'" y="'+y+'" width="'+cardW+'" height="'+cardH+'" rx="8"/>'+
+    '<path class="node-icon" d="M '+(x+25)+' '+(y+14)+' l 9 9 -9 9 -9 -9 z"/>'+
+    '<text x="'+(x+44)+'" y="'+(y+29)+'">'+h(row.nameZh)+'</text>'+
+    '<text class="map-meta" x="'+(x+44)+'" y="'+(y+53)+'">待核 '+remain+' 項 · 回訪 '+revisit+' 處</text></a>';
+  }).join('');
+  const edges=nodes.map((_row,index)=>{
+   const [x,y]=coords(index);
+   return '<path d="M 320 37 V '+(y+36)+' H '+(index%2===0?x+cardW:x)+'"/>';
+  }).join('');
+  return '<div class="map-overflow" tabindex="0" aria-label="SVG 關係圖，可水平捲動"><svg class="relationship" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" style="--map-zoom:'+state.zoom+'%" aria-label="'+(kind==='world'?'世界區域關係圖':'區域地點關係圖')+'">'+
+   '<defs><pattern id="grid-'+kind+'" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 H 0 V 28"/></pattern></defs>'+
+   '<rect width="640" height="'+height+'" fill="url(#grid-'+kind+')"/>'+
+   '<text x="320" y="27" text-anchor="middle">'+(kind==='world'?'旅程與回訪區域':textName(parent))+'</text>'+
+   '<g class="map-edges" aria-hidden="true">'+edges+'</g>'+pins+'</svg></div>';
+ }
+ function mapPage(){
+  const region=byId.get(route.region);
+  const poi=byId.get(route.poi);
+  const locations=region?pois.filter(row=>row.regionId===region.id):[];
+  const fields={status:true,priority:true,gate:true,period:true};
+  const rows=region?roadmapRows.filter(row=>row.regionId===region.id&&(!poi||row.poiIds?.includes(poi.id))):[];
+  const found=rows.filter(row=>matches(row,fields));
+  const grouped=poi?listed(rows,fields,'map'):
+    [...locations.map(row=>[row.nameZh,found.filter(item=>item.poiIds?.[0]===row.id)]),['區域線索 · 站位待核',found.filter(item=>!item.poiIds?.length)]]
+    .map(([name,list])=>list.length?section(name,list.map(row=>rowView(row,'map')).join('')):'').join('');
+  return title(region?.nameZh??'探索地圖',region?.nameOriginal)+
+   '<p>原創區域關係圖。虛線表示攻略關聯，位置為版面配置。確切站位以文字提示及遊戲任務標記為準。</p>'+
+   '<div class="map-controls"><button data-action="zoom-out">縮小</button><button data-action="zoom-in">放大</button>'+
+   '<button data-action="zoom-reset" aria-label="還原地圖縮放">還原 '+state.zoom+'%</button>'+
+   select('map-region','區域',{world:'世界區域',...Object.fromEntries(regions.map(row=>[row.id,row.nameZh]))},region?.id??'world')+'</div>'+
+   (region?link('#map','← 世界區域')+mapGraphic(locations,'poi',poi?.id,region.id):mapGraphic(regions,'world'))+
+   '<nav class="map-list" aria-label="'+(region?'地點':'區域')+'文字列表">'+(region?locations:regions).map(row=>
+    '<a '+(row.id===poi?.id?'aria-current="location" ':'')+'href="'+(region?'#map/'+region.id+'/'+row.id:'#map/'+row.id)+'">'+names(row)+'</a>').join('')+'</nav>'+
+   (poi?'<h2 id="'+poi.id+'" tabindex="-1">'+names(poi)+'</h2><p>'+h(poi.relativeHint)+'</p><div class="links">'+check('visited',poi.id,'已到訪',value(progress,'visited',poi.id))+
+    check('revisit',poi.id,'標記回訪',value(progress,'revisit',poi.id))+link('#map/'+region.id,'查看整個區域')+'</div>':'')+
+   (region?scopeNotice()+filterBar(fields)+(grouped||empty(rows.length>0)):'');
+ }
+ function huntPage(){
+  const fields={region:true,status:true,period:true};
+  const encounters=[
+   ['剪鉗怪','Snip Snap','dlc-marlin'],['大魷怪','Dhalsquid','dlc-salmon'],['沼澤踐踏者','Swampstomp','dlc-sturgeon'],
+   ['烈焰駒','Blaze Pony','dlc-puffer'],['海怪','Kraken','dlc-kraken'],['阿佩普','Apep','dlc-hiss'],
+   ['嘶鳴勇士','Hiss Champion','dlc-hiss'],['失控衛星','Rogue Satellite','dlc-satellite'],['月織陷阱','Moon Weaver Trap','dlc-moon'],
+  ];
+  return title('狩獵與 Boss')+'<p>狩獵依日誌接取及回報。沒開放時先推區域主線；焚灼系列在本體通關後開放。</p>'+filterBar(fields)+
+   ['region-outskirts','region-golden','region-rift','region-white'].map(id=>{
+    const rows=hunts.filter(row=>row.regionId===id);
+    const list=listed(rows,fields,'hunts');
+    return list?section(byId.get(id).nameZh+' '+count(rows,progress)+' / '+rows.length,list):'';
+   }).join('')+
+   section('擊殺查漏','<p>在遊戲「選單 → 額外 → 獎牌」核對實際計數。可在床上切換日夜，再出入區域刷新；有需要時先存檔再讀取。</p>'+
+    (enemies.filter(row=>matches(row,fields)).map(row=>'<article class="record" id="'+row.id+'" tabindex="-1"><h3>'+names(row)+'</h3><p>'+h(row.actions)+'</p><div class="links">'+
+     number('counts',row.id,'擊殺數',value(progress,'counts',row.id)??0)+link('#map/'+row.regionId,'查看區域')+wiki(row)+'</div></article>').join('')||empty()))+
+   section('可重複狩獵',extras.filter(row=>matches(row,{region:true})).map(row=>'<article class="record"><h3>'+names(row)+'</h3><p>'+h(row.actions)+'</p>'+rowLinks(row,'hunts')+'</article>').join('')||empty())+
+   section('主要戰鬥與擴充遭遇','<p>出發前用圖鑑核對敵人弱點，再按抗性換裝。角色太重時調整裝備，留足閃避空間。擴充遭遇的官方分類待實機確認。</p><div class="links">'+
+    ['arena-win','base-clear','boss-harat'].map(id=>link(destination(id),byId.get(id).nameZh)).join('')+'</div><ul>'+
+    encounters.map(([zh,en,id])=>'<li>'+link(destination(id),zh)+' <small>'+h(en)+'</small></li>').join('')+'</ul>');
+ }
+ function town(){
+  return title('重建與製作')+'<p>材料顯示每次升級的用量與目前庫存差額。手動核對遊戲內建物等級與庫存。</p>'+
+   buildings.map(row=>{
+    const level=value(progress,'buildings',row.id)??0;
+    return '<section id="'+row.id+'" tabindex="-1"><div class="record-header"><h2>'+names(row)+'</h2>'+
+     number('buildings',row.id,'遊戲等級',level,3)+'</div>'+
+     '<div class="level-grid">'+row.levels.map(item=>'<div class="record" id="'+item.id+'" tabindex="-1"><h3>等級 '+item.level+
+      ' '+(level>=item.level?badge('已建造'):item.level===level+1?badge('下次升級'):'')+'</h3>'+
+      (item.questPrereqIds.length?'<p>'+refs(item.questPrereqIds)+'</p>':'')+
+      '<ul>'+item.materials.map(({itemId,qty})=>{
+       const missing=Math.max(0,qty-(value(progress,'inventory',itemId)??0));
+       return '<li>'+link('#town/'+itemId,byId.get(itemId).nameZh)+' × '+qty+
+        (level<item.level?' <small>'+(missing?'缺 '+missing:'已備齊')+'</small>':'')+'</li>';
+      }).join('')+'</ul>'+wiki(item)+'</div>').join('')+'</div></section>';
+   }).join('')+
+   section('料理與三級裝備',crafting.map(row=>rowView(row,'town')).join(''))+
+   section('素材與取得線索',materials.map(row=>'<article class="record" id="'+row.id+'" tabindex="-1"><div class="record-header"><h3>'+names(row)+'</h3>'+
+    number('inventory',row.id,'庫存',value(progress,'inventory',row.id)??0)+'</div><p>'+h(row.actions)+'</p><div class="links">'+
+    (row.ref?link(destination(row.ref),byId.get(row.ref).nameZh):'')+wiki(row)+'</div></article>').join(''));
+ }
+ function sourcePage(){
+  return title('來源與設定')+'<p>模組資料 1.0.0。2026-12-31 公開來源整理。PS5 尚未實機驗收。本體杯名採 PS5 繁中清單；擴充杯名及未核對的遊戲用語採本站參考譯名。遊戲圖像與影片開啟原站。</p>'+
+   '<section id="coverage" tabindex="-1"><h2>資料覆蓋</h2>'+coverage.map(row=>'<article class="record"><h3>'+h(row.nameZh)+'</h3><p>'+
+    (row.officialTotal===null?'全量未查明，已核實 '+row.verifiedCount+' 項':
+     row.confidence==='partial'?'官方公布 '+row.officialTotal+' 項，已有 '+row.verifiedCount+' 項公開來源線索':
+     '已核實 '+row.verifiedCount+' / '+row.officialTotal)+
+    (row.entryCount!==row.verifiedCount?'（已收錄 '+row.entryCount+' 則）':'')+'。'+h(row.notes)+'</p>'+wiki(row)+'</article>').join('')+'</section>'+
+   section('資料查證與更正','<p>要回報錯誤，可提供條目深連結或畫面中的資料 ID、PS5 版本、日誌顯示及實際地標。來源失效仍可使用站內文字攻略。</p>'+
+    sources.map(row=>'<article class="record" id="'+row.id+'" tabindex="-1"><h3>'+h(row.id)+' · '+external(row.url,row.name)+'</h3><p>'+h(row.evidenceSummary)+'</p>'+
+    '<small>'+h(row.platform)+' · '+h(row.retrievedAt)+'</small></article>').join(''));
+ }
+ return {home,roadmap,map:mapPage,collection,hunts:huntPage,town,trophies:trophyPage,sources:sourcePage}[route.page]();
+}
