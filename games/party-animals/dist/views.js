@@ -48,11 +48,10 @@ const sectionLink = (a,text) => link('planner',text,a.id);
 
 export function home(state){
   const t=totals(state),profile=settings(state);
-  const savedStage=data.stages.find(stage=>stage.id===state.settings.reading);
   const next=data.stages.find(stage=>!state.steps[stage.id]);
   const focus=next||data.stages.at(-1);
   const emblem=document.querySelector('.brand svg')?.outerHTML||'';
-  const cards=[['roadmap','現在要玩什麼','先看 '+focus.title+'，或續讀上次的位置。',focus.id],
+  const cards=[['roadmap','現在要玩什麼','先看 '+focus.title+'。',focus.id],
     ['trophies','獎盃列表','查閱取得條件並核對實際跳盃。'],
     ['maps','地圖與賽前速查','按地圖查看條件，遊戲內解鎖後直接勾選。'],
     ['planner',titles.planner,'按全獎盃必做、優先推薦及較難項目查看與勾選。']];
@@ -66,19 +65,42 @@ export function home(state){
       '<h2>享受遊戲</h2><p>目前 PSN 實得 '+t.earned+' 座，還有 '+(28-t.earned)+' 座留待之後。進度照常累積，今天可只挑想玩的模式。</p><div class="controls">'+
       link('trophies','查看尚未取得的獎盃')+link('sources','調整遊玩目標')+'</div>':
       '<h2>'+h(focus.title)+'</h2><p>'+h(focus.actions)+'</p><div class="controls">'+
-      link('roadmap',next?'前往下一步':'回顧畢業核對',focus.id)+(savedStage?link('roadmap','繼續閱讀：'+savedStage.title,savedStage.id):'')+'</div>')+'</section>';
+      link('roadmap',next?'前往下一步':'回顧畢業核對',focus.id)+'</div>')+'</section>';
 }
 
+function stageGoals(label,items,group,state){
+  if(!items.length)return '';
+  const trophy=group==='trophies';
+  const obtained=item=>trophy?state.trophies[item.id]:progress(state,item.id).obtained;
+  const done=items.filter(obtained).length;
+  return '<section class="stage-goals"><h3>'+label+' <span class="meta">'+done+' / '+items.length+'</span></h3><ul>'+
+    items.map(item=>{
+      const completed=obtained(item);
+      const detail=trophy?link('trophies','查看獎盃攻略',item.id):sectionLink(item,'查看成就詳情');
+      return '<li>'+check(name(item),group,item.id,completed)+(completed?'':'<div class="stage-goal-detail"><p>'+
+        h(item.requirementZh)+'</p>'+detail+'</div>')+'</li>';
+    }).join('')+'</ul></section>';
+}
 export function roadmap(state,view){
-  return title('roadmap','至少跨三個連續週期，未必滿 21 天。先花 2–3 小時感受配對，並評估能否湊齊 7–8 名真人。固定隊友約 60–100 小時，單排約 100–150 小時以上，均為規劃估計。')+
+  return title('roadmap','至少跨三個連續週期，未必滿 21 天。可先花 2–3 小時體驗配對，並評估能否湊到 7–8 名真人。估計固定隊友約 60–100 小時，單排約 100–150 小時以上。階段完成勾在標題左側，PSN 實際跳盃後再勾該座獎盃。')+
     '<nav class="controls" aria-label="階段捷徑">'+data.stages.map(stage=>link('roadmap',stage.title,stage.id)).join('')+'</nav><div class="list">'+
-    data.stages.map(stage=>'<details class="stage" id="'+stage.id+'" data-stage="'+stage.id+'"'+
-      ((!state.steps[stage.id]||view.target===stage.id)&&!view.closedStages.has(stage.id)||view.openStages.has(stage.id)?' open':'')+
-      '><summary>'+h(stage.title)+' · '+h(stage.time)+(state.steps[stage.id]?'<label class="inline step-complete"><input type="checkbox" data-check="steps" data-id="'+stage.id+'" checked aria-label="'+h(stage.title)+' 已完成">已完成</label>':'')+'</summary><div class="stage-body"><p>'+h(stage.actions)+'</p><p class="warning">'+h(stage.warnings)+'</p>'+
-      '<div class="controls">'+link(stage.route,titles[stage.route])+button('記為續讀位置','bookmark',stage.id)+'</div>'+
-      '<div class="sources">'+stage.trophyIds.map(id=>link('trophies',trophyById.get(id).nameZh,id)).join('')+
-      stage.achievementIds.map(id=>sectionLink(achievements.get(id),achievements.get(id).nameZh)).join('')+'</div>'+
-      refs(stage.sourceIds)+(state.steps[stage.id]?'':check('我已完成此階段','steps',stage.id,false))+'</div></details>').join('')+'</div>';
+    data.stages.map(stage=>{
+      const done=Boolean(state.steps[stage.id]);
+      const open=view.openStages.get(stage.id)??!done;
+      const body='stage-body-'+stage.id;
+      return '<article class="stage" id="'+stage.id+'"><header class="stage-header">'+
+        '<label class="stage-check" title="階段完成"><input type="checkbox" data-check="steps" data-id="'+stage.id+'"'+
+        checked(done)+' aria-label="'+h(stage.title)+'・階段完成"></label>'+
+        '<h2><button type="button" class="stage-toggle" data-action="stage-detail" data-id="'+stage.id+'" aria-controls="'+body+
+        '" aria-expanded="'+open+'"><span>'+h(stage.title)+'<small>'+h(stage.time)+'</small></span>'+
+        '<span class="meta" data-stage-toggle-label>'+ (open?'收合攻略':'展開攻略')+'</span></button></h2></header>'+
+        '<div class="stage-body" id="'+body+'"'+(open?'':' hidden')+'><p>'+h(stage.actions)+'</p>'+
+        '<p class="warning">'+h(stage.warnings)+'</p><div class="controls">'+link(stage.route,titles[stage.route])+'</div>'+refs(stage.sourceIds)+'</div>'+
+        stageGoals('PSN 獎盃',stage.trophyIds.map(id=>trophyById.get(id)),'trophies',state)+
+        stageGoals('遊戲成就',stage.achievementIds.map(id=>achievements.get(id)),'achievements',state)+
+        (stage.id==='R09'?'<p class="stage-finish">'+link('trophies','PSN 已跳 '+totals(state).earned+' / '+data.trophies.length+'，查看獎盃列表')+'</p>':'')+
+        '</article>';
+    }).join('')+'</div>';
 }
 
 const trophyIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 1h8"/></svg>';

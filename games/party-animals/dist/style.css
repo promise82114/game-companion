@@ -94,10 +94,25 @@ form .controls,.panel > .controls { margin-top:10px; }
 .warning { color:#6b3018; border-left:3px solid #c76c33; background:#fff3e1; padding:9px 12px; border-radius:4px; }
 summary { cursor:pointer; }
 details > summary { padding:8px 0; font-weight:650; }
-.stage > summary { font-size:16px; }
-.stage .stage-body { padding:6px 0; }
-.stage:has(input:checked) > summary { color:var(--ok); }
-.step-complete { margin-left:9px; min-height:36px; font-size:14px; cursor:pointer; vertical-align:middle; }
+.stage-header { display:flex; align-items:flex-start; gap:4px; }
+.stage-header h2 { flex:1; min-width:0; margin:0; }
+.stage-check { display:grid; place-items:center; flex:0 0 44px; min-height:44px; cursor:pointer; }
+.stage-check input { margin:0; }
+.stage-header .stage-toggle { display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left;
+  width:100%; min-height:44px; padding:6px 9px; border:0; background:transparent; font-size:var(--gc-type-subheading); }
+.stage-toggle small { display:block; color:var(--muted); font-size:var(--gc-type-caption); font-weight:400; }
+.stage-toggle > .meta { flex:none; }
+.stage-check:has(input:checked) + h2 .stage-toggle { color:var(--ok); }
+.stage .stage-body { padding:8px 0; }
+.stage-goals { margin-top:12px; }
+.stage-goals h3 { margin-bottom:4px; }
+.stage-goals h3 .meta { margin-inline-start:5px; font-weight:400; }
+.stage-goals ul { padding:0; margin:0; list-style:none; }
+.stage-goals li { border-top:1px solid var(--line); padding:3px 0; }
+.stage-goals .check { min-height:44px; margin-left:8px; font-weight:600; }
+.stage-goal-detail { margin:0 8px 6px 38px; }
+.stage-goal-detail p { margin:0 0 3px; }
+.stage-finish { margin:10px 8px 0; }
 .trophy-summary { max-width:300px; }
 .trophy-frame { max-height:72dvh; overflow:auto; border:1px solid var(--line); border-radius:10px; background:var(--field); }
 .trophy-table { width:100%; table-layout:fixed; border-spacing:0; text-align:left; }

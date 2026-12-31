@@ -43,6 +43,8 @@ for(const stage of data.stages){
   assert.ok(stage.achievementIds.every(id=>achievementIds.has(id)));
   assert.ok(stage.trophyIds.every(id=>trophyIds.has(id)));
 }
+assert.deepEqual(new Set(data.stages.flatMap(stage=>stage.trophyIds)),trophyIds);
+assert.equal(data.stages.flatMap(stage=>stage.trophyIds).length,data.trophies.length);
 for(const list of [data.achievements,data.trophies,data.stages,data.maps])for(const item of list)assert.ok(item.sourceIds.length&&item.sourceIds.every(id=>sourceIds.has(id)));
 assert.ok(data.achievements.every(item=>item.nameZh&&item.requirementZh&&item.eligibleOnPS5==='unknown'));
 const state=fresh();

@@ -100,10 +100,12 @@ const stageActions = {
   R07:'邊玩邊領等級、成就及週任務獎勵。在遊戲內查看目前等級、已解鎖的角色、造型和頭像。若等級落後，繼續快速對戰；自訂 XP 可能有每日上限。',
   R08:'先對照遊戲內已取得的成就，在遊戲成就清單逐項勾選。全獎盃必做列於最前，其他項目可從優先推薦開始，再依個人擅長的地圖或模式挑選較難項目。'
 };
+const mapTrophyIds = ['t-ohhhhhh','t-piece-of-cake','t-match-point'];
 const stages = rows(section('## 3.','## 4.')).map(([time,actions,warnings],i) => ({
   id:time.split(' / ')[0],time:time.split(' / ')[1],title:stageNames[i],actions:stageActions[time.split(' / ')[0]]||actions,warnings,route:stageRoutes[i],
   achievementIds: i===1?achievements.filter(a=>a.category==='實驗室').map(a=>a.id):i===4?achievements.filter(a=>['黑帆','荒島求生'].includes(a.category)).map(a=>a.id):[],
-  trophyIds:[[],[],['週任務'],['好友組隊','快速對戰'],[],[],['自訂房','頒獎台'],['等級與收藏'],['總結'],[]][i].flatMap(category=>trophies.filter(t=>t.category===category).map(t=>t.id)),
+  trophyIds:i===5?mapTrophyIds:[[],[],['週任務'],['好友組隊','快速對戰'],[],[],['自訂房','頒獎台'],['等級與收藏'],['總結'],[]][i]
+    .flatMap(category=>trophies.filter(t=>t.category===category&&!mapTrophyIds.includes(t.id)).map(t=>t.id)),
   sourceIds:[['S17','S7'],['S11'],['S5'],['S5','S18'],['S10'],['S2','S5'],['S8','S16','S18'],['S5','S9'],['S4','S18'],['S18']][i]
 }));
 for(const achievement of achievements) {

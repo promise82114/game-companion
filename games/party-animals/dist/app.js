@@ -8,7 +8,7 @@ const main=$('main'), menu=$('menu');
 const pages={home,roadmap,trophies,planner,maps:mapView,missions,sources};
 const retiredRoutes={weekly:'t-keep-on-keeping-on',custom:'t-fight-everywhere'};
 const newView=target=>({target,query:'',status:'open',category:'',
-  closedStages:new Set(),openStages:new Set(),openDetails:new Map()});
+  openStages:new Map(),openDetails:new Map()});
 const historyEntries=[];
 let state=fresh(), route='home', view=newView(''), ready=false, saving=false, pendingRefresh=false;
 let retry=null;
@@ -70,8 +70,7 @@ function render(preserve=false,{resetTable=false}={}){
     const matches=[...main.querySelectorAll('[data-'+marker.key+']')];
     const match=matches.find(el=>el.dataset[marker.key]===marker.value&&el.dataset.id===marker.id);
     const similar=matches.filter(el=>el.dataset[marker.key]===marker.value&&!el.disabled);
-    const fallback=marker.value==='steps'?document.getElementById(marker.id)?.querySelector('summary'):null;
-    const next=match&&!match.disabled&&match.getClientRects().length?match:fallback||
+    const next=match&&!match.disabled&&match.getClientRects().length?match:
       similar[Math.min(oldIndex,similar.length-1)]||main.querySelector('[data-view="status"], [data-view="query"]')||main;
     next.focus({preventScroll:true});
     if(selection&&next.type==='search')next.setSelectionRange(...selection);
@@ -90,12 +89,12 @@ function readRoute(initial=false){
   try{id=decodeURIComponent(target);}catch{}
   if(next!==route||initial||id!==view.target)view=newView(id);
   route=next;
+  if(route==='roadmap'&&id)view.openStages.set(id,true);
   render();
   const destination=route==='roadmap'?document.getElementById(view.target):null;
-  if(destination) {
-    destination.open=true;
+  if(destination?.matches('.stage')) {
     destination.scrollIntoView();
-    destination.querySelector('summary').focus({preventScroll:true});
+    destination.querySelector('.stage-toggle').focus({preventScroll:true});
   }else{
     window.scrollTo({top:0,behavior:'instant'});
     if(!initial)main.focus({preventScroll:true});
@@ -148,7 +147,7 @@ async function run(write,again=null){
     if(pendingRefresh){pendingRefresh=false;await refresh();}
   }
 }
-async function edit(mutate,base=state,{message='已儲存。'}={}){
+async function edit(mutate,base=state,{onSaved}={}){
   let edits;
   try{
     const next=structuredClone(base);
@@ -171,7 +170,8 @@ async function edit(mutate,base=state,{message='已儲存。'}={}){
     historyEntries.push({edits,revision:result.revision});
     if(historyEntries.length>30)historyEntries.shift();
     state=result;
-    say(message);
+    onSaved?.();
+    say('已儲存。');
     render(true);
   };
   await run(write,()=>run(write));
@@ -223,11 +223,10 @@ main.addEventListener('change',event=>{
   if(input.matches('select[data-view]'))filters(input);
   if(input.dataset.check){
     const {check,id}=input.dataset,value=input.checked;
-    if(check==='steps'){
-      view.openStages.delete(id);
-      if(value)view.closedStages.add(id);else view.closedStages.delete(id);
-    }
-    edit(next=>checkActions[check](next,id,value));
+    const activeView=view;
+    edit(next=>checkActions[check](next,id,value),state,{
+      onSaved:check==='steps'?()=>activeView.openStages.delete(id):undefined
+    });
   }
   if(input.dataset.counter){
     const id=input.dataset.counter,value=input.valueAsNumber;
@@ -247,18 +246,17 @@ const actions={
     button.setAttribute('aria-expanded',String(open));
     document.getElementById('detail-'+id).hidden=!open;
   },
-  bookmark(id){edit(next=>{next.settings.reading=id;},state,{message:'已記為首頁續讀位置。'});}
+  'stage-detail'(id,button){
+    const open=button.getAttribute('aria-expanded')!=='true';
+    view.openStages.set(id,open);
+    button.setAttribute('aria-expanded',String(open));
+    button.querySelector('[data-stage-toggle-label]').textContent=open?'收合攻略':'展開攻略';
+    document.getElementById(button.getAttribute('aria-controls')).hidden=!open;
+  }
 };
 document.addEventListener('click',event=>{
   const target=event.target.closest('[data-action]');
   if(target&&Object.hasOwn(actions,target.dataset.action))actions[target.dataset.action](target.dataset.id,target);
-  const summary=event.target.closest('[data-stage] > summary');
-  if(summary&&!event.target.closest('label,input')){
-    const stage=summary.parentElement;
-    const id=stage.dataset.stage;
-    if(stage.open){view.openStages.delete(id);view.closedStages.add(id);}
-    else{view.closedStages.delete(id);view.openStages.add(id);}
-  }
 });
 
 setupBackup(store,message=>{

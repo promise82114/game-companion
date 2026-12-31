@@ -3589,10 +3589,7 @@ export default {
         "t-the-dream-team",
         "t-first-strike",
         "t-10-quick-match-wins",
-        "t-hot-shot",
-        "t-ohhhhhh",
-        "t-piece-of-cake",
-        "t-match-point"
+        "t-hot-shot"
       ],
       "sourceIds": [
         "S5",
@@ -3628,7 +3625,11 @@ export default {
       "warnings": "不能強迫匹配特定地圖。淘汰條件與勝利條件分開；一回合限定重試下一回合",
       "route": "maps",
       "achievementIds": [],
-      "trophyIds": [],
+      "trophyIds": [
+        "t-ohhhhhh",
+        "t-piece-of-cake",
+        "t-match-point"
+      ],
       "sourceIds": [
         "S2",
         "S5"

@@ -82,16 +82,29 @@ try{
   }
   await page.setViewportSize({width:1440,height:950});
   await go(page,'roadmap/R05');
-  await page.locator('#R05[open]').waitFor();
+  await page.locator('#stage-body-R05').waitFor();
+  assert.equal(await page.locator('#R05 .stage-header [data-check=steps]').count(),1);
+  assert.equal(await page.locator('#stage-body-R05 [data-check=steps]').count(),0);
+  assert.equal(await page.locator('[data-action=bookmark]').count(),0);
+  await wait(page,'#R05 .stage-goals','剛好3回合勝');
   assert.equal(await checkItem(page,'R05').isChecked(),false);
   await checkItem(page,'R05').check();
-  await page.waitForFunction(()=>!document.querySelector('#R05').open);
-  await page.locator('#R05 summary').click();
+  await page.locator('#stage-body-R05').waitFor({state:'hidden'});
+  assert.equal(await checkItem(page,'t-piece-of-cake').isChecked(),false);
+  await checkItem(page,'t-piece-of-cake').check();
+  await wait(page,'#R05 .stage-goals h3','1 / 3');
   assert.equal(await checkItem(page,'R05').isChecked(),true);
-  await page.locator('#R05 [data-action=bookmark]').click();
+  await go(page,'trophies/t-piece-of-cake');
+  await page.locator('.trophy-table #t-piece-of-cake').waitFor();
+  assert.equal(await checkItem(page,'t-piece-of-cake').isChecked(),true);
+  await checkItem(page,'t-piece-of-cake').uncheck();
   await saved(page);
-  await go(page,'home');
-  await wait(page,'main','繼續閱讀');
+  await go(page,'roadmap/R05');
+  await page.locator('#stage-body-R05').waitFor();
+  assert.equal(await checkItem(page,'t-piece-of-cake').isChecked(),false);
+  await page.locator('#R05 .stage-toggle').click();
+  await page.locator('#stage-body-R05').waitFor({state:'hidden'});
+  assert.equal(await checkItem(page,'t-piece-of-cake').isVisible(),true);
   await go(page,'trophies');
   await page.locator('#t-level-50').waitFor();
   assert.equal(await page.locator('.trophy-row').count(),28);
@@ -196,6 +209,7 @@ try{
   await wait(page,'#backup-status','進度版本不相容');
   envelope.progress.moduleVersion='1.0.0';
   envelope.progress.settings.level=53;
+  envelope.progress.settings.reading='R05';
   envelope.progress.weeks.legacy={startAt:'2026-12-01T09:00:00+08:00',endAt:'2026-12-08T09:00:00+08:00',
     taskTotal:1,sourceOfReset:'合成週期',tasks:[{id:'task',title:'合成任務',current:1,target:1,done:true}],allConfirmed:true};
   envelope.progress.custom.legacy={mapId:'ichiban',mapName:'Ichiban',room:'',people:7,win:true,confirmed:true,playedAt:'2026-12-05T09:00:00+08:00'};
@@ -233,13 +247,14 @@ try{
   assert.equal(await checkItem(page,'t-level-50').isChecked(),true);
   await go(page,'home');
   await wait(page,'main','PSN 實得');
-  assert.doesNotMatch(await page.locator('main').innerText(),/自訂房有效地圖|最佳.*週|53 \/ 100/);
+  assert.doesNotMatch(await page.locator('main').innerText(),/自訂房有效地圖|最佳.*週|53 \/ 100|繼續閱讀/);
   await page.locator('#open-backup').click();
   const fullPromise=page.waitForEvent('download');
   await page.locator('#export-all').click();
   const full=JSON.parse(await fs.readFile(await (await fullPromise).path(),'utf8'));
   assert.equal(full.progress.extraFutureField.knownLater,5);
   assert.equal(full.progress.settings.level,53);
+  assert.equal(full.progress.settings.reading,'R05');
   assert.deepEqual(full.progress.achievements[testId],legacyAchievement);
   assert.deepEqual(full.progress.achievements[mapCounter],{counter:5});
   assert.deepEqual(full.progress.weeks.legacy,envelope.progress.weeks.legacy);
@@ -297,6 +312,9 @@ try{
   await wait(phone,'#planner-count','已勾 1 / 115');
   assert.equal(await phone.locator('.planner-frame .trophy-row').count(),116);
   const phonePages=['home','roadmap/R06','planner','trophies','maps/gator-valley','missions','sources'];
+  await go(phone,'roadmap/R06');
+  await phone.locator('#R06 .stage-header [data-check=steps]').waitFor();
+  await phone.locator('#R06 [data-check=trophies][data-id=t-fight-everywhere]').waitFor();
   for(const target of phonePages){
     await phone.goto(url+'#'+target);
     await phone.locator('h1').waitFor();
