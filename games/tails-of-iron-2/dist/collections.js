@@ -19,7 +19,7 @@ item('deliver-rod','side','r01','交還蒼鷺的釣竿','Heron By The Lake','lak
 item('card-beggar','tarot','r01','乞者牌','Beggar','lake','交還釣竿後向厄內斯特購買。','S03 S05 S06',{...platinum,prereqIds:['deliver-rod'],aliases:['Mendicant']});
 item('side-glasses','side','r02','挖出瑪姬的眼鏡','Maggi’s Spectacles','bridge','鍛造所開放後先找瑪姬接任務，再往右一區，到橋下挖掘眼鏡。','S03 S05',platinum);
 item('deliver-glasses','side','r02','交還瑪姬的眼鏡','The Magpie’s Silver Spectacles','forge','回沼澤鐵匠鋪交還眼鏡，查看兩張新增的塔羅。','S03 S05',{...platinum,group:'delivered',prereqIds:['side-glasses']});
-item('card-knight','tarot','r02','騎士牌','Knight','merlin','爬梅林小屋右側梯子，往左以鉤索越過缺口，搜查遺骸。','S03 S05 S06',platinum);
+item('card-knight','tarot','r02','騎士牌','Knight','merlin','爬梅林小屋右側梯子，往左以鉤索越過缺口，搜查遺骸。','S03 S05 S06',{...platinum,poiIds:['poi-merlin-upper','poi-merlin']});
 item('card-council','tarot','r02','謀士牌','Council','forge','交還眼鏡後向瑪姬購買。','S03 S05 S06',{...platinum,prereqIds:['deliver-glasses'],aliases:['Counselor']});
 item('card-death','tarot','r02','死神牌','Death','forge','交還眼鏡後另買一張死神牌。','S03 S05 S06',{...platinum,prereqIds:['deliver-glasses']});
 item('side-food','side','r03','拾取鼴鼠外賣','Moledonalds',null,'在建設者任務期間搜尋城堡左側地下的鼴鼠遺骸，拾取外賣。','S03 S05 S15',platinum);
@@ -37,6 +37,8 @@ item('boss-harat','side','r08','擊敗藍牙哈拉特','Harat Bluefang','tomb','
 item('paint-legs','side','r05','彩繪支線','Paint of Legs','warren','完成冰上洞口後，查看雪境支線圖示。具體接取及交付點待核。','S15 S27',{group:'quests',confidence:'partial',prereqIds:['hunt-white-holes']});
 item('chest-old-hunter','chest','r00','背刺者巢穴的埋藏箱','Old Hunter treasure',null,'序章擊敗背刺者母獸後進巢穴挖掘。箱內有舊獵人斧與獵人盾。','S28',{regionId:'region-outskirts'});
 item('chest-emerald','chest','r01','農舍洞窟的祖母綠','Emerald chest','mushroom','穿越農舍深處的洞窟，攀到平台開箱，可取得祖母綠。','S23');
+item('sign-nestminster','sign','r01','聖巢村傳送路標','Nestminster signpost','nest','確認聖巢村已能作為傳送點。路標未開時依遊戲提示修復。','S07 S31',{priority:'recommended'});
+item('sign-rangers','sign','r01','廢棄遊俠營地傳送路標','Abandoned Rangers Camp signpost','camp','確認可傳送至廢棄遊俠營地，從此向左到河岸找厄內斯特。','S07 S31',{priority:'recommended'});
 item('power-fire','altar','r01','取得火焰能力','Fire Elementa','mushroom','找到芙蕾後回蘑菇農場，用獾身上的鑰匙打開農舍深處的門，在新區域取得火焰能力。','S23',{priority:'recommended'});
 item('power-ice','altar','r02','取得冰霜能力','Ice Elementa',null,'在招募鐵匠途中，找到羅恩妻子遺骸後續行，去遺跡前查看路上的冰霜雕像。','S24',{priority:'recommended'});
 item('power-poison','altar','r03','取得毒素能力','Poison Elementa',null,'執行建設者任務時，在郊區對付背刺者母獸前依路線查毒素能力。確切雕像位置待核。','S26',{priority:'recommended'});
@@ -44,16 +46,18 @@ item('power-poison','altar','r03','取得毒素能力','Poison Elementa',null,'�
 for(const [id,chapter,nameZh,nameOriginal,poi,actions,time] of [
  ['dc-pauldron','r01','黑暗十字軍肩甲','Pauldrons',null,'在黃金森林下井；向高處鉤索跨越後往左採礦開路，再向上抵祭壇。',2385],
  ['dc-helmet','r02','黑暗十字軍頭盔','Helmet','merlin','從小屋旁爬梯，往左找放有頭盔的祭壇。',5185],
- ['dc-armor','r03','黑暗十字軍護甲','Armor',null,'從郊區斷橋下經過，用雙手武器破開障礙，再由右側小洞抵祭壇。',7738],
+ ['dc-armor','r03','黑暗十字軍護甲','Armor','broken-bridge','從郊區斷橋下經過，用雙手武器破開障礙，再由右側小洞抵祭壇。',7738],
  ['dc-sword','r05','黑暗十字軍雙手劍','Two-handed Sword',null,'在白鬚尋找祭壇；用原攻略畫面與影片時間碼核對入口。',18130],
-])item(id,'gear',chapter,nameZh,nameOriginal,poi,actions,'S16 S09',{video:['S09',time]});
+])item(id,'gear',chapter,nameZh,nameOriginal,poi,actions,'S16 S09',{
+ video:['S09',time],...(id==='dc-helmet'?{poiIds:['poi-merlin-upper','poi-merlin']}:{})
+});
 
-for(const [key,chapter,nameZh,nameOriginal,actions] of [
+for(const [key,chapter,nameZh,nameOriginal,actions,poi=null] of [
  ['ice','r01','冰霜強化','Ice','取得冰霜後，到黃金森林地下攀梯尋祭壇。'],
  ['fire','r02','火焰強化','Fire','取得火焰後，至峽谷最東邊遺跡前查看祭壇。'],
- ['electric','r03','電擊強化','Electric','取得電擊後，到郊區地下尋找祭壇。'],
+ ['electric','r03','電擊強化','Electric','跟塔克從農場向左過橋，鑽進黑足洞穴。下降時留意最後一段下滑之前的左側房間。','blackfoot'],
  ['poison','r05','毒素強化','Poison','取得毒素後，在前往地穴的路上查找祭壇。'],
-])item('altar-'+key,'altar',chapter,nameZh,nameOriginal,null,actions,'S17');
+])item('altar-'+key,'altar',chapter,nameZh,nameOriginal,poi,actions,poi?'S17 S33':'S17');
 for(const [key,chapter,poi,nameZh,nameOriginal] of [
  ['marlin','d01','marlin','馬林魚','Marlin'],['salmon','d02','merlin','鮭魚','Salmon'],
  ['sturgeon','d03','camp','鱘魚','Sturgeon'],['puffer','d04','ice','河豚','Pufferfish'],
@@ -128,7 +132,7 @@ export const extras = [
  ['repeat-batch','r03','又一批麻煩','A Bad Batch','farm','重複農素材的後續活動。'],
  ['repeat-web','r02','新蛛網','A New Web','forge','峽谷可重複狩獵；用來補素材。'],
 ].map(([id,chapterId,nameZh,nameOriginal,poi,actions])=>({
- id,chapterId,nameZh,nameOriginal,actions,repeatable:true,poiIds:['poi-'+poi],
+ id,chapterId,nameZh,nameOriginal,actions,repeatable:true,scope:'base',group:'quests',priority:'optional',poiIds:['poi-'+poi],
  regionId:pois.find(row=>row.id==='poi-'+poi).regionId,...evidence('S03'),
 }));
 
@@ -140,7 +144,7 @@ export const coverage=[
  ['base','黑暗十字軍裝備',null,4,4,'有四件具名路線。全武器、護甲、盾牌與外觀總量未查明。','S16'],
  ['base','元素強化祭壇',null,4,4,'已收錄四種祭壇。初次能力解鎖及完整等級仍待逐項核對。','S17'],
  ['base','寶箱',null,2,2,'已核實序章埋藏箱與農舍洞窟箱。全量及其餘房間待核。','S23 S28'],
- ['base','路標',null,0,0,'使用木板與石頭修復路標，再從已開放的路標傳送。逐路標名錄待核。','S07'],
+ ['base','路標',null,2,2,'已核實聖巢村及廢棄遊俠營地傳送點，完整名錄待核。','S07 S31'],
  ['base','區域委託',null,17,17,'來源目錄的已知條目。個別用量、啟動時機和確切 NPC 待核。','S15'],
  ['blood-brine','擴充獎盃',6,6,6,'PS5 六座。','S19'],
  ['blood-brine','擴充任務',11,9,steps.filter(row=>row.id.startsWith('dlc-')&&row.group==='quests').length,'9 條有可操作路線；另 2 則有影片章標，是否獨立任務仍待核。','S01 S05 S11 S21'],

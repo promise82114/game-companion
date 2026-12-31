@@ -71,11 +71,13 @@ try{
  await page.locator('.relationship a[href="#map/region-golden"]').focus();
  await page.keyboard.press('Enter');
  await wait(page,'.relationship a[href="#map/region-golden/poi-mushroom"]');
+ assert.equal(await page.locator('.surveyed-paths polyline').count(),2);
+ assert.equal(await page.locator('.relationship a[href="#map/region-golden/poi-hollow"]').count(),0);
  await page.locator('.relationship a[href="#map/region-golden/poi-mushroom"]').click();
  await wait(page,'#card-farmer');
  await page.getByLabel('標記回訪').check();
  await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('已儲存'));
- await checked('card-farmer').check();
+ await page.locator('.map-location input[data-key="card-farmer"]').check();
  await page.locator('#card-farmer').waitFor({state:'detached'});
  await open('#collection/base/tarot/card-farmer');
  await assertCheck('card-farmer',true);
@@ -103,29 +105,44 @@ try{
  await page.getByRole('heading',{name:'獎盃列表 PS5'}).waitFor();
  assert.equal(await page.locator('#query').inputValue(),'');
  assert.equal(await page.locator('#status').inputValue(),'pending');
+ await page.locator('#tier').selectOption('gold');
+ assert.equal(await page.locator('.trophy-row').count(),6);
+ await page.locator('#tier').selectOption('all');
+ await open('#trophies/base/t-builder');
+ const builderLevel=page.locator('#t-builder input[data-key="b-builder"]');
+ await builderLevel.fill('2');
+ await builderLevel.press('Tab');
+ await page.waitForFunction(()=>document.querySelector('#t-builder summary')?.innerText.includes('2 / 3'));
  await open('#town');
+ assert.equal(await page.locator('#b-builder input[data-key="b-builder"]').inputValue(),'2');
  assert.match(await page.locator('#b-builder-3').innerText(),/缺 10/);
  await page.locator('#mat-stone input').fill('10');
  await page.locator('#mat-stone input').press('Tab');
  await page.waitForFunction(()=>document.querySelector('#b-builder-3').innerText.includes('已備齊'));
- assert.deepEqual((await snapshot(page)).buildings,{});
+ assert.deepEqual((await snapshot(page)).buildings,{'b-builder':2});
  for(const id of ['card-farmer','card-beggar','card-knight','card-council','card-death','card-druid','card-king','card-smith']){
   await write(page,'acquired',id,true);
  }
  await open('#trophies/base/t-tarot');
- assert.match(await page.locator('#t-tarot').innerText(),/待核對 1 項/);
- await write(page,'delivered','deliver-tarot',true);
- await open('#trophies/base/t-tarot');
- assert.match(await page.locator('#t-tarot').innerText(),/可在 PS5 確認獎盃/);
+ assert.match(await page.locator('#t-tarot').innerText(),/本站核對 8 \/ 9/);
+ await page.locator('#t-tarot input[data-key="deliver-tarot"]').check();
+ await page.waitForFunction(()=>document.querySelector('#t-tarot summary').innerText.includes('待確認跳盃'));
  await assertCheck('t-tarot',false);
  assert.equal((await snapshot(page)).acquired['rune-life'],undefined);
+ await open('#roadmap/r06/deliver-tarot');
+ await assertCheck('deliver-tarot',true);
+ await page.locator('#deliver-tarot details[data-detail="trophy-deliver-tarot"] summary').click();
+ await page.locator('#deliver-tarot input[data-key="t-tarot"]').check();
+ await open('#trophies/base/t-tarot');
+ await assertCheck('t-tarot',true);
+ await checked('t-tarot').uncheck();
  await write(page,'steps','base-clear',true);
  for(const id of ['dlc-marlin','dlc-salmon','dlc-sturgeon','dlc-puffer'])await write(page,'quests',id,true);
  await open('#home/blood-brine');
  assert.match(await page.locator('.continue').innerText(),/交付水族館/);
  for(const id of ['t-dlc-fish','t-dlc-kraken','t-dlc-swamp','t-dlc-moon','t-dlc-hiss','t-dlc-satellite'])await write(page,'trophies',id,true);
  await open('#trophies/blood-brine');
- assert.match(await page.locator('.tile').innerText(),/6 \/ 6/);
+ assert.match(await page.locator('.trophy-scopes [aria-current]').innerText(),/6 \/ 6/);
  await open('#collection/blood-brine/fish/fish-marlin');
  await page.locator('#fish-marlin').getByLabel('已在水族館核對交付').check();
  await page.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('已儲存'));
@@ -136,7 +153,7 @@ try{
  await open('#collection/base/tarot/card-farmer',second);
  await open('#collection/base/tarot/card-farmer');
  await checked('card-farmer').uncheck();
- await second.locator('#card-farmer input').waitFor();
+ await checked('card-farmer',second).waitFor();
  await assertCheck('card-farmer',false,second);
  await write(second,'counts','enemy-frogs',3);
  await page.locator('#undo-last').click();
@@ -185,6 +202,9 @@ try{
  assert.equal(await page.locator('#open-backup').evaluate(el=>el===document.activeElement),true);
 
  await page.setViewportSize({width:390,height:844});
+ await open('#trophies/base/t-tarot');
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ assert.equal(await page.locator('#t-tarot input[data-key="deliver-tarot"]').isVisible(),true);
  await open('#map/region-golden/poi-mushroom');
  assert.equal(await page.locator('#menu').evaluate(el=>el.open),false);
  assert.equal(await page.locator('[data-gc-identity]').isVisible(),true);
@@ -238,7 +258,7 @@ try{
  await blocked.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('已開啟'));
  await unavailable.close();
  assert.deepEqual(errors,[]);
- console.log('PASS PS5 module: geometry, subpath, SVG keyboard navigation, three-way tracking, trophy independence, cross-tab, backup, quota');
+ console.log('PASS PS5 module: geometry, trophy table and filters, four-view checks, side-view map, cross-tab, backup, quota');
 }finally{
  await context.close();
  await browser.close();

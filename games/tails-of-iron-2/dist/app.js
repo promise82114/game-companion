@@ -10,7 +10,7 @@ const $=id=>document.getElementById(id);
 const main=$('main'), menu=$('menu'), nav=$('navigation'), status=$('save-status'), retry=$('retry');
 const media=matchMedia('(max-width:720px)');
 const initialFilters=page=>({
- query:'',status:page==='roadmap'?'all':'pending',priority:'all',category:'all',region:'all',gate:'all',period:'all',
+ query:'',status:page==='roadmap'?'all':'pending',priority:'all',category:'all',region:'all',gate:'all',period:'all',tier:'all',
 });
 const state={progress:fresh(),route:defaultRoute(location.hash),filters:initialFilters('home'),zoom:100};
 state.filters=initialFilters(state.route.page);
@@ -55,13 +55,14 @@ function render({navigate=false,replaceFocused=false}={}){
  const position=active.id==='query'?active.selectionStart:null;
  const visibleRows=[...main.querySelectorAll('.record[id]')].map(row=>row.id);
  const oldRow=active.closest?.('.record[id]')?.id;
- const openDetails=[...main.querySelectorAll('details[data-detail][open]')].map(el=>el.dataset.detail);
+ const detailStates=new Map([...main.querySelectorAll('details[data-detail]')].map(el=>[el.dataset.detail,el.open]));
+ const detailKey=active.closest?.('details[data-detail]')?.dataset.detail;
  const oldMapScroll=main.querySelector('.map-overflow')?.scrollLeft??0;
  const oldTop=scrollY;
  main.innerHTML=makeViews(state);
  if(!navigate){
   for(const detail of main.querySelectorAll('details[data-detail]')){
-   if(openDetails.includes(detail.dataset.detail))detail.open=true;
+   if(detailStates.has(detail.dataset.detail))detail.open=detailStates.get(detail.dataset.detail);
   }
   const diagram=main.querySelector('.map-overflow');
   if(diagram)diagram.scrollLeft=oldMapScroll;
@@ -78,9 +79,13 @@ function render({navigate=false,replaceFocused=false}={}){
   return;
  }
  if(active===main)main.focus({preventScroll:true});
- const candidate=control.id?$(control.id):[...main.querySelectorAll('input[data-key],button[data-action],a[href]')].find(el=>
-  (control.key&&el.dataset.key===control.key&&el.dataset.group===control.group)||
-  (control.action&&el.dataset.action===control.action)||(control.href&&el.getAttribute('href')===control.href));
+ const candidate=control.id?$(control.id):[...main.querySelectorAll('input[data-key],button[data-action],a[href],summary')].find(el=>{
+  if(el.closest('details[data-detail]')?.dataset.detail!==detailKey||el.closest('.record[id]')?.id!==oldRow)return false;
+  if(control.key)return el.dataset.key===control.key&&el.dataset.group===control.group;
+  if(control.action)return el.dataset.action===control.action;
+  if(control.href)return el.getAttribute('href')===control.href;
+  return active.tagName==='SUMMARY'&&el.tagName==='SUMMARY';
+ });
  let focus=candidate;
  if(!focus&&oldRow){
   const index=visibleRows.indexOf(oldRow);
@@ -130,6 +135,7 @@ async function applyEdit(edit){
  if(writing)return;
  if(!ready){retryEdit=edit;failure(Error('資料庫尚未開啟。'));render();return;}
  writing=true;
+ const editRoute=state.route;
  try{
   const saved=await store.update(current=>{
    if(!same(value(current,edit.group,edit.key),edit.before))
@@ -141,7 +147,7 @@ async function applyEdit(edit){
   state.progress=saved;
   retryEdit=null;
   retry.hidden=true;
-  if(state.filters.status==='pending'&&state.route.target===edit.key&&isDone(saved,edit.key)){
+  if(state.route===editRoute&&state.filters.status==='pending'&&state.route.target===edit.key&&isDone(saved,edit.key)){
    state.route.target=null;
    const parts=location.hash.split('/');
    if(parts.at(-1)===edit.key)history.replaceState(null,'',parts.slice(0,-1).join('/'));

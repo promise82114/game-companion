@@ -6,6 +6,7 @@ import {collectibles,coverage,hunts,tarotIds} from './dist/collections.js';
 import {buildings,crafting,trophies} from './dist/checklists.js';
 import {byId,envelope,fresh,isDone,mergeImport,nextStep,parseBackup,records,storagePrefix,verifyProgress} from './dist/model.js';
 import {defaultRoute,destination,makeViews,mapDestination,pages} from './dist/views.js';
+import {diagrams} from './dist/exploration.js';
 
 const config=JSON.parse(await fs.readFile(new URL('./module.json',import.meta.url),'utf8'));
 assert.equal(config.storagePrefix,storagePrefix);
@@ -16,6 +17,22 @@ assert.equal(byId.size,records.length+regions.length+pois.length+chapters.length
 assert.equal(trophies.filter(row=>row.scope==='base').length,27);
 assert.equal(trophies.filter(row=>row.scope==='blood-brine').length,6);
 assert.equal(byId.get('t-platinum').prereqIds.length,26);
+for(const [scope,counts] of [['base',[1,6,10,10]],['blood-brine',[0,1,2,3]]]){
+ assert.deepEqual(['platinum','gold','silver','bronze'].map(tier=>trophies.filter(row=>row.scope===scope&&row.tier===tier).length),counts);
+}
+for(const region of regions){
+ const diagram=diagrams[region.id];
+ const plotted=new Set(diagram.nodes.map(([id])=>id));
+ assert.equal(plotted.size,diagram.nodes.length);
+ for(const [id,x,y] of diagram.nodes){
+  assert.equal(byId.get(id).regionId,region.id);
+  assert.ok(x>45&&x<755&&y>50&&y<290,id);
+ }
+ for(const path of diagram.paths){
+  assert.ok(plotted.has(path.from)&&plotted.has(path.to));
+  assert.ok(path.sourceIds.length&&path.sourceIds.every(id=>sources.some(source=>source.id===id)));
+ }
+}
 assert.deepEqual(['outskirts','golden','rift','white'].map(region=>hunts.filter(row=>row.regionId==='region-'+region).length),[4,7,6,2]);
 assert.equal(tarotIds.length,8);
 assert.equal(collectibles.filter(row=>row.category==='rune').length,4);
@@ -44,6 +61,7 @@ for(const row of records.filter(row=>row.group!=='inventory'||row.id.startsWith(
 }
 const current=fresh();
 verifyProgress(current);
+verifyProgress({...current,contentVersion:'1.0.0',acquired:{'card-farmer':true},trophies:{'t-tarot':true}});
 current.acquired['card-farmer']=true;
 current.acquired['legacy-collected']=true;
 current.future={unknown:true};
@@ -64,7 +82,7 @@ assert.throws(()=>parseBackup(JSON.stringify({...payload,schemaVersion:2})));
 assert.throws(()=>verifyProgress({...current,buildings:{'b-shop':4}}));
 for(const page of Object.keys(pages)){
  const html=makeViews({progress:current,route:defaultRoute('#'+page),zoom:100,filters:{
-  query:'',status:'pending',priority:'all',category:'all',region:'all',gate:'all',period:'all',
+  query:'',status:'pending',priority:'all',category:'all',region:'all',gate:'all',period:'all',tier:'all',
  }});
  assert.match(html,/<h1>/);
  assert.doesNotMatch(html,/(undefined|<iframe|<audio|<video)/);

@@ -1,5 +1,5 @@
 export const retrievedAt = '2026-12-31';
-export const dataVersion = '1.0.0';
+export const dataVersion = '1.1.0';
 
 const sourceRows = [
  ['S01','PlayStation Blog｜Blood & Brine','https://blog.playstation.com/2026/08/21/tails-of-iron-2-blood-brine-free-expansion/','PS5 / PS4','通關門檻、版本總量、合作主題和官方圖像'],
@@ -27,6 +27,9 @@ const sourceRows = [
  ['S28','SuperSoluce｜序章','https://www.supersoluce.com/soluce/tails-iron-2-whiskers-winter/introduction','跨平台','劇情敗戰及郊區首個可挖掘寶箱'],
  ['S29','SuperSoluce｜鉗與錘','https://www.supersoluce.com/soluce/tails-iron-2-whiskers-winter/pinces-et-marteau?support=ps5','PS5 攻略索引','先升二級工坊才可升二級鐵匠鋪'],
  ['S30','SuperSoluce｜祝福工具','https://www.supersoluce.com/soluce/tails-iron-2-whiskers-winter/des-outils-benis','跨平台','梅林小屋、峽谷塔鑰匙、鼴鼠保險絲與刺蝟茶草'],
+ ['S31','Gamer Social Club｜蒼鷺的釣竿','https://gamersocialclub.ca/2025/02/02/find-the-herons-fishing-rod-in-tails-of-iron-2-whiskers-of-winter/','跨平台','湖畔在營地以左，聖巢村往右前往農場，地下通道可找鼴鼠'],
+ ['S32','Next Level Trophies｜PS5 獎盃等級','https://www.nextleveltrophies.com/Games/32332/Tails-of-Iron-2-Whiskers-of-Winter/KaGiEN','PS5','本體與擴充逐杯金屬等級'],
+ ['S33','Digital Phablet｜郊區電擊強化路線','https://digitalphablet.com/upgrading-the-electric-elementa-in-tails-of-iron-2-winters-whiskers/','跨平台','從農場向左，過橋後進黑足洞穴，下降途中向左找電擊強化'],
 ];
 export const sources = sourceRows.map(([id,name,url,platform,evidenceSummary])=>({
  id,name,url,platform,evidenceSummary,retrievedAt,version:'公開頁面，遊戲建置號未核對',
@@ -51,7 +54,7 @@ export const pois = [
  ['throne','hub','基地王座廳','Throne Room','通關後查看造船任務。','S05 S10'],
  ['town','hub','重建工坊與商店','Winter Threshold','在基地各工坊確認建物現況。','S03 S05'],
  ['mushroom','golden','蘑菇農場','Mushroom Farm','協助獾兄弟後可和商人交易。','S06'],
- ['lake','golden','湖畔蒼鷺','Ernest’s Lake','依湖畔釣竿標誌找厄內斯特。','S03 S05'],
+ ['lake','golden','湖畔蒼鷺','Ernest’s Lake','可從廢棄遊俠營地向左到河岸，依釣竿標誌找厄內斯特。','S03 S05 S31'],
  ['mole','golden','地下鼴鼠','Mole Underground','帶蜂蜜去交換釣竿。','S03 S05'],
  ['nest','golden','聖巢村','Nestminster','找希格莉或查看獵人委託。','S03 S05'],
  ['hollow','golden','空心樹','Hollow Tree','擴充嘶鳴教派任務由此往左救援。','S05'],
@@ -59,9 +62,12 @@ export const pois = [
  ['camp','golden','廢棄遊俠營地','Abandoned Rangers Camp','鱘魚目擊的交戰地標。','S05 S10'],
  ['earth-altar','golden','森林地下頭骨祭壇','Underground skull altar','取得長老夜鴞的頭骨後，回地下祭壇開通道。','S25'],
  ['merlin','rift','梅林小屋',"Merlin’s Hut",'小屋供塔羅交付與購買；右側梯上方另有探索路線。','S03 S06 S05'],
+ ['merlin-upper','rift','小屋上層','Above Merlin’s Hut','從小屋右側梯上行。向左可查缺口另一側的騎士牌；上層左方另有頭盔祭壇。','S06 S16'],
  ['forge','rift','沼澤鐵匠鋪','Bogmire Forge','向瑪姬與短舌接任務。','S03 S05'],
  ['bridge','rift','鍛造所右方橋下','Bridge near Bogmire Forge','接眼鏡任務後往右一區，下到橋底。','S03 S05'],
  ['farm','outskirts','莫斯巴格農場','Mossbug Farm','找長老或接擴充墜落任務。','S03 S05'],
+ ['blackfoot','outskirts','黑足洞穴','Blackfoot Caverns','跟塔克由農場向左過橋。從小洞進入並下降，在最後一段下滑前查左側小房間。','S33'],
+ ['broken-bridge','outskirts','斷橋下','Below the broken bridge','橋下用雙手武器破障礙，往右穿過小洞到祭壇。','S16'],
  ['tomb','outskirts','古代帝王陵','Tomb of the Old King','入口下方查找銀符石，集齊四符石再進墓。','S03'],
  ['bunker','outskirts','鼴鼠地下掩體','Mole Bunker','依外賣袋標誌找麥特和納斯。','S03 S05'],
  ['marlin','outskirts','郊區西側目擊','Western Outskirts','依當前馬林魚目擊任務標記前往。','S05 S11'],

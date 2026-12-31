@@ -1,12 +1,12 @@
 import {chapters,dataVersion,pois,regions,sources} from './world.js';
 import {steps} from './route.js';
-import {collectibles,hunts} from './collections.js';
+import {collectibles,extras,hunts} from './collections.js';
 import {buildings,crafting,enemies,materials,trophies} from './checklists.js';
 
 export const gameId='tails-of-iron-2';
 export const platform='PS5';
 export const storagePrefix='game-companion.tails-of-iron-2.ps5.';
-export const records=[...steps,...collectibles,...hunts,...buildings,...crafting,...enemies,...materials,...trophies];
+export const records=[...steps,...collectibles,...hunts,...extras,...buildings,...crafting,...enemies,...materials,...trophies];
 export const byId=new Map([...records,...chapters,...pois,...regions,...sources,...buildings.flatMap(row=>row.levels)].map(row=>[row.id,row]));
 export const numeric={buildings:3,counts:999999,inventory:999999};
 export const groups=['steps','quests','acquired','delivered','trophies','meals','buildings','counts','inventory','visited','revisit'];

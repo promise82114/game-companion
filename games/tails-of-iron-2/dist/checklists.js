@@ -49,7 +49,8 @@ export const buildings=[
   ['mq-tuck',{beak:1,log:5,stone:5,'small-bone':5}],[null,{plank:5,iron:5,'small-bone':10,quill:1}],[null,{plank:5,'large-bone':5,quill:1,'mud-tail':1}],
  ]],
 ].map(([key,nameZh,nameOriginal,levels])=>({
- id:'b-'+key,nameZh,nameOriginal,group:'buildings',minimum:3,chapterId:'r04',...evidence('S03 S05'),
+ id:'b-'+key,nameZh,nameOriginal,group:'buildings',minimum:3,chapterId:'r04',scope:'base',priority:'required',
+ regionId:'region-hub',poiIds:['poi-town'],actions:'依遊戲建物選單回填目前等級。材料需求與取得線索見重建與製作。',...evidence('S03 S05'),
  levels:levels.map(([quest,requirements],index)=>({id:'b-'+key+'-'+(index+1),buildingId:'b-'+key,level:index+1,
   questPrereqIds:quest?[quest]:[],materials:Object.entries(requirements).map(([id,qty])=>({itemId:'mat-'+id,qty})),...evidence('S03 S05')})),
 }));
@@ -94,9 +95,18 @@ const trophyRows=[
  ['dlc-hiss','嘶鳴教派之敗','A Hiss-toric Victory','完成嘶鳴復仇，擊敗嘶鳴教派。',['dlc-hiss']],
  ['dlc-satellite','鼴鼠的一大步','One Giant Leap For Molekind','擊敗失控衛星。',['dlc-satellite']],
 ];
+const goldKeys=new Set(['builder','smith','chef','shop','harat','kazak','dlc-kraken']);
+const bronzeKeys=new Set(['rod','glasses','food','dlc-moon','dlc-hiss','dlc-satellite']);
+const tierOf=key=>{
+ if(key==='platinum')return 'platinum';
+ if(goldKeys.has(key))return 'gold';
+ if(key.startsWith('kill-')||bronzeKeys.has(key))return 'bronze';
+ return 'silver';
+};
 export const trophies=trophyRows.map(([key,nameZh,nameOriginal,actions,prereqIds])=>({
  id:'t-'+key,nameZh,nameOriginal,actions,prereqIds,group:'trophies',scope:key.startsWith('dlc-')?'blood-brine':'base',
+ tier:tierOf(key),
  translation:key.startsWith('dlc-')?'本站參考譯名':'PS5 繁中清單',
- ...evidence(key.startsWith('dlc-')?'S19 S10':'S19 S20 S03'),
+ ...evidence(key.startsWith('dlc-')?'S19 S10 S32':'S19 S20 S03 S32'),
 }));
 trophies[0].prereqIds=trophies.filter(row=>row.scope==='base'&&row.id!=='t-platinum').map(row=>row.id);
