@@ -9,7 +9,8 @@ const $=id=>document.getElementById(id);
 const main=$('main'), menu=$('menu'), tool=$('tool-dialog'), toolBody=$('tool-body');
 const pages={home,roadmap,trophies,planner,maps:mapView,missions,sources};
 const retiredRoutes={weekly:'t-keep-on-keeping-on',custom:'t-fight-everywhere'};
-const newView=target=>({target,query:'',status:'open',category:'',planFilter:'',vote:['','',''],closedStages:new Set(),openStages:new Set(),openTrophies:new Map(),overviewOpen:null});
+const newView=(target,page)=>({target,query:'',status:page==='planner'?'all':'open',category:'',planFilter:'',vote:['','',''],
+  closedStages:new Set(),openStages:new Set(),openDetails:new Map(),overviewOpen:false});
 const historyEntries=[];
 let state=fresh(), route='home', view=newView(''), ready=false, saving=false, pendingRefresh=false;
 let toolModel=null, retry=null;
@@ -89,9 +90,9 @@ function readRoute(initial=false){
   const next=Object.hasOwn(pages,page)?page:'home';
   let id='';
   try{id=decodeURIComponent(target);}catch{}
-  if(next!==route||initial) view=newView(id);
+  if(next!==route||initial) view=newView(id,next);
   else if(id!==view.target){
-    if(next==='trophies'||next==='planner')view=newView(id);
+    if(next==='trophies'||next==='planner')view=newView(id,next);
     else view.target=id;
   }
   route=next;
@@ -104,6 +105,11 @@ function readRoute(initial=false){
   }else{
     window.scrollTo({top:0,behavior:'instant'});
     if(!initial)main.focus({preventScroll:true});
+    const achievement=route==='planner'?document.getElementById(view.target):null;
+    if(achievement?.matches('.trophy-record')){
+      achievement.querySelector('[data-check="achievements"]').focus({preventScroll:true});
+      achievement.scrollIntoView({block:'nearest'});
+    }
   }
   if(matchMedia('(max-width:720px)').matches)menu.open=false;
   document.title=titles[route]+'｜猛獸派對 PS5 攻略';
@@ -181,7 +187,7 @@ function patchAchievement(state,id,patch){
 }
 function resetView(){
   const target=route==='maps'?view.target:'';
-  view=newView(target);
+  view=newView(target,route);
   if(route!=='maps'&&location.hash.includes('/'))location.hash=route;
   else render(true,{resetTable:true});
 }
@@ -288,14 +294,14 @@ const actions={
   'show-done'(){view.status='done';render(true,{resetTable:true});},
   'trophy-detail'(id,button){
     const open=button.getAttribute('aria-expanded')!=='true';
-    view.openTrophies.set(id,open);
+    view.openDetails.set(id,open);
     button.setAttribute('aria-expanded',String(open));
     document.getElementById('detail-'+id).hidden=!open;
   },
   bookmark(id){edit(next=>{next.settings.reading=id;},state,{message:'已記為首頁續讀位置。'});},
   plan(id){edit(next=>{
     const item=achievements.get(id),row=progress(next,id);
-    need(item&&!item.trophyId&&!row.obtained&&eligibility(next,id)!=='no','此成就的計畫目前不能變更。');
+    need(item&&!item.excludedFromTarget&&!item.trophyId&&!row.obtained&&eligibility(next,id)!=='no','此成就的計畫目前不能變更。');
     patchAchievement(next,id,{plan:row.plan==='planned'?'reserve':'planned'});
   });},
   recommend(){
@@ -315,7 +321,10 @@ const actions={
   },
   eligibility(id){
     const item=achievements.get(id),row=progress(state,id);
-    openTool('核對 '+item.nameZh,'<p>只有你已在 PS5 核對可計入 Platinum Animal 的項目，才設定為可計入。已取得請在清單另外確認。</p>'+
+    openTool(item.nameZh+' · 計入與障礙',
+      '<p><strong>PS5 計入</strong>用於統計已核對可算進 Platinum Animal 的 92 項。沒有把握時可留在「待核對」。</p>'+
+      '<p><strong>障礙</strong>可選填，例如缺隊友或暫時無法遊玩。自動推薦會略過有障礙的候補，清空後可再次推薦。</p>'+
+      '<p>遊戲內是否已取得，由清單的勾選框單獨記錄。</p>'+
       '<form data-form="eligibility" data-id="'+id+'"><div class="form-grid">'+
       selectField('PS5 計入狀態','eligible',[['unknown','待核對'],['yes','可計入'],['no','不計入']],row.eligible||'unknown')+
       textField('核對版本','version',row.version||settings(state).version,80)+textField('目前障礙（選填）','blocked',row.blocked,200)+

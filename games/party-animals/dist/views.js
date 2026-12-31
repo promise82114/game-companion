@@ -1,5 +1,5 @@
 import data from './catalog.js';
-import {achievements,candidates,eligibility,goal,mapMinutes,planned,progress,rankItem,settings,totals} from './model.js';
+import {achievements,candidates,eligibility,goal,mapMinutes,planned,progress,settings,totals} from './model.js';
 
 export const titles={home:'首頁',roadmap:'時程 Roadmap',trophies:'獎盃列表',planner:'92 成就規劃器',maps:'地圖與賽前速查',missions:'任務與技巧',sources:'來源與設定'};
 export const h = value => String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -85,23 +85,35 @@ export function roadmap(state,view){
 }
 
 const trophyIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 1h8"/></svg>';
+function checklistRow(item,view,{group,value,label,icon='',condition,metric,details}){
+  const id=item.id, open=view.openDetails.get(id)??view.target===id;
+  return '<tbody role="rowgroup" class="trophy-record" id="'+id+'"><tr role="row" class="trophy-row"><td role="cell" class="trophy-name">'+
+    '<label class="check"><input type="checkbox" data-check="'+group+'" data-id="'+id+'" aria-label="'+
+    h(label)+'"'+checked(value)+'>'+icon+'<span>'+name(item)+'</span></label></td>'+
+    '<td role="cell" class="trophy-condition">'+h(condition)+'</td><td role="cell" class="trophy-metric">'+metric+'</td>'+
+    '<td role="cell" class="trophy-mobile">'+h(condition)+'<div>'+metric+'</div></td>'+
+    '<td role="cell" class="trophy-action"><button type="button" data-action="trophy-detail" data-id="'+id+'" aria-controls="detail-'+id+
+    '" aria-expanded="'+open+'" aria-label="'+h(item.nameZh)+'・詳情">詳情</button></td></tr>'+
+    '<tr role="row" class="trophy-detail" id="detail-'+id+'"'+(open?'':' hidden')+'><td role="cell" colspan="5">'+details+'</td></tr></tbody>';
+}
+function checklistTable(label,nameLabel,metricLabel,rows,variant=''){
+  return '<div class="trophy-frame '+variant+'" tabindex="0" role="region" aria-label="'+h(label)+'">'+
+    '<table role="table" class="trophy-table" aria-label="'+h(label)+'"><thead><tr><th scope="col">'+h(nameLabel)+'</th>'+
+    '<th scope="col" class="trophy-condition">條件</th><th scope="col" class="trophy-metric">'+h(metricLabel)+'</th>'+
+    '<th scope="col" class="trophy-mobile">條件與'+h(metricLabel)+'</th><th scope="col" class="trophy-action">詳情</th></tr></thead>'+
+    rows.join('')+'</table></div>';
+}
 function trophyRow(state,item,view,counts){
-  const id=item.id, open=view.openTrophies.get(id)??view.target===id;
   const row=progress(state,item.achievementId);
   const metric=item.achievementId==='a-platinum-animal'
     ? link('planner',counts.acquiredEligible+' / 92 項已核可計入')
     : link('planner',row.obtained?'遊戲內成就已取得':'核對遊戲內成就',item.achievementId);
-  return '<tbody role="rowgroup" class="trophy-record" id="'+id+'"><tr role="row" class="trophy-row"><td role="cell" class="trophy-name">'+
-    '<label class="check"><input type="checkbox" data-check="trophies" data-id="'+id+'" aria-label="'+
-    h(item.nameZh+'・'+item.grade+'盃・實際跳盃')+'"'+checked(state.trophies[id])+'>'+
-    '<span class="trophy-icon '+grade[item.grade]+'" title="'+item.grade+'盃">'+trophyIcon+'</span><span>'+name(item)+'</span></label></td>'+
-    '<td role="cell" class="trophy-condition">'+h(item.requirementZh)+'</td><td role="cell" class="trophy-metric">'+metric+'</td>'+
-    '<td role="cell" class="trophy-mobile">'+h(item.requirementZh)+'<div>'+metric+'</div></td>'+
-    '<td role="cell" class="trophy-action"><button type="button" data-action="trophy-detail" data-id="'+id+'" aria-controls="detail-'+id+
-    '" aria-expanded="'+open+'" aria-label="'+h(item.nameZh)+'・詳情">詳情</button></td></tr>'+
-    '<tr role="row" class="trophy-detail" id="detail-'+id+'"'+(open?'':' hidden')+'><td role="cell" colspan="5">'+
-    '<p class="instruction-text">'+h(item.methodZh)+'</p><p class="meta">估計 '+h(item.estimatedRange)+'</p>'+
-    refs(item.sourceIds)+'</td></tr></tbody>';
+  return checklistRow(item,view,{
+    group:'trophies',value:state.trophies[item.id],label:item.nameZh+'・'+item.grade+'盃・實際跳盃',
+    icon:'<span class="trophy-icon '+grade[item.grade]+'" title="'+item.grade+'盃">'+trophyIcon+'</span>',
+    condition:item.requirementZh,metric,
+    details:'<p class="instruction-text">'+h(item.methodZh)+'</p><p class="meta">估計 '+h(item.estimatedRange)+'</p>'+refs(item.sourceIds)
+  });
 }
 export function trophies(state,view){
   const list=data.trophies.filter(item=>view.target?view.target===item.id:
@@ -112,31 +124,54 @@ export function trophies(state,view){
     targetBanner('trophies',view.target)+
     '<div class="toolbar">'+search(view.query)+viewSelect('跳盃狀態','status',[['open','未跳盃'],['all','全部'],['done','已跳盃']],view.status)+
     viewSelect('分類','category',[['','全部'],...[...new Set(data.trophies.map(item=>item.category))].map(text=>[text,text])],view.category)+clear()+'</div>'+
-    (list.length?'<div class="trophy-frame" tabindex="0" role="region" aria-label="PS5 獎盃清單">'+
-      '<table role="table" class="trophy-table" aria-label="PS5 獎盃"><thead><tr><th scope="col">獎盃</th><th scope="col" class="trophy-condition">條件</th>'+
-      '<th scope="col" class="trophy-metric">追蹤進度</th><th scope="col" class="trophy-mobile">條件與追蹤進度</th>'+
-      '<th scope="col" class="trophy-action">詳情</th></tr></thead>'+list.map(item=>trophyRow(state,item,view,counts)).join('')+
-      '</table></div>':empty(view));
+    (list.length?checklistTable('PS5 獎盃','獎盃','追蹤進度',list.map(item=>trophyRow(state,item,view,counts))):empty(view));
 }
 
-export function achievementCard(state,item,{planner=false,compact=false}={}){
-  const row=progress(state,item.id),isPlanned=planned(state,item),elig=eligibility(state,item.id);
-  const isMapWin = item.mapId&&item.target;
-  const estimate = isMapWin ? ((row.counter??0)===item.target?'已登錄 5 勝，請核對解鎖':'剩餘約 '+format(mapMinutes(state,item))+'（含等到此圖）') : item.estimatedRange;
+function achievementEstimate(state,item,row){
+  if(item.mapId&&item.target) return (row.counter??0)===item.target?'已登錄 5 勝，請核對解鎖':'剩餘約 '+format(mapMinutes(state,item))+'（含等到此圖）';
+  return item.estimatedRange?'估計 '+item.estimatedRange:'';
+}
+function achievementCounter(item,row){
+  return item.target?'<label class="inline">'+(item.mapId?'整場勝數':'計數')+' <input type="number" min="0" max="'+item.target+
+    '" value="'+(row.counter??0)+'" data-counter="'+item.id+'"> / '+item.target+'</label>':'';
+}
+const eligibleLabel={yes:'PS5 已核可計入',no:'PS5 不計入',unknown:'PS5 計入待核'};
+const planLabel=(state,item)=>item.excludedFromTarget?'總結 · 不列入 92':item.trophyId?'全獎盃必做':planned(state,item)?'已列計畫':'候補';
+const eligibilityButton=item=>item.excludedFromTarget?'':button('設定計入與障礙','eligibility',item.id);
+function achievementCard(state,item){
+  const row=progress(state,item.id),elig=eligibility(state,item.id),estimate=achievementEstimate(state,item,row);
   return '<article class="record" id="'+item.id+'"><div class="item-head"><h3>'+check(name(item),'achievements',item.id,row.obtained)+
-    '</h3><div class="chips">'+(item.excludedFromTarget?chip('總結 · 不列入 92'):item.trophyId?chip('全獎盃必做'):chip(isPlanned?'已列計畫':'候補'))+
-    (item.excludedFromTarget?'':chip({yes:'PS5 已核可計入',no:'PS5 不計入',unknown:'PS5 計數待核'}[elig],elig==='yes'?'yes':''))+'</div></div>'+
+    '</h3><div class="chips">'+chip(planLabel(state,item))+
+    (item.excludedFromTarget?'':chip(eligibleLabel[elig],elig==='yes'?'yes':''))+'</div></div>'+
     '<p>'+h(item.requirementZh)+'</p>'+(item.methodZh?'<p class="instruction-text">'+h(item.methodZh)+'</p>':'')+
     '<div class="chips">'+chip(item.modeConstraint)+chip(scope[item.scope])+(item.urgent?chip('留意時間窗口'):'')+(item.updateId!=='base'?chip('更新 '+item.updateId):'')+
     (row.blocked?chip('障礙：'+row.blocked):'')+'</div>'+
-    (estimate?'<p class="meta">'+h(isMapWin?estimate:'估計 '+estimate)+'</p>':'')+
-    (planner?'<p class="meta">'+h(item.verification)+' · '+h(item.recommendedReason)+(row.verifiedAt?' · '+h(row.version)+' · '+h(dateText(row.verifiedAt)):'')+
-      (row.eligible&&row.eligible!=='unknown'&&elig==='unknown'?' · 版本已變更，須重新核對':'')+'</p>':'')+
-    '<div class="controls">'+(item.target?'<label class="inline">'+(isMapWin?'整場勝數':'計數')+' <input type="number" min="0" max="'+item.target+'" value="'+(row.counter??0)+'" data-counter="'+item.id+'"> / '+item.target+'</label>':'')+
-    (!item.excludedFromTarget?button('核對計入／障礙','eligibility',item.id):'')+
-    (planner&&!item.trophyId&&!row.obtained&&elig!=='no'?button(isPlanned?'移回候補':'列入計畫','plan',item.id):'')+
-    (compact?sectionLink(item,'開啟規劃器'):'')+(item.mapId&&planner?link('maps','查看地圖',item.mapId):'')+
+    (estimate?'<p class="meta">'+h(estimate)+'</p>':'')+
+    '<div class="controls">'+achievementCounter(item,row)+eligibilityButton(item)+sectionLink(item,'開啟規劃器')+
     (item.trophyId?link('trophies','對應 PSN 獎盃',item.trophyId):'')+'</div>'+refs(item.sourceIds)+'</article>';
+}
+
+function plannerRow(state,item,view){
+  const row=progress(state,item.id),elig=eligibility(state,item.id),estimate=achievementEstimate(state,item,row);
+  const plan=planLabel(state,item);
+  const condition=item.trophyId||item.mapId&&item.target?item.requirementZh:item.modeConstraint+' · '+scope[item.scope];
+  const showPlan=!item.excludedFromTarget&&!item.trophyId&&!row.obtained&&elig!=='no';
+  const evidence=item.excludedFromTarget?'':eligibleLabel[elig]+
+    (row.verifiedAt?' · '+row.version+' · '+dateText(row.verifiedAt):'')+
+    (row.eligible&&row.eligible!=='unknown'&&elig==='unknown'?' · 版本已變更，須重新核對':'');
+  return checklistRow(item,view,{
+    group:'achievements',value:row.obtained,label:item.nameZh+'・遊戲內已取得',condition,
+    metric:chip(plan)+(row.blocked?chip('有障礙'):''),
+    details:'<p class="instruction-text">'+h(item.requirementZh)+'</p>'+
+      (item.methodZh?'<p class="instruction-text">'+h(item.methodZh)+'</p>':'')+
+      (estimate?'<p class="meta">'+h(estimate)+'</p>':'')+
+      (evidence?'<p class="meta">'+h(evidence)+'</p>':'')+
+      (row.blocked?'<p class="meta">障礙 '+h(row.blocked)+'</p>':'')+
+      '<div class="controls">'+achievementCounter(item,row)+
+      (showPlan?button(planned(state,item)?'移回候補':'列入計畫','plan',item.id):'')+eligibilityButton(item)+
+      (item.mapId?link('maps','查看地圖',item.mapId):'')+
+      (item.trophyId?link('trophies','對應 PSN 獎盃',item.trophyId):'')+'</div>'+refs(item.sourceIds)
+  });
 }
 function planTotals(state,plan){
   const t=totals(state,plan);
@@ -148,28 +183,26 @@ function planTotals(state,plan){
     (t.acquiredEligible>=goal?'<p class="warning">已核的成就達到 92 項。請回遊戲與 PSN 檢查 Platinum Animal 金盃。</p>':'');
 }
 export function planner(state,view){
-  const subset = [...candidates].filter(item=>{
+  const subset = data.achievements.filter(item=>{
     const row=progress(state,item.id);
     return visible(row.obtained,view.status)&&found(item,view.query)&&
       (!view.category||view.category===item.category)&&(!view.planFilter||({
         hard:Boolean(item.trophyId), planned:planned(state,item), reserve:!planned(state,item)&&!row.obtained,
         unknown:eligibility(state,item.id)==='unknown', blocked:Boolean(row.blocked)
-      })[view.planFilter]);
-  }).sort((a,b)=>rankItem(state,a)-rankItem(state,b));
-  const target=achievements.get(view.target);
-  const counts=totals(state);
-  const overviewOpen=view.overviewOpen??!matchMedia('(max-width:720px)').matches;
-  return title('planner','候選 115 項含 27 項全獎盃必做。跨平台的本體與更新都先列為 PS5 待核；總結成就另外記錄。譯名為本站參考。')+
-    '<details class="overview" id="planner-overview"'+(overviewOpen?' open':'')+'><summary>進度 '+counts.acquiredEligible+' / 92 · 計畫含待核 '+(counts.projected+counts.projectedUnknown)+'</summary>'+planTotals(state)+'</details>'+
+      })[view.planFilter]&&!item.excludedFromTarget);
+  });
+  const counts=totals(state),totalObtained=counts.obtained+Number(Boolean(progress(state,'a-platinum-animal').obtained));
+  return title('planner','對照遊戲清單，看到成就已解鎖就勾選。本站收錄 116 項，含不列入 92 的總結成就。')+
+    '<details class="overview" id="planner-overview"'+(view.overviewOpen?' open':'')+'><summary>已取得 '+totalObtained+' / '+data.achievements.length+
+    ' · 已核可計入 '+counts.acquiredEligible+' / 92</summary>'+planTotals(state)+
+    '<p class="meta">勾選記錄遊戲內取得狀態。計入核對是選用功能，用來分開統計 PS5 已核與待核項目。標註障礙可讓推薦略過暫時做不了的候補。</p>'+
+    '<div class="controls">'+button('批次核對 PS5 計入','batch')+link('sources','調整推薦參數')+'</div></details>'+
     (settings(state).gameTotal!==null&&![115,116].includes(settings(state).gameTotal)?'<p class="warning">你填寫的遊戲清單總量和候選庫不同。請依該版本逐項核對。</p>':'')+
-    '<div class="controls">'+button('預覽動態推薦','recommend','','primary')+button('批次核對 PS5 計入','batch')+
-    link('sources','設定場長、同伴與遊戲進度')+link('planner','總結成就', 'a-platinum-animal')+'</div>'+
-    targetBanner('planner',target?.id)+
+    '<div class="controls">'+button('預覽動態推薦','recommend','','primary')+'</div>'+
     '<div class="toolbar">'+search(view.query)+statusSelect(view.status)+
-    viewSelect('分類','category',[['','全部'],...[...new Set(candidates.map(item=>item.category))].map(text=>[text,text])],view.category)+
+    viewSelect('分類','category',[['','全部'],...[...new Set(data.achievements.map(item=>item.category))].map(text=>[text,text])],view.category)+
     viewSelect('計畫與查漏','planFilter',[['','全部'],['hard','必做 27 項'],['planned','已列計畫'],['reserve','候補'],['unknown','計入待核'],['blocked','有障礙']],view.planFilter)+clear()+'</div>'+
-    (target?achievementCard(state,target,{planner:true}):subset.length?'<p class="meta">顯示 '+subset.length+' 項，依個人估時與可控性排序。</p><div class="list">'+
-    subset.map(item=>achievementCard(state,item,{planner:true})).join('')+'</div>':empty(view));
+    (subset.length?checklistTable('遊戲內成就清單','成就','計畫',subset.map(item=>plannerRow(state,item,view)),'planner-frame'):empty(view));
 }
 
 export function recommendationPreview(state,plan){
@@ -206,7 +239,7 @@ export function mapView(state,view){
     link('trophies','五連勝','t-hot-shot')+(active.mode==='生存賽'?link('trophies','生存賽三回合','t-piece-of-cake')+' '+link('trophies','生存賽九回合','t-match-point'):'')+'</div>'+
     (active.id==='gator-valley'?'<p class="warning">不落水與在水中取勝分開嘗試。</p>':'')+'</section>'+
     '<div class="toolbar">'+search(view.query,'搜尋本圖成就')+statusSelect(view.status)+clear()+'</div>'+
-    (list.length?'<div class="list">'+list.map(item=>achievementCard(state,item,{compact:true})).join('')+'</div>':empty(view))+vote;
+    (list.length?'<div class="list">'+list.map(item=>achievementCard(state,item)).join('')+'</div>':empty(view))+vote;
 }
 function voteResults(state,view){
   const chosen=[...new Set(view.vote.filter(id=>mapById.has(id)))];
@@ -226,7 +259,7 @@ export function missions(state,view){
   return title('missions','實驗室第一輪通關、找畫像與石碑，第二輪再挑戰三星。黑帆和荒島先熟悉流程，以現版結算星級為準。危機模式先讀角色目標，房型與計入方式待核。')+
     '<p class="warning">黑帆雙人 Beast 通關後，請分別核對 Beast 與 Hard 或 Beast 兩個成就。卡丁車漂移以成功加速計次。</p>'+
     '<div class="toolbar">'+search(view.query)+statusSelect(view.status)+clear()+'</div>'+
-    (list.length?grouped(list,item=>item.category,item=>achievementCard(state,item,{compact:true})):empty(view));
+    (list.length?grouped(list,item=>item.category,item=>achievementCard(state,item)):empty(view));
 }
 export function sources(state){
   const p=settings(state);

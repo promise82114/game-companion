@@ -118,6 +118,9 @@ details > summary { padding:8px 0; font-weight:650; }
 .trophy-icon.silver { color:#565e69; }
 .trophy-icon.bronze { color:#904b35; }
 .trophy-metric { font-variant-numeric:tabular-nums; }
+.planner-frame { scroll-padding-top:40px; }
+.planner-frame .trophy-metric .chip + .chip { margin-inline-start:5px; }
+.planner-frame .trophy-record:focus-within > .trophy-row { background:#fff6eb; }
 .trophy-mobile { display:none; }
 .trophy-detail td { padding:10px 14px; background:var(--paper); }
 .trophy-detail p { margin:0 0 5px; }
@@ -166,5 +169,6 @@ dialog::backdrop { background:#33231566; }
   .trophy-table .trophy-action button { min-height:44px; min-width:44px; }
   .trophy-row .trophy-condition,.trophy-row .trophy-metric { display:none; }
   .trophy-row .trophy-mobile { display:block; grid-column:1 / -1; padding:0 10px 8px 56px; color:var(--muted); font-size:var(--gc-type-meta); }
+  .planner-frame .trophy-mobile { padding-inline-start:37px; }
 }
 @media(max-width:340px){ .hero-mark { display:none; } .hero { grid-template-columns:1fr; } }

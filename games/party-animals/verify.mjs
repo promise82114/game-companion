@@ -41,7 +41,13 @@ assert.ok(data.achievements.every(item=>item.nameZh&&item.requirementZh&&item.el
 const state=fresh();
 assert.equal(totals(state).projected,0);
 assert.equal(totals(state).projectedUnknown,27);
-assert.equal(totals(state,recommend(state)).projectedUnknown,92);
+const initialPlan=recommend(state);
+assert.equal(totals(state,initialPlan).projectedUnknown,92);
+const blockedId=initialPlan.values().next().value;
+state.achievements[blockedId]={blocked:'缺隊友'};
+assert.equal(recommend(state).has(blockedId),false);
+assert.equal(totals(state).obtained,0);
+delete state.achievements[blockedId];
 const entries=candidates.slice(0,92);
 for(const item of entries.slice(0,91))state.achievements[item.id]={obtained:true,eligible:'yes',version:'test'};
 state.achievements[entries[91].id]={obtained:true,eligible:'unknown'};
