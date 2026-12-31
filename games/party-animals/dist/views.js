@@ -1,7 +1,7 @@
 import data from './catalog.js';
 import {achievementGroups,achievements,candidates,goal,progress,settings,totals} from './model.js';
 
-export const titles={home:'首頁',roadmap:'時程 Roadmap',trophies:'獎盃列表',planner:'92 成就清單',maps:'地圖與賽前速查',missions:'任務與技巧',sources:'來源與設定'};
+export const titles={home:'首頁',roadmap:'時程 Roadmap',trophies:'獎盃列表',planner:'遊戲成就清單',maps:'地圖與賽前速查',missions:'任務與技巧',sources:'來源與設定'};
 export const h = value => String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export const selected = (a,b) => a===b?' selected':'';
 export const checked = value => value?' checked':'';
@@ -55,7 +55,7 @@ export function home(state){
   const cards=[['roadmap','現在要玩什麼','先看 '+focus.title+'，或續讀上次的位置。',focus.id],
     ['trophies','獎盃列表','查閱取得條件並核對實際跳盃。'],
     ['maps','地圖與賽前速查','按地圖查看條件，遊戲內解鎖後直接勾選。'],
-    ['planner','92 成就清單','按全獎盃必做、優先推薦及較難項目查看與勾選。']];
+    ['planner',titles.planner,'按全獎盃必做、優先推薦及較難項目查看與勾選。']];
   return '<header class="hero"><div><h1>猛獸派對 PS5 全獎盃攻略</h1><p class="lead">從第一次上線到 PSN 28/28。先查看遊戲內的週任務倒數，再把地圖、等級和好友場一起累積。</p></div><div class="hero-mark" aria-hidden="true">'+emblem+'</div></header>'+
     '<section class="metrics" aria-label="個人進度">'+
     stat('PSN 實得',t.earned+' / 28','4 金、11 銀、13 銅',[t.earned,28])+
@@ -137,7 +137,7 @@ function achievementCard(state,item){
     '<div class="chips">'+chip(item.modeConstraint)+chip(scope[item.scope])+(item.urgent?chip('留意時間窗口'):'')+(item.updateId!=='base'?chip('更新 '+item.updateId):'')+
     (row.blocked?chip('障礙：'+row.blocked):'')+'</div>'+
     (estimate?'<p class="meta">'+h(estimate)+'</p>':'')+
-    '<div class="controls">'+achievementCounter(item,row)+sectionLink(item,'查看成就清單')+
+    '<div class="controls">'+achievementCounter(item,row)+sectionLink(item,'查看'+titles.planner)+
     (item.trophyId?link('trophies','對應 PSN 獎盃',item.trophyId):'')+'</div>'+refs(item.sourceIds)+'</article>';
 }
 
@@ -167,10 +167,10 @@ export function planner(state,view){
   if(found(summary,view.query))rows.push(plannerRow(state,summary,view));
   const count=totals(state).obtained;
   const clearSearch=button('清除搜尋','clear');
-  return title('planner','成就解鎖後直接勾選。'+goal+' 項門檻以遊戲內的 Platinum Animal 進度為準。')+
+  return title('planner','共收錄 '+data.achievements.length+' 項遊戲成就，解鎖後可直接勾選。Platinum Animal 需要 '+goal+' 項，達成進度以遊戲內顯示為準。')+
     '<p class="meta" id="planner-count">已勾 '+count+' / '+candidates.length+' 項候選成就 · 總結成就另列於清單末尾</p>'+
     '<div class="toolbar">'+search(view.query)+clearSearch+'</div>'+
-    (rows.length?checklistTable('遊戲內成就清單','成就','類別',rows,'planner-frame'):
+    (rows.length?checklistTable(titles.planner,'成就','類別',rows,'planner-frame'):
       '<div class="panel"><p>沒有符合搜尋的成就。</p>'+clearSearch+'</div>');
 }
 
@@ -188,7 +188,7 @@ export function mapView(state,view){
       group:'achievements',value:progress(state,item.id).obtained,label:item.nameZh+'・遊戲內已取得',
       condition:item.requirementZh,metric:h(item.modeConstraint+' · '+scope[item.scope]),
       details:(item.methodZh?'<p class="instruction-text">'+h(item.methodZh)+'</p>':'')+
-        '<div class="controls">'+sectionLink(item,'查看成就清單')+'</div>'+refs(item.sourceIds)
+        '<div class="controls">'+sectionLink(item,'查看'+titles.planner)+'</div>'+refs(item.sourceIds)
     }))];
   });
   const clearSearch=button('清除搜尋','clear');
