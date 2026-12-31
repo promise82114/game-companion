@@ -1,0 +1,15 @@
+{
+  "gameId": "minecraft-legends",
+  "slug": "minecraft-legends",
+  "title": "Minecraft 傳奇｜Minecraft Legends",
+  "description": "PS5 戰役、多人獎盃、探索收藏與九個失落傳奇挑戰",
+  "moduleVersion": "1.0.0",
+  "publicationStatus": "research",
+  "publishResearchPreview": true,
+  "ps5ValidationStatus": "not-tested",
+  "progressSchema": 1,
+  "entry": "dist/index.html",
+  "publicPath": "games/minecraft-legends/",
+  "storagePrefix": "game-companion.minecraft-legends.ps5.",
+  "cloudWritesEnabled": false
+}

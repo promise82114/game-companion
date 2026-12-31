@@ -93,4 +93,7 @@ results.push(JSON.parse(ironCheck.stdout));
 const storiesCheck=spawnSync(process.execPath,['games/monster-hunter-stories/verify.mjs'],{cwd:root,encoding:'utf8'});
 assert.equal(storiesCheck.status,0,storiesCheck.stdout+storiesCheck.stderr);
 results.push(JSON.parse(storiesCheck.stdout));
+const legendsCheck=spawnSync(process.execPath,['games/minecraft-legends/verify.mjs'],{cwd:root,encoding:'utf8'});
+assert.equal(legendsCheck.status,0,legendsCheck.stdout+legendsCheck.stderr);
+results.push(JSON.parse(legendsCheck.stdout));
 console.log(JSON.stringify({passed:true,modules:results}));

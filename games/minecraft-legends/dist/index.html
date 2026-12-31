@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#172c20">
+ <meta name="description" content="Minecraft Legends PS5 戰役路線、本體與免費更新獎盃、多人房間指南與失落傳奇。">
+ <title>Minecraft 傳奇｜PS5 攻略</title>
+ <link rel="stylesheet" href="../../shared/ui-layout.css">
+ <link rel="stylesheet" href="./style.css">
+ <script defer src="../../shared/ui-layout.js" data-game="minecraft-legends" data-title="Minecraft 傳奇｜Minecraft Legends" data-cloud="false"></script>
+ <script type="module" src="./app.js"></script>
+</head>
+<body>
+ <a href="#main" class="skip">跳到主要內容</a>
+ <div class="layout">
+  <aside>
+   <div class="brand" hidden><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 28V5h18l-4 5 4 5H8M12 9h6m-6 3h4M4 28h13"/></svg></div>
+   <details id="menu" open><summary>功能選單</summary><nav id="navigation" aria-label="攻略功能"></nav></details>
+  </aside>
+  <div class="workspace">
+   <header class="workspace-bar">
+    <span id="save-status" role="status">正在開啟本機進度…</span>
+    <div class="tools"><button type="button" id="undo-last" hidden>撤銷上一步</button><button id="retry" type="button" hidden>重試儲存</button><button id="open-backup" type="button">備份與還原</button></div>
+   </header>
+   <main id="main" tabindex="-1"><p>正在載入攻略…</p></main>
+   <footer>PS5 · 本機攻略 · 繁中參考譯名</footer>
+  </div>
+ </div>
+ <dialog id="backup-dialog">
+  <h2>備份與還原</h2><button type="button" id="close-backup">關閉</button>
+  <div id="backup-tools-content">
+   <button type="button" id="export-progress">匯出進度 JSON</button>
+   <button type="button" id="import-open">匯入 JSON</button>
+   <input id="import-file" type="file" accept=".json,application/json" hidden>
+   <button type="button" id="export-all">匯出完整復原備份</button>
+   <p>一般 JSON 包含網站進度，完整備份另存封存的匯入原文。匯入限本模組 PS5 的 schema 1，檔案上限 10 MiB。PS5 遊戲存檔由主機管理。</p>
+   <p id="backup-status" role="status"></p>
+  </div>
+ </dialog>
+ <dialog id="compare-dialog" data-gc-panel aria-labelledby="compare-title">
+  <div class="gc-dialog-heading"><h2 id="compare-title">預覽匯入差異</h2><button id="close-compare" type="button">返回</button></div>
+  <label class="check"><input type="checkbox" id="replace-progress">還原時移除這份備份缺少的本機核對紀錄</label><div id="differences"></div>
+  <div class="tools">
+   <button id="download-originals" type="button">下載本機與來源原文備份</button>
+   <label class="check"><input id="confirm-originals" type="checkbox" disabled>我已確認下載完成</label>
+   <button id="confirm-import" type="button" disabled>確認匯入進度</button>
+  </div>
+  <p id="compare-status" role="status"></p>
+ </dialog>
+</body>
+</html>

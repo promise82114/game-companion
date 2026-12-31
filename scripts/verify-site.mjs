@@ -8,6 +8,12 @@ const originsConfig=JSON.parse(await fs.readFile(new URL('../games/dynasty-warri
 const originsDir=path.join(root,originsConfig.publicPath);
 const originsExpected=originsConfig.publicationStatus!=='research'||originsConfig.publishResearchPreview===true||process.argv.includes('--include-research');
 const originsPortal=await fs.readFile(path.join(root,'index.html'),'utf8');
+const legendsConfig=JSON.parse(await fs.readFile(new URL('../games/minecraft-legends/module.json',import.meta.url),'utf8'));
+const legendsSource=new URL('../games/minecraft-legends/dist/',import.meta.url);
+assert.match(originsPortal,/href="games\/minecraft-legends\/"[^>]*>開啟研究預覽/);
+for(const file of await fs.readdir(legendsSource)){
+ assert.deepEqual(await fs.readFile(path.join(root,legendsConfig.publicPath,file)),await fs.readFile(new URL(file,legendsSource)));
+}
 assert.equal(originsPortal.includes('href="'+originsConfig.publicPath+'"'),originsExpected);
 assert.equal(await fs.access(originsDir).then(()=>true,()=>false),originsExpected);
 if(originsExpected){

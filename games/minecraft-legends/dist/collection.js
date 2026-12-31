@@ -1,0 +1,60 @@
+export const categories = {
+ mounts:{zh:'坐騎',note:'在同一世界實際騎過再勾。青蛙是否納入舊坐騎杯仍待 PS5 核對，建議五種都騎。',step:'explore',source:'mounts'},
+ animals:{zh:'可摸動物',note:'依社群的 11 種名單，互動出現愛心再勾。開局找井周圍，黑貓去村莊找。',step:'tutorial',source:'pets'},
+ firsts:{zh:'初始魔像',note:'發現遺骸後回井建「喚醒初始魔像」，再按地圖問號返回付款。戰敗可到友方據點重新集結。',step:'firsts',source:'firsts'},
+ towers:{zh:'特殊塔',note:'每種類型首次回收可勾選。獎盃要實際部署三座互在射程內的特殊塔。費用為公開戰役資料，依 PS5 選單核對。',step:'power-towers',source:'towers'},
+ improvements:{zh:'命運之井改良',note:'原版攻略的 15 種基礎名單與參考成本。照現行選單核對，建成後盡量每種同時保留一座。',step:'improvements',source:'improvements'},
+};
+const catalog = {
+ mounts:[
+  ['horse','馬','Horse','開局坐騎，之後可在友方據點換乘。','泛用移動。騎過就能核對。'],
+  ['beak','大嘴鳥','Big Beak','優先探索尖峰地帶（Jagged Peaks）的問號。','落差夠大時可滑翔 30 秒。'],
+  ['beetle','亮麗甲蟲','Brilliant Beetle','優先探索叢林（Jungle）的問號。','能攀牆和滑翔，適合孢子基地的高低差。'],
+  ['tiger','皇家虎','Regal Tiger','優先探索乾燥草原（Dry Savanna）的問號。','快速跑地面長距離，適合村莊救援。也見於惡地的資料。'],
+  ['frog','無畏青蛙','Fearless Frog','優先探索沼澤（Swamp）與鄰近水域。','可跳高、游得快。在深水持續游泳以解兩棲獎盃。'],
+ ],
+ animals:[
+  ['badger','獾','Badger','開局命運之井周圍。'],
+  ['chicken','雞','Chicken','開局命運之井周圍。'],
+  ['fox','狐狸','Fox','優先找井周圍，缺項再往雪地。'],
+  ['llama','羊駝','Llama','優先找井周圍，缺項再往乾燥地帶。'],
+  ['marmot','土撥鼠','Marmot','開局命運之井周圍。'],
+  ['ocelot','豹貓','Ocelot','優先找井周圍，缺項再往林地。'],
+  ['pig','豬','Pig','開局命運之井周圍。'],
+  ['rabbit','兔','Rabbit','優先找井周圍，缺項再往乾燥地帶。'],
+  ['turtle','龜','Turtle','優先找井周圍，缺項再往沼澤。'],
+  ['wolf','狼','Wolf','優先找井周圍，缺項再往雪地。'],
+  ['cat','村莊黑貓','Cat','往村莊找。首村沒有就傳送到另一村。'],
+ ],
+ firsts:[
+  ['stone','巨石初始魔像','First of Stone','草甸（Meadow）問號。100 金＋500 石。','投擲巨石攻破防禦與建築。先確認石容量。'],
+  ['oak','橡木初始魔像','First of Oak','惡地（Badlands）問號。100 金＋500 木。','遠程持續壓制，前面留耐久部隊掩護。'],
+  ['brick','磚塊初始魔像','First of Brick','乾燥草原（Dry Savanna）問號。100 金＋125 鐵。','提供防護，配合攻城部隊頂住火力。'],
+  ['diorite','閃長岩初始魔像','First of Diorite','尖峰（Jagged Peaks）問號。100 金＋125 煤。','召喚魔像補兵，戰線穩定後再往前推。'],
+ ],
+ towers:[
+  ['blast','爆破塔','Blast Tower','草甸、森林的問號。回收與部署用紅石。','回收 100 金＋25 紅石；部署 125 石＋100 紅石＋核心。用擊退把敵人推出前線。'],
+  ['frost','冰霜塔','Frost Tower','凍原的問號。回收與部署用鑽石。','回收 100 金＋25 鑽石；部署 125 石＋100 鑽石＋核心。減慢敵群，在門口與箭塔搭配。'],
+  ['stun','暈眩塔','Stun Tower','惡地、沼澤的問號。回收與部署用煤。','回收 100 金＋25 煤；部署 125 石＋100 煤＋核心。控制近塔敵人，配能輸出的部隊。'],
+ ],
+ improvements:[
+  ['iron','採集鐵','Gather Iron','100 石＋100 海磷石。','解鎖採鐵與相關軍備。'],
+  ['coal','採集煤','Gather Coal','100 石＋100 海磷石。','採煤支援苦力怕和爆炸設施。'],
+  ['redstone','採集紅石','Gather Redstone','100 石＋100 海磷石。','採紅石，準備戰鼓、殭屍與發射器。'],
+  ['diamond','採集鑽石','Gather Diamond','100 石＋100 海磷石。','採鑽石，支援骷髏及射程設施。'],
+  ['cure','淨化地獄石','Cure Netherrack','100 石＋100 海磷石。','從正常地面沿邊淨化，以便在前線建造。'],
+  ['storage','悅靈倉儲','Allay Storage','100 石＋100 海磷石＋10 金。','增加存放容量，避免採集堵塞。'],
+  ['allays','更多悅靈','Abundant Allays','100 石＋50 海磷石＋10 金。','增加採集和建造可用的悅靈。'],
+  ['banner','旗幟','Banner','100 石＋100 海磷石＋25 金。','增大可號令部隊容量。'],
+  ['flames','創造烈焰','Flames of Creation','200 石＋200 海磷石＋25 金。','增加召喚容量，與旗幟提升的能力不同。'],
+  ['largeflames','大型創造烈焰','Large Flames of Creation','400 石＋400 海磷石＋100 金。','提升大量召喚容量，為大軍出擊備戰。'],
+  ['firsts','喚醒初始魔像','Wake the Firsts','100 石＋100 海磷石。','第一次發現初始魔像後回井建造。'],
+  ['shared','共享村莊寶箱','Shared Village Chests','100 石＋100 海磷石，另備鐵煤紅石鑽石各 25。','把村箱補給集中取得。'],
+  ['towers','回收特殊塔','Collect Power Towers','100 石＋100 海磷石。','回井建造，再回已發現的古塔回收。'],
+  ['carpentry','專家木工','Expert Carpentry','200 石＋200 海磷石＋50 金。','加強修理支援。'],
+  ['mason','專家石工','Expert Mason','200 石＋200 海磷石＋50 金。','強化石化支援。'],
+ ],
+};
+export const collections = Object.entries(catalog).flatMap(([category,rows])=>rows.map(([key,zh,en,condition,guide])=>({
+ id:category+'-'+key, group:'collection', category,zh,en,condition,guide,step:categories[category].step,source:categories[category].source,
+})));
