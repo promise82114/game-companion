@@ -10,7 +10,7 @@ const stageShortcuts=$('roadmap-shortcuts');
 stageShortcuts.innerHTML=data.stages.map(stage=>'<li>'+link('roadmap',stage.title,stage.id)+'</li>').join('');
 const pages={home,roadmap,trophies,planner,maps:mapView,missions,sources};
 const retiredRoutes={weekly:'t-keep-on-keeping-on',custom:'t-fight-everywhere'};
-const newView=target=>({target,query:'',status:'open',category:'',
+const newView=(target,page)=>({target,query:'',status:page==='planner'||page==='maps'?'all':'open',category:'',
   roadStage:'',openStages:new Map(),openDetails:new Map()});
 const historyEntries=[];
 let state=fresh(), route='home', view=newView(''), ready=false, saving=false, pendingRefresh=false;
@@ -107,7 +107,12 @@ function readRoute(initial=false){
     id='R01';
     window.history.replaceState(null,'','#roadmap/'+id);
   }
-  if(next!==route||initial||id!==view.target)view=newView(id);
+  if(next!==route||initial||id!==view.target){
+    const keepMapStatus=!initial&&next==='maps'&&route==='maps';
+    const previousStatus=view.status;
+    view=newView(id,next);
+    if(keepMapStatus)view.status=previousStatus;
+  }
   route=next;
   if(route==='roadmap'){
     view.roadStage=stageIds.has(id)?id:data.stages.find(stage=>!state.steps[stage.id])?.id??data.stages.at(-1).id;
@@ -206,7 +211,7 @@ function patchAchievement(state,id,patch){
 }
 function resetView(){
   const target=route==='maps'?view.target:'';
-  view=newView(target);
+  view=newView(target,route);
   if(route!=='maps'&&location.hash.includes('/'))location.hash=route;
   else render(true,{resetTable:true});
 }
@@ -224,7 +229,7 @@ function filters(input){
     return;
   }
   view[input.dataset.view]=input.value;
-  if(view.target&&['trophies','planner','maps'].includes(route)){
+  if(view.target&&(['trophies','planner'].includes(route)||(route==='maps'&&input.dataset.view==='query'))){
     view.target='';
     window.history.replaceState(null,'','#'+route);
   }

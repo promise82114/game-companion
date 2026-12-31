@@ -173,10 +173,20 @@ try{
   await wait(remote,'#planner-count','已勾 1 / 115');
   assert.equal(await checkItem(remote,testId).isChecked(),true);
   assert.equal(await page.locator('.map-frame .trophy-row').count(),66);
+  const status=page.locator('[data-view=status]');
+  await status.selectOption('done');
+  assert.equal(await page.locator('.map-frame .trophy-row').count(),1);
+  await status.selectOption('open');
+  assert.equal(await page.locator('.map-frame .trophy-row').count(),65);
+  await page.locator('[data-view=map]').selectOption('gator-valley');
+  await page.waitForFunction(()=>document.activeElement?.closest('#map-gator-valley'));
+  assert.equal(await status.inputValue(),'open');
+  assert.equal(await mapRow.count(),0);
   await page.locator('#undo').click();
   await wait(page,'#map-ichiban','0 / 4');
   assert.equal(await checkItem(page,testId).isChecked(),false);
   await checkItem(page,testId).check();
+  await mapRow.waitFor({state:'detached'});
   await wait(remote,'#planner-count','已勾 1 / 115');
   await checkItem(remote,testId).uncheck();
   await saved(remote);
@@ -185,6 +195,7 @@ try{
   await wait(page,'#notice-text','撤銷已停止');
   await go(page,'planner');
   await page.locator('.planner-frame .trophy-row').first().waitFor();
+  assert.equal(await status.inputValue(),'all');
   assert.equal(await page.locator('.planner-frame .trophy-row').count(),116);
   for(const width of [721,768,1100,1440,1920,2560]){
     await page.setViewportSize({width,height:950});
@@ -208,11 +219,17 @@ try{
   await wait(page,'#planner-count','已勾 1 / 115');
   assert.deepEqual(await orderedIds(),beforeCheck,'checking an achievement does not move its row');
   assert.equal(await checkItem(page,testId).isChecked(),true);
+  await status.selectOption('open');
+  assert.equal(await row.count(),0);
+  assert.equal(await page.locator('.planner-frame .trophy-row').count(),115);
   await page.locator('[type=search]').fill('Sayonara');
+  assert.equal(await page.locator('.planner-frame .trophy-row').count(),0);
+  await status.selectOption('done');
   assert.equal(await page.locator('.planner-frame .trophy-row').count(),1);
   await assertTableWidth(page);
   await action(page,'clear').click();
   await page.waitForFunction(()=>document.querySelectorAll('.planner-frame .trophy-row').length===116);
+  assert.equal(await status.inputValue(),'all');
   await go(page,'trophies/t-platinum-animal');
   await checkItem(page,'t-platinum-animal').waitFor();
   assert.equal(await checkItem(page,'t-platinum-animal').isChecked(),false);

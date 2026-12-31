@@ -167,8 +167,9 @@ function plannerRow(state,item,view){
   });
 }
 export function planner(state,view){
+  const matches=item=>visible(progress(state,item.id).obtained,view.status)&&found(item,view.query);
   const rows=achievementGroups.flatMap(group=>{
-    const shown=group.items.filter(item=>found(item,view.query));
+    const shown=group.items.filter(matches);
     if(!shown.length)return [];
     const count=group.items.filter(item=>progress(state,item.id).obtained).length;
     const header='<tbody class="checklist-group planner-group"><tr><th colspan="4">'+h(group.title)+
@@ -176,26 +177,25 @@ export function planner(state,view){
     return [header,...shown.map(item=>plannerRow(state,item,view))];
   });
   const summary=achievements.get('a-platinum-animal');
-  if(found(summary,view.query))rows.push(plannerRow(state,summary,view));
+  if(matches(summary))rows.push(plannerRow(state,summary,view));
   const count=totals(state).obtained;
-  const clearSearch=button('清除搜尋','clear');
   return title('planner','共收錄 '+data.achievements.length+' 項遊戲成就，解鎖後可直接勾選。Platinum Animal 需要 '+goal+' 項，達成進度以遊戲內顯示為準。')+
     '<p class="meta" id="planner-count">已勾 '+count+' / '+candidates.length+' 項候選成就 · 總結成就另列於清單末尾</p>'+
-    '<div class="toolbar">'+search(view.query)+clearSearch+'</div>'+
-    (rows.length?checklistTable(titles.planner,'成就','類別',rows,'planner-frame'):
-      '<div class="panel"><p>沒有符合搜尋的成就。</p>'+clearSearch+'</div>');
+    '<div class="toolbar">'+search(view.query)+statusSelect(view.status)+clear()+'</div>'+
+    (rows.length?checklistTable(titles.planner,'成就','類別',rows,'planner-frame'):empty(view));
 }
 
 export function mapView(state,view){
   const choices=[['','所有地圖'],...data.maps.map(map=>[map.id,map.nameZh+' / '+map.nameEn])];
   const rows=data.maps.flatMap(map=>{
     const items=map.achievementIds.map(id=>achievements.get(id));
-    const shown=match(view.query,map.nameEn,map.nameZh,map.id)?items:items.filter(item=>found(item,view.query));
-    if(!shown.length)return [];
+    const mapMatches=match(view.query,map.nameEn,map.nameZh,map.id);
+    const shown=items.filter(item=>visible(progress(state,item.id).obtained,view.status)&&(mapMatches||found(item,view.query)));
+    if(!shown.length&&map.id!==view.target)return [];
     const count=items.filter(item=>progress(state,item.id).obtained).length;
     const heading='<tbody class="checklist-group map-group" id="map-'+map.id+'"><tr><th scope="rowgroup" tabindex="-1" colspan="4">'+
       h(map.nameZh)+' <span class="meta" lang="en">'+h(map.nameEn)+'</span> <span class="meta">'+
-      h(map.mode)+' · '+count+' / '+items.length+'</span></th></tr></tbody>';
+      h(map.mode)+' · '+count+' / '+items.length+(shown.length?'':' · 此地圖沒有符合條件的成就')+'</span></th></tr></tbody>';
     return [heading,...shown.map(item=>checklistRow(item,view,{
       group:'achievements',value:progress(state,item.id).obtained,label:item.nameZh+'・遊戲內已取得',
       condition:item.requirementZh,metric:h(item.modeConstraint+' · '+scope[item.scope]),
@@ -203,11 +203,10 @@ export function mapView(state,view){
         '<div class="controls">'+sectionLink(item,'查看'+titles.planner)+'</div>'+refs(item.sourceIds)
     }))];
   });
-  const clearSearch=button('清除搜尋','clear');
   return title('maps','19 張地圖、66 項成就。五勝按快速對戰 Classic 的整場勝利計算，遊戲內解鎖後再勾選。')+
-    '<div class="toolbar">'+search(view.query,'搜尋地圖或成就')+viewSelect('跳到地圖','map',choices,view.target,'section-select')+clearSearch+'</div>'+
-    (rows.length?checklistTable('地圖成就清單','成就','模式與範圍',rows,'map-frame'):
-      '<div class="panel"><p>沒有符合搜尋的地圖或成就。</p>'+clearSearch+'</div>');
+    '<div class="toolbar">'+search(view.query,'搜尋地圖或成就')+viewSelect('跳到地圖','map',choices,view.target,'section-select')+
+    statusSelect(view.status)+clear()+'</div>'+
+    (rows.length?checklistTable('地圖成就清單','成就','模式與範圍',rows,'map-frame'):empty(view));
 }
 
 function missionRow(state,item,view){
