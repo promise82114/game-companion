@@ -1,0 +1,14 @@
+{
+  "gameId": "monster-hunter-stories",
+  "slug": "monster-hunter-stories",
+  "title": "魔物獵人物語｜Monster Hunter Stories",
+  "description": "2024 PS4 重製版白金研究預覽，含故事路線、51 座獎盃、100 隻噗吱豬與戰鬥速查",
+  "moduleVersion": "0.1.1",
+  "progressSchema": 1,
+  "entry": "dist/index.html",
+  "publicPath": "games/monster-hunter-stories/",
+  "storagePrefix": "game-companion.monster-hunter-stories.",
+  "cloudWritesEnabled": false,
+  "publicationStatus": "research",
+  "publishResearchPreview": true
+}

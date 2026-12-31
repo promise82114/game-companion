@@ -90,4 +90,7 @@ results.push(JSON.parse(partyCheck.stdout));
 const ironCheck=spawnSync(process.execPath,['games/tails-of-iron-2/verify.mjs'],{cwd:root,encoding:'utf8'});
 assert.equal(ironCheck.status,0,ironCheck.stdout+ironCheck.stderr);
 results.push(JSON.parse(ironCheck.stdout));
+const storiesCheck=spawnSync(process.execPath,['games/monster-hunter-stories/verify.mjs'],{cwd:root,encoding:'utf8'});
+assert.equal(storiesCheck.status,0,storiesCheck.stdout+storiesCheck.stderr);
+results.push(JSON.parse(storiesCheck.stdout));
 console.log(JSON.stringify({passed:true,modules:results}));

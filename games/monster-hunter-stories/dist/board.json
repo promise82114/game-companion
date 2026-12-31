@@ -1,0 +1,1406 @@
+[
+ {
+  "id": "q-board-perfect-preparation",
+  "en": "Perfect Preparation",
+  "objective": "Deliver specified bone materials",
+  "region": "Anywhere",
+  "reward": "Potion",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-to-pondry-hills",
+  "en": "To Pondry Hills!",
+  "objective": "Deliver Pondry Hills commodities",
+  "region": "Pondry Hills",
+  "reward": "Paw Pass Ticket",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-blue-enemy-of-love",
+  "en": "Blue Enemy of Love!",
+  "objective": "Slay a Velocidrome",
+  "region": "Pondry Hills etc.",
+  "reward": "Sonic Bomb",
+  "xp": "30EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-the-honey-guard",
+  "en": "The Honey Guard",
+  "objective": "Slay an Arzuros",
+  "region": "Pondry Hills etc.",
+  "reward": "Honey x3",
+  "xp": "30EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-call-of-the-kut-ku",
+  "en": "Call of the Kut-Ku",
+  "objective": "Slay a Yian Kut-Ku",
+  "region": "Pondry Hills etc.",
+  "reward": "Potion x2",
+  "xp": "50EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-onward-to-darj",
+  "en": "Onward to Darj!",
+  "objective": "Deliver Darj Snowfields commodities",
+  "region": "Darj Snowfields",
+  "reward": "Paw Pass Ticket",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-bulldrome-run",
+  "en": "Bulldrome? RUN!",
+  "objective": "Slay a Bulldrome",
+  "region": "Darj Snowfields etc.",
+  "reward": "Moxie Gem",
+  "xp": "200EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-enchanting-ice-show",
+  "en": "Enchanting Ice Show",
+  "objective": "Slay a Lagombi",
+  "region": "Darj Snowfields etc.",
+  "reward": "Hot Mist x2",
+  "xp": "200EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-shape-shifter-shark",
+  "en": "Shape-Shifter Shark?",
+  "objective": "Slay a Zamtrios",
+  "region": "Darj Snowfields etc.",
+  "reward": "Demondrug",
+  "xp": "200EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-a-fascinating-khezu",
+  "en": "A Fascinating Khezu",
+  "objective": "Slay a Khezu",
+  "region": "W. Tunnel etc.",
+  "reward": "Armorskin",
+  "xp": "400EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-tingling-tongues",
+  "en": "Tingling Tongues!",
+  "objective": "Deliver 2 Popo Tongues",
+  "region": "Darj Snowfields etc.",
+  "reward": "Mega Potion",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-to-monsonne",
+  "en": "To Monsonne!",
+  "objective": "Deliver Plains/Desert commodities",
+  "region": "Plains etc.",
+  "reward": "Paw Pass Ticket",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-altaroth-alert",
+  "en": "Altaroth Alert!",
+  "objective": "Slay 5 Altaroth",
+  "region": "Plains etc.",
+  "reward": "Poison Knife",
+  "xp": "400EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-bye-bye-genprey",
+  "en": "Bye-bye Genprey!",
+  "objective": "Slay 6 Genprey",
+  "region": "Plains etc.",
+  "reward": "Anti-para Potion x2",
+  "xp": "400EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-clamorous-qurupeco",
+  "en": "Clamorous Qurupeco",
+  "objective": "Slay a Qurupeco",
+  "region": "Plains etc.",
+  "reward": "Paintball x3",
+  "xp": "500EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-a-superior-sponge",
+  "en": "A Superior Sponge",
+  "objective": "Slay a Royal Ludroth",
+  "region": "Plains etc.",
+  "reward": "Potion x3",
+  "xp": "500EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-handy-hides",
+  "en": "Handy Hides",
+  "objective": "Slay a Gypceros",
+  "region": "Rainforest etc.",
+  "reward": "Vital Essence",
+  "xp": "500EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-slagtoth-chic",
+  "en": "Slagtoth Chic?",
+  "objective": "Deliver 5 Slagtoth Hides",
+  "region": "Rainforest etc.",
+  "reward": "Paralysis Knife",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-trapped-in-the-web",
+  "en": "Trapped in the Web",
+  "objective": "Slay a Nerscylla",
+  "region": "Rainforest etc.",
+  "reward": "Spider Web x5",
+  "xp": "500EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-the-queen-s-day-out",
+  "en": "The Queen's Day Out",
+  "objective": "Slay a Rathian",
+  "region": "Plains etc.",
+  "reward": "Pitfall Trap",
+  "xp": "500EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-watch-out-for-rocks",
+  "en": "Watch Out for Rocks!",
+  "objective": "Slay a Basarios",
+  "region": "Dovan Volcano etc.",
+  "reward": "Tranq Trap x2",
+  "xp": "1,500EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-a-crimson-bnahabra",
+  "en": "A Crimson Bnahabra",
+  "objective": "Slay 5 Bnahabra (Red)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Blast-Be-Gone x2",
+  "xp": "1,000EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-volcanic-toxicity",
+  "en": "Volcanic Toxicity",
+  "objective": "Slay 7 Ioprey",
+  "region": "Dovan Volcano etc.",
+  "reward": "Antidote x3",
+  "xp": "1,000EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-poisonous-probing",
+  "en": "Poisonous Probing",
+  "objective": "Slay an Iodrome",
+  "region": "Dovan Volcano etc.",
+  "reward": "Large Barrel x5",
+  "xp": "1,200EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-feelings-fire-herbs",
+  "en": "Feelings & Fire Herbs",
+  "objective": "Deliver 5 Fire Herbs",
+  "region": "Dovan Volcano etc.",
+  "reward": "Cool Mist x3",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-onwards-to-dovan",
+  "en": "Onwards to Dovan!",
+  "objective": "Deliver Volcano commodities",
+  "region": "Dovan Volcano",
+  "reward": "Paw Pass Ticket",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-ore-collection",
+  "en": "Ore Collection!",
+  "objective": "Deliver mining point materials",
+  "region": "Anywhere",
+  "reward": "Mega Potion",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-mining-menace",
+  "en": "Mining Menace",
+  "objective": "Slay an Uragaan",
+  "region": "Dovan Volcano etc.",
+  "reward": "Big Barrel Bomb",
+  "xp": "1,400EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-forged-by-volcano",
+  "en": "Forged by Volcano",
+  "objective": "Slay a Gravios",
+  "region": "Dovan Volcano etc.",
+  "reward": "Sleep Knife x3",
+  "xp": "1,500EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-lava-dragon",
+  "en": "Lava Dragon?!?!?!",
+  "objective": "Slay an Agnaktor",
+  "region": "Dovan Volcano etc.",
+  "reward": "Quickness Meat x3",
+  "xp": "1,600EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-beware-shakalaka",
+  "en": "Beware, Shakalaka!",
+  "objective": "Slay 5 Shakalaka",
+  "region": "Pondry Caves etc.",
+  "reward": "Sonic Bomb x2",
+  "xp": "1,500EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-the-king-s-descent",
+  "en": "The King's Descent",
+  "objective": "Slay a Rathalos",
+  "region": "Pondry Hills etc.",
+  "reward": "Max Potion",
+  "xp": "2,700EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-ninja-nargacuga",
+  "en": "Ninja Nargacuga",
+  "objective": "Slay a Nargacuga",
+  "region": "Pondry Caves etc.",
+  "reward": "Super Whetstone x2",
+  "xp": "2,700EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-king-of-the-ocean",
+  "en": "King of the Ocean!",
+  "objective": "Slay a Lagiacrus",
+  "region": "Paupau Beach etc.",
+  "reward": "Royal Donut x5",
+  "xp": "2,800EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-to-mt-celion",
+  "en": "To Mt. Celion!",
+  "objective": "Deliver Mt. Celion commodities",
+  "region": "Mt. Celion",
+  "reward": "Paw Pass Ticket",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-tranquilizing-terror",
+  "en": "Tranquilizing Terror",
+  "objective": "Slay a Great Baggi",
+  "region": "Mt. Celion etc.",
+  "reward": "Max Potion",
+  "xp": "2,500EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-freezing-fangs",
+  "en": "Freezing Fangs",
+  "objective": "Slay a Barioth",
+  "region": "Mt. Celion etc.",
+  "reward": "Lifepowder",
+  "xp": "3,000EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-blue-gang-of-the-ice",
+  "en": "Blue Gang of the Ice",
+  "objective": "Slay 6 Baggi",
+  "region": "Mt. Celion etc.",
+  "reward": "Energy Drink x3",
+  "xp": "2,000EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-great-dracophages",
+  "en": "Great Dracophages",
+  "objective": "Slay 9 Great Dracophage Bugs",
+  "region": "Mt. Celion etc.",
+  "reward": "Hot Mist x3",
+  "xp": "2,300EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-the-black-omen",
+  "en": "The Black Omen",
+  "objective": "Slay 5 Remobra",
+  "region": "Ruins of Zalam etc.",
+  "reward": "Muscle Meat x2",
+  "xp": "2,500EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-test-of-strength",
+  "en": "Test of Strength!",
+  "objective": "Slay a Brachydios",
+  "region": "Ruins of Zalam etc.",
+  "reward": "Ancient Potion",
+  "xp": "4,000EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-fanged-beast-fur",
+  "en": "Fanged Beast Fur (+)",
+  "objective": "Deliver 10 Fanged Beast Furs",
+  "region": "Anywhere",
+  "reward": "Blue Mushroom x10",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-wanted-bones",
+  "en": "Wanted: Bones! (+)",
+  "objective": "Deliver specified bone materials",
+  "region": "Anywhere",
+  "reward": "Immunizer x2",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-neopteron-shells",
+  "en": "Neopteron Shells! (+)",
+  "objective": "Deliver 10 Neopteron Shells",
+  "region": "Anywhere",
+  "reward": "Honey x10",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-scaly-birds",
+  "en": "Scaly Birds (+)",
+  "objective": "Deliver 10 Bird Wyvern Scales+",
+  "region": "Anywhere",
+  "reward": "Wyvern Barbs x10",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-barrel-lid-trade",
+  "en": "Barrel Lid Trade (+)",
+  "objective": "Deliver 5 Barrel Lids",
+  "region": "Anywhere",
+  "reward": "Bottle Cap x5",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-eternal-romanticism",
+  "en": "Eternal Romanticism",
+  "objective": "Deliver 10 Bottle Caps",
+  "region": "Anywhere",
+  "reward": "",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-mazewalker-self",
+  "en": "Mazewalker Self (+)",
+  "objective": "Deliver 1 Mazewalker's Seal",
+  "region": "Labyrinth",
+  "reward": "Commendation",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-mazewalker-bond",
+  "en": "Mazewalker Bond (+)",
+  "objective": "Deliver 1 Mazewalker's Seal",
+  "region": "Labyrinth",
+  "reward": "Ancient Panacea",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-arzuros-hunting-horn",
+  "en": "Arzuros Hunting Horn",
+  "objective": "Deliver Arzuros materials (7pts)",
+  "region": "Pondry Hills etc.",
+  "reward": "Zurogong Primo",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-arzuros-armor",
+  "en": "Arzuros Armor",
+  "objective": "Deliver Arzuros materials (8pts)",
+  "region": "Pondry Hills etc.",
+  "reward": "Arzuros Armor",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-kut-ku-great-sword",
+  "en": "Kut-Ku Great Sword",
+  "objective": "Deliver Yian Kut-Ku materials (7pts)",
+  "region": "Pondry Hills etc.",
+  "reward": "Decapitator",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-yian-kut-ku-armor",
+  "en": "Yian Kut-Ku Armor",
+  "objective": "Deliver Yian Kut-Ku materials (8pts)",
+  "region": "Pondry Hills etc.",
+  "reward": "Kut-Ku Armor",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-b-kut-ku-armor",
+  "en": "B. Kut-Ku Armor",
+  "objective": "Deliver Blue Yian Kut-Ku materials (8pts)",
+  "region": "Pondry Hills etc.",
+  "reward": "Kut-Ku U Armor",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-lagombi-armor",
+  "en": "Lagombi Armor",
+  "objective": "Deliver Lagombi materials (8pts)",
+  "region": "Darj Snowfields etc.",
+  "reward": "Lagombi Armor",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-zamtrios-weapon-set",
+  "en": "Zamtrios Weapon Set",
+  "objective": "Deliver Zamtrios materials (10pts)",
+  "region": "Darj Snowfields etc.",
+  "reward": "SharkutterMeaty Smash",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-zamtrios-armor",
+  "en": "Zamtrios Armor",
+  "objective": "Deliver Zamtrios materials (8pts)",
+  "region": "Darj Snowfields etc.",
+  "reward": "Zamtrios Armor",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-tigrex-weapon-set",
+  "en": "Tigrex Weapon Set",
+  "objective": "Deliver Tigrex materials (10pts)",
+  "region": "Darj Snowfields etc.",
+  "reward": "Tiger JawbladeStriped Striker",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-tigrex-armor",
+  "en": "Tigrex Armor",
+  "objective": "Deliver Tigrex materials (8pts)",
+  "region": "Darj Snowfields etc.",
+  "reward": "Tigrex Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-cephalos-armor",
+  "en": "Cephalos Armor",
+  "objective": "Deliver Cephadrome materials (8pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Cephalos Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-gendrome-sword",
+  "en": "Gendrome Sword",
+  "objective": "Deliver Gendrome materials (7pts)",
+  "region": "Plains etc.",
+  "reward": "Viper Bite",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-nerscylla-grt-sword",
+  "en": "Nerscylla Grt Sword",
+  "objective": "Deliver Nerscylla materials (7pts)",
+  "region": "Rainforest etc.",
+  "reward": "Scylla Blade",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-nerscylla-armor",
+  "en": "Nerscylla Armor",
+  "objective": "Deliver Nerscylla materials (8pts)",
+  "region": "Rainforest etc.",
+  "reward": "Nerscylla Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-s-nerscylla-armor",
+  "en": "S. Nerscylla Armor",
+  "objective": "Deliver Shrouded Nerscylla materials (8pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Nerscylla U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-barroth-sword",
+  "en": "Barroth Sword",
+  "objective": "Deliver Barroth materials (7pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Carapace Mace",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-barroth-armor",
+  "en": "Barroth Armor",
+  "objective": "Deliver Barroth materials (8pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Barroth Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-bug-hunting-horn",
+  "en": "Bug Hunting Horn",
+  "objective": "Deliver low-grade insect materials (10pts)",
+  "region": "Anywhere",
+  "reward": "Sonic Glass",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-rathian-weapon-set",
+  "en": "Rathian Weapon Set",
+  "objective": "Deliver Rathian materials (10pts)",
+  "region": "Plains etc.",
+  "reward": "Princess RapierValkyrie Chordmakr",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-rathian-armor",
+  "en": "Rathian Armor",
+  "objective": "Deliver Rathian materials (8pts)",
+  "region": "Plains etc.",
+  "reward": "Rathian Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-pink-rathian-armor",
+  "en": "Pink Rathian Armor",
+  "objective": "Deliver Pink Rathian materials (8pts)",
+  "region": "Perennial Pass etc.",
+  "reward": "Rath Heart Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-ludroth-weapon-set",
+  "en": "Ludroth Weapon Set",
+  "objective": "Deliver Royal Ludroth materials (10pts)",
+  "region": "Plains etc.",
+  "reward": "Ludroth's NailDroth Drone",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-ludroth-armor",
+  "en": "Ludroth Armor",
+  "objective": "Deliver Royal Ludroth materials (8pts)",
+  "region": "Plains etc.",
+  "reward": "Ludroth Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-agnaktor-hnting-hrn",
+  "en": "Agnaktor Hnting Hrn",
+  "objective": "Deliver Agnaktor materials (7pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Agnakdion",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-kecha-weapon-set",
+  "en": "Kecha Weapon Set",
+  "objective": "Deliver Kecha Wacha materials (10pts)",
+  "region": "Paupau Beach etc.",
+  "reward": "Thrash SwordKecha Whappa",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-kecha-wacha-armor",
+  "en": "Kecha Wacha Armor",
+  "objective": "Deliver Kecha Wacha materials (8pts)",
+  "region": "Paupau Beach etc.",
+  "reward": "Kecha Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-great-jaggi-wpn-set",
+  "en": "Great Jaggi Wpn Set",
+  "objective": "Deliver Great Jaggi materials (10pts)",
+  "region": "Aowa Valley etc.",
+  "reward": "Chieftain Grt SwrdSoldier's Dagger",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-great-jaggi-armor",
+  "en": "Great Jaggi Armor",
+  "objective": "Deliver Great Jaggi materials (8pts)",
+  "region": "Aowa Valley etc.",
+  "reward": "Jaggi Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-purple-ludroth-armor",
+  "en": "Purple Ludroth Armor",
+  "objective": "Deliver Purple Ludroth materials (8pts)",
+  "region": "Aowa Valley etc.",
+  "reward": "Ludroth U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-black-gravios-armor",
+  "en": "Black Gravios Armor",
+  "objective": "Deliver Black Gravios materials (8pts)",
+  "region": "Rainforest etc.",
+  "reward": "Gravios U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-zinogre-weapon-set",
+  "en": "Zinogre Weapon Set",
+  "objective": "Deliver Zinogre materials (10pts)",
+  "region": "Rainforest etc.",
+  "reward": "Usurper's FireboltUsurper's Growl",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-zinogre-armor",
+  "en": "Zinogre Armor",
+  "objective": "Deliver Zinogre materials (8pts)",
+  "region": "Rainforest etc.",
+  "reward": "Zinogre Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-nargacuga-wpn-set",
+  "en": "Nargacuga Wpn Set",
+  "objective": "Deliver Nargacuga materials (10pts)",
+  "region": "Pondry Caves etc.",
+  "reward": "Hidden EdgeHidden Harmonic",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-nargacuga-armor",
+  "en": "Nargacuga Armor",
+  "objective": "Deliver Nargacuga materials (8pts)",
+  "region": "Pondry Caves etc.",
+  "reward": "Nargacuga Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-g-nargacuga-armor",
+  "en": "G. Nargacuga Armor",
+  "objective": "Deliver Green Nargacuga materials (8pts)",
+  "region": "Rainforest etc.",
+  "reward": "Nargacuga U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-r-basa-hunting-horn",
+  "en": "R. Basa Hunting Horn",
+  "objective": "Deliver Ruby Basarios materials (7pts)",
+  "region": "Pondry Caves etc.",
+  "reward": "Beating Gunrock",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-ruby-basarios-armor",
+  "en": "Ruby Basarios Armor",
+  "objective": "Deliver Ruby Basarios materials (8pts)",
+  "region": "Pondry Caves etc.",
+  "reward": "Basarios U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-conga-hunting-horn",
+  "en": "Conga Hunting Horn",
+  "objective": "Deliver Congalala materials (7pts)",
+  "region": "Rainforest etc.",
+  "reward": "War Drum",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-congalala-armor",
+  "en": "Congalala Armor",
+  "objective": "Deliver Congalala materials (8pts)",
+  "region": "Rainforest etc.",
+  "reward": "Conga Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-e-congalala-armor",
+  "en": "E. Congalala Armor",
+  "objective": "Deliver Emerald Congalala materials (8pts)",
+  "region": "Rainforest etc.",
+  "reward": "Conga U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-g-agnaktor-armor",
+  "en": "G. Agnaktor Armor",
+  "objective": "Deliver Glacial Agnaktor materials (8pts)",
+  "region": "Mt. Celion etc.",
+  "reward": "Agnaktor U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-c-qurupeco-armor",
+  "en": "C. Qurupeco Armor",
+  "objective": "Deliver Crimson Qurupeco materials (8pts)",
+  "region": "Rainforest etc.",
+  "reward": "Qurupeco U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-s-zinogre-armor",
+  "en": "S. Zinogre Armor",
+  "objective": "Deliver Stygian Zinogre materials (8pts)",
+  "region": "Ruins of Zalam etc.",
+  "reward": "Zinogre U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-great-baggi-armor",
+  "en": "Great Baggi Armor",
+  "objective": "Deliver Great Baggi materials (8pts)",
+  "region": "Mt. Celion etc.",
+  "reward": "Baggi Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-brachydios-wpn-set",
+  "en": "Brachydios Wpn Set",
+  "objective": "Deliver Brachydios materials (10pts)",
+  "region": "Ruins of Zalam etc.",
+  "reward": "Dios TailhammerDios Bell",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-brachydios-armor",
+  "en": "Brachydios Armor",
+  "objective": "Deliver Brachydios materials (8pts)",
+  "region": "Ruins of Zalam etc.",
+  "reward": "Brachydios Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-barioth-weapon-set",
+  "en": "Barioth Weapon Set",
+  "objective": "Deliver Barioth materials (10pts)",
+  "region": "Mt. Celion etc.",
+  "reward": "Icicle FangBariguiro",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-barioth-armor",
+  "en": "Barioth Armor",
+  "objective": "Deliver Barioth materials (8pts)",
+  "region": "Mt. Celion etc.",
+  "reward": "Barioth Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-jade-barroth-armor",
+  "en": "Jade Barroth Armor",
+  "objective": "Deliver Jade Barroth materials (8pts)",
+  "region": "Ruins of Zalam etc.",
+  "reward": "Barroth U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-rajang-weapon-set-1",
+  "en": "Rajang Weapon Set 1",
+  "objective": "Deliver Rajang materials (10pts)",
+  "region": "Ruins of Zalam etc.",
+  "reward": "Demon RodMane Malice",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-rajang-weapon-set-2",
+  "en": "Rajang Weapon Set 2",
+  "objective": "Deliver Rajang materials (10pts)",
+  "region": "Ruins of Zalam etc.",
+  "reward": "Rajang ClubDenden Daiko",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-rajang-armor",
+  "en": "Rajang Armor",
+  "objective": "Deliver Rajang materials (8pts)",
+  "region": "Ruins of Zalam etc.",
+  "reward": "Golden Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-deviljho-weapon-set",
+  "en": "Deviljho Weapon Set",
+  "objective": "Deliver Deviljho materials (10pts)",
+  "region": "Anywhere",
+  "reward": "Berserker SwordDevil's Due",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-deviljho-armor",
+  "en": "Deviljho Armor",
+  "objective": "Deliver Deviljho materials (8pts)",
+  "region": "Anywhere",
+  "reward": "Vangis Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-kirin-sword",
+  "en": "Kirin Sword",
+  "objective": "Deliver Kirin materials (7pts)",
+  "region": "Rainforest etc.",
+  "reward": "Kirin Bolt",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-kirin-armor",
+  "en": "Kirin Armor",
+  "objective": "Deliver Kirin materials (8pts)",
+  "region": "Rainforest etc.",
+  "reward": "Kirin Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-seregios-great-sword",
+  "en": "Seregios Great Sword",
+  "objective": "Deliver Seregios materials (7pts)",
+  "region": "Pondry Hills etc.",
+  "reward": "Cheda Blade",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-seregios-armor",
+  "en": "Seregios Armor",
+  "objective": "Deliver Seregios materials (8pts)",
+  "region": "Pondry Hills etc.",
+  "reward": "Regios Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-teostra-wpn-set-1",
+  "en": "Teostra Wpn Set 1",
+  "objective": "Deliver Teostra materials (10pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Teostra BladeTeostra Cratermakr",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-teostra-wpn-set-2",
+  "en": "Teostra Wpn Set 2",
+  "objective": "Deliver Teostra materials (10pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Teostra's SpadaTeostra's Tiple",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-teostra-armor",
+  "en": "Teostra Armor",
+  "objective": "Deliver Teostra materials (8pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Kaiser Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-sand-barioth-armor",
+  "en": "Sand Barioth Armor",
+  "objective": "Deliver Sand Barioth materials (8pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Barioth U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-monoblos-sword",
+  "en": "Monoblos Sword",
+  "objective": "Deliver Monoblos materials (7pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Crimson Club",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-monoblos-armor",
+  "en": "Monoblos Armor",
+  "objective": "Deliver Monoblos materials (8pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Monoblos Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-gold-rathian-armor",
+  "en": "Gold Rathian Armor",
+  "objective": "Deliver Gold Rathian materials (8pts)",
+  "region": "Tower etc.",
+  "reward": "Golden Lune Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-silver-rathalos-armor",
+  "en": "Silver Rathalos Armor",
+  "objective": "Deliver Silver Rathalos materials (8pts)",
+  "region": "Tower etc.",
+  "reward": "Silver Sol Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-molten-tigrex-armor",
+  "en": "Molten Tigrex Armor",
+  "objective": "Deliver Molten Tigrex materials (8pts)",
+  "region": "Unknown",
+  "reward": "Excello Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-destruction-daemon",
+  "en": "Destruction Daemon",
+  "objective": "Slay a Rajang",
+  "region": "Ruins of Zalam etc.",
+  "reward": "Dust of Life",
+  "xp": "5,000EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-thunder-visions",
+  "en": "Thunder Visions (+)",
+  "objective": "Slay a Kirin",
+  "region": "Rainforest etc.",
+  "reward": "Vitality Nutriment",
+  "xp": "10,000EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-one-tall-horn",
+  "en": "One Tall Horn (+)",
+  "objective": "Slay a Monoblos",
+  "region": "Trese Desert etc.",
+  "reward": "Dust of Life",
+  "xp": "10,000EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-seregios-s-secret",
+  "en": "Seregios's Secret (+)",
+  "objective": "Slay a Seregios",
+  "region": "Pondry Hills etc.",
+  "reward": "Max Potion x3",
+  "xp": "10,000EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-annihilating-wind",
+  "en": "Annihilating Wind (+)",
+  "objective": "Slay a Kushala Daora",
+  "region": "Mt. Celion etc.",
+  "reward": "Defense Nutriment",
+  "xp": "15,000EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-destructive-flame",
+  "en": "Destructive Flame (+)",
+  "objective": "Slay a Teostra",
+  "region": "Dovan Volcano etc.",
+  "reward": "Strength Nutriment",
+  "xp": "15,000EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-commeowdities",
+  "en": "Commeowdities? (+)",
+  "objective": "Deliver high-rank commodities",
+  "region": "Anywhere",
+  "reward": "Recognition Letter",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-herbivore-bones",
+  "en": "Herbivore Bones! (+)",
+  "objective": "Deliver 10 Herbivore Bones",
+  "region": "Anywhere",
+  "reward": "Herb x20",
+  "xp": "0EXP",
+  "kind": "任務板"
+ },
+ {
+  "id": "q-board-khezu-armor",
+  "en": "Khezu Armor",
+  "objective": "Deliver Khezu materials (8pts)",
+  "region": "W. Tunnel etc.",
+  "reward": "Khezu Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-red-khezu-armor",
+  "en": "Red Khezu Armor",
+  "objective": "Deliver Red Khezu materials (8pts)",
+  "region": "Darj Snowfields etc.",
+  "reward": "Khezu U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-qurupeco-hammer",
+  "en": "Qurupeco Hammer",
+  "objective": "Deliver Qurupeco materials (7pts)",
+  "region": "Plains etc.",
+  "reward": "Plume Flint",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-qurupeco-armor",
+  "en": "Qurupeco Armor",
+  "objective": "Deliver Qurupeco materials (8pts)",
+  "region": "Plains etc.",
+  "reward": "Qurupeco Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-gypceros-hammer",
+  "en": "Gypceros Hammer",
+  "objective": "Deliver Gypceros materials (7pts)",
+  "region": "Rainforest etc.",
+  "reward": "Venom Monster",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-gypceros-armor",
+  "en": "Gypceros Armor",
+  "objective": "Deliver Gypceros materials (8pts)",
+  "region": "Rainforest etc.",
+  "reward": "Gypceros Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-daimyo-great-sword",
+  "en": "Daimyo Great Sword",
+  "objective": "Deliver Daimyo Hermitaur materials (7pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Red Pincer",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-daimyo-armor",
+  "en": "Daimyo Armor",
+  "objective": "Deliver Daimyo Hermitaur materials (8pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Hermitaur Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-plum-daimyo-armor",
+  "en": "Plum Daimyo Armor",
+  "objective": "Deliver Plum Daimyo Hermitaur materials (8pts)",
+  "region": "Plains etc.",
+  "reward": "Hermitaur U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-diablos-great-sword",
+  "en": "Diablos Great Sword",
+  "objective": "Deliver Diablos materials (7pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Cera Cigil",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-diablos-armor",
+  "en": "Diablos Armor",
+  "objective": "Deliver Diablos materials (8pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Diablos Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-black-diablos-armor",
+  "en": "Black Diablos Armor",
+  "objective": "Deliver Black Diablos materials (8pts)",
+  "region": "Trese Desert etc.",
+  "reward": "Diablos U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-agnaktor-armor",
+  "en": "Agnaktor Armor",
+  "objective": "Deliver Agnaktor materials (8pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Agnaktor Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-uragaan-weapon-set",
+  "en": "Uragaan Weapon Set",
+  "objective": "Deliver Uragaan materials (10pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Gigas ClubBrazengaita",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-uragaan-armor",
+  "en": "Uragaan Armor",
+  "objective": "Deliver Uragaan materials (8pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Uragaan Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-gravios-sword",
+  "en": "Gravios Sword",
+  "objective": "Deliver Gravios materials (7pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Flame Syphos",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-gravios-armor",
+  "en": "Gravios Armor",
+  "objective": "Deliver Gravios materials (8pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Gravios Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-brute-tigrex-armor",
+  "en": "Brute Tigrex Armor",
+  "objective": "Deliver Brute Tigrex materials (8pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Tigrex U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-iodrome-sword",
+  "en": "Iodrome Sword",
+  "objective": "Deliver Iodrome materials (7pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Hydra Bite",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-basarios-hammer",
+  "en": "Basarios Hammer",
+  "objective": "Deliver Basarios materials (7pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Basarios Blow",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-basarios-armor",
+  "en": "Basarios Armor",
+  "objective": "Deliver Basarios materials (8pts)",
+  "region": "Dovan Volcano etc.",
+  "reward": "Basarios Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-yian-garuga-wpn-set",
+  "en": "Yian Garuga Wpn Set",
+  "objective": "Deliver Yian Garuga materials (10pts)",
+  "region": "Paupau Beach etc.",
+  "reward": "Raven TorrentRaven Shamisen",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-yian-garuga-armor",
+  "en": "Yian Garuga Armor",
+  "objective": "Deliver Yian Garuga materials (8pts)",
+  "region": "Paupau Beach etc.",
+  "reward": "Garuga Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-black-belt-armor",
+  "en": "Black Belt Armor",
+  "objective": "Deliver Bronze Ticket (1pt)",
+  "region": "Albarax",
+  "reward": "Black Belt Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-rathalos-weapon-set",
+  "en": "Rathalos Weapon Set",
+  "objective": "Deliver Rathalos materials (10pts)",
+  "region": "Pondry Hills etc.",
+  "reward": "Rathalos FireswordRed Bludgeon",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-rathalos-armor",
+  "en": "Rathalos Armor",
+  "objective": "Deliver Rathalos materials (8pts)",
+  "region": "Pondry Hills etc.",
+  "reward": "Rathalos Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-a-rathalos-armor",
+  "en": "A. Rathalos Armor",
+  "objective": "Deliver Azure Rathalos materials (8pts)",
+  "region": "Pondry Hills etc.",
+  "reward": "Rath Soul Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-a-kecha-armor",
+  "en": "A. Kecha Armor",
+  "objective": "Deliver Ash Kecha Wacha materials (8pts)",
+  "region": "Aowa Valley etc.",
+  "reward": "Kecha U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-p-gypceros-armor",
+  "en": "P. Gypceros Armor",
+  "objective": "Deliver Purple Gypceros materials (8pts)",
+  "region": "Rainforest etc.",
+  "reward": "Gypceros U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-lagiacrus-wpn-set",
+  "en": "Lagiacrus Wpn Set",
+  "objective": "Deliver Lagiacrus materials (10pts)",
+  "region": "Paupau Beach etc.",
+  "reward": "Lagiacrus BladeVortex Hammer",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-lagiacrus-armor",
+  "en": "Lagiacrus Armor",
+  "objective": "Deliver Lagiacrus materials (8pts)",
+  "region": "Paupau Beach etc.",
+  "reward": "Lagiacrus Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ },
+ {
+  "id": "q-board-i-lagiacrus-armor",
+  "en": "I. Lagiacrus Armor",
+  "objective": "Deliver Ivory Lagiacrus materials (8pts)",
+  "region": "Paupau Beach etc.",
+  "reward": "Lagiacrus U Armor",
+  "xp": "0EXP",
+  "kind": "裝備交付"
+ }
+]

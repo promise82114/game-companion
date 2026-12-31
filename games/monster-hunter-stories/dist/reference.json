@@ -1,0 +1,4116 @@
+{
+ "monsters": [
+  {
+   "id": "m001",
+   "no": 1,
+   "en": "Aptonoth",
+   "zh": "草食龍",
+   "kind": "Herbivore",
+   "region": "Pondry Hills",
+   "stage": 1,
+   "loc": [
+    "Pondry Hills",
+    "Perennial Pass",
+    "Tower of Illusion - 2F"
+   ],
+   "attack": "Power",
+   "element": "",
+   "resist": "Dragon",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/aptonoth/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Plant Search"
+    ],
+    "rarity": 1,
+    "growth": "Quick",
+    "kin": "Slip 'n Slam",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m002",
+   "no": 2,
+   "en": "Velociprey",
+   "zh": "藍速龍",
+   "kind": "Bird Wyvern",
+   "region": "Pondry Hills",
+   "stage": 1,
+   "loc": [
+    "Mt. Pondry Caves"
+   ],
+   "attack": "Speed",
+   "element": "",
+   "resist": "Dragon",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/velociprey/",
+   "required": null
+  },
+  {
+   "id": "m003",
+   "no": 3,
+   "en": "Konchu (Yellow)",
+   "zh": "盾蟲（黃）",
+   "kind": "Neopteron",
+   "region": "Mt. Pondry Caves",
+   "stage": 1,
+   "loc": [],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/",
+   "required": null
+  },
+  {
+   "id": "m004",
+   "no": 4,
+   "en": "Kelbi",
+   "zh": "精靈鹿",
+   "kind": "Herbivore",
+   "region": "Pondry Hills",
+   "stage": 1,
+   "loc": [
+    "Pondry Hills",
+    "Perennial Pass",
+    "Whistill Forest",
+    "Diminutive herbivorous monsters known for their kind nature. Their horns are said to be rich in nutrients.",
+    "Monster Buddy is a companion app for Capcom†www.capcom.com's Monster Hunter Stories†www.monsterhunter.com 1 / Remaster. This project is not affiliated with or endorsed by Capcom or the Monster Hunter brand. All trademarks referenced herein are the properties of their respective owners."
+   ],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/kelbi/",
+   "required": null
+  },
+  {
+   "id": "m005",
+   "no": 5,
+   "en": "Hermitaur",
+   "zh": "小盾蟹",
+   "kind": "Carapaceon",
+   "region": "Pondry Hills",
+   "stage": 1,
+   "loc": [
+    "Pondry Hills",
+    "Whistill Forest",
+    "Tower of Illusion - 13F"
+   ],
+   "attack": "Technical",
+   "element": "Water",
+   "resist": "Water",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/hermitaur/",
+   "required": null
+  },
+  {
+   "id": "m006",
+   "no": 6,
+   "en": "Bullfango",
+   "zh": "野豬",
+   "kind": "Fanged Beast",
+   "region": "Whistill Forest",
+   "stage": 1,
+   "loc": [
+    "Whistill Forest",
+    "Darj Snowfields",
+    "Wintertide Tunnel",
+    "Tower of Illusion - 7F"
+   ],
+   "attack": "Power",
+   "element": "",
+   "resist": "Ice",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/bullfango/",
+   "required": null
+  },
+  {
+   "id": "m007",
+   "no": 7,
+   "en": "Velocidrome",
+   "zh": "藍速龍王",
+   "kind": "Bird Wyvern",
+   "region": "Pondry Hills",
+   "stage": 1,
+   "loc": [
+    "Pondry Hills",
+    "Mt. Pondry Caves",
+    "Subquest: ★1 Blue Enemy of Love!",
+    "Tower of Illusion - 4F"
+   ],
+   "attack": "Speed",
+   "element": "",
+   "resist": "Dragon",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/velocidrome/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Jump"
+    ],
+    "rarity": 1,
+    "growth": "Quick",
+    "kin": "Velocirush",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m008",
+   "no": 8,
+   "en": "Arzuros",
+   "zh": "青熊獸",
+   "kind": "Fanged Beast",
+   "region": "Pondry Hills",
+   "stage": 1,
+   "loc": [
+    "Pondry Hills",
+    "Whistill Forest",
+    "Subquest: ★1 The Honey Guard",
+    "Tower of Illusion - 6F"
+   ],
+   "attack": "Power",
+   "element": "Water",
+   "resist": "Water",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/arzuros/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Rock Breaker",
+     "Honey Search"
+    ],
+    "rarity": 2,
+    "growth": "Quick",
+    "kin": "Hunter's Claw",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m009",
+   "no": 9,
+   "en": "Yian Kut-Ku",
+   "zh": "大怪鳥",
+   "kind": "Bird Wyvern",
+   "region": "Pondry Hills",
+   "stage": 1,
+   "loc": [
+    "Pondry Hills",
+    "Subquest: ★1 Call of the Kut-Ku",
+    "Tower of Illusion - 17F"
+   ],
+   "attack": "Technical",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/yian-kut-ku/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Rock Breaker",
+     "Monster Search"
+    ],
+    "rarity": 2,
+    "growth": "Quick",
+    "kin": "Fireball Expulsion",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m010",
+   "no": 10,
+   "en": "Blue Yian Kut-Ku",
+   "zh": "青怪鳥",
+   "kind": "Bird Wyvern",
+   "region": "Pondry Hills",
+   "stage": 1,
+   "loc": [
+    "Pondry Hills",
+    "Perennial Pass",
+    "Tower of Illusion - 37F"
+   ],
+   "attack": "Technical",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/blue-yian-kut-ku/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Rock Breaker",
+     "Monster Search"
+    ],
+    "rarity": 2,
+    "growth": "Quick",
+    "kin": "Fireball Expulsion",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m011",
+   "no": 11,
+   "en": "Popo",
+   "zh": "波波",
+   "kind": "Herbivore",
+   "region": "Darj Snowfields",
+   "stage": 2,
+   "loc": [
+    "Darj Snowfields",
+    "Tower of Illusion - 2F"
+   ],
+   "attack": "Power",
+   "element": "",
+   "resist": "Ice",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/popo/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Plant Search"
+    ],
+    "rarity": 1,
+    "growth": "Quick",
+    "kin": "Popo Dive",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m012",
+   "no": 12,
+   "en": "Zamite",
+   "zh": "小鮫",
+   "kind": "Amphibian",
+   "region": "Darj Snowfields",
+   "stage": 2,
+   "loc": [
+    "Darj Snowfields",
+    "Wintertide Tunnel"
+   ],
+   "attack": "Technical",
+   "element": "Ice",
+   "resist": "Ice",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/zamite/",
+   "required": null
+  },
+  {
+   "id": "m013",
+   "no": 13,
+   "en": "Bnahabra (Green)",
+   "zh": "飛甲蟲（綠）",
+   "kind": "Neopteron",
+   "region": "Wintertide Tunnel",
+   "stage": 2,
+   "loc": [],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/",
+   "required": null
+  },
+  {
+   "id": "m014",
+   "no": 14,
+   "en": "Konchu (Blue)",
+   "zh": "盾蟲（藍）",
+   "kind": "Neopteron",
+   "region": "Wintertide Tunnel",
+   "stage": 2,
+   "loc": [],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/",
+   "required": null
+  },
+  {
+   "id": "m015",
+   "no": 15,
+   "en": "Lagombi",
+   "zh": "白兔獸",
+   "kind": "Fanged Beast",
+   "region": "Darj Snowfields",
+   "stage": 2,
+   "loc": [
+    "Darj Snowfields",
+    "Wintertide Tunnel",
+    "Subquest: ★2 Enchanting Ice Show"
+   ],
+   "attack": "Speed",
+   "element": "Ice",
+   "resist": "Ice",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/lagombi/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Rock Breaker",
+     "Mushroom Search"
+    ],
+    "rarity": 2,
+    "growth": "",
+    "kin": "Slide Spinner",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m016",
+   "no": 16,
+   "en": "Bulldrome",
+   "zh": "野豬王",
+   "kind": "Fanged Beast",
+   "region": "Darj Snowfields",
+   "stage": 2,
+   "loc": [
+    "Darj Snowfields",
+    "Wintertide Tunnel",
+    "Dovan Volcano",
+    "Subquest: ★2 Bulldrome? RUN!",
+    "Tower of Illusion - 7F"
+   ],
+   "attack": "Power",
+   "element": "Ice",
+   "resist": "Ice",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/bulldrome/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Dash"
+    ],
+    "rarity": 1,
+    "growth": "Quick",
+    "kin": "Wild Ride",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m017",
+   "no": 17,
+   "en": "Zamtrios",
+   "zh": "化鮫",
+   "kind": "Amphibian",
+   "region": "Darj Snowfields",
+   "stage": 2,
+   "loc": [
+    "Darj Snowfields",
+    "Subquest: ★2 Shape-Shifter Shark?",
+    "Tower of Illusion - 24F"
+   ],
+   "attack": "Technical",
+   "element": "",
+   "resist": "Fire",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/zamtrios/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Swim",
+     "Monster Search"
+    ],
+    "rarity": 3,
+    "growth": "Slow",
+    "kin": "Freezing Spouts",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m018",
+   "no": 18,
+   "en": "Khezu",
+   "zh": "奇怪龍",
+   "kind": "Flying Wyvern",
+   "region": "Wintertide Tunnel",
+   "stage": 2,
+   "loc": [
+    "Wintertide Tunnel",
+    "Darj Snowfields",
+    "Subquest: ★2 A Fascinating Khezu",
+    "Tower of Illusion - 32F"
+   ],
+   "attack": "Technical",
+   "element": "Thunder",
+   "resist": "Thunder",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/khezu/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Roar"
+    ],
+    "rarity": 3,
+    "growth": "",
+    "kin": "Spark Surprise",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m019",
+   "no": 19,
+   "en": "Red Khezu",
+   "zh": "紅怪龍",
+   "kind": "Flying Wyvern",
+   "region": "Wintertide Tunnel",
+   "stage": 2,
+   "loc": [
+    "Wintertide Tunnel",
+    "Darj Snowfields",
+    "Tower of Illusion - 37F"
+   ],
+   "attack": "Technical",
+   "element": "Thunder",
+   "resist": "Thunder",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/red-khezu/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Roar"
+    ],
+    "rarity": 3,
+    "growth": "Slow",
+    "kin": "Spark Surprise",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m020",
+   "no": 20,
+   "en": "Barrel Felyne",
+   "zh": "桶艾路",
+   "kind": "Lynian",
+   "region": "Unknown Habitat",
+   "stage": 10,
+   "loc": [
+    "Dovan Volcano",
+    "Paupau Beach",
+    "Tower of Illusion - 5F",
+    "Tower of Illusion - 15F",
+    "Tower of Illusion - 25F",
+    "Tower of Illusion - 35F",
+    "Tower of Illusion - 45F"
+   ],
+   "attack": "Power",
+   "element": "Water",
+   "resist": "Water",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/barrel-felyne/",
+   "required": null
+  },
+  {
+   "id": "m021",
+   "no": 21,
+   "en": "Apceros",
+   "zh": "背甲龍",
+   "kind": "Herbivore",
+   "region": "Monsonne Plains",
+   "stage": 3,
+   "loc": [
+    "Monsonne Plains",
+    "Perennial Pass",
+    "Trese Desert",
+    "Tower of Illusion - 2F"
+   ],
+   "attack": "Power",
+   "element": "",
+   "resist": "Water",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/apceros/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Plant Search"
+    ],
+    "rarity": 2,
+    "growth": "Quick",
+    "kin": "Dynamic Spin",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m022",
+   "no": 22,
+   "en": "Genprey",
+   "zh": "黃速龍",
+   "kind": "Bird Wyvern",
+   "region": "Monsonne Plains",
+   "stage": 3,
+   "loc": [
+    "Monsonne Plains",
+    "Trese Desert",
+    "Tower of Illusion - 3F"
+   ],
+   "attack": "Speed",
+   "element": "Thunder",
+   "resist": "Dragon",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/genprey/",
+   "required": null
+  },
+  {
+   "id": "m023",
+   "no": 23,
+   "en": "Ludroth",
+   "zh": "水生獸",
+   "kind": "Leviathan",
+   "region": "Monsonne Plains",
+   "stage": 3,
+   "loc": [
+    "Tower of Illusion - 13F"
+   ],
+   "attack": "Power",
+   "element": "Water",
+   "resist": "Water",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/ludroth/",
+   "required": null
+  },
+  {
+   "id": "m024",
+   "no": 24,
+   "en": "Altaroth",
+   "zh": "甲蟲",
+   "kind": "Neopteron",
+   "region": "Monsonne Plains",
+   "stage": 3,
+   "loc": [
+    "Monsonne Plains"
+   ],
+   "attack": "Technical",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/altaroth/",
+   "required": null
+  },
+  {
+   "id": "m025",
+   "no": 25,
+   "en": "Slagtoth (Green)",
+   "zh": "垂皮龍（綠）",
+   "kind": "Herbivore",
+   "region": "Babda Rainforest",
+   "stage": 3,
+   "loc": [
+    "Babda Rainforest"
+   ],
+   "attack": "Power",
+   "element": "",
+   "resist": "Water",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/slagtoth-green/",
+   "required": null
+  },
+  {
+   "id": "m026",
+   "no": 26,
+   "en": "Vespoid",
+   "zh": "巨蜂",
+   "kind": "Neopteron",
+   "region": "Babda Rainforest",
+   "stage": 3,
+   "loc": [
+    "Babda Rainforest",
+    "Tower of Illusion - 12F"
+   ],
+   "attack": "Technical",
+   "element": "Ice",
+   "resist": "Ice",
+   "weak": "Fire Water Dragon",
+   "source": "https://mhst1.monsterbuddy.app/monsters/vespoid/",
+   "required": null
+  },
+  {
+   "id": "m027",
+   "no": 27,
+   "en": "Bnahabra (Brown)",
+   "zh": "飛甲蟲（棕）",
+   "kind": "Neopteron",
+   "region": "Trese Desert",
+   "stage": 4,
+   "loc": [],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/",
+   "required": null
+  },
+  {
+   "id": "m028",
+   "no": 28,
+   "en": "Cephalos",
+   "zh": "砂龍",
+   "kind": "Piscine Wyvern",
+   "region": "Trese Desert",
+   "stage": 4,
+   "loc": [
+    "Trese Desert",
+    "Tower of Illusion - 12F"
+   ],
+   "attack": "Speed",
+   "element": "Dragon",
+   "resist": "Fire",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/cephalos/",
+   "required": null
+  },
+  {
+   "id": "m029",
+   "no": 29,
+   "en": "Gendrome",
+   "zh": "黃速龍王",
+   "kind": "Bird Wyvern",
+   "region": "Monsonne Plains",
+   "stage": 3,
+   "loc": [
+    "Monsonne Plains",
+    "Perennial Pass",
+    "Trese Desert",
+    "Subquest: ★3 The Paralyzer",
+    "Tower of Illusion - 12F"
+   ],
+   "attack": "Speed",
+   "element": "Thunder",
+   "resist": "Dragon",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/gendrome/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Jump"
+    ],
+    "rarity": 2,
+    "growth": "Quick",
+    "kin": "Paralyslash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m030",
+   "no": 30,
+   "en": "Royal Ludroth",
+   "zh": "水獸",
+   "kind": "Leviathan",
+   "region": "Monsonne Plains",
+   "stage": 3,
+   "loc": [
+    "Monsonne Plains",
+    "Perennial Pass",
+    "Subquest: ★3 A Superior Sponge"
+   ],
+   "attack": "Power",
+   "element": "Water",
+   "resist": "Water",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/royal-ludroth/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Swim",
+     "Fish Search"
+    ],
+    "rarity": 3,
+    "growth": "",
+    "kin": "Moonsault Splash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m031",
+   "no": 31,
+   "en": "Gypceros",
+   "zh": "毒怪鳥",
+   "kind": "Bird Wyvern",
+   "region": "Babda Rainforest",
+   "stage": 3,
+   "loc": [
+    "Babda Rainforest",
+    "Monsonne Plains",
+    "Perennial Pass",
+    "Subquest: ★3 Handy Hides",
+    "Tower of Illusion - 16F"
+   ],
+   "attack": "Technical",
+   "element": "Thunder",
+   "resist": "Thunder",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/gypceros/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Dash"
+    ],
+    "rarity": 3,
+    "growth": "",
+    "kin": "Venom Flash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m032",
+   "no": 32,
+   "en": "Nerscylla",
+   "zh": "影蜘蛛",
+   "kind": "Temnoceran",
+   "region": "Babda Rainforest",
+   "stage": 3,
+   "loc": [
+    "Babda Rainforest",
+    "Monsonne Plains",
+    "Perennial Pass",
+    "Subquest: ★3 Trapped in the Web",
+    "Tower of Illusion - 26F"
+   ],
+   "attack": "Technical",
+   "element": "Water",
+   "resist": "Water",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/nerscylla/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ivy Climb",
+     "Monster Search"
+    ],
+    "rarity": 3,
+    "growth": "",
+    "kin": "Predator Needle",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m033",
+   "no": 33,
+   "en": "Shrouded Nerscylla",
+   "zh": "骸蜘蛛",
+   "kind": "Temnoceran",
+   "region": "Trese Desert",
+   "stage": 4,
+   "loc": [
+    "Trese Desert",
+    "Monsonne Plains",
+    "Tower of Illusion - 32F"
+   ],
+   "attack": "Technical",
+   "element": "Water",
+   "resist": "Water",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/shrouded-nerscylla/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ivy Climb",
+     "Monster Search"
+    ],
+    "rarity": 4,
+    "growth": "",
+    "kin": "Predator Needle",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m034",
+   "no": 34,
+   "en": "Qurupeco",
+   "zh": "彩鳥",
+   "kind": "Bird Wyvern",
+   "region": "Monsonne Plains",
+   "stage": 3,
+   "loc": [
+    "Monsonne Plains",
+    "Perennial Pass",
+    "Subquest: ★3 Clamorous Qurupeco",
+    "Tower of Illusion - 28F"
+   ],
+   "attack": "Technical",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/qurupeco/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Monster Call"
+    ],
+    "rarity": 2,
+    "growth": "Quick",
+    "kin": "Barrel Bomb Storm",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m035",
+   "no": 35,
+   "en": "Rathian",
+   "zh": "雌火龍",
+   "kind": "Flying Wyvern",
+   "region": "Monsonne Plains",
+   "stage": 3,
+   "loc": [
+    "Monsonne Plains",
+    "Perennial Pass",
+    "Trese Desert",
+    "Subquest: ★3 The Queen's Day Out"
+   ],
+   "attack": "Speed",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Dragon",
+   "source": "https://mhst1.monsterbuddy.app/monsters/rathian/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Nest Search"
+    ],
+    "rarity": 3,
+    "growth": "",
+    "kin": "Scorching Slice",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m036",
+   "no": 36,
+   "en": "Pink Rathian",
+   "zh": "櫻火龍",
+   "kind": "Flying Wyvern",
+   "region": "Perennial Pass",
+   "stage": 3,
+   "loc": [
+    "Perennial Pass",
+    "Monsonne Plains",
+    "Tower of Illusion - 34F"
+   ],
+   "attack": "Speed",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Dragon",
+   "source": "https://mhst1.monsterbuddy.app/monsters/pink-rathian/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Nest Search"
+    ],
+    "rarity": 4,
+    "growth": "",
+    "kin": "Scorching Slice",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m037",
+   "no": 37,
+   "en": "Daimyo Hermitaur",
+   "zh": "大名盾蟹",
+   "kind": "Carapaceon",
+   "region": "Trese Desert",
+   "stage": 4,
+   "loc": [
+    "Trese Desert",
+    "Subquest:  ★3 The Sturdy Shield",
+    "Tower of Illusion - 13F"
+   ],
+   "attack": "Technical",
+   "element": "Water",
+   "resist": "Water",
+   "weak": "Fire Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/daimyo-hermitaur/",
+   "required": null
+  },
+  {
+   "id": "m038",
+   "no": 38,
+   "en": "Plum Daimyo Hermitaur",
+   "zh": "紫盾蟹",
+   "kind": "Carapaceon",
+   "region": "Monsonne Plains",
+   "stage": 3,
+   "loc": [
+    "Monsonne Plains",
+    "Tower of Illusion - 43F"
+   ],
+   "attack": "Technical",
+   "element": "Water",
+   "resist": "Water Dragon",
+   "weak": "Thunder Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/plum-daimyo-hermitaur/",
+   "required": null
+  },
+  {
+   "id": "m039",
+   "no": 39,
+   "en": "Barroth",
+   "zh": "土砂龍",
+   "kind": "Brute Wyvern",
+   "region": "Trese Desert",
+   "stage": 4,
+   "loc": [
+    "Trese Desert",
+    "Monsonne Plains",
+    "Subquest: ★3 Bog Diving",
+    "Tower of Illusion - 33F"
+   ],
+   "attack": "Speed",
+   "element": "Water",
+   "resist": "Water Thunder",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/barroth/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ground Dive",
+     "Bug Search"
+    ],
+    "rarity": 3,
+    "growth": "Quick",
+    "kin": "Rushing Charge",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m040",
+   "no": 40,
+   "en": "Cephadrome",
+   "zh": "砂龍王",
+   "kind": "Piscine Wyvern",
+   "region": "Trese Desert",
+   "stage": 4,
+   "loc": [
+    "Trese Desert",
+    "Monsonne Plains",
+    "Subquest: ★3 Boss of the Cephalos",
+    "Tower of Illusion - 16F"
+   ],
+   "attack": "Power",
+   "element": "Water",
+   "resist": "Fire",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/cephadrome/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ground Dive",
+     "Monster Search"
+    ],
+    "rarity": 2,
+    "growth": "Quick",
+    "kin": "Sand Spray",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m041",
+   "no": 41,
+   "en": "Diablos",
+   "zh": "角龍",
+   "kind": "Flying Wyvern",
+   "region": "Trese Desert",
+   "stage": 4,
+   "loc": [
+    "Trese Desert",
+    "Monsonne Plains",
+    "Subquest: ★3 Despot of the Desert",
+    "Tower of Illusion - 38F"
+   ],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/diablos/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Roar",
+     "Ground Dive"
+    ],
+    "rarity": 4,
+    "growth": "Slow",
+    "kin": "Fiendish Cyclone",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m042",
+   "no": 42,
+   "en": "Black Diablos",
+   "zh": "黑角龍",
+   "kind": "Flying Wyvern",
+   "region": "Trese Desert",
+   "stage": 4,
+   "loc": [
+    "Trese Desert",
+    "Monsonne Plains",
+    "Tower of Illusion - 38F"
+   ],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/black-diablos/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Roar",
+     "Ground Dive"
+    ],
+    "rarity": 4,
+    "growth": "Slow",
+    "kin": "Fiendish Cyclone",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m043",
+   "no": 43,
+   "en": "Tigrex",
+   "zh": "轟龍",
+   "kind": "Flying Wyvern",
+   "region": "Darj Snowfields",
+   "stage": 2,
+   "loc": [
+    "Darj Snowfields (Late Game)",
+    "Subquest: ★3 Reverberating Roar",
+    "Tower of Illusion - 28F",
+    "Tower of Illusion - 44F"
+   ],
+   "attack": "Power",
+   "element": "Ice",
+   "resist": "Fire",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/tigrex/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ivy Climb",
+     "Dash"
+    ],
+    "rarity": 4,
+    "growth": "",
+    "kin": "Rock Smash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m044",
+   "no": 44,
+   "en": "Barroth EX",
+   "zh": "土砂龍 EX",
+   "kind": "Brute Wyvern",
+   "region": "Unknown Habitat",
+   "stage": 5,
+   "loc": [],
+   "attack": "Speed",
+   "element": "Water",
+   "resist": "Water Thunder",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/barroth-ex/",
+   "required": null
+  },
+  {
+   "id": "m045",
+   "no": 45,
+   "en": "Slagtoth (Brown)",
+   "zh": "垂皮龍（棕）",
+   "kind": "Herbivore",
+   "region": "Dovan Volcano",
+   "stage": 5,
+   "loc": [
+    "Dovan Volcano"
+   ],
+   "attack": "Power",
+   "element": "",
+   "resist": "Fire",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/slagtoth-brown/",
+   "required": null
+  },
+  {
+   "id": "m046",
+   "no": 46,
+   "en": "Bnahabra (Red)",
+   "zh": "飛甲蟲（紅）",
+   "kind": "Neopteron",
+   "region": "Dovan Volcano",
+   "stage": 5,
+   "loc": [
+    "Dovan Volcano",
+    "Tower of Illusion - 11F"
+   ],
+   "attack": "Technical",
+   "element": "",
+   "resist": "",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/bnahabra-red/",
+   "required": null
+  },
+  {
+   "id": "m047",
+   "no": 47,
+   "en": "Konchu (Red)",
+   "zh": "盾蟲（紅）",
+   "kind": "Neopteron",
+   "region": "Dovan Volcano",
+   "stage": 5,
+   "loc": [],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/",
+   "required": null
+  },
+  {
+   "id": "m048",
+   "no": 48,
+   "en": "Ioprey",
+   "zh": "紅速龍",
+   "kind": "Bird Wyvern",
+   "region": "Dovan Volcano",
+   "stage": 5,
+   "loc": [
+    "Dovan Volcano",
+    "Tower of Illusion - 3F"
+   ],
+   "attack": "Speed",
+   "element": "",
+   "resist": "",
+   "weak": "Water Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/ioprey/",
+   "required": null
+  },
+  {
+   "id": "m049",
+   "no": 49,
+   "en": "Uroktor",
+   "zh": "熔岩獸",
+   "kind": "Leviathan",
+   "region": "Dovan Volcano",
+   "stage": 5,
+   "loc": [
+    "Dovan Volcano",
+    "Tower of Illusion - 17F"
+   ],
+   "attack": "Technical",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/uroktor/",
+   "required": null
+  },
+  {
+   "id": "m050",
+   "no": 50,
+   "en": "Iodrome",
+   "zh": "紅速龍王",
+   "kind": "Bird Wyvern",
+   "region": "Dovan Mines",
+   "stage": 5,
+   "loc": [
+    "Dovan Mines",
+    "Dovan Volcano",
+    "Whistill Forest",
+    "Subquest: ★4 Poisonous Probing",
+    "Tower of Illusion - 18F"
+   ],
+   "attack": "Speed",
+   "element": "",
+   "resist": "Ice Dragon",
+   "weak": "Water Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/iodrome/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Jump"
+    ],
+    "rarity": 2,
+    "growth": "Quick",
+    "kin": "Poison Slash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m051",
+   "no": 51,
+   "en": "Basarios",
+   "zh": "岩龍",
+   "kind": "Flying Wyvern",
+   "region": "Dovan Mines",
+   "stage": 5,
+   "loc": [
+    "Dovan Mines",
+    "Subquest: ★4 Watch Out for Rocks!",
+    "Tower of Illusion - 14F"
+   ],
+   "attack": "Technical",
+   "element": "Fire",
+   "resist": "Thunder Ice",
+   "weak": "Dragon",
+   "source": "https://mhst1.monsterbuddy.app/monsters/basarios/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ground Dive",
+     "Ore & Bone Search"
+    ],
+    "rarity": 3,
+    "growth": "",
+    "kin": "Laser Ambush",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m052",
+   "no": 52,
+   "en": "Gravios",
+   "zh": "鎧龍",
+   "kind": "Flying Wyvern",
+   "region": "Dovan Volcano",
+   "stage": 5,
+   "loc": [
+    "Dovan Volcano",
+    "Babda Rainforest - Peculiar Den",
+    "Perennial Pass (Late Game)",
+    "Monsonne Plains (Late Game)",
+    "Dovan Volcano",
+    "Subquest: ★4 Forged by Volcano",
+    "Tower of Illusion - 42F"
+   ],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Water Dragon",
+   "source": "https://mhst1.monsterbuddy.app/monsters/gravios/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Lava Dive",
+     "Roar"
+    ],
+    "rarity": 4,
+    "growth": "",
+    "kin": "Magma Surge",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m053",
+   "no": 53,
+   "en": "Uragaan",
+   "zh": "爆鎚龍",
+   "kind": "Brute Wyvern",
+   "region": "Dovan Volcano",
+   "stage": 5,
+   "loc": [
+    "Dovan Volcano",
+    "Subquest: ★4 Mining Menace",
+    "Tower of Illusion - 31F"
+   ],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/uragaan/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Lava Dive",
+     "Ore & Bone Search"
+    ],
+    "rarity": 4,
+    "growth": "Slow",
+    "kin": "Rolling Shot",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m054",
+   "no": 54,
+   "en": "Brute Tigrex",
+   "zh": "黑轟龍",
+   "kind": "Flying Wyvern",
+   "region": "Dovan Volcano",
+   "stage": 5,
+   "loc": [
+    "Dovan Volcano",
+    "Tower of Illusion - 36F"
+   ],
+   "attack": "Power",
+   "element": "",
+   "resist": "Fire",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/brute-tigrex/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ivy Climb",
+     "Dash"
+    ],
+    "rarity": 5,
+    "growth": "",
+    "kin": "Rock Smash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m055",
+   "no": 55,
+   "en": "Agnaktor",
+   "zh": "炎戈龍",
+   "kind": "Leviathan",
+   "region": "Dovan Volcano",
+   "stage": 5,
+   "loc": [
+    "Dovan Volcano",
+    "Subquest: ★4 Lava Dragon?!?!?!",
+    "Tower of Illusion - 24F"
+   ],
+   "attack": "Technical",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Dragon",
+   "source": "https://mhst1.monsterbuddy.app/monsters/agnaktor/",
+   "required": null
+  },
+  {
+   "id": "m056",
+   "no": 56,
+   "en": "Aptonoth EX",
+   "zh": "草食龍 EX",
+   "kind": "Herbivore",
+   "region": "Unknown Habitat",
+   "stage": 5,
+   "loc": [],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Water Thunder Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/aptonoth-ex/",
+   "required": null
+  },
+  {
+   "id": "m057",
+   "no": 57,
+   "en": "Uroktor EX",
+   "zh": "熔岩獸 EX",
+   "kind": "Leviathan",
+   "region": "Unknown Habitat",
+   "stage": 5,
+   "loc": [],
+   "attack": "Technical",
+   "element": "Thunder",
+   "resist": "Fire",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/uroktor-ex/",
+   "required": null
+  },
+  {
+   "id": "m058",
+   "no": 58,
+   "en": "Uragaan EX",
+   "zh": "爆鎚龍 EX",
+   "kind": "Brute Wyvern",
+   "region": "Unknown Habitat",
+   "stage": 5,
+   "loc": [],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/uragaan-ex/",
+   "required": null
+  },
+  {
+   "id": "m059",
+   "no": 59,
+   "en": "Agnaktor EX",
+   "zh": "炎戈龍 EX",
+   "kind": "Leviathan",
+   "region": "Unknown Habitat",
+   "stage": 5,
+   "loc": [],
+   "attack": "Technical",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Dragon",
+   "source": "https://mhst1.monsterbuddy.app/monsters/agnaktor-ex/",
+   "required": null
+  },
+  {
+   "id": "m060",
+   "no": 60,
+   "en": "Gargwa",
+   "zh": "丸鳥",
+   "kind": "Bird Wyvern",
+   "region": "Aowa Valley",
+   "stage": 6,
+   "loc": [
+    "Aowa Valley",
+    "Placid Bird Wyverns raised as livestock. Their vestigial wings make them flightless.",
+    "Monster Buddy is a companion app for Capcom†www.capcom.com's Monster Hunter Stories†www.monsterhunter.com 1 / Remaster. This project is not affiliated with or endorsed by Capcom or the Monster Hunter brand. All trademarks referenced herein are the properties of their respective owners."
+   ],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/gargwa/",
+   "required": null
+  },
+  {
+   "id": "m061",
+   "no": 61,
+   "en": "Bnahabra (Blue)",
+   "zh": "飛甲蟲（藍）",
+   "kind": "Neopteron",
+   "region": "Aowa Valley",
+   "stage": 6,
+   "loc": [
+    "Aowa Valley",
+    "Mt. Pondry Caves",
+    "Tower of Illusion - 11F"
+   ],
+   "attack": "Technical",
+   "element": "",
+   "resist": "",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/bnahabra-blue/",
+   "required": null
+  },
+  {
+   "id": "m062",
+   "no": 62,
+   "en": "Jaggi",
+   "zh": "狗龍",
+   "kind": "Bird Wyvern",
+   "region": "Aowa Valley",
+   "stage": 6,
+   "loc": [
+    "Aowa Valley",
+    "Paupau Beach",
+    "Tower of Illusion - 8F"
+   ],
+   "attack": "Speed",
+   "element": "",
+   "resist": "Dragon",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/jaggi/",
+   "required": null
+  },
+  {
+   "id": "m063",
+   "no": 63,
+   "en": "Jaggia",
+   "zh": "雌狗龍",
+   "kind": "Bird Wyvern",
+   "region": "Aowa Valley",
+   "stage": 6,
+   "loc": [
+    "Aowa Valley",
+    "Paupau Beach",
+    "Tower of Illusion - 8F"
+   ],
+   "attack": "Power",
+   "element": "",
+   "resist": "Dragon",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/jaggia/",
+   "required": null
+  },
+  {
+   "id": "m064",
+   "no": 64,
+   "en": "Conga",
+   "zh": "桃毛獸",
+   "kind": "Fanged Beast",
+   "region": "Babda Rainforest",
+   "stage": 3,
+   "loc": [],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/",
+   "required": null
+  },
+  {
+   "id": "m065",
+   "no": 65,
+   "en": "Konchu (Green)",
+   "zh": "盾蟲（綠）",
+   "kind": "Neopteron",
+   "region": "Babda Rainforest",
+   "stage": 3,
+   "loc": [
+    "Babda Rainforest"
+   ],
+   "attack": "Technical",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/konchu-green/",
+   "required": null
+  },
+  {
+   "id": "m066",
+   "no": 66,
+   "en": "Great Thunderbug",
+   "zh": "大雷光蟲",
+   "kind": "Neopteron",
+   "region": "Babda Rainforest",
+   "stage": 3,
+   "loc": [
+    "Babda Rainforest"
+   ],
+   "attack": "Speed",
+   "element": "Thunder",
+   "resist": "Thunder",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/great-thunderbug/",
+   "required": null
+  },
+  {
+   "id": "m067",
+   "no": 67,
+   "en": "Shakalaka",
+   "zh": "奇面族",
+   "kind": "Lynian",
+   "region": "Mt. Pondry Caves",
+   "stage": 7,
+   "loc": [
+    "Mt. Pondry Caves",
+    "Tower of Illusion - 21F"
+   ],
+   "attack": "Technical",
+   "element": "Dragon",
+   "resist": "",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/shakalaka/",
+   "required": null
+  },
+  {
+   "id": "m068",
+   "no": 68,
+   "en": "Great Jaggi",
+   "zh": "狗龍王",
+   "kind": "Bird Wyvern",
+   "region": "Paupau Beach",
+   "stage": 6,
+   "loc": [
+    "Paupau Beach",
+    "Aowa Valley",
+    "Subquest: ★5 Flotsam Great Jaggi",
+    "Tower of Illusion - 8F"
+   ],
+   "attack": "Speed",
+   "element": "",
+   "resist": "Dragon",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/great-jaggi/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Nest Search"
+    ],
+    "rarity": 2,
+    "growth": "Quick",
+    "kin": "Jaggi Strike",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m069",
+   "no": 69,
+   "en": "Kecha Wacha",
+   "zh": "奇猿狐",
+   "kind": "Fanged Beast",
+   "region": "Paupau Beach",
+   "stage": 6,
+   "loc": [
+    "Paupau Beach",
+    "Aowa Valley",
+    "Subquest: ★5 Beware, Prankster!",
+    "Tower of Illusion - 43F"
+   ],
+   "attack": "Technical",
+   "element": "Water",
+   "resist": "Water",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/kecha-wacha/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ivy Climb",
+     "Bug Search"
+    ],
+    "rarity": 3,
+    "growth": "Quick",
+    "kin": "Torrent Glide",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m070",
+   "no": 70,
+   "en": "Purple Ludroth",
+   "zh": "紫水獸",
+   "kind": "Leviathan",
+   "region": "Paupau Beach",
+   "stage": 6,
+   "loc": [
+    "Paupau Beach",
+    "Aowa Valley",
+    "Tower of Illusion - 18F"
+   ],
+   "attack": "Power",
+   "element": "Water",
+   "resist": "Water",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/purple-ludroth/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Swim",
+     "Fish Search"
+    ],
+    "rarity": 4,
+    "growth": "",
+    "kin": "Moonsault Splash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m071",
+   "no": 71,
+   "en": "Yian Garuga",
+   "zh": "黑狼鳥",
+   "kind": "Bird Wyvern",
+   "region": "Paupau Beach",
+   "stage": 6,
+   "loc": [
+    "Paupau Beach",
+    "Aowa Valley",
+    "Subquest: ★5 Sandy Yian Garuga!",
+    "Tower of Illusion - 23F"
+   ],
+   "attack": "Technical",
+   "element": "Fire",
+   "resist": "Fire Thunder",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/yian-garuga/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Fly"
+    ],
+    "rarity": 5,
+    "growth": "Quick",
+    "kin": "Barrel Charge",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m072",
+   "no": 72,
+   "en": "Congalala",
+   "zh": "桃毛獸王",
+   "kind": "Fanged Beast",
+   "region": "Babda Rainforest Peculiar Den",
+   "stage": 7,
+   "loc": [
+    "Babda Rainforest - Peculiar Den",
+    "Perennial Pass (Late Game)",
+    "Monsonne Plains (Late Game)",
+    "Subquest: ★5 Farting Panic!",
+    "Tower of Illusion - 22F"
+   ],
+   "attack": "Power",
+   "element": "Dragon",
+   "resist": "",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/congalala/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ivy Climb",
+     "Mushroom Search"
+    ],
+    "rarity": 3,
+    "growth": "Quick",
+    "kin": "Foul Burst",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m073",
+   "no": 73,
+   "en": "Emerald Congalala",
+   "zh": "綠毛獸王",
+   "kind": "Fanged Beast",
+   "region": "Babda Rainforest Peculiar Den",
+   "stage": 7,
+   "loc": [
+    "Babda Rainforest - Peculiar Den",
+    "Perennial Pass (Late Game)",
+    "Monsonne Plains (Late Game)",
+    "Tower of Illusion - 22F"
+   ],
+   "attack": "Power",
+   "element": "Dragon",
+   "resist": "",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/emerald-congalala/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ivy Climb",
+     "Mushroom Search"
+    ],
+    "rarity": 4,
+    "growth": "",
+    "kin": "Foul Burst",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m074",
+   "no": 74,
+   "en": "Crimson Qurupeco",
+   "zh": "紅彩鳥",
+   "kind": "Bird Wyvern",
+   "region": "Babda Rainforest Peculiar Den",
+   "stage": 7,
+   "loc": [
+    "Babda Rainforest - Peculiar Den",
+    "Perennial Pass (Late Game)",
+    "Monsonne Plains (Late Game)"
+   ],
+   "attack": "Technical",
+   "element": "Thunder",
+   "resist": "Thunder",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/crimson-qurupeco/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Monster Call"
+    ],
+    "rarity": 4,
+    "growth": "Quick",
+    "kin": "Barrel Bomb Storm",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m075",
+   "no": 75,
+   "en": "Black Gravios",
+   "zh": "黑鎧龍",
+   "kind": "Flying Wyvern",
+   "region": "Babda Rainforest Peculiar Den",
+   "stage": 7,
+   "loc": [
+    "Babda Rainforest - Peculiar Den",
+    "Dovan Volcano",
+    "Perennial Pass (Late Game)",
+    "Monsonne Plains (Late Game)",
+    "Tower of Illusion - 42F"
+   ],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire Thunder Ice Dragon",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/black-gravios/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Lava Dive",
+     "Roar"
+    ],
+    "rarity": 6,
+    "growth": "",
+    "kin": "Magma Surge",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m076",
+   "no": 76,
+   "en": "Zinogre",
+   "zh": "雷狼龍",
+   "kind": "Fanged Wyvern",
+   "region": "Babda Rainforest Peculiar Den",
+   "stage": 7,
+   "loc": [
+    "Babda Rainforest - Peculiar Den",
+    "Perennial Pass (Late Game)",
+    "Monsonne Plains (Late Game)",
+    "Subquest: ★5 Rumbling Recital",
+    "Tower of Illusion - 27F"
+   ],
+   "attack": "Power",
+   "element": "Thunder",
+   "resist": "Thunder",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/zinogre/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Jump"
+    ],
+    "rarity": 6,
+    "growth": "",
+    "kin": "Voltage Crash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m077",
+   "no": 77,
+   "en": "Ruby Basarios",
+   "zh": "紅岩龍",
+   "kind": "Flying Wyvern",
+   "region": "Mt. Pondry Caves",
+   "stage": 7,
+   "loc": [
+    "Mt. Pondry Caves (Late Game)",
+    "Tower of Illusion - 26F"
+   ],
+   "attack": "Technical",
+   "element": "Fire",
+   "resist": "Dragon",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/ruby-basarios/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ground Dive",
+     "Ore & Bone Search"
+    ],
+    "rarity": 4,
+    "growth": "",
+    "kin": "Laser Ambush",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m078",
+   "no": 78,
+   "en": "Nargacuga",
+   "zh": "迅龍",
+   "kind": "Flying Wyvern",
+   "region": "Mt. Pondry Caves",
+   "stage": 7,
+   "loc": [
+    "Mt. Pondry Caves (Late Game)",
+    "Subquest: ★5 Ninja Nargacuga",
+    "Tower of Illusion - 44F"
+   ],
+   "attack": "Speed",
+   "element": "",
+   "resist": "Water",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/nargacuga/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Stealth"
+    ],
+    "rarity": 5,
+    "growth": "",
+    "kin": "Dark Thrash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m079",
+   "no": 79,
+   "en": "Green Nargacuga",
+   "zh": "綠迅龍",
+   "kind": "Flying Wyvern",
+   "region": "Babda Rainforest Peculiar Den",
+   "stage": 7,
+   "loc": [
+    "Babda Rainforest - Peculiar Den",
+    "Perennial Pass (Late Game)",
+    "Monsonne Plains (Late Game)",
+    "Tower of Illusion - 33F"
+   ],
+   "attack": "Speed",
+   "element": "",
+   "resist": "Water",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/green-nargacuga/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Stealth"
+    ],
+    "rarity": 6,
+    "growth": "",
+    "kin": "Dark Thrash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m080",
+   "no": 80,
+   "en": "Rathalos",
+   "zh": "火龍",
+   "kind": "Flying Wyvern",
+   "region": "Pondry Hills",
+   "stage": 7,
+   "loc": [
+    "Pondry Hills (Late Game)",
+    "Subquest: ★5 The King's Descent",
+    "Tower of Illusion - 9F"
+   ],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Dragon",
+   "source": "https://mhst1.monsterbuddy.app/monsters/rathalos/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Fly"
+    ],
+    "rarity": 5,
+    "growth": "",
+    "kin": "Sky-High Dive",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m081",
+   "no": 81,
+   "en": "Azure Rathalos",
+   "zh": "蒼火龍",
+   "kind": "Flying Wyvern",
+   "region": "Pondry Hills",
+   "stage": 7,
+   "loc": [
+    "Pondry Hills (Late Game)",
+    "Tower of Illusion - 34F"
+   ],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Dragon",
+   "source": "https://mhst1.monsterbuddy.app/monsters/azure-rathalos/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Fly"
+    ],
+    "rarity": 6,
+    "growth": "",
+    "kin": "Sky-High Dive",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m082",
+   "no": 82,
+   "en": "Tigrex EX",
+   "zh": "轟龍 EX",
+   "kind": "Flying Wyvern",
+   "region": "Unknown Habitat",
+   "stage": 7,
+   "loc": [],
+   "attack": "Power",
+   "element": "Dragon",
+   "resist": "Fire",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/tigrex-ex/",
+   "required": null
+  },
+  {
+   "id": "m083",
+   "no": 83,
+   "en": "Purple Gypceros",
+   "zh": "紫毒怪鳥",
+   "kind": "Bird Wyvern",
+   "region": "Babda Rainforest Peculiar Den",
+   "stage": 7,
+   "loc": [
+    "Babda Rainforest - Peculiar Den",
+    "Perennial Pass (Late Game)",
+    "Monsonne Plains (Late Game)",
+    "Tower of Illusion - 23F"
+   ],
+   "attack": "Technical",
+   "element": "Thunder",
+   "resist": "Thunder",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/purple-gypceros/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Dash"
+    ],
+    "rarity": 4,
+    "growth": "",
+    "kin": "Venom Flash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m084",
+   "no": 84,
+   "en": "Ash Kecha Wacha",
+   "zh": "白猿狐",
+   "kind": "Fanged Beast",
+   "region": "Aowa Valley",
+   "stage": 6,
+   "loc": [
+    "Aowa Valley",
+    "Paupau Beach (Late Game)",
+    "Tower of Illusion - 17F"
+   ],
+   "attack": "Technical",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/ash-kecha-wacha/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ivy Climb",
+     "Bug Search"
+    ],
+    "rarity": 4,
+    "growth": "",
+    "kin": "Torrent Glide",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m085",
+   "no": 85,
+   "en": "Lagiacrus",
+   "zh": "海龍",
+   "kind": "Leviathan",
+   "region": "Paupau Beach",
+   "stage": 8,
+   "loc": [
+    "Paupau Beach (Late Game)",
+    "Subquest: ★6 King of the Ocean!",
+    "Tower of Illusion - 27F"
+   ],
+   "attack": "Power",
+   "element": "Thunder",
+   "resist": "Thunder",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/lagiacrus/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Swim",
+     "Roar"
+    ],
+    "rarity": 5,
+    "growth": "Slow",
+    "kin": "Thunderous Blast",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m086",
+   "no": 86,
+   "en": "Ivory Lagiacrus",
+   "zh": "白海龍",
+   "kind": "Leviathan",
+   "region": "Paupau Beach",
+   "stage": 8,
+   "loc": [
+    "Paupau Beach (Late Game)",
+    "Tower of Illusion - 49F"
+   ],
+   "attack": "Power",
+   "element": "Thunder",
+   "resist": "Thunder",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/ivory-lagiacrus/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Swim",
+     "Roar"
+    ],
+    "rarity": 7,
+    "growth": "Slow",
+    "kin": "Thunderous Blast",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m087",
+   "no": 87,
+   "en": "Deviljho",
+   "zh": "恐暴龍",
+   "kind": "Brute Wyvern",
+   "region": "Mt. Celion",
+   "stage": 9,
+   "loc": [
+    "Mt. Celion",
+    "Whistill Forest",
+    "Ruins of Zalam",
+    "Tower of Illusion - 48F"
+   ],
+   "attack": "Power",
+   "element": "Dragon",
+   "resist": "Ice",
+   "weak": "Thunder Dragon",
+   "source": "https://mhst1.monsterbuddy.app/monsters/deviljho/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Mega Breaker",
+     "Monster Search"
+    ],
+    "rarity": 8,
+    "growth": "Slow",
+    "kin": "Hunger Rage",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m088",
+   "no": 88,
+   "en": "Baggi",
+   "zh": "眠狗龍",
+   "kind": "Bird Wyvern",
+   "region": "Mt. Celion",
+   "stage": 9,
+   "loc": [],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/",
+   "required": null
+  },
+  {
+   "id": "m089",
+   "no": 89,
+   "en": "Great Dracophage Bug",
+   "zh": "大蝕龍蟲",
+   "kind": "Neopteron",
+   "region": "Ruins of Zalam",
+   "stage": 9,
+   "loc": [
+    "Ruins of Zalam",
+    "Mt. Celion"
+   ],
+   "attack": "Speed",
+   "element": "Dragon",
+   "resist": "Dragon",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/great-dracophage-bug/",
+   "required": null
+  },
+  {
+   "id": "m090",
+   "no": 90,
+   "en": "Remobra",
+   "zh": "蛇龍",
+   "kind": "Snake Wyvern",
+   "region": "Ruins of Zalam",
+   "stage": 9,
+   "loc": [
+    "Ruins of Zalam",
+    "Tower of Illusion - 18F"
+   ],
+   "attack": "Technical",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/remobra/",
+   "required": null
+  },
+  {
+   "id": "m091",
+   "no": 91,
+   "en": "Great Baggi",
+   "zh": "眠狗龍王",
+   "kind": "Bird Wyvern",
+   "region": "Mt. Celion",
+   "stage": 9,
+   "loc": [
+    "Mt. Celion",
+    "Ruins of Zalam",
+    "Subquest: ★6 Tranquilizing Terror"
+   ],
+   "attack": "Speed",
+   "element": "Ice Dragon",
+   "resist": "Ice Dragon",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/great-baggi/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Nest Search"
+    ],
+    "rarity": 2,
+    "growth": "Quick",
+    "kin": "Lullabite",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m092",
+   "no": 92,
+   "en": "Jade Barroth",
+   "zh": "冰碎龍",
+   "kind": "Brute Wyvern",
+   "region": "Ruins of Zalam",
+   "stage": 9,
+   "loc": [
+    "Ruins of Zalam",
+    "Mt. Celion"
+   ],
+   "attack": "Speed",
+   "element": "Ice",
+   "resist": "Ice",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/jade-barroth/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ground Dive",
+     "Bug Search"
+    ],
+    "rarity": 4,
+    "growth": "Quick",
+    "kin": "Rushing Charge",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m093",
+   "no": 93,
+   "en": "Barioth",
+   "zh": "冰牙龍",
+   "kind": "Flying Wyvern",
+   "region": "Mt. Celion",
+   "stage": 9,
+   "loc": [
+    "Mt. Celion",
+    "Darj Snowfields (Late Game)",
+    "Ruins of Zalam",
+    "Subquest: ★6 Freezing Fangs",
+    "Tower of Illusion - 46F"
+   ],
+   "attack": "Speed",
+   "element": "Ice",
+   "resist": "Ice",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/barioth/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Fly",
+     "Rock Breaker"
+    ],
+    "rarity": 5,
+    "growth": "",
+    "kin": "Ground Cyclone",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m094",
+   "no": 94,
+   "en": "Sand Barioth",
+   "zh": "風牙龍",
+   "kind": "Flying Wyvern",
+   "region": "Trese Desert",
+   "stage": 4,
+   "loc": [
+    "Trese Desert (Late Game)",
+    "Tower of Illusion - 36F"
+   ],
+   "attack": "Speed",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/sand-barioth/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Fly",
+     "Rock Breaker"
+    ],
+    "rarity": 6,
+    "growth": "",
+    "kin": "Ground Cyclone",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m095",
+   "no": 95,
+   "en": "Glacial Agnaktor",
+   "zh": "凍戈龍",
+   "kind": "Leviathan",
+   "region": "Mt. Celion",
+   "stage": 9,
+   "loc": [
+    "Mt. Celion",
+    "Tower of Illusion - 46F"
+   ],
+   "attack": "Technical",
+   "element": "Ice",
+   "resist": "Water Ice",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/glacial-agnaktor/",
+   "required": null
+  },
+  {
+   "id": "m096",
+   "no": 96,
+   "en": "Stygian Zinogre",
+   "zh": "獄狼龍",
+   "kind": "Fanged Wyvern",
+   "region": "Ruins of Zalam",
+   "stage": 9,
+   "loc": [
+    "Ruins of Zalam",
+    "Mt. Celion",
+    "Tower of Illusion - 48F"
+   ],
+   "attack": "Power",
+   "element": "Dragon",
+   "resist": "Dragon",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/stygian-zinogre/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Jump"
+    ],
+    "rarity": 7,
+    "growth": "",
+    "kin": "Voltage Crash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m097",
+   "no": 97,
+   "en": "Brachydios",
+   "zh": "碎龍",
+   "kind": "Brute Wyvern",
+   "region": "Ruins of Zalam",
+   "stage": 9,
+   "loc": [
+    "Ruins of Zalam",
+    "Mt. Celion",
+    "Subquest: ★6 Test of Strength!",
+    "Tower of Illusion - 47F"
+   ],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/brachydios/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Roar",
+     "Mega Breaker"
+    ],
+    "rarity": 8,
+    "growth": "Slow",
+    "kin": "Brachy Blow",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m098",
+   "no": 98,
+   "en": "Rajang",
+   "zh": "金獅子",
+   "kind": "Fanged Beast",
+   "region": "Ruins of Zalam",
+   "stage": 9,
+   "loc": [
+    "Ruins of Zalam",
+    "Mt. Celion (High Rank)",
+    "Perennial Pass (High Rank)",
+    "Subquest: ★6 Destruction Daemon",
+    "Tower of Illusion - 49F"
+   ],
+   "attack": "Power",
+   "element": "Thunder Dragon",
+   "resist": "Thunder",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/rajang/",
+   "required": null,
+   "monstie": {
+    "ride": [],
+    "rarity": 8,
+    "growth": "",
+    "kin": "",
+    "eggCount": 4,
+    "paint": false
+   }
+  },
+  {
+   "id": "m099",
+   "no": 99,
+   "en": "Kirin",
+   "zh": "麒麟",
+   "kind": "Elder Dragon",
+   "region": "Perennial Pass",
+   "stage": 8,
+   "loc": [
+    "Perennial Pass (High Rank)",
+    "Monsonne Plains (High Rank)",
+    "Babda Rainforest",
+    "Subquest: ★7 Thunder Visions",
+    "Tower of Illusion - 39F"
+   ],
+   "attack": "Speed",
+   "element": "Thunder",
+   "resist": "Thunder",
+   "weak": "Fire",
+   "source": "https://mhst1.monsterbuddy.app/monsters/kirin/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Jump"
+    ],
+    "rarity": 7,
+    "growth": "",
+    "kin": "Phantasmal Horn",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m100",
+   "no": 100,
+   "en": "Versa Pietru",
+   "zh": "白龍",
+   "kind": "Elder Dragon",
+   "region": "Unknown Habitat",
+   "stage": 9,
+   "loc": [
+    "Mt. Celion",
+    "Legendary White Dragon. Lights up the skies, pierces through darkness; the very embodiment of hope.",
+    "Monster Buddy is a companion app for Capcom†www.capcom.com's Monster Hunter Stories †www.monsterhunter.com 1 / Remaster. This project is not affiliated with or endorsed by Capcom or the Monster Hunter brand. All trademarks referenced herein are the properties of their respective owners."
+   ],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/versa-pietru/",
+   "required": null
+  },
+  {
+   "id": "m101",
+   "no": 101,
+   "en": "Makili Pietru",
+   "zh": "黑龍化白龍",
+   "kind": "Elder Dragon",
+   "region": "Unknown Habitat",
+   "stage": 9,
+   "loc": [],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/",
+   "required": null
+  },
+  {
+   "id": "m102",
+   "no": 102,
+   "en": "Monoblos",
+   "zh": "一角龍",
+   "kind": "Flying Wyvern",
+   "region": "Trese Desert",
+   "stage": 10,
+   "loc": [
+    "Trese Desert (High Rank)",
+    "Subquest: ★7 One Tall Horn",
+    "Tower of Illusion - 41F"
+   ],
+   "attack": "Power",
+   "element": "Water Dragon",
+   "resist": "Water",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/monoblos/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Roar",
+     "Ground Dive"
+    ],
+    "rarity": 6,
+    "growth": "",
+    "kin": "Demolition Dash",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m103",
+   "no": 103,
+   "en": "Seregios",
+   "zh": "千刃龍",
+   "kind": "Flying Wyvern",
+   "region": "Pondry Hills",
+   "stage": 10,
+   "loc": [
+    "Pondry Hills (High Rank)",
+    "Subquest: ★7 Seregios's Secret",
+    "Tower of Illusion - 47F"
+   ],
+   "attack": "Technical",
+   "element": "",
+   "resist": "Fire",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/seregios/",
+   "special": "Ten Thousand Blades",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Fly"
+    ],
+    "rarity": 7,
+    "growth": "",
+    "kin": "Piercing Stars",
+    "eggCount": 4,
+    "paint": true
+   }
+  },
+  {
+   "id": "m104",
+   "no": 104,
+   "en": "Gold Rathian",
+   "zh": "金火龍",
+   "kind": "Flying Wyvern",
+   "region": "Tower of Illusion 19F",
+   "stage": 10,
+   "loc": [
+    "Tower of Illusion - 19F (High Rank)",
+    "Trese Desert (High Rank)",
+    "Monsonne Plains",
+    "Tower of Illusion - 19F",
+    "Tower of Illusion - 50F"
+   ],
+   "attack": "Speed",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Thunder",
+   "source": "https://mhst1.monsterbuddy.app/monsters/gold-rathian/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Nest Search"
+    ],
+    "rarity": 9,
+    "growth": "Slow",
+    "kin": "Scorching Slice",
+    "eggCount": 1,
+    "paint": false
+   }
+  },
+  {
+   "id": "m105",
+   "no": 105,
+   "en": "Silver Rathalos",
+   "zh": "銀火龍",
+   "kind": "Flying Wyvern",
+   "region": "Tower of Illusion 29F",
+   "stage": 10,
+   "loc": [
+    "Tower of Illusion - 29F (High Rank)",
+    "Pondry Hills (High Rank, Subquest)",
+    "Tower of Illusion - 29F",
+    "Tower of Illusion - 50F"
+   ],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/silver-rathalos/",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Fly"
+    ],
+    "rarity": 9,
+    "growth": "Slow",
+    "kin": "Sky-High Dive",
+    "eggCount": 1,
+    "paint": false
+   }
+  },
+  {
+   "id": "m106",
+   "no": 106,
+   "en": "Kushala Daora",
+   "zh": "鋼龍",
+   "kind": "Elder Dragon",
+   "region": "Mt. Celion",
+   "stage": 10,
+   "loc": [
+    "Mt. Celion (High Rank)",
+    "Darj Snowfields (High Rank)",
+    "Subquest: ★7 Annihilating Wind"
+   ],
+   "attack": "Technical",
+   "element": "Ice",
+   "resist": "Ice",
+   "weak": "Dragon",
+   "source": "https://mhst1.monsterbuddy.app/monsters/kushala-daora/",
+   "special": "Storm’s Advent",
+   "required": null,
+   "monstie": {
+    "ride": [],
+    "rarity": null,
+    "growth": "",
+    "kin": "",
+    "eggCount": 2,
+    "paint": false
+   }
+  },
+  {
+   "id": "m107",
+   "no": 107,
+   "en": "Teostra",
+   "zh": "炎王龍",
+   "kind": "Elder Dragon",
+   "region": "Dovan Volcano",
+   "stage": 10,
+   "loc": [
+    "Dovan Volcano (High Rank)",
+    "Subquest: ★7 Destructive Flame"
+   ],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/teostra/",
+   "special": "Flame King’s Arrival",
+   "required": null,
+   "monstie": {
+    "ride": [],
+    "rarity": null,
+    "growth": "",
+    "kin": "",
+    "eggCount": 2,
+    "paint": false
+   }
+  },
+  {
+   "id": "m108",
+   "no": 108,
+   "en": "Fatalis",
+   "zh": "黑龍",
+   "kind": "Elder Dragon",
+   "region": "Unknown Habitat",
+   "stage": 10,
+   "loc": [
+    "Dovan Volcano",
+    "Legendary black dragon shrouded in mystery. Many sought to challenge it, few lived to tell the tale...",
+    "Monster Buddy is a companion app for Capcom†www.capcom.com's Monster Hunter Stories †www.monsterhunter.com 1 / Remaster. This project is not affiliated with or endorsed by Capcom or the Monster Hunter brand. All trademarks referenced herein are the properties of their respective owners."
+   ],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/fatalis/",
+   "special": "The End is Nigh",
+   "required": null
+  },
+  {
+   "id": "m109",
+   "no": 109,
+   "en": "Great Poogie",
+   "zh": "大噗吱豬",
+   "kind": "???",
+   "region": "Unknown Habitat",
+   "stage": 10,
+   "loc": [],
+   "attack": "",
+   "element": "",
+   "resist": "",
+   "weak": "",
+   "source": "https://mhst1.monsterbuddy.app/monsters/great-poogie/",
+   "required": false,
+   "monstie": {
+    "ride": [
+     "Dash",
+     "Ground Dive"
+    ],
+    "rarity": 9,
+    "growth": "Quick",
+    "kin": "Poogie March",
+    "eggCount": 0,
+    "paint": false
+   }
+  },
+  {
+   "id": "m110",
+   "no": 110,
+   "en": "White Monoblos",
+   "zh": "白一角龍",
+   "kind": "Flying Wyvern",
+   "region": "Trese Desert",
+   "stage": 10,
+   "loc": [
+    "Trese Desert",
+    "Subquest: ★7 One-horned Menace"
+   ],
+   "attack": "Power",
+   "element": "Water Dragon",
+   "resist": "Water",
+   "weak": "Ice",
+   "source": "https://mhst1.monsterbuddy.app/monsters/white-monoblos/",
+   "special": "One-Horned Menace",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Roar",
+     "Ground Dive"
+    ],
+    "rarity": 7,
+    "growth": "",
+    "kin": "Demolition Dash",
+    "eggCount": 2,
+    "paint": false
+   }
+  },
+  {
+   "id": "m111",
+   "no": 111,
+   "en": "Molten Tigrex",
+   "zh": "熔岩轟龍",
+   "kind": "Flying Wyvern",
+   "region": "Dovan Volcano",
+   "stage": 10,
+   "loc": [
+    "Dovan Volcano",
+    "Subquest: ★7 Earth-Rending Roar"
+   ],
+   "attack": "Power",
+   "element": "Fire",
+   "resist": "Fire",
+   "weak": "Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/molten-tigrex/",
+   "special": "Earth-rending Roar",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Ivy Climb",
+     "Dash"
+    ],
+    "rarity": 9,
+    "growth": "Slow",
+    "kin": "Rock Smash",
+    "eggCount": 2,
+    "paint": false
+   }
+  },
+  {
+   "id": "m112",
+   "no": 112,
+   "en": "Oroshi Kirin",
+   "zh": "冰麒麟",
+   "kind": "Elder Dragon",
+   "region": "Darj Snowfields",
+   "stage": 10,
+   "loc": [
+    "Darj Snowfields",
+    "Mt. Celion (High Rank)",
+    "Subquest: ★7 Snowfield Phantom"
+   ],
+   "attack": "Speed",
+   "element": "Ice",
+   "resist": "Ice",
+   "weak": "Fire Water",
+   "source": "https://mhst1.monsterbuddy.app/monsters/oroshi-kirin/",
+   "special": "Snowfield Phantom",
+   "required": null,
+   "monstie": {
+    "ride": [
+     "Jump"
+    ],
+    "rarity": 8,
+    "growth": "",
+    "kin": "Phantasmal Horn",
+    "eggCount": 2,
+    "paint": false
+   }
+  }
+ ],
+ "floors": [
+  {
+   "no": 1,
+   "enemies": [],
+   "reward": "",
+   "rest": true
+  },
+  {
+   "no": 2,
+   "enemies": [
+    "m001",
+    "m011",
+    "m021"
+   ],
+   "reward": "3 SPD 3 SPD 4 SPD",
+   "rest": false
+  },
+  {
+   "no": 3,
+   "enemies": [
+    "m088",
+    "m022",
+    "m048"
+   ],
+   "reward": "5 SPD 5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 4,
+   "enemies": [
+    "m007"
+   ],
+   "reward": "6 SPD",
+   "rest": false
+  },
+  {
+   "no": 5,
+   "enemies": [
+    "m020"
+   ],
+   "reward": "5 SPD",
+   "rest": false
+  },
+  {
+   "no": 6,
+   "enemies": [
+    "m008"
+   ],
+   "reward": "4 SPD",
+   "rest": false
+  },
+  {
+   "no": 7,
+   "enemies": [
+    "m016",
+    "m006"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 8,
+   "enemies": [
+    "m063",
+    "m068",
+    "m062"
+   ],
+   "reward": "5 SPD 6 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 9,
+   "enemies": [
+    "m080"
+   ],
+   "reward": "5 SPD",
+   "rest": false
+  },
+  {
+   "no": 10,
+   "enemies": [],
+   "reward": "",
+   "rest": true
+  },
+  {
+   "no": 11,
+   "enemies": [
+    "m046",
+    "m061",
+    "m013"
+   ],
+   "reward": "6 SPD 6 SPD 6 SPD",
+   "rest": false
+  },
+  {
+   "no": 12,
+   "enemies": [
+    "m029",
+    "m028",
+    "m026"
+   ],
+   "reward": "6 SPD 5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 13,
+   "enemies": [
+    "m023",
+    "m037",
+    "m005"
+   ],
+   "reward": "5 SPD 5 SPD 4 SPD",
+   "rest": false
+  },
+  {
+   "no": 14,
+   "enemies": [
+    "m047",
+    "m051",
+    "m014"
+   ],
+   "reward": "5 SPD 3 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 15,
+   "enemies": [
+    "m020"
+   ],
+   "reward": "5 SPD",
+   "rest": false
+  },
+  {
+   "no": 16,
+   "enemies": [
+    "m031",
+    "m040"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 17,
+   "enemies": [
+    "m084",
+    "m009",
+    "m049"
+   ],
+   "reward": "5 SPD 6 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 18,
+   "enemies": [
+    "m050",
+    "m070",
+    "m090"
+   ],
+   "reward": "6 SPD 5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 19,
+   "enemies": [
+    "m104"
+   ],
+   "reward": "",
+   "rest": false
+  },
+  {
+   "no": 20,
+   "enemies": [],
+   "reward": "",
+   "rest": true
+  },
+  {
+   "no": 21,
+   "enemies": [
+    "m067",
+    "m067",
+    "m067"
+   ],
+   "reward": "5 SPD 5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 22,
+   "enemies": [
+    "m072",
+    "m073"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 23,
+   "enemies": [
+    "m071",
+    "m083"
+   ],
+   "reward": "6 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 24,
+   "enemies": [
+    "m055",
+    "m017"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 25,
+   "enemies": [
+    "m020"
+   ],
+   "reward": "5 SPD",
+   "rest": false
+  },
+  {
+   "no": 26,
+   "enemies": [
+    "m077",
+    "m032"
+   ],
+   "reward": "3 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 27,
+   "enemies": [
+    "m085",
+    "m076"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 28,
+   "enemies": [
+    "m034",
+    "m034",
+    "m043"
+   ],
+   "reward": "6 SPD 6 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 29,
+   "enemies": [
+    "m105"
+   ],
+   "reward": "",
+   "rest": false
+  },
+  {
+   "no": 30,
+   "enemies": [],
+   "reward": "",
+   "rest": true
+  },
+  {
+   "no": 31,
+   "enemies": [
+    "m053"
+   ],
+   "reward": "4 SPD",
+   "rest": false
+  },
+  {
+   "no": 32,
+   "enemies": [
+    "m033",
+    "m018"
+   ],
+   "reward": "5 SPD 4 SPD",
+   "rest": false
+  },
+  {
+   "no": 33,
+   "enemies": [
+    "m079",
+    "m039"
+   ],
+   "reward": "7 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 34,
+   "enemies": [
+    "m081",
+    "m036"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 35,
+   "enemies": [
+    "m020",
+    "m020"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 36,
+   "enemies": [
+    "m094",
+    "m054"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 37,
+   "enemies": [
+    "m010",
+    "m019"
+   ],
+   "reward": "6 SPD 4 SPD",
+   "rest": false
+  },
+  {
+   "no": 38,
+   "enemies": [
+    "m041",
+    "m042"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 39,
+   "enemies": [
+    "m099",
+    "m099"
+   ],
+   "reward": "7 SPD 7 SPD",
+   "rest": false
+  },
+  {
+   "no": 40,
+   "enemies": [],
+   "reward": "",
+   "rest": true
+  },
+  {
+   "no": 41,
+   "enemies": [
+    "m102"
+   ],
+   "reward": "5 SPD",
+   "rest": false
+  },
+  {
+   "no": 42,
+   "enemies": [
+    "m052",
+    "m075"
+   ],
+   "reward": "4 SPD 4 SPD",
+   "rest": false
+  },
+  {
+   "no": 43,
+   "enemies": [
+    "m069",
+    "m038"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 44,
+   "enemies": [
+    "m043",
+    "m078"
+   ],
+   "reward": "5 SPD 7 SPD",
+   "rest": false
+  },
+  {
+   "no": 45,
+   "enemies": [
+    "m020",
+    "m020",
+    "m020"
+   ],
+   "reward": "5 SPD 5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 46,
+   "enemies": [
+    "m093",
+    "m095"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 47,
+   "enemies": [
+    "m097",
+    "m103"
+   ],
+   "reward": "5 SPD 6 SPD",
+   "rest": false
+  },
+  {
+   "no": 48,
+   "enemies": [
+    "m087",
+    "m096"
+   ],
+   "reward": "4 SPD 5 SPD",
+   "rest": false
+  },
+  {
+   "no": 49,
+   "enemies": [
+    "m086",
+    "m098"
+   ],
+   "reward": "5 SPD 6 SPD",
+   "rest": false
+  },
+  {
+   "no": 50,
+   "enemies": [
+    "m104",
+    "m105"
+   ],
+   "reward": "5 SPD 5 SPD",
+   "rest": false
+  }
+ ],
+ "recipes": [
+  {
+   "id": "formula-1",
+   "en": "Potion",
+   "materials": [
+    "Herb",
+    "Blue Mushroom"
+   ]
+  },
+  {
+   "id": "formula-2",
+   "en": "Mega Potion",
+   "materials": [
+    "Potion",
+    "Honey"
+   ]
+  },
+  {
+   "id": "formula-3",
+   "en": "Max Potion",
+   "materials": [
+    "Godbug",
+    "Honey",
+    "Dragon Toadstool"
+   ]
+  },
+  {
+   "id": "formula-4",
+   "en": "Vital Essence",
+   "materials": [
+    "Raw Meat x5",
+    "Toadstool x3",
+    "Girthy Garlic x3"
+   ]
+  },
+  {
+   "id": "formula-5",
+   "en": "Cool Mist x2",
+   "materials": [
+    "Bitterbug",
+    "Ice Crystal",
+    "Ivy"
+   ]
+  },
+  {
+   "id": "formula-6",
+   "en": "Hot Mist x2",
+   "materials": [
+    "Bitterbug",
+    "Hot Pepper",
+    "Ivy"
+   ]
+  },
+  {
+   "id": "formula-7",
+   "en": "Lifesoot",
+   "materials": [
+    "Herb x3",
+    "Stone"
+   ]
+  },
+  {
+   "id": "formula-8",
+   "en": "Lifepowder",
+   "materials": [
+    "Godbug",
+    "Wyvern Barbs"
+   ]
+  },
+  {
+   "id": "formula-9",
+   "en": "Dust of Life",
+   "materials": [
+    "Lifepowder",
+    "Gloamgrass Bud"
+   ]
+  },
+  {
+   "id": "formula-10",
+   "en": "Immunizer",
+   "materials": [
+    "Bitterbug",
+    "Honey",
+    "Dragon Toadstool"
+   ]
+  },
+  {
+   "id": "formula-11",
+   "en": "Ancient Potion",
+   "materials": [
+    "Immunizer",
+    "Kelbi Horn"
+   ]
+  },
+  {
+   "id": "formula-12",
+   "en": "Antidote x2",
+   "materials": [
+    "Antidote Herb",
+    "Blue Mushroom"
+   ]
+  },
+  {
+   "id": "formula-13",
+   "en": "Burn Ointment x2",
+   "materials": [
+    "Aloe Leaf",
+    "Honey"
+   ]
+  },
+  {
+   "id": "formula-14",
+   "en": "Anti-para Potion x2",
+   "materials": [
+    "Anesfreesia",
+    "Sap Plant"
+   ]
+  },
+  {
+   "id": "formula-15",
+   "en": "Energy Drink x2",
+   "materials": [
+    "Hot Pepper",
+    "Honey"
+   ]
+  },
+  {
+   "id": "formula-16",
+   "en": "Zest Pill x2",
+   "materials": [
+    "Girthy Garlic",
+    "Nitroshroom"
+   ]
+  },
+  {
+   "id": "formula-17",
+   "en": "Eye Drops x2",
+   "materials": [
+    "Manyberry",
+    "Blue Mushroom"
+   ]
+  },
+  {
+   "id": "formula-18",
+   "en": "Blast-Be-Gone x2",
+   "materials": [
+    "Soapgrass",
+    "Spider Web"
+   ]
+  },
+  {
+   "id": "formula-19",
+   "en": "Nulberry Elixir",
+   "materials": [
+    "Nulberry",
+    "Cactus Flower"
+   ]
+  },
+  {
+   "id": "formula-20",
+   "en": "Paintball",
+   "materials": [
+    "Sap Plant",
+    "Paintberry"
+   ]
+  },
+  {
+   "id": "formula-21",
+   "en": "Smoke Bomb",
+   "materials": [
+    "Ivy",
+    "Sap Plant",
+    "Stone"
+   ]
+  },
+  {
+   "id": "formula-22",
+   "en": "Demondrug",
+   "materials": [
+    "Might Seed",
+    "Bitterbug",
+    "Honey"
+   ]
+  },
+  {
+   "id": "formula-23",
+   "en": "Armorskin",
+   "materials": [
+    "Adamant Seed",
+    "Bitterbug",
+    "Honey"
+   ]
+  },
+  {
+   "id": "formula-24",
+   "en": "Fleetfoot Potion",
+   "materials": [
+    "Quickfoot Seed",
+    "Bitterbug",
+    "Honey"
+   ]
+  },
+  {
+   "id": "formula-25",
+   "en": "Super Whetstone",
+   "materials": [
+    "Whetstone",
+    "Whetfish"
+   ]
+  },
+  {
+   "id": "formula-26",
+   "en": "Flash Bomb",
+   "materials": [
+    "Flashbug",
+    "Sap Plant",
+    "Stone"
+   ]
+  },
+  {
+   "id": "formula-27",
+   "en": "Sonic Bomb",
+   "materials": [
+    "Screamer Sac",
+    "Fire Herb",
+    "Nitroshroom"
+   ]
+  },
+  {
+   "id": "formula-28",
+   "en": "Poison Knife",
+   "materials": [
+    "Throwing Knife",
+    "Toadstool"
+   ]
+  },
+  {
+   "id": "formula-29",
+   "en": "Paralysis Knife",
+   "materials": [
+    "Throwing Knife",
+    "Anesfreesia"
+   ]
+  },
+  {
+   "id": "formula-30",
+   "en": "Sleep Knife",
+   "materials": [
+    "Throwing Knife",
+    "Sleepyfish"
+   ]
+  },
+  {
+   "id": "formula-31",
+   "en": "Pitfall Trap",
+   "materials": [
+    "Trap Tool",
+    "Spider Web",
+    "Ivy"
+   ]
+  },
+  {
+   "id": "formula-32",
+   "en": "Shock Trap",
+   "materials": [
+    "Trap Tool",
+    "Thunderbug"
+   ]
+  },
+  {
+   "id": "formula-33",
+   "en": "Tranq Trap",
+   "materials": [
+    "Trap Tool",
+    "Sleepyfish"
+   ]
+  },
+  {
+   "id": "formula-34",
+   "en": "Big Barrel Bomb",
+   "materials": [
+    "Large Barrel",
+    "Fire Herb",
+    "Nitroshroom"
+   ]
+  },
+  {
+   "id": "formula-35",
+   "en": "Raw Meat Sushi",
+   "materials": [
+    "Raw Meat",
+    "Ricebug"
+   ]
+  },
+  {
+   "id": "formula-36",
+   "en": "Dragon Noodles",
+   "materials": [
+    "Woemill Wheat",
+    "Wyvern Carcass"
+   ]
+  },
+  {
+   "id": "formula-37",
+   "en": "Extra-fresh Sushi",
+   "materials": [
+    "Sushifish",
+    "Whetfish"
+   ]
+  },
+  {
+   "id": "formula-38",
+   "en": "Shroom and Larva",
+   "materials": [
+    "Blue Mushroom",
+    "Snakebee Larva"
+   ]
+  },
+  {
+   "id": "formula-39",
+   "en": "Tonguemato Salad",
+   "materials": [
+    "Popo Tongue",
+    "Fatty Tomato"
+   ]
+  },
+  {
+   "id": "formula-40",
+   "en": "Rock Salt Tuna",
+   "materials": [
+    "Sharktuna",
+    "Comet Salt"
+   ]
+  },
+  {
+   "id": "formula-41",
+   "en": "Spicy Meatballs",
+   "materials": [
+    "Spicy Worm",
+    "Woemill Wheat x2",
+    "Raw Meat"
+   ]
+  },
+  {
+   "id": "formula-42",
+   "en": "Stone-roasted Fish",
+   "materials": [
+    "Stone",
+    "Sushifish x2",
+    "Honey Butter"
+   ]
+  },
+  {
+   "id": "formula-43",
+   "en": "Frozen Mushroom",
+   "materials": [
+    "Beauty Shroom",
+    "Ice Crystal"
+   ]
+  },
+  {
+   "id": "formula-44",
+   "en": "Queenly Paella",
+   "materials": [
+    "Queen Shrimp",
+    "Fatty Tomato",
+    "Ricebug x2"
+   ]
+  },
+  {
+   "id": "formula-45",
+   "en": "Kingly Steak",
+   "materials": [
+    "King Truffle",
+    "Popo Tongue",
+    "Wyvern Carcass x2"
+   ]
+  },
+  {
+   "id": "formula-46",
+   "en": "Fire Res Bead",
+   "materials": [
+    "H. Crystal (Fire)",
+    "Aloe Leaf x3"
+   ]
+  },
+  {
+   "id": "formula-47",
+   "en": "Fire Res Jewel",
+   "materials": [
+    "H. Crystal (Fire) x2",
+    "Uroktor Scale x5"
+   ]
+  },
+  {
+   "id": "formula-48",
+   "en": "W Res Bead",
+   "materials": [
+    "H. Crystal (Water)",
+    "Slagtoth Hide x3"
+   ]
+  },
+  {
+   "id": "formula-49",
+   "en": "W Res Jewel",
+   "materials": [
+    "H. Crystal (Water) x2",
+    "Speartuna"
+   ]
+  },
+  {
+   "id": "formula-50",
+   "en": "Ice Res Bead",
+   "materials": [
+    "H. Crystal (Ice)",
+    "Bullfango Pelt x5"
+   ]
+  },
+  {
+   "id": "formula-51",
+   "en": "Ice Res Jewel",
+   "materials": [
+    "H. Crystal (Ice) x2",
+    "Gargwa Feather x2"
+   ]
+  },
+  {
+   "id": "formula-52",
+   "en": "T Res Bead",
+   "materials": [
+    "H. Crystal (Thndr)",
+    "Thunderbug x3"
+   ]
+  },
+  {
+   "id": "formula-53",
+   "en": "T Res Jewel",
+   "materials": [
+    "H. Crystal (Thndr) x2",
+    "Thunderbug Juice x5"
+   ]
+  },
+  {
+   "id": "formula-54",
+   "en": "D Res Bead",
+   "materials": [
+    "H. Crystal (Drgn)",
+    "Dragonfell Berry x3"
+   ]
+  },
+  {
+   "id": "formula-55",
+   "en": "D Res Jewel",
+   "materials": [
+    "H. Crystal (Drgn) x2",
+    "Dragonbug Juice x5"
+   ]
+  },
+  {
+   "id": "formula-56",
+   "en": "All-Res Bead",
+   "materials": [
+    "H. Crystal (Pure)",
+    "Stone x10"
+   ]
+  },
+  {
+   "id": "formula-57",
+   "en": "All-Res Jewel",
+   "materials": [
+    "H. Crystal (Pure) x2",
+    "Nulberry x5"
+   ]
+  },
+  {
+   "id": "formula-58",
+   "en": "Flaming Bead",
+   "materials": [
+    "H. Crystal (Fire)",
+    "Fire Herb x5"
+   ]
+  },
+  {
+   "id": "formula-59",
+   "en": "Flaming Jewel",
+   "materials": [
+    "H. Crystal (Fire) x2",
+    "Flame Sac x2"
+   ]
+  },
+  {
+   "id": "formula-60",
+   "en": "Torrential Bead",
+   "materials": [
+    "H. Crystal (Water)",
+    "Whetfish x5"
+   ]
+  },
+  {
+   "id": "formula-61",
+   "en": "Torrent Jewel",
+   "materials": [
+    "H. Crystal (Water) x2",
+    "Aqua Sac x2"
+   ]
+  },
+  {
+   "id": "formula-62",
+   "en": "Frigid Bead",
+   "materials": [
+    "H. Crystal (Ice)",
+    "Zamite Scale x5"
+   ]
+  },
+  {
+   "id": "formula-63",
+   "en": "Frigid Jewel",
+   "materials": [
+    "H. Crystal (Ice) x2",
+    "Frost Sac x2"
+   ]
+  },
+  {
+   "id": "formula-64",
+   "en": "Flashing Bead",
+   "materials": [
+    "H. Crystal (Thndr)",
+    "Flashbug x3"
+   ]
+  },
+  {
+   "id": "formula-65",
+   "en": "Flashing Jewel",
+   "materials": [
+    "H. Crystal (Thndr) x2",
+    "Electro Sac x2"
+   ]
+  },
+  {
+   "id": "formula-66",
+   "en": "Draconic Bead",
+   "materials": [
+    "H. Crystal (Drgn)",
+    "Wyvern Barbs x5"
+   ]
+  },
+  {
+   "id": "formula-67",
+   "en": "Draconic Jewel",
+   "materials": [
+    "H. Crystal (Drgn) x2",
+    "Whelp Core x2"
+   ]
+  },
+  {
+   "id": "formula-68",
+   "en": "All-Elem Bead",
+   "materials": [
+    "H. Crystal (Pure)",
+    "Cactus Flower x5"
+   ]
+  },
+  {
+   "id": "formula-69",
+   "en": "All-Elem Jewel",
+   "materials": [
+    "H. Crystal (Pure) x2",
+    "Wyvern Stone x2"
+   ]
+  },
+  {
+   "id": "formula-70",
+   "en": "Power Bead",
+   "materials": [
+    "H. Crystal (Fire)",
+    "Hot Pepper x5"
+   ]
+  },
+  {
+   "id": "formula-71",
+   "en": "Power Jewel",
+   "materials": [
+    "H. Crystal (Fire) x2",
+    "Conga Pelt x5"
+   ]
+  },
+  {
+   "id": "formula-72",
+   "en": "Speed Bead",
+   "materials": [
+    "H. Crystal (Water)",
+    "Antidote Herb x5"
+   ]
+  },
+  {
+   "id": "formula-73",
+   "en": "Speed Jewel",
+   "materials": [
+    "H. Crystal (Water) x2",
+    "Cephalos Scale x5"
+   ]
+  },
+  {
+   "id": "formula-74",
+   "en": "Tech Bead",
+   "materials": [
+    "H. Crystal (Thndr)",
+    "Manyberry x5"
+   ]
+  },
+  {
+   "id": "formula-75",
+   "en": "Tech Jewel",
+   "materials": [
+    "H. Crystal (Thndr) x2",
+    "Remobra Hide x5"
+   ]
+  },
+  {
+   "id": "formula-76",
+   "en": "Pwr Res Bead",
+   "materials": [
+    "H. Crystal (Ice)",
+    "Paintberry x5"
+   ]
+  },
+  {
+   "id": "formula-77",
+   "en": "Pwr Res Jewel",
+   "materials": [
+    "H. Crystal (Ice) x2",
+    "Bumblepumpkin x2"
+   ]
+  },
+  {
+   "id": "formula-78",
+   "en": "Spd Res Bead",
+   "materials": [
+    "H. Crystal (Water)",
+    "Hermitaur Shell x5"
+   ]
+  },
+  {
+   "id": "formula-79",
+   "en": "Spd Res Jewel",
+   "materials": [
+    "H. Crystal (Water) x2",
+    "Ludroth Pelt x5"
+   ]
+  },
+  {
+   "id": "formula-80",
+   "en": "Tech Res Bead",
+   "materials": [
+    "H. Crystal (Pure)",
+    "Spider Web x5"
+   ]
+  },
+  {
+   "id": "formula-81",
+   "en": "Tech Res Jewel",
+   "materials": [
+    "H. Crystal (Pure) x2",
+    "Monster Fluid x2"
+   ]
+  },
+  {
+   "id": "formula-82",
+   "en": "Evasion Bead",
+   "materials": [
+    "H. Crystal (Pure)",
+    "Quickfoot Seed x2"
+   ]
+  },
+  {
+   "id": "formula-83",
+   "en": "Evasion Jewel",
+   "materials": [
+    "H. Crystal (Pure) x2",
+    "Quickness Meat x3"
+   ]
+  },
+  {
+   "id": "formula-84",
+   "en": "Critical Bead",
+   "materials": [
+    "H. Crystal (Thndr)",
+    "Vespoid Wing x10"
+   ]
+  },
+  {
+   "id": "formula-85",
+   "en": "Critical Jewel",
+   "materials": [
+    "H. Crystal (Thndr) x2",
+    "Shaka Treasure x5"
+   ]
+  },
+  {
+   "id": "formula-86",
+   "en": "Attack Bead",
+   "materials": [
+    "H. Crystal (Fire)",
+    "Might Seed x2"
+   ]
+  },
+  {
+   "id": "formula-87",
+   "en": "Attack Jewel",
+   "materials": [
+    "H. Crystal (Fire) x2",
+    "Muscle Meat x3"
+   ]
+  },
+  {
+   "id": "formula-88",
+   "en": "Defense Bead",
+   "materials": [
+    "H. Crystal (Ice)",
+    "Adamant Seed x2"
+   ]
+  },
+  {
+   "id": "formula-89",
+   "en": "Defense Jewel",
+   "materials": [
+    "H. Crystal (Ice) x2",
+    "Toughness Meat x3"
+   ]
+  },
+  {
+   "id": "formula-90",
+   "en": "Health Bead",
+   "materials": [
+    "H. Crystal (Pure)",
+    "Kelbi Horn x3"
+   ]
+  },
+  {
+   "id": "formula-91",
+   "en": "Health Jewel",
+   "materials": [
+    "H. Crystal (Pure) x2",
+    "Immunizer x3"
+   ]
+  }
+ ],
+ "regions": {
+  "Pondry Hills": "波爾德丘陵",
+  "Mt. Pondry Caves": "波爾德山洞窟",
+  "Whistill Forest": "靜風森林",
+  "Darj Snowfields": "寒冰雪原",
+  "Wintertide Tunnel": "寒冬洞窟",
+  "Monsonne Plains": "蒙索尼平原",
+  "Babda Rainforest": "巴布達密林",
+  "Perennial Pass": "常青山道",
+  "Trese Desert": "庫巴沙漠",
+  "Dovan Volcano": "多凡火山",
+  "Dovan Mines": "多凡礦山",
+  "Aowa Valley": "奧瓦山谷",
+  "Paupau Beach": "肉球海灘",
+  "Babda Rainforest Peculiar Den": "巴布達密林・稀有棲地",
+  "Mt. Celion": "塞利昂山",
+  "Ruins of Zalam": "札拉姆遺跡",
+  "Tower of Illusion 19F": "幻影之塔 19 樓",
+  "Tower of Illusion 29F": "幻影之塔 29 樓",
+  "Unknown Habitat": "待核實"
+ }
+}

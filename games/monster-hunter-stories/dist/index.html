@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e8">
+  <meta name="description" content="魔物獵人物語 2024 PS4 重製版白金研究預覽。故事攻略、51 座獎盃、100 隻噗吱豬及隨行獸手帳。">
+  <title>魔物獵人物語｜騎士手帳</title>
+  <link rel="stylesheet" href="../../shared/ui-layout.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../../shared/ui-layout.js" data-game="monster-hunter-stories" data-title="魔物獵人物語｜Monster Hunter Stories" data-cloud="false"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <div class="layout">
+    <aside>
+      <div class="brand" hidden>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 3c-4.8 0-11 9.5-11 16a11 11 0 0 0 22 0c0-6.5-6.2-16-11-16Z"/>
+          <path d="m7 14 7 3 5-4 6 3M8 23l6 2 4-4 7 2"/>
+        </svg>
+      </div>
+      <details id="menu" open>
+        <summary>功能選單</summary>
+        <nav id="navigation" aria-label="攻略功能">
+          <a href="#home">繼續遊玩</a><a href="#roadmap">故事路線</a>
+          <a href="#battle">戰鬥速查</a><a href="#monsters">討伐圖鑑</a>
+          <a href="#monsties">隨行獸圖鑑</a><a href="#eggs">蛋圖鑑</a>
+          <a href="#collection">收藏清單</a><a href="#quests">支線任務</a>
+          <a href="#party">隊伍與培養</a><a href="#endgame">終局攻略</a>
+          <a href="#trophies">51 座獎盃</a><a href="#sources">來源與設定</a>
+        </nav>
+      </details>
+    </aside>
+    <div class="workspace">
+      <header class="workspace-bar">
+        <span id="save-status" role="status">正在讀取本機進度…</span>
+        <div class="data-tools">
+          <button id="undo" type="button" hidden>撤銷上一步</button>
+          <button id="open-backup" type="button">備份與還原</button>
+        </div>
+      </header>
+      <nav class="mobile-shortcuts" aria-label="常用功能">
+        <a href="#home">繼續</a><a href="#battle">戰鬥</a><a href="#collection">收藏</a>
+        <button id="more" type="button" aria-controls="menu">更多</button>
+      </nav>
+      <main id="main" tabindex="-1"><p>正在載入攻略…</p></main>
+      <footer>2024 PS4 重製版 · PS5 相容遊玩 · 非官方研究預覽</footer>
+    </div>
+  </div>
+  <div id="notice" class="notice" hidden>
+    <span id="notice-text" role="status"></span>
+    <button id="retry" type="button" hidden>重試儲存</button>
+    <button id="dismiss" type="button">關閉提示</button>
+  </div>
+  <dialog id="backup-dialog">
+    <h2>備份與還原</h2><button type="button">關閉</button>
+    <div id="backup-tools-content">
+      <p>《魔物獵人物語》的網站進度保存在這個瀏覽器。遊戲存檔與 PSN 獎盃由主機管理。</p>
+      <div class="actions">
+        <button type="button" id="export-progress">匯出進度 JSON</button>
+        <button type="button" id="import-open">匯入 JSON</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button type="button" id="export-all">匯出完整復原備份</button>
+      </div>
+      <p class="meta">支援本模組 schema 1，檔案上限 10 MiB。完整復原備份含匯入原文封存。</p>
+      <p id="backup-status" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="compare-dialog" data-gc-panel aria-labelledby="compare-title">
+    <div class="gc-dialog-heading"><h2 id="compare-title">預覽匯入差異</h2><button id="back-backup" type="button">返回</button></div>
+    <div id="differences"></div>
+    <div class="actions">
+      <button id="download-recovery" type="button">下載本機與來源原文備份</button>
+      <label class="check"><input id="backup-confirmed" type="checkbox" disabled>我已保存復原備份</label>
+      <button id="apply-backup" type="button" class="primary" disabled>確認套用</button>
+    </div>
+    <p id="compare-status" role="status"></p>
+  </dialog>
+</body>
+</html>

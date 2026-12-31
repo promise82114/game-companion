@@ -142,4 +142,15 @@ for(const file of await fs.readdir(new URL('../games/tails-of-iron-2/dist/',impo
  assert.deepEqual(await fs.readFile(path.join(ironDir,file)),await fs.readFile(new URL('../games/tails-of-iron-2/dist/'+file,import.meta.url)));
 }
 assert.match(await fs.readFile(path.join(root,'index.html'),'utf8'),/href="games\/tails-of-iron-2\/"/);
+const storiesConfig=JSON.parse(await fs.readFile(new URL('../games/monster-hunter-stories/module.json',import.meta.url),'utf8'));
+const storiesDir=path.join(root,storiesConfig.publicPath);
+const storiesExpected=storiesConfig.publicationStatus!=='research'||storiesConfig.publishResearchPreview===true||process.argv.includes('--include-research');
+assert.equal(await fs.access(storiesDir).then(()=>true,()=>false),storiesExpected);
+assert.equal(originsPortal.includes('href="'+storiesConfig.publicPath+'"'),storiesExpected);
+if(storiesExpected){
+ if(storiesConfig.publicationStatus==='research')assert.match(originsPortal,/href="games\/monster-hunter-stories\/"[^>]*>開啟研究預覽/);
+ for(const file of await fs.readdir(new URL('../games/monster-hunter-stories/dist/',import.meta.url))){
+  assert.deepEqual(await fs.readFile(path.join(storiesDir,file)),await fs.readFile(new URL('../games/monster-hunter-stories/dist/'+file,import.meta.url)));
+ }
+}
 console.log(JSON.stringify({passed:true,files,localLinks:links,basePath:'/game-companion/',modules:moduleCount}));

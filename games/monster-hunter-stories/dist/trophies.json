@@ -1,0 +1,461 @@
+[
+ {
+  "id": "t01",
+  "en": "Master Rider",
+  "zh": "騎乘者",
+  "condition": "其他 50 杯全取得",
+  "when": "最後",
+  "grade": "白金",
+  "group": "白金"
+ },
+ {
+  "id": "t02",
+  "en": "Traveler's Charm",
+  "zh": "啟程的護身符",
+  "condition": "由 Hakum 進入 Darj 雪原",
+  "when": "r02",
+  "grade": "銅",
+  "group": "故事與回訪"
+ },
+ {
+  "id": "t03",
+  "en": "Guild Emblem",
+  "zh": "公會徽章",
+  "condition": "抵達 Gildegaran",
+  "when": "r03",
+  "grade": "銅",
+  "group": "故事與回訪"
+ },
+ {
+  "id": "t04",
+  "en": "Autumnal Bookmark",
+  "zh": "楓葉的書籤",
+  "condition": "到 Oasum",
+  "when": "r04",
+  "grade": "銅",
+  "group": "故事與回訪"
+ },
+ {
+  "id": "t05",
+  "en": "Withered Tree Branch",
+  "zh": "枯樹的樹枝",
+  "condition": "到 Albarax",
+  "when": "r04",
+  "grade": "銅",
+  "group": "故事與回訪"
+ },
+ {
+  "id": "t06",
+  "en": "Mineral Brooch",
+  "zh": "礦石的胸針",
+  "condition": "到 Geo-Fulkright",
+  "when": "r05",
+  "grade": "銅",
+  "group": "故事與回訪"
+ },
+ {
+  "id": "t07",
+  "en": "Cat's Powerstone",
+  "zh": "貓的力量石",
+  "condition": "到 Koapni",
+  "when": "r06",
+  "grade": "銅",
+  "group": "故事與回訪"
+ },
+ {
+  "id": "t08",
+  "en": "Shining Kinship Stone",
+  "zh": "璀璨的羈絆石",
+  "condition": "通關並回 Pondry Hills",
+  "when": "r09",
+  "grade": "銅",
+  "group": "故事與回訪"
+ },
+ {
+  "id": "t09",
+  "en": "Wood Medal",
+  "zh": "木頭獎章",
+  "condition": "1 支線",
+  "when": "r01",
+  "grade": "銅",
+  "group": "支線與友情"
+ },
+ {
+  "id": "t10",
+  "en": "Copper Medal",
+  "zh": "青銅獎章",
+  "condition": "10 支線",
+  "when": "全程",
+  "grade": "銅",
+  "group": "支線與友情"
+ },
+ {
+  "id": "t11",
+  "en": "Silver Medal",
+  "zh": "白銀獎章",
+  "condition": "100 支線，配方和友情優先",
+  "when": "全程",
+  "grade": "銀",
+  "group": "支線與友情"
+ },
+ {
+  "id": "t12",
+  "en": "Friend of Debli",
+  "zh": "與德布利之間的羈絆",
+  "condition": "完成 Debli 任務後回 Koapni",
+  "when": "後期",
+  "grade": "銅",
+  "group": "支線與友情"
+ },
+ {
+  "id": "t13",
+  "en": "Friend of Avinia",
+  "zh": "與亞尤利婭之間的羈絆",
+  "condition": "完成 Avinia 任務後回 Koapni",
+  "when": "後期",
+  "grade": "銅",
+  "group": "支線與友情"
+ },
+ {
+  "id": "t14",
+  "en": "Friend of Reverto",
+  "zh": "與李維特之間的羈絆",
+  "condition": "完成 Reverto 任務後回其住處",
+  "when": "後期",
+  "grade": "銅",
+  "group": "支線與友情"
+ },
+ {
+  "id": "t15",
+  "en": "Friend of Simone",
+  "zh": "與斯蒙娜之間的羈絆",
+  "condition": "完成 Simone 任務後回 Scriveners",
+  "when": "後期",
+  "grade": "銅",
+  "group": "支線與友情"
+ },
+ {
+  "id": "t16",
+  "en": "Friend of The Channeler",
+  "zh": "與傳承爺爺之間的羈絆",
+  "condition": "完成傳承師任務後回 Darj 山小屋",
+  "when": "後期",
+  "grade": "銅",
+  "group": "支線與友情"
+ },
+ {
+  "id": "t17",
+  "en": "Beautiful Tree Branch",
+  "zh": "美麗大樹的樹枝",
+  "condition": "完整復興 Albarax 並回訪",
+  "when": "r04+",
+  "grade": "銅",
+  "group": "支線與友情"
+ },
+ {
+  "id": "t18",
+  "en": "Secret Scroll of Bonds",
+  "zh": "羈絆的極致 登頂者之卷",
+  "condition": "幻影塔頂層勝利",
+  "when": "e05",
+  "grade": "銀",
+  "group": "終局"
+ },
+ {
+  "id": "t19",
+  "en": "Secret Scroll of Adventurers",
+  "zh": "羈絆的極致 冒險者之卷",
+  "condition": "影之迷宮終點 Boss 勝利",
+  "when": "e03",
+  "grade": "銀",
+  "group": "終局"
+ },
+ {
+  "id": "t20",
+  "en": "A Mewing (?) Barrel",
+  "zh": "好像在發出叫聲的木桶",
+  "condition": "擊敗／救出 10 桶艾路",
+  "when": "e01",
+  "grade": "銅",
+  "group": "終局"
+ },
+ {
+  "id": "t21",
+  "en": "Gambler's Shield",
+  "zh": "賭徒之盾",
+  "condition": "連續贏 5 次正面對決",
+  "when": "全程",
+  "grade": "銅",
+  "group": "戰鬥與孵化"
+ },
+ {
+  "id": "t22",
+  "en": "Coordination Shield",
+  "zh": "合作之盾",
+  "condition": "一次雙人普通攻擊",
+  "when": "r01+",
+  "grade": "銅",
+  "group": "戰鬥與孵化"
+ },
+ {
+  "id": "t23",
+  "en": "Kinship Shield",
+  "zh": "羈絆之盾",
+  "condition": "成功使用 10 次羈絆技能",
+  "when": "全程",
+  "grade": "銅",
+  "group": "戰鬥與孵化"
+ },
+ {
+  "id": "t24",
+  "en": "Victor's Crest",
+  "zh": "勝利者的紋章",
+  "condition": "500 場戰鬥勝利",
+  "when": "全程/e08",
+  "grade": "銀",
+  "group": "戰鬥與孵化"
+ },
+ {
+  "id": "t25",
+  "en": "Supreme Crest",
+  "zh": "至高無上的紋章",
+  "condition": "50 次 S 評價",
+  "when": "全程",
+  "grade": "銅",
+  "group": "戰鬥與孵化"
+ },
+ {
+  "id": "t26",
+  "en": "Mark of the First Cry",
+  "zh": "初啼聲印記",
+  "condition": "孵一蛋",
+  "when": "r01",
+  "grade": "銅",
+  "group": "戰鬥與孵化"
+ },
+ {
+  "id": "t27",
+  "en": "Courier Master's Statue",
+  "zh": "搬運大師的證明",
+  "condition": "洞巢取得 50 蛋（不必 50 種）",
+  "when": "全程",
+  "grade": "銅",
+  "group": "戰鬥與孵化"
+ },
+ {
+  "id": "t28",
+  "en": "Inheritance Token",
+  "zh": "傳承真傳的證明",
+  "condition": "一次基因傳承",
+  "when": "r02",
+  "grade": "銅",
+  "group": "戰鬥與孵化"
+ },
+ {
+  "id": "t29",
+  "en": "Ancient Bingo Card",
+  "zh": "賓果羈絆基因證明書",
+  "condition": "傳承過程造出 Bingo",
+  "when": "r02+",
+  "grade": "銅",
+  "group": "戰鬥與孵化"
+ },
+ {
+  "id": "t30",
+  "en": "Top Rider Prize",
+  "zh": "頂尖騎士的獎勵",
+  "condition": "任一隨行獸升 99",
+  "when": "e01/e08",
+  "grade": "銀",
+  "group": "戰鬥與孵化"
+ },
+ {
+  "id": "t31",
+  "en": "Great Sword Trophy",
+  "zh": "大劍的獎盃",
+  "condition": "鍛造大劍",
+  "when": "r03+",
+  "grade": "銅",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t32",
+  "en": "Sword & Shield Trophy",
+  "zh": "單手劍的獎盃",
+  "condition": "鍛造片手劍",
+  "when": "r03+",
+  "grade": "銅",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t33",
+  "en": "Hammer Trophy",
+  "zh": "大錘的獎盃",
+  "condition": "鍛造鐵鎚",
+  "when": "r03+",
+  "grade": "銅",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t34",
+  "en": "Hunting Horn Trophy",
+  "zh": "狩獵笛的獎盃",
+  "condition": "鍛造狩獵笛",
+  "when": "r03+",
+  "grade": "銅",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t35",
+  "en": "Armor Trophy",
+  "zh": "防具的獎盃",
+  "condition": "鍛造防具",
+  "when": "r03+",
+  "grade": "銅",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t36",
+  "en": "Battle Gear Royalty",
+  "zh": "武器之王",
+  "condition": "取得稀有度 7 武器或防具",
+  "when": "e02",
+  "grade": "銀",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t37",
+  "en": "Accessory Royalty",
+  "zh": "飾品女王",
+  "condition": "取得稀有度 8 飾品",
+  "when": "e07",
+  "grade": "銀",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t38",
+  "en": "Egg Cup",
+  "zh": "蛋的獎盃",
+  "condition": "九塊碎片拼蛋",
+  "when": "全程/e08",
+  "grade": "銅",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t39",
+  "en": "Ruby Crystal",
+  "zh": "深紅的結晶",
+  "condition": "取得一個傳承道具",
+  "when": "全程",
+  "grade": "銅",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t40",
+  "en": "Combination Cookbook",
+  "zh": "賢者之書",
+  "condition": "全部調合配方",
+  "when": "全程/回收",
+  "grade": "銀",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t41",
+  "en": "Encyclopoogia",
+  "zh": "噗吱豬大百科",
+  "condition": "100 隻噗吱豬",
+  "when": "全程/回收",
+  "grade": "金",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t42",
+  "en": "Monster Encyclopedia",
+  "zh": "生態研究報告書",
+  "condition": "討伐每種要求的怪物",
+  "when": "全程/e06",
+  "grade": "金",
+  "group": "鍛造與收藏"
+ },
+ {
+  "id": "t43",
+  "en": "Bronze Lunar Cup",
+  "zh": "銅月之杯",
+  "condition": "離線競技場銅杯勝利",
+  "when": "r04+",
+  "grade": "銅",
+  "group": "競技場"
+ },
+ {
+  "id": "t44",
+  "en": "Silver Star Cup",
+  "zh": "銀星之杯",
+  "condition": "離線競技場銀杯勝利",
+  "when": "r04+",
+  "grade": "銅",
+  "group": "競技場"
+ },
+ {
+  "id": "t45",
+  "en": "Golden Sun Cup",
+  "zh": "金陽之杯",
+  "condition": "離線競技場金杯勝利",
+  "when": "e04",
+  "grade": "銅",
+  "group": "競技場"
+ },
+ {
+  "id": "t46",
+  "en": "Platinum Paradise Cup",
+  "zh": "白金天之杯",
+  "condition": "離線競技場白金杯勝利",
+  "when": "e04",
+  "grade": "銀",
+  "group": "競技場"
+ },
+ {
+  "id": "t47",
+  "en": "Silver Forager's Badge",
+  "zh": "銀之採集徽章",
+  "condition": "採集 100 次",
+  "when": "全程",
+  "grade": "銅",
+  "group": "探索與派遣"
+ },
+ {
+  "id": "t48",
+  "en": "Zenny-Pinching Pouch",
+  "zh": "節省大師的束口錢袋",
+  "condition": "累積持有 1,000,000z（攻略建議一次達餘額，實際計數核對）",
+  "when": "最後",
+  "grade": "銀",
+  "group": "探索與派遣"
+ },
+ {
+  "id": "t49",
+  "en": "Monstie Adventure Tales",
+  "zh": "隨行獸漂流記",
+  "condition": "派遣結果 Awesome",
+  "when": "r04+",
+  "grade": "銅",
+  "group": "探索與派遣"
+ },
+ {
+  "id": "t50",
+  "en": "Catavaner's Cap",
+  "zh": "計程貓小帽",
+  "condition": "使用 Catavan 10 次",
+  "when": "全程",
+  "grade": "銅",
+  "group": "探索與派遣"
+ },
+ {
+  "id": "t51",
+  "en": "Angler's Statue",
+  "zh": "釣手之像",
+  "condition": "Great 釣魚結果 10 次",
+  "when": "全程",
+  "grade": "銅",
+  "group": "探索與派遣"
+ }
+]

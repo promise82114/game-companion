@@ -1,0 +1,1272 @@
+[
+ {
+  "id": "p001",
+  "no": 1,
+  "en": "Marshmallow",
+  "ja": "マシュマロ",
+  "directions": "洞窟入口沿主路直走，第一處分岔找地面",
+  "gate": [],
+  "zh": "波爾德山洞窟",
+  "region": "Mt. Pondry Caves",
+  "stage": 1,
+  "seconds": 4
+ },
+ {
+  "id": "p002",
+  "no": 2,
+  "en": "Pumpkin",
+  "ja": "カボチャ",
+  "directions": "村東北跳上岩台，再越過下一段落差",
+  "gate": [
+   "Jump",
+   "Fly"
+  ],
+  "zh": "波爾德丘陵",
+  "region": "Pondry Hills",
+  "stage": 1,
+  "seconds": 60
+ },
+ {
+  "id": "p003",
+  "no": 3,
+  "en": "Jackal",
+  "ja": "ジャッカル",
+  "directions": "丘陵東南獨立高台，從上空落下",
+  "gate": [
+   "Fly"
+  ],
+  "zh": "波爾德丘陵",
+  "region": "Pondry Hills",
+  "stage": 1,
+  "seconds": 87
+ },
+ {
+  "id": "p004",
+  "no": 4,
+  "en": "Rowan",
+  "ja": "イクラ",
+  "directions": "龍骨大道東側拱岩頂，飛上去落地",
+  "gate": [
+   "Fly"
+  ],
+  "zh": "庫巴沙漠",
+  "region": "Trese Desert",
+  "stage": 4,
+  "seconds": 1349
+ },
+ {
+  "id": "p005",
+  "no": 5,
+  "en": "Porky",
+  "ja": "ペペロン",
+  "directions": "秘湯西側貼著岩壁搜尋",
+  "gate": [],
+  "zh": "寒冰秘湯",
+  "region": "Darj Rock Baths",
+  "stage": 2,
+  "seconds": 628
+ },
+ {
+  "id": "p006",
+  "no": 6,
+  "en": "Marmalade",
+  "ja": "ママレード",
+  "directions": "丘陵岔路找潛地通道，上到岩階",
+  "gate": [
+   "Ground Dive",
+   "Fly"
+  ],
+  "zh": "波爾德丘陵",
+  "region": "Pondry Hills",
+  "stage": 1,
+  "seconds": 136
+ },
+ {
+  "id": "p007",
+  "no": 7,
+  "en": "Cookie",
+  "ja": "クッキー",
+  "directions": "村東北出口前，朝西側找",
+  "gate": [],
+  "zh": "奧薩姆",
+  "region": "Oasum",
+  "stage": 4,
+  "seconds": 1240
+ },
+ {
+  "id": "p008",
+  "no": 8,
+  "en": "Fort",
+  "ja": "キャッスル",
+  "directions": "沙漠南入口內側，水邊靠南",
+  "gate": [],
+  "zh": "庫巴沙漠",
+  "region": "Trese Desert",
+  "stage": 4,
+  "seconds": 1257
+ },
+ {
+  "id": "p009",
+  "no": 9,
+  "en": "Cutlet",
+  "ja": "カツ",
+  "directions": "礦山轉轍場入口旁",
+  "gate": [],
+  "zh": "多凡礦山",
+  "region": "Dovan Mines",
+  "stage": 5,
+  "seconds": 1670
+ },
+ {
+  "id": "p010",
+  "no": 10,
+  "en": "Jiggly",
+  "ja": "プリン",
+  "directions": "從實驗室中央大廳向西，查看鐵籠周圍",
+  "gate": [],
+  "zh": "馬涅爾加研究所",
+  "region": "Manelger's Laboratory",
+  "stage": 5,
+  "seconds": 1799
+ },
+ {
+  "id": "p011",
+  "no": 11,
+  "en": "Peter",
+  "ja": "ピーター",
+  "directions": "進密林後下一區，往中央樹根",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 3,
+  "seconds": 1136
+ },
+ {
+  "id": "p012",
+  "no": 12,
+  "en": "Moo",
+  "ja": "ムー",
+  "directions": "廢坑道打碎擋路岩石，走到底找圍欄",
+  "gate": [
+   "Rock Breaker"
+  ],
+  "zh": "多凡礦山",
+  "region": "Dovan Mines",
+  "stage": 5,
+  "seconds": 1600
+ },
+ {
+  "id": "p013",
+  "no": 13,
+  "en": "Hamish",
+  "ja": "ハム",
+  "directions": "回礦道中助手攔路的地點，查看附近",
+  "gate": [],
+  "zh": "多凡礦山",
+  "region": "Dovan Mines",
+  "stage": 5,
+  "seconds": 1691
+ },
+ {
+  "id": "p014",
+  "no": 14,
+  "en": "Asuka",
+  "ja": "アスカ",
+  "directions": "城西跨過鐵軌，在桶子旁",
+  "gate": [],
+  "zh": "吉歐弗庫萊特",
+  "region": "Geo-Fulkright",
+  "stage": 5,
+  "seconds": 1578
+ },
+ {
+  "id": "p015",
+  "no": 15,
+  "en": "Soda",
+  "ja": "ソーダ",
+  "directions": "廢礦附近找藤蔓，在上方高台",
+  "gate": [
+   "Ivy Climb",
+   "Fly"
+  ],
+  "zh": "波爾德丘陵",
+  "region": "Pondry Hills",
+  "stage": 1,
+  "seconds": 108
+ },
+ {
+  "id": "p016",
+  "no": 16,
+  "en": "Crunchy",
+  "ja": "サクサク",
+  "directions": "有艾路聚落的區域走到北側上層，從瀑布邊往下落到中層平台",
+  "gate": [],
+  "zh": "靜風森林",
+  "region": "Whistill Forest",
+  "stage": 1,
+  "seconds": 323
+ },
+ {
+  "id": "p017",
+  "no": 17,
+  "en": "Furball",
+  "ja": "じゅうたん",
+  "directions": "深處有藤蔓的區域走有寶箱的死路，從末端落到下方岩台",
+  "gate": [],
+  "zh": "波爾德山洞窟",
+  "region": "Mt. Pondry Caves",
+  "stage": 7,
+  "seconds": 2164
+ },
+ {
+  "id": "p018",
+  "no": 18,
+  "en": "Pepper",
+  "ja": "ごましお",
+  "directions": "遺跡末段圓形室，靠通往艾路聚落的小洞",
+  "gate": [],
+  "zh": "札拉姆遺跡",
+  "region": "Ruins of Zalam",
+  "stage": 9,
+  "seconds": 2549
+ },
+ {
+  "id": "p019",
+  "no": 19,
+  "en": "Homer",
+  "ja": "ホメロス",
+  "directions": "礦山升降機附近查看木箱背面",
+  "gate": [],
+  "zh": "多凡礦山",
+  "region": "Dovan Mines",
+  "stage": 5,
+  "seconds": 1632
+ },
+ {
+  "id": "p020",
+  "no": 20,
+  "en": "Cracklin'",
+  "ja": "あられ",
+  "directions": "沙漠東北找可攀藤蔓，上到崖頂",
+  "gate": [
+   "Ivy Climb"
+  ],
+  "zh": "庫巴沙漠",
+  "region": "Trese Desert",
+  "stage": 4,
+  "seconds": 1393
+ },
+ {
+  "id": "p021",
+  "no": 21,
+  "en": "Maggie",
+  "ja": "マギー",
+  "directions": "從自宅北側上樓梯，找大鐘底下",
+  "gate": [],
+  "zh": "基爾德卡蘭",
+  "region": "Gildegaran",
+  "stage": 3,
+  "seconds": 824
+ },
+ {
+  "id": "p022",
+  "no": 22,
+  "en": "Sloppy",
+  "ja": "プゥ",
+  "directions": "通往梅拉露據點途中，查岔道高台",
+  "gate": [],
+  "zh": "奧瓦山谷",
+  "region": "Aowa Valley",
+  "stage": 8,
+  "seconds": 2251
+ },
+ {
+  "id": "p023",
+  "no": 23,
+  "en": "Cosmo",
+  "ja": "コスモス",
+  "directions": "平原西北沿藤蔓登上崖頂",
+  "gate": [
+   "Ivy Climb"
+  ],
+  "zh": "蒙索尼平原",
+  "region": "Monsonne Plains",
+  "stage": 3,
+  "seconds": 1007
+ },
+ {
+  "id": "p024",
+  "no": 24,
+  "en": "Bomba",
+  "ja": "ボム",
+  "directions": "進王立書士隊廳，在室內找",
+  "gate": [],
+  "zh": "王立書士隊廳",
+  "region": "Hall of Scriveners",
+  "stage": 3,
+  "seconds": 906
+ },
+ {
+  "id": "p025",
+  "no": 25,
+  "en": "Mint",
+  "ja": "ミント",
+  "directions": "平原走到西北海岸盡頭",
+  "gate": [],
+  "zh": "蒙索尼平原",
+  "region": "Monsonne Plains",
+  "stage": 3,
+  "seconds": 1041
+ },
+ {
+  "id": "p026",
+  "no": 26,
+  "en": "Oom",
+  "ja": "グレース",
+  "directions": "平原西側有落差的地形，貼崖找",
+  "gate": [],
+  "zh": "蒙索尼平原",
+  "region": "Monsonne Plains",
+  "stage": 3,
+  "seconds": 929
+ },
+ {
+  "id": "p027",
+  "no": 27,
+  "en": "Banderas",
+  "ja": "アントニオ",
+  "directions": "走到沙漠東面，繞進沙瀑後方",
+  "gate": [],
+  "zh": "庫巴沙漠",
+  "region": "Trese Desert",
+  "stage": 4,
+  "seconds": 1273
+ },
+ {
+  "id": "p028",
+  "no": 28,
+  "en": "Schumpfnut",
+  "ja": "メルセデス",
+  "directions": "森林入口往東側樹根搜尋",
+  "gate": [],
+  "zh": "靜風森林",
+  "region": "Whistill Forest",
+  "stage": 1,
+  "seconds": 277
+ },
+ {
+  "id": "p029",
+  "no": 29,
+  "en": "The Man",
+  "ja": "ズムンヌ",
+  "directions": "塞利昂山西區走至西南角",
+  "gate": [],
+  "zh": "塞利昂山",
+  "region": "Mt. Celion",
+  "stage": 9,
+  "seconds": 2449
+ },
+ {
+  "id": "p030",
+  "no": 30,
+  "en": "Lime",
+  "ja": "ライム",
+  "directions": "從岸邊入水，穿過橋下後上崖底的小灘",
+  "gate": [
+   "Swim"
+  ],
+  "zh": "蒙索尼平原",
+  "region": "Monsonne Plains",
+  "stage": 3,
+  "seconds": 1060
+ },
+ {
+  "id": "p031",
+  "no": 31,
+  "en": "Arthur",
+  "ja": "アーサー",
+  "directions": "往丘陵北端瀑布，搜尋落水處周圍",
+  "gate": [],
+  "zh": "波爾德丘陵",
+  "region": "Pondry Hills",
+  "stage": 1,
+  "seconds": 203
+ },
+ {
+  "id": "p032",
+  "no": 32,
+  "en": "Muffin",
+  "ja": "パン",
+  "directions": "山洞深處沿多層藤蔓區上至高台",
+  "gate": [],
+  "zh": "波爾德山洞窟",
+  "region": "Mt. Pondry Caves",
+  "stage": 7,
+  "seconds": 2188
+ },
+ {
+  "id": "p033",
+  "no": 33,
+  "en": "Barbie Q",
+  "ja": "ちゃんこ",
+  "directions": "梅拉露據點水域靠東的小島",
+  "gate": [
+   "Swim"
+  ],
+  "zh": "奧瓦山谷",
+  "region": "Aowa Valley",
+  "stage": 8,
+  "seconds": 2266
+ },
+ {
+  "id": "p034",
+  "no": 34,
+  "en": "Romeo",
+  "ja": "ロメオ",
+  "directions": "庫巴西北往平原的斷崖洞窟內，用潛地穿過障礙",
+  "gate": [
+   "Ground Dive"
+  ],
+  "zh": "斷崖洞窟",
+  "region": "Cliffside Cave",
+  "stage": 4,
+  "seconds": 1536
+ },
+ {
+  "id": "p035",
+  "no": 35,
+  "en": "Bread",
+  "ja": "だいふく",
+  "directions": "黑狼鳥附近的海灘巢穴外，查棕櫚樹旁",
+  "gate": [],
+  "zh": "肉球海灘",
+  "region": "Paupau Beach",
+  "stage": 6,
+  "seconds": 1917
+ },
+ {
+  "id": "p036",
+  "no": 36,
+  "en": "Macaron",
+  "ja": "マカロン",
+  "directions": "平原中心，找可登上的拱岩頂",
+  "gate": [],
+  "zh": "蒙索尼平原",
+  "region": "Monsonne Plains",
+  "stage": 3,
+  "seconds": 974
+ },
+ {
+  "id": "p037",
+  "no": 37,
+  "en": "Tiramisu",
+  "ja": "ティラミス",
+  "directions": "走到科普尼村北側，往屋頂上查看",
+  "gate": [],
+  "zh": "科普尼村",
+  "region": "Koapni Village",
+  "stage": 6,
+  "seconds": 1816
+ },
+ {
+  "id": "p038",
+  "no": 38,
+  "en": "Gothy",
+  "ja": "ゴシック",
+  "directions": "森林深處，禁足地前一區岩石旁",
+  "gate": [],
+  "zh": "靜風森林",
+  "region": "Whistill Forest",
+  "stage": 8,
+  "seconds": 350
+ },
+ {
+  "id": "p039",
+  "no": 39,
+  "en": "Passion",
+  "ja": "パッション",
+  "directions": "進柱列廳，繞到東側石柱後",
+  "gate": [],
+  "zh": "札拉姆遺跡",
+  "region": "Ruins of Zalam",
+  "stage": 9,
+  "seconds": 2526
+ },
+ {
+  "id": "p040",
+  "no": 40,
+  "en": "Kevin",
+  "ja": "タルト",
+  "directions": "山洞深處的分岔區從西口出去，沿藤蔓崖區窄徑走到底",
+  "gate": [],
+  "zh": "波爾德山洞窟",
+  "region": "Mt. Pondry Caves",
+  "stage": 7,
+  "seconds": 2126
+ },
+ {
+  "id": "p041",
+  "no": 41,
+  "en": "Chubs",
+  "ja": "メタボ",
+  "directions": "進獵人公會在大廳找",
+  "gate": [],
+  "zh": "獵人公會",
+  "region": "Hunter's Guild",
+  "stage": 3,
+  "seconds": 883
+ },
+ {
+  "id": "p042",
+  "no": 42,
+  "en": "Minamo",
+  "ja": "ピギー",
+  "directions": "大蛛網區南邊從高地落下一層，沿窄岩階找",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 3,
+  "seconds": 1165
+ },
+ {
+  "id": "p043",
+  "no": 43,
+  "en": "Alfonso",
+  "ja": "ぼたもち",
+  "directions": "肉球海灘外的小島，靠棕櫚樹",
+  "gate": [
+   "Swim"
+  ],
+  "zh": "肉球海灘",
+  "region": "Paupau Beach",
+  "stage": 6,
+  "seconds": 1898
+ },
+ {
+  "id": "p044",
+  "no": 44,
+  "en": "Gomez",
+  "ja": "ゴメス",
+  "directions": "找沙漠可跳過的崖緣，落在對面的高台",
+  "gate": [
+   "Jump"
+  ],
+  "zh": "庫巴沙漠",
+  "region": "Trese Desert",
+  "stage": 4,
+  "seconds": 1318
+ },
+ {
+  "id": "p045",
+  "no": 45,
+  "en": "Edmund",
+  "ja": "エドモンド",
+  "directions": "洞窟口附近的瀑布，跳往對面落腳處",
+  "gate": [
+   "Jump",
+   "Fly"
+  ],
+  "zh": "波爾德丘陵",
+  "region": "Pondry Hills",
+  "stage": 1,
+  "seconds": 170
+ },
+ {
+  "id": "p046",
+  "no": 46,
+  "en": "Vanilla",
+  "ja": "バニラ",
+  "directions": "塞利昂山西區的東北角",
+  "gate": [],
+  "zh": "塞利昂山",
+  "region": "Mt. Celion",
+  "stage": 9,
+  "seconds": 2419
+ },
+ {
+  "id": "p047",
+  "no": 47,
+  "en": "Jackfruit",
+  "ja": "トロピカル",
+  "directions": "靠出口前有計程貓站的區域，往南側找",
+  "gate": [],
+  "zh": "寒冬洞窟",
+  "region": "Wintertide Tunnel",
+  "stage": 2,
+  "seconds": 746
+ },
+ {
+  "id": "p048",
+  "no": 48,
+  "en": "Smoothy",
+  "ja": "スムージー",
+  "directions": "雪原東側曾採雪山草的位置周圍",
+  "gate": [],
+  "zh": "寒冰雪原",
+  "region": "Darj Snowfields",
+  "stage": 2,
+  "seconds": 568
+ },
+ {
+  "id": "p049",
+  "no": 49,
+  "en": "Jam",
+  "ja": "ジャム",
+  "directions": "密林內第二區朝南側落差，查大樹根部",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 3,
+  "seconds": 1984
+ },
+ {
+  "id": "p050",
+  "no": 50,
+  "en": "Deli",
+  "ja": "デリシャス",
+  "directions": "港口沿岸走到燈塔",
+  "gate": [],
+  "zh": "基爾德卡蘭",
+  "region": "Gildegaran",
+  "stage": 3,
+  "seconds": 842
+ },
+ {
+  "id": "p051",
+  "no": 51,
+  "en": "Salt",
+  "ja": "ソルト",
+  "directions": "梅拉露據點前一區，找西側斜坡邊",
+  "gate": [],
+  "zh": "奧瓦山谷",
+  "region": "Aowa Valley",
+  "stage": 8,
+  "seconds": 2212
+ },
+ {
+  "id": "p052",
+  "no": 52,
+  "en": "Mucho",
+  "ja": "ムーチョ",
+  "directions": "從庫巴西北進斷崖洞窟，內側沿藤蔓登高",
+  "gate": [
+   "Ivy Climb"
+  ],
+  "zh": "斷崖洞窟",
+  "region": "Cliffside Cave",
+  "stage": 4,
+  "seconds": 1501
+ },
+ {
+  "id": "p053",
+  "no": 53,
+  "en": "Fede",
+  "ja": "ゼンマイ",
+  "directions": "雷丹村遺跡往東南側死巷",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 7,
+  "seconds": 2066
+ },
+ {
+  "id": "p054",
+  "no": 54,
+  "en": "Akebono",
+  "ja": "アケボノ",
+  "directions": "從雷丹村的計程貓站往東北，沿廢墟轉角找",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 7,
+  "seconds": 2079
+ },
+ {
+  "id": "p055",
+  "no": 55,
+  "en": "Missile",
+  "ja": "ミサイル",
+  "directions": "奧瓦山谷去大樹腳邊，繞到背面",
+  "gate": [],
+  "zh": "奧瓦山谷",
+  "region": "Aowa Valley",
+  "stage": 6,
+  "seconds": 1836
+ },
+ {
+  "id": "p056",
+  "no": 56,
+  "en": "Arlen",
+  "ja": "ジョン",
+  "directions": "在塞利昂山東區，依影片找岩階路線",
+  "gate": [],
+  "zh": "塞利昂山",
+  "region": "Mt. Celion",
+  "stage": 9,
+  "seconds": 2319
+ },
+ {
+  "id": "p057",
+  "no": 57,
+  "en": "Goblin",
+  "ja": "テング",
+  "directions": "進雪原山小屋，在屋內找",
+  "gate": [],
+  "zh": "雪原山小屋",
+  "region": "Darj Mountain Cabins",
+  "stage": 2,
+  "seconds": 602
+ },
+ {
+  "id": "p058",
+  "no": 58,
+  "en": "Pearl",
+  "ja": "パール",
+  "directions": "寒冬洞窟奇怪龍一帶，找北側下層地面",
+  "gate": [],
+  "zh": "寒冬洞窟",
+  "region": "Wintertide Tunnel",
+  "stage": 2,
+  "seconds": 774
+ },
+ {
+  "id": "p059",
+  "no": 59,
+  "en": "Cotton",
+  "ja": "しらたま",
+  "directions": "梅拉露據點深處往西，破岩走進去",
+  "gate": [
+   "Rock Breaker"
+  ],
+  "zh": "奧瓦山谷",
+  "region": "Aowa Valley",
+  "stage": 8,
+  "seconds": 2288
+ },
+ {
+  "id": "p060",
+  "no": 60,
+  "en": "Omega",
+  "ja": "オメガ",
+  "directions": "雪原東南找藤蔓，上崖後沿邊找",
+  "gate": [
+   "Ivy Climb"
+  ],
+  "zh": "寒冰雪原",
+  "region": "Darj Snowfields",
+  "stage": 2,
+  "seconds": 407
+ },
+ {
+  "id": "p061",
+  "no": 61,
+  "en": "River",
+  "ja": "リパー",
+  "directions": "塞利昂山東區以強力破岩打開支路",
+  "gate": [
+   "Mega Breaker"
+  ],
+  "zh": "塞利昂山",
+  "region": "Mt. Celion",
+  "stage": 9,
+  "seconds": 2349
+ },
+ {
+  "id": "p062",
+  "no": 62,
+  "en": "Moore",
+  "ja": "エビス",
+  "directions": "岩窟入口向南，打破擋住路的岩石",
+  "gate": [
+   "Rock Breaker"
+  ],
+  "zh": "庫巴岩窟",
+  "region": "Trese Caves",
+  "stage": 4,
+  "seconds": 1433
+ },
+ {
+  "id": "p063",
+  "no": 63,
+  "en": "Eileen",
+  "ja": "アイリーン",
+  "directions": "密林稀有棲地第二區，沿樹幹藤蔓攀上去",
+  "gate": [
+   "Ivy Climb"
+  ],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 7,
+  "seconds": 2008
+ },
+ {
+  "id": "p064",
+  "no": 64,
+  "en": "Piggins",
+  "ja": "ユキムラ",
+  "directions": "火山南側過熔岩地形後搜尋",
+  "gate": [
+   "Lava Dive"
+  ],
+  "zh": "多凡火山",
+  "region": "Dovan Volcano",
+  "stage": 5,
+  "seconds": 1759
+ },
+ {
+  "id": "p065",
+  "no": 65,
+  "en": "Shamisen",
+  "ja": "シャミセン",
+  "directions": "札拉姆入口計程貓站向東，在廢墟內找",
+  "gate": [],
+  "zh": "札拉姆遺跡",
+  "region": "Ruins of Zalam",
+  "stage": 9,
+  "seconds": 2496
+ },
+ {
+  "id": "p066",
+  "no": 66,
+  "en": "Snake",
+  "ja": "スネーク",
+  "directions": "密林稀有棲地入口，往西北下坡底",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 7,
+  "seconds": 1965
+ },
+ {
+  "id": "p067",
+  "no": 67,
+  "en": "Cobra",
+  "ja": "コブラ",
+  "directions": "騎士修練場北側下水，登上小島",
+  "gate": [
+   "Swim"
+  ],
+  "zh": "波爾德山洞窟",
+  "region": "Mt. Pondry Caves",
+  "stage": 1,
+  "seconds": 235
+ },
+ {
+  "id": "p068",
+  "no": 68,
+  "en": "Shady",
+  "ja": "カット",
+  "directions": "寒冬洞窟四岔路區域往東南",
+  "gate": [],
+  "zh": "寒冬洞窟",
+  "region": "Wintertide Tunnel",
+  "stage": 2,
+  "seconds": 666
+ },
+ {
+  "id": "p069",
+  "no": 69,
+  "en": "Hogworth",
+  "ja": "コテツ",
+  "directions": "雪原湖泊東北、岩階下方",
+  "gate": [],
+  "zh": "寒冰雪原",
+  "region": "Darj Snowfields",
+  "stage": 2,
+  "seconds": 541
+ },
+ {
+  "id": "p070",
+  "no": 70,
+  "en": "Dr. Hamm",
+  "ja": "ドリル",
+  "directions": "下雪原湖，游到西岸",
+  "gate": [
+   "Swim"
+  ],
+  "zh": "寒冰雪原",
+  "region": "Darj Snowfields",
+  "stage": 2,
+  "seconds": 482
+ },
+ {
+  "id": "p071",
+  "no": 71,
+  "en": "Miriam",
+  "ja": "ミディアム",
+  "directions": "山洞試練室西北角，在小水窪之間",
+  "gate": [],
+  "zh": "波爾德山洞窟",
+  "region": "Mt. Pondry Caves",
+  "stage": 7,
+  "seconds": 28
+ },
+ {
+  "id": "p072",
+  "no": 72,
+  "en": "Meatbert",
+  "ja": "ロース",
+  "directions": "阿爾布拉克斯階梯西面，飛到斷橋殘段",
+  "gate": [
+   "Fly"
+  ],
+  "zh": "庫巴沙漠",
+  "region": "Trese Desert",
+  "stage": 5,
+  "seconds": 1373
+ },
+ {
+  "id": "p073",
+  "no": 73,
+  "en": "Terrine",
+  "ja": "テリーヌ",
+  "directions": "密林稀有棲地第二區，進樹根間的通道",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 7,
+  "seconds": 2026
+ },
+ {
+  "id": "p074",
+  "no": 74,
+  "en": "Hooey",
+  "ja": "コムスビ",
+  "directions": "攀巴布達巨樹時沿枝條岔路查看",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 7,
+  "seconds": 2092
+ },
+ {
+  "id": "p075",
+  "no": 75,
+  "en": "Juicy",
+  "ja": "ジューシー",
+  "directions": "在奧薩姆找到雜貨商的帳篷，繞到帳篷後側",
+  "gate": [],
+  "zh": "奧薩姆",
+  "region": "Oasum",
+  "stage": 4,
+  "seconds": 1230
+ },
+ {
+  "id": "p076",
+  "no": 76,
+  "en": "Bony",
+  "ja": "ホネツキ",
+  "directions": "塞利昂山東側跳過裂口，往高台",
+  "gate": [
+   "Jump"
+  ],
+  "zh": "塞利昂山",
+  "region": "Mt. Celion",
+  "stage": 9,
+  "seconds": 2367
+ },
+ {
+  "id": "p077",
+  "no": 77,
+  "en": "Killer",
+  "ja": "シュラ",
+  "directions": "札拉姆西面用潛地通往隔開的小島",
+  "gate": [
+   "Ground Dive"
+  ],
+  "zh": "札拉姆遺跡",
+  "region": "Ruins of Zalam",
+  "stage": 9,
+  "seconds": 2508
+ },
+ {
+  "id": "p078",
+  "no": 78,
+  "en": "Cinnamon",
+  "ja": "シモフリ",
+  "directions": "進雷丹村遺跡，在中央土牆附近找",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 7,
+  "seconds": 2045
+ },
+ {
+  "id": "p079",
+  "no": 79,
+  "en": "Plumpy",
+  "ja": "マンプク",
+  "directions": "寒冬洞窟四岔路走東，打破擋路岩塊",
+  "gate": [
+   "Rock Breaker"
+  ],
+  "zh": "寒冬洞窟",
+  "region": "Wintertide Tunnel",
+  "stage": 2,
+  "seconds": 718
+ },
+ {
+  "id": "p080",
+  "no": 80,
+  "en": "Fido",
+  "ja": "コロ",
+  "directions": "秘湯往南側池邊找",
+  "gate": [],
+  "zh": "寒冰秘湯",
+  "region": "Darj Rock Baths",
+  "stage": 2,
+  "seconds": 616
+ },
+ {
+  "id": "p081",
+  "no": 81,
+  "en": "Justice",
+  "ja": "ジャスティス",
+  "directions": "平原最東的崖頂，由上方飛落",
+  "gate": [
+   "Fly"
+  ],
+  "zh": "蒙索尼平原",
+  "region": "Monsonne Plains",
+  "stage": 5,
+  "seconds": 991
+ },
+ {
+  "id": "p082",
+  "no": 82,
+  "en": "Loki",
+  "ja": "ロキ",
+  "directions": "從火山進實驗室後，在第一區的木桶旁",
+  "gate": [],
+  "zh": "馬涅爾加研究所",
+  "region": "Manelger's Laboratory",
+  "stage": 5,
+  "seconds": 1785
+ },
+ {
+  "id": "p083",
+  "no": 83,
+  "en": "Merry",
+  "ja": "メアリー",
+  "directions": "進大蛛網區，沿大網北邊走",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 3,
+  "seconds": 1198
+ },
+ {
+  "id": "p084",
+  "no": 84,
+  "en": "Francis",
+  "ja": "ゴエモン",
+  "directions": "庫巴岩窟深處泥地邊緣",
+  "gate": [],
+  "zh": "庫巴岩窟",
+  "region": "Trese Caves",
+  "stage": 4,
+  "seconds": 1458
+ },
+ {
+  "id": "p085",
+  "no": 85,
+  "en": "Rush",
+  "ja": "ラッシュ",
+  "directions": "塞利昂山西側走潛地通道，出洞後找小島",
+  "gate": [
+   "Ground Dive"
+  ],
+  "zh": "塞利昂山",
+  "region": "Mt. Celion",
+  "stage": 9,
+  "seconds": 2472
+ },
+ {
+  "id": "p086",
+  "no": 86,
+  "en": "Vivian",
+  "ja": "ビビット",
+  "directions": "從寒冬洞窟入口往東北貼牆",
+  "gate": [],
+  "zh": "寒冬洞窟",
+  "region": "Wintertide Tunnel",
+  "stage": 2,
+  "seconds": 640
+ },
+ {
+  "id": "p087",
+  "no": 87,
+  "en": "Juliet",
+  "ja": "ジュリエット",
+  "directions": "密林稀有棲地入口，沿狹路到高台",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 7,
+  "seconds": 1941
+ },
+ {
+  "id": "p088",
+  "no": 88,
+  "en": "Drift",
+  "ja": "ドリフト",
+  "directions": "雪原入口往西北，搜崖腳",
+  "gate": [],
+  "zh": "寒冰雪原",
+  "region": "Darj Snowfields",
+  "stage": 2,
+  "seconds": 385
+ },
+ {
+  "id": "p089",
+  "no": 89,
+  "en": "Éclair",
+  "ja": "エクレア",
+  "directions": "由沙漠西面高處的流沙落下，落在洞內高台",
+  "gate": [],
+  "zh": "流沙地下洞窟",
+  "region": "Quicksand Cave",
+  "stage": 4,
+  "seconds": 1475
+ },
+ {
+  "id": "p090",
+  "no": 90,
+  "en": "Rock",
+  "ja": "ロック",
+  "directions": "塞利昂山東區北側，用強力破岩打開岩穴",
+  "gate": [
+   "Mega Breaker"
+  ],
+  "zh": "塞利昂山",
+  "region": "Mt. Celion",
+  "stage": 9,
+  "seconds": 2401
+ },
+ {
+  "id": "p091",
+  "no": 91,
+  "en": "Loin",
+  "ja": "モモ",
+  "directions": "村落復興後，去東側房子旁",
+  "gate": [],
+  "zh": "阿爾布拉克斯",
+  "region": "Albarax",
+  "stage": 4,
+  "seconds": 1556
+ },
+ {
+  "id": "p092",
+  "no": 92,
+  "en": "Watermelon",
+  "ja": "スイカ",
+  "directions": "海灘東端沿沙地找",
+  "gate": [],
+  "zh": "肉球海灘",
+  "region": "Paupau Beach",
+  "stage": 6,
+  "seconds": 1860
+ },
+ {
+  "id": "p093",
+  "no": 93,
+  "en": "Mary",
+  "ja": "メリー",
+  "directions": "密林入口附近，走北邊死路到底",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 3,
+  "seconds": 1120
+ },
+ {
+  "id": "p094",
+  "no": 94,
+  "en": "Valkyrie",
+  "ja": "ワルキューレ",
+  "directions": "密林大蛛網區，往網西側搜尋",
+  "gate": [],
+  "zh": "巴布達密林",
+  "region": "Babda Rainforest",
+  "stage": 3,
+  "seconds": 1214
+ },
+ {
+  "id": "p095",
+  "no": 95,
+  "en": "Cerberus",
+  "ja": "ケルベロス",
+  "directions": "森林艾路聚落區，找東北側岩壁",
+  "gate": [],
+  "zh": "靜風森林",
+  "region": "Whistill Forest",
+  "stage": 1,
+  "seconds": 290
+ },
+ {
+  "id": "p096",
+  "no": 96,
+  "en": "Pie",
+  "ja": "アフロ",
+  "directions": "公會城港口上停泊的船找",
+  "gate": [],
+  "zh": "基爾德卡蘭",
+  "region": "Gildegaran",
+  "stage": 3,
+  "seconds": 869
+ },
+ {
+  "id": "p097",
+  "no": 97,
+  "en": "Final Boss",
+  "ja": "ラスボス",
+  "directions": "火山入口西南，在熔岩中的小島",
+  "gate": [
+   "Lava Dive"
+  ],
+  "zh": "多凡火山",
+  "region": "Dovan Volcano",
+  "stage": 5,
+  "seconds": 1733
+ },
+ {
+  "id": "p098",
+  "no": 98,
+  "en": "Goober",
+  "ja": "ゆたんぽ",
+  "directions": "由山道入口向東，查彎道凹處",
+  "gate": [],
+  "zh": "常青山道",
+  "region": "Perennial Pass",
+  "stage": 2,
+  "seconds": 798
+ },
+ {
+  "id": "p099",
+  "no": 99,
+  "en": "Pokke",
+  "ja": "ポッケ",
+  "directions": "下雪原湖游向西側，進湖邊洞穴",
+  "gate": [
+   "Swim"
+  ],
+  "zh": "寒冰雪原",
+  "region": "Darj Snowfields",
+  "stage": 2,
+  "seconds": 443
+ },
+ {
+  "id": "p100",
+  "no": 100,
+  "en": "Honeycomb",
+  "ja": "ハニー",
+  "directions": "平原中央大樹，打碎堵住樹根的岩石",
+  "gate": [
+   "Rock Breaker"
+  ],
+  "zh": "蒙索尼平原",
+  "region": "Monsonne Plains",
+  "stage": 3,
+  "seconds": 947
+ }
+]
