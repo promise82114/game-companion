@@ -1,0 +1,226 @@
+import data from './catalog.js';
+import {achievements,candidates,eligibility,goal,mapMinutes,planned,progress,rankItem,settings,totals,validCustomMaps,weekStreak} from './model.js';
+
+export const titles={home:'首頁',roadmap:'時程 Roadmap',trophies:'PS5 獎盃',planner:'92 成就規劃器',maps:'地圖與賽前速查',weekly:'每週、等級與收藏',custom:'約團與自訂房',missions:'任務與技巧',sources:'來源與設定'};
+export const h = value => String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+export const selected = (a,b) => a===b?' selected':'';
+export const checked = value => value?' checked':'';
+export const chip = (text,kind='') => '<span class="chip '+kind+'">'+h(text)+'</span>';
+export const name = item => h(item.nameZh)+'<small lang="en">'+h(item.nameEn)+'</small>';
+export const button = (text,action,id='',classes='') => '<button type="button" class="'+classes+'" data-action="'+action+'" data-id="'+h(id)+'">'+h(text)+'</button>';
+export const link = (route,text,id='') => '<a href="#'+route+(id?'/'+encodeURIComponent(id):'')+'">'+h(text)+'</a>';
+export const title = (route,lead) => '<header class="page-head"><h1>'+h(titles[route])+'</h1><p class="lead">'+h(lead)+'</p></header>';
+export const labels = Object.fromEntries(data.sources.map(source=>[source.id,source]));
+export const external = (source,text=source.id) => '<a href="'+h(source.url)+'" target="_blank" rel="noopener noreferrer">'+h(text)+'</a>';
+export const refs = ids => '<div class="sources">'+ids.map(id=>external(labels[id])).join('')+'</div>';
+export const check = (label,group,id,value) => '<label class="check"><input type="checkbox" data-check="'+group+'" data-id="'+h(id)+'"'+checked(value)+'><span>'+label+'</span></label>';
+export const num = (label,field,value,min,max,required=false) => '<label>'+h(label)+'<input name="'+field+'" type="number" min="'+min+'" max="'+max+'" value="'+h(value)+'"'+(required?' required':'')+'></label>';
+export const textField = (label,field,value='',max=160,required=false) => '<label>'+h(label)+'<input name="'+field+'" value="'+h(value)+'" maxlength="'+max+'"'+(required?' required':'')+'></label>';
+export const stat = (label,value,note='',bar) => '<div class="stat"><span>'+h(label)+'</span><strong>'+h(value)+'</strong>'+(note?'<small>'+h(note)+'</small>':'')+(bar?'<progress aria-label="'+h(label)+'" value="'+bar[0]+'" max="'+bar[1]+'"></progress>':'')+'</div>';
+export const dateText = value => new Intl.DateTimeFormat('zh-TW',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Taipei'}).format(new Date(value));
+const scope = {round:'單回合',match:'單場或條件窗口',cumulative:'累計',week:'週期',mission:'任務'};
+const grade = {'金':'gold','銀':'silver','銅':'bronze'};
+const trophyById = new Map(data.trophies.map(item=>[item.id,item]));
+const mapById = new Map(data.maps.map(map=>[map.id,map]));
+const format = value => value<60?Math.ceil(value)+' 分鐘':(value/60).toFixed(1)+' 小時';
+const match = (query,...values) => {
+  const simplify = value=>String(value??'').normalize('NFKD').toLocaleLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{Letter}\p{Number}]/gu,'');
+  const haystack = values.map(simplify).join(' ');
+  return query.trim().split(/\s+/u).every(token=>haystack.includes(simplify(token)));
+};
+const found = (item,query) => match(query,item.id,item.nameEn,item.nameZh,item.category,item.requirementZh,mapById.get(item.mapId)?.nameZh,mapById.get(item.mapId)?.nameEn);
+const visible = (value,status) => status==='all'||(status==='done'?Boolean(value):!value);
+const options = (items,current) => items.map(([value,text])=>'<option value="'+h(value)+'"'+selected(value,current)+'>'+h(text)+'</option>').join('');
+export const selectField = (label,field,items,current) => '<label>'+h(label)+'<select name="'+field+'">'+options(items,current)+'</select></label>';
+const viewSelect = (label,field,items,current) => '<label>'+h(label)+'<select data-view="'+field+'">'+options(items,current)+'</select></label>';
+const search = (value,text='搜尋名稱或條件') => '<label>'+h(text)+'<input type="search" data-view="query" value="'+h(value)+'" autocomplete="off"></label>';
+const statusSelect = value => viewSelect('取得狀態','status',[['open','尚未取得'],['all','全部'],['done','已取得']],value);
+const clear = () => button('清除搜尋與篩選','clear');
+const empty = view => '<div class="panel"><p>目前沒有符合條件的項目。</p>'+(view.status==='open'?button('查看已取得','show-done'):'')+' '+clear()+'</div>';
+function grouped(list,key,render){
+  const groups = new Map();
+  for(const item of list){
+    const group=key(item);
+    if(!groups.has(group)) groups.set(group,[]);
+    groups.get(group).push(item);
+  }
+  return [...groups].map(([group,items])=>'<section class="section-list"><h2>'+h(group)+'</h2><div class="list">'+items.map(render).join('')+'</div></section>').join('');
+}
+const targetBanner = (route,target) => target?'<p class="warning">目前以連結定位指定項目。 '+link(route,'查看完整清單')+'</p>':'';
+const sectionLink = (a,text) => link('planner',text,a.id);
+
+export function home(state){
+  const t=totals(state),w=weekStreak(state),maps=validCustomMaps(state).size,profile=settings(state);
+  const savedStage=data.stages.find(stage=>stage.id===state.settings.reading);
+  const next=data.stages.find(stage=>!state.steps[stage.id]);
+  const focus=next||data.stages.at(-1);
+  const emblem=document.querySelector('.brand svg')?.outerHTML||'';
+  const cards=[['roadmap','現在要玩什麼','先看 '+focus.title+'，或續讀上次的位置。',focus.id],
+    ['maps','選下一張地圖','用投票比較找出這場能補的成就。'],
+    ['planner','打開 92 規劃器','核對已取得、可計入及可替換項目。']];
+  return '<header class="hero"><div><h1>猛獸派對 PS5 全獎盃攻略</h1><p class="lead">從第一次上線到 PSN 28/28。先記下每週倒數並確認能約到的同伴，再把地圖、等級和好友場一起累積。</p></div><div class="hero-mark" aria-hidden="true">'+emblem+'</div></header>'+
+    '<section class="metrics" aria-label="個人進度">'+
+    stat('PSN 實得',t.earned+' / 28','4 金、11 銀、13 銅',[t.earned,28])+
+    stat('可計入的成就',t.acquiredEligible+' / 92','差 '+Math.max(0,goal-t.acquiredEligible)+' 項 · 已得待核 '+t.acquiredUnknown,[t.acquiredEligible,92])+
+    stat('遊戲內手抄進度',profile.gameCount===null?'尚未填寫':profile.gameCount+' / 92',profile.gameTotal===null?'以 Platinum Animal 實際顯示為準':'遊戲內清單總量 '+profile.gameTotal)+
+    stat('連續週任務',Math.min(w.streak,3)+' / 3','最佳 '+w.best+' 週',[Math.min(w.streak,3),3])+
+    stat('動物等級',(state.settings.level??'—')+' / 100','和每週與地圖並行',[state.settings.level??0,100])+
+    stat('自訂房有效地圖',maps+' / 20',profile.teammates>=6?'可安排 7 人結算':'已約 '+profile.teammates+' 名同伴，結算需 7+ 真人',[Math.min(maps,20),20])+
+    '</section><section><h2>接著去哪裡</h2><div class="actions-grid">'+cards.map(([route,label,detail,id])=>
+      '<a class="action-card" href="#'+route+(id?'/'+id:'')+'"><strong>'+label+' →</strong><span>'+h(detail)+'</span></a>').join('')+
+    '</div></section><section class="panel">'+(profile.goalMode==='casual'?
+      '<h2>享受遊戲</h2><p>目前 PSN 實得 '+t.earned+' 座，還有 '+(28-t.earned)+' 座留待之後。進度照常累積，今天可只挑想玩的模式。</p><div class="controls">'+
+      link('trophies','查看尚未取得的獎盃')+link('sources','調整遊玩目標')+'</div>':
+      '<h2>'+h(focus.title)+'</h2><p>'+h(focus.actions)+'</p><div class="controls">'+
+      link('roadmap',next?'前往下一步':'回顧畢業核對',focus.id)+(savedStage?link('roadmap','繼續閱讀：'+savedStage.title,savedStage.id):'')+'</div>')+'</section>';
+}
+
+export function roadmap(state,view){
+  return title('roadmap','至少跨三個連續週期，未必滿 21 天。先花 2–3 小時感受配對，並評估能否湊齊 7–8 名真人。固定隊友約 60–100 小時，單排約 100–150 小時以上，均為規劃估計。')+
+    '<nav class="controls" aria-label="階段捷徑">'+data.stages.map(stage=>link('roadmap',stage.title,stage.id)).join('')+'</nav><div class="list">'+
+    data.stages.map(stage=>'<details class="stage" id="'+stage.id+'" data-stage="'+stage.id+'"'+
+      ((!state.steps[stage.id]||view.target===stage.id)&&!view.closedStages.has(stage.id)||view.openStages.has(stage.id)?' open':'')+
+      '><summary>'+h(stage.title)+' · '+h(stage.time)+(state.steps[stage.id]?'<label class="inline step-complete"><input type="checkbox" data-check="steps" data-id="'+stage.id+'" checked aria-label="'+h(stage.title)+' 已完成">已完成</label>':'')+'</summary><div class="stage-body"><p>'+h(stage.actions)+'</p><p class="warning">'+h(stage.warnings)+'</p>'+
+      '<div class="controls">'+link(stage.route,titles[stage.route])+button('記為續讀位置','bookmark',stage.id)+'</div>'+
+      '<div class="sources">'+stage.trophyIds.map(id=>link('trophies',trophyById.get(id).nameZh,id)).join('')+
+      stage.achievementIds.map(id=>sectionLink(achievements.get(id),achievements.get(id).nameZh)).join('')+'</div>'+
+      refs(stage.sourceIds)+(state.steps[stage.id]?'':check('我已完成此階段','steps',stage.id,false))+'</div></details>').join('')+'</div>';
+}
+
+export function trophies(state,view){
+  const list=data.trophies.filter(item=>view.target?view.target===item.id:
+    visible(state.trophies[item.id],view.status)&&found(item,view.query)&&(!view.category||item.category===view.category));
+  return title('trophies','共 28 座（4 金、11 銀、13 銅）。Platinum Animal 是金盃；各盃請在 PSN 實際解鎖後勾選。耗時均為估計，中文小標為本站參考譯名。')+
+    '<div class="metrics">'+stat('PSN 實得',totals(state).earned+' / 28')+'</div>'+targetBanner('trophies',view.target)+
+    '<div class="toolbar">'+search(view.query)+statusSelect(view.status)+viewSelect('分類','category',[['','全部'],...[...new Set(data.trophies.map(item=>item.category))].map(text=>[text,text])],view.category)+clear()+'</div>'+
+    (list.length?grouped(list,item=>item.category,item=>'<article class="record" id="'+item.id+'"><div class="item-head"><h3>'+
+      check(name(item),'trophies',item.id,state.trophies[item.id])+'</h3><div class="chips">'+chip(item.grade+'盃',grade[item.grade])+'</div></div>'+
+      '<p>'+h(item.requirementZh)+'</p><p class="instruction-text">'+h(item.methodZh)+'</p><p class="meta">估計 '+h(item.estimatedRange)+'</p>'+
+      '<div class="controls">'+sectionLink(achievements.get(item.achievementId),'核對遊戲內成就')+'</div>'+refs(item.sourceIds)+'</article>'):empty(view));
+}
+
+export function achievementCard(state,item,{planner=false,compact=false}={}){
+  const row=progress(state,item.id),isPlanned=planned(state,item),elig=eligibility(state,item.id);
+  const isMapWin = item.mapId&&item.target;
+  const estimate = isMapWin ? ((row.counter??0)===item.target?'已登錄 5 勝，請核對解鎖':'剩餘約 '+format(mapMinutes(state,item))+'（含等到此圖）') : item.estimatedRange;
+  return '<article class="record" id="'+item.id+'"><div class="item-head"><h3>'+check(name(item),'achievements',item.id,row.obtained)+
+    '</h3><div class="chips">'+(item.excludedFromTarget?chip('總結 · 不列入 92'):item.trophyId?chip('全獎盃必做'):chip(isPlanned?'已列計畫':'候補'))+
+    (item.excludedFromTarget?'':chip({yes:'PS5 已核可計入',no:'PS5 不計入',unknown:'PS5 計數待核'}[elig],elig==='yes'?'yes':''))+'</div></div>'+
+    '<p>'+h(item.requirementZh)+'</p>'+(item.methodZh?'<p class="instruction-text">'+h(item.methodZh)+'</p>':'')+
+    '<div class="chips">'+chip(item.modeConstraint)+chip(scope[item.scope])+(item.urgent?chip('留意時間窗口'):'')+(item.updateId!=='base'?chip('更新 '+item.updateId):'')+
+    (row.blocked?chip('障礙：'+row.blocked):'')+'</div>'+
+    (estimate?'<p class="meta">'+h(isMapWin?estimate:'估計 '+estimate)+'</p>':'')+
+    (planner?'<p class="meta">'+h(item.verification)+' · '+h(item.recommendedReason)+(row.verifiedAt?' · '+h(row.version)+' · '+h(dateText(row.verifiedAt)):'')+
+      (row.eligible&&row.eligible!=='unknown'&&elig==='unknown'?' · 版本已變更，須重新核對':'')+'</p>':'')+
+    '<div class="controls">'+(item.target?'<label class="inline">'+(isMapWin?'整場勝數':'計數')+' <input type="number" min="0" max="'+item.target+'" value="'+(row.counter??0)+'" data-counter="'+item.id+'"> / '+item.target+'</label>':'')+
+    (!item.excludedFromTarget?button('核對計入／障礙','eligibility',item.id):'')+
+    (planner&&!item.trophyId&&!row.obtained&&elig!=='no'?button(isPlanned?'移回候補':'列入計畫','plan',item.id):'')+
+    (compact?sectionLink(item,'開啟規劃器'):'')+(item.mapId&&planner?link('maps','查看地圖',item.mapId):'')+
+    (item.trophyId?link('trophies','對應 PSN 獎盃',item.trophyId):'')+'</div>'+refs(item.sourceIds)+'</article>';
+}
+function planTotals(state,plan){
+  const t=totals(state,plan);
+  return '<div class="metrics">'+stat('已得且可計入',t.acquiredEligible+' / 92','差 '+Math.max(0,goal-t.acquiredEligible)+' 項')+
+    stat('已得待核',t.acquiredUnknown,'已得但不計入 '+t.excluded)+stat('確定預計',t.projected+' / 92','尚缺 '+Math.max(0,goal-t.projected)+' 項確定')+
+    stat('預計待核',t.projectedUnknown,'含待核合計 '+(t.projected+t.projectedUnknown))+
+    stat('剩餘候補',t.reserves,'可考慮替換的未取得項目')+stat('PSN 必做尚缺',t.hardRemaining,'已標障礙 '+t.blocked)+'</div>'+
+    (t.projected+t.projectedUnknown<goal?'<p class="warning">方案即使加上待核項目仍少 '+(goal-t.projected-t.projectedUnknown)+' 項。請加入候補或預覽新推薦。</p>':'')+
+    (t.acquiredEligible>=goal?'<p class="warning">已核的成就達到 92 項。請回遊戲與 PSN 檢查 Platinum Animal 金盃。</p>':'');
+}
+export function planner(state,view){
+  const subset = [...candidates].filter(item=>{
+    const row=progress(state,item.id);
+    return visible(row.obtained,view.status)&&found(item,view.query)&&
+      (!view.category||view.category===item.category)&&(!view.planFilter||({
+        hard:Boolean(item.trophyId), planned:planned(state,item), reserve:!planned(state,item)&&!row.obtained,
+        unknown:eligibility(state,item.id)==='unknown', blocked:Boolean(row.blocked)
+      })[view.planFilter]);
+  }).sort((a,b)=>rankItem(state,a)-rankItem(state,b));
+  const target=achievements.get(view.target);
+  const counts=totals(state);
+  const overviewOpen=view.overviewOpen??!matchMedia('(max-width:720px)').matches;
+  return title('planner','候選 115 項含 27 項全獎盃必做。跨平台的本體與更新都先列為 PS5 待核；總結成就另外記錄。譯名為本站參考。')+
+    '<details class="overview" id="planner-overview"'+(overviewOpen?' open':'')+'><summary>進度 '+counts.acquiredEligible+' / 92 · 計畫含待核 '+(counts.projected+counts.projectedUnknown)+'</summary>'+planTotals(state)+'</details>'+
+    (settings(state).gameTotal!==null&&![115,116].includes(settings(state).gameTotal)?'<p class="warning">你填寫的遊戲清單總量和候選庫不同。請依該版本逐項核對。</p>':'')+
+    '<div class="controls">'+button('預覽動態推薦','recommend','','primary')+button('批次核對 PS5 計入','batch')+
+    link('sources','設定場長、同伴與遊戲進度')+link('planner','總結成就', 'a-platinum-animal')+'</div>'+
+    targetBanner('planner',target?.id)+
+    '<div class="toolbar">'+search(view.query)+statusSelect(view.status)+
+    viewSelect('分類','category',[['','全部'],...[...new Set(candidates.map(item=>item.category))].map(text=>[text,text])],view.category)+
+    viewSelect('計畫與查漏','planFilter',[['','全部'],['hard','必做 27 項'],['planned','已列計畫'],['reserve','候補'],['unknown','計入待核'],['blocked','有障礙']],view.planFilter)+clear()+'</div>'+
+    (target?achievementCard(state,target,{planner:true}):subset.length?'<p class="meta">顯示 '+subset.length+' 項，依個人估時與可控性排序。</p><div class="list">'+
+    subset.map(item=>achievementCard(state,item,{planner:true})).join('')+'</div>':empty(view));
+}
+
+export function recommendationPreview(state,plan){
+  const additions=candidates.filter(item=>!item.trophyId&&plan.has(item.id)&&!progress(state,item.id).obtained&&!planned(state,item));
+  const removals=candidates.filter(item=>!item.trophyId&&!plan.has(item.id)&&!progress(state,item.id).obtained&&planned(state,item));
+  const display=items=>items.map(item=>item.nameZh).join('、')||'無';
+  return '<p>以剩勝、遇圖比例、估時、同伴與計入核對排序。套用會更新候補計畫，取得紀錄原樣保留。可在清單手動替換。</p>'+planTotals(state,plan)+
+    '<p><strong>加入 '+additions.length+' 項</strong> '+h(display(additions))+'</p><p><strong>移出 '+removals.length+' 項</strong> '+h(display(removals))+'</p>'+
+    button('套用推薦','apply-plan','','primary');
+}
+
+function availableMapItems(state,map){
+  return map.achievementIds.map(id=>achievements.get(id)).filter(item=>!progress(state,item.id).obtained);
+}
+export function mapView(state,view){
+  const active=mapById.get(view.target);
+  const items=data.maps.filter(map=>match(view.query,map.nameEn,map.nameZh,map.id)&&(!view.category||map.mode===view.category));
+  const choices=[['','未選地圖'],...data.maps.map(map=>[map.id,map.nameZh+' / '+map.nameEn])];
+  const vote='<section class="panel"><h2>投票比較</h2><p>選入畫面顯示的最多三張圖。依剩餘可做的特殊項、當場能推進的五勝及時間窗排列。</p>'+
+    '<div class="form-grid">'+view.vote.map((value,i)=>viewSelect('選項 '+(i+1),'vote'+i,choices,value)).join('')+'</div>'+voteResults(state,view)+'</section>';
+  if(!active) return title('maps','19 張 Classic 參考地圖。五勝以整場為單位。現版地圖池與分組請以遊戲畫面為準，譯名為本站參考。')+
+    '<div class="toolbar">'+search(view.query,'搜尋地圖')+viewSelect('模式','category',[['','全部'],['生存賽','生存賽'],['得分賽','得分賽']],view.category)+clear()+'</div>'+vote+
+    (items.length?grouped(items,map=>map.mode,map=>{
+      const open=availableMapItems(state,map);
+      const win=progress(state,map.achievementIds[0]).counter||0;
+      return '<article class="record"><h3>'+link('maps',map.nameZh,map.id)+'<small lang="en">'+h(map.nameEn)+'</small></h3><p class="meta">Classic '+win+' / 5 勝 · '+open.filter(item=>!item.target).length+' 個特殊條件待取得</p></article>';
+    }):empty(view));
+  const all = active.achievementIds.map(id=>achievements.get(id));
+  const list=all.filter(item=>visible(progress(state,item.id).obtained,view.status)&&found(item,view.query)).sort((a,b)=>Number(b.urgent)-Number(a.urgent));
+  return title('maps','先看回合或開場時間窗，賽後再核對成就結果。五勝為快速對戰 Classic 的整場勝利。')+
+    '<div class="toolbar">'+link('maps','← 所有地圖')+viewSelect('快速切圖','map',choices,active.id)+'</div>'+
+    '<section class="panel"><h2>'+name(active)+'</h2><p>'+h(active.mode)+' · Classic 整場勝數 '+(progress(state,active.achievementIds[0]).counter||0)+' / 5</p>'+
+    '<div class="controls">'+button('設定此圖遇到率與勝率','map-rates',active.id)+link('trophies','快速對戰十勝','t-10-quick-match-wins')+
+    link('trophies','五連勝','t-hot-shot')+(active.mode==='生存賽'?link('trophies','生存賽三回合','t-piece-of-cake')+' '+link('trophies','生存賽九回合','t-match-point'):'')+'</div>'+
+    (active.id==='gator-valley'?'<p class="warning">不落水與在水中取勝分開嘗試。</p>':'')+'</section>'+
+    '<div class="toolbar">'+search(view.query,'搜尋本圖成就')+statusSelect(view.status)+clear()+'</div>'+
+    (list.length?'<div class="list">'+list.map(item=>achievementCard(state,item,{compact:true})).join('')+'</div>':empty(view))+vote;
+}
+function voteResults(state,view){
+  const chosen=[...new Set(view.vote.filter(id=>mapById.has(id)))];
+  const eligible=chosen.map(id=>{
+    const map=mapById.get(id),open=availableMapItems(state,map);
+    const special=open.filter(item=>!item.target&&!progress(state,item.id).blocked);
+    const win=open.find(item=>item.target&&(progress(state,item.id).counter||0)<5);
+    const urgent=special.filter(item=>item.urgent).length;
+    return {map,special,win,urgent,score:special.length*2+Boolean(win)+urgent/10};
+  }).sort((a,b)=>b.score-a.score);
+  return eligible.length?'<ol>'+eligible.map(({map,special,win,urgent})=>'<li>'+link('maps',map.nameZh,map.id)+' · 特殊 '+special.length+' 項'+(urgent?'（'+urgent+' 項含時間窗）':'')+(win?' · 可推進五勝':'')+'</li>').join('')+'</ol>':'';
+}
+
+export function missions(state,view){
+  const categories=['實驗室','黑帆','荒島求生','卡丁車','太空危機','工廠危機'];
+  const list=candidates.filter(item=>categories.includes(item.category)&&visible(progress(state,item.id).obtained,view.status)&&found(item,view.query));
+  return title('missions','實驗室第一輪通關、找畫像與石碑，第二輪再挑戰三星。黑帆和荒島先熟悉流程，以現版結算星級為準。危機模式先讀角色目標，房型與計入方式待核。')+
+    '<p class="warning">黑帆雙人 Beast 通關後，請分別核對 Beast 與 Hard 或 Beast 兩個成就。卡丁車漂移以成功加速計次。</p>'+
+    '<div class="toolbar">'+search(view.query)+statusSelect(view.status)+clear()+'</div>'+
+    (list.length?grouped(list,item=>item.category,item=>achievementCard(state,item,{compact:true})):empty(view));
+}
+export function sources(state){
+  const p=settings(state);
+  return title('sources','資料版本 '+data.dataVersion+'。PS5 獎盃清單已交叉核對，遊戲內成就及計數仍需要按實際版本核對。')+
+    '<section class="panel"><h2>版本與規劃參數</h2><form data-form="profile"><div class="form-grid">'+
+    textField('PS5 遊戲版本','version',p.version,80)+num('遊戲內 Platinum Animal 計數','gameCount',p.gameCount,0,10000)+
+    num('遊戲內清單總量','gameTotal',p.gameTotal,0,10000)+num('含排隊的單場分鐘','minutes',p.minutes,1,120,true)+
+    num('整體勝率（%）','winRate',p.winRate,1,100,true)+num('已約到的同伴（不含自己）','teammates',p.teammates,0,7,true)+
+    selectField('遊玩目標','goalMode',[['all','PS5 全獎盃'],['casual','享受遊戲']],p.goalMode)+
+    '</div><div class="controls"><button class="primary">儲存設定</button></div></form>'+
+    '<p class="meta">初始均以 10 分鐘、50% 勝率及 19 圖均勻遭遇作情境估計。可在地圖覆寫實測比率。各估時有重疊。</p></section>'+
+    '<section class="panel"><h2>待查範圍</h2><ul><li>PS5 遊戲內清單、追加可計入的範圍與跳盃同步。Xbox 有含追加的 92 項案例，PlayStation 危機模式預告只證明模式存在。</li>'+
+    '<li>自訂地圖及變體、房間設定與 AI 計數、觀戰擊暈跨場計數、拍照杯房型及人數。舊 Xbox 紀錄的 9 生存＋9 得分＋2 街機只能當找圖線索。</li>'+
+    '<li>現版週重置時間、週任務總數、三星精確門檻與 XP 曲線。請照遊戲倒數與結算抄錄。</li>'+
+    '<li>遊戲內官方繁中獎盃、地圖與成就名稱尚未逐項核實。本站以參考中文加原文顯示。</li></ul></section>'+
+    '<section><h2>資料與外部攻略</h2><div class="list">'+data.sources.map(source=>'<article class="record"><h3>'+external(source,source.id+' · '+source.kind)+'</h3><p>'+h(source.note)+'</p></article>').join('')+'</div></section>';
+}

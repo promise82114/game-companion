@@ -1,0 +1,36 @@
+# 猛獸派對｜Party Animals
+
+PS5 全獎盃手帳。涵蓋 10 階段時程、28 座 PSN 獎盃（4 金、11 銀、13 銅）、115 個候選成就、19 張 Classic 地圖與 66 項地圖成就。Platinum Animal 是金盃，另外作為遊戲內總結成就記錄。
+
+- **規劃器**保留 27 項全獎盃必做條件，按個人遭遇率、勝率、計數、協作與查證狀態推薦。可以先看整份替換差異，再套用或逐項調整。
+- **賽前查圖**可比較最多三張圖，各圖顯示時間窗、特殊條件、五勝及相關獎盃。
+- **養成與約團**記錄實際週期、任務、等級、收藏、XP 樣本與私房結算。有效私房進度以地圖 ID 去重。
+- **本機資料**由獨立 IndexedDB 保存，同一瀏覽器的分頁透過 BroadcastChannel 更新。跨裝置用手動 JSON。匯入須驗證、封存雙方原文、選擇差異、下載備份及確認，最後以交易檢查原進度有無改變。相同項目的後續修改會阻止舊撤銷。
+
+## 本機啟動
+
+在 repo 根目錄使用 Node.js 24。
+
+```powershell
+node scripts/verify.mjs
+node scripts/build.mjs
+node scripts/verify-site.mjs
+node server.mjs
+```
+
+開啟 [本機猛獸派對攻略](http://127.0.0.1:4190/game-companion/games/party-animals/)。深連結範例為 `#roadmap/R06`、`#maps/ichiban` 及 `#planner/a-ichiban-sayonara`。若本機 loopback 受限，設 `TEST_FROM_ARTIFACT=1` 可在隔離瀏覽器對相同 Pages 路徑完成建置產物驗證。
+
+```powershell
+node games/party-animals/verify.mjs
+node scripts/verify-party-animals-browser.mjs
+```
+
+瀏覽器驗證沿用根 README 的 Edge 與 Playwright 設定。規格更新後執行 `node games/party-animals/prepare-data.mjs` 重產 `dist/catalog.js`，保留原有 ID。線上發布可沿既有 Pages GitHub Actions，正式部署待使用者授權。
+
+## 檔案與資料來源
+
+- `module.json` 定義目錄入口及獨立儲存命名空間。schema 1，資料版本 1.0.0。
+- `prepare-data.mjs` 將根目錄規格的 ID、條件與參考方法轉成可驗證的目錄。
+- `dist/` 為 Pages 會發布的靜態模組，使用既有共用版面與本機交易 store。
+- `verify.mjs` 驗證資料、計數、備份、規劃和週期規則。根 `scripts/verify-party-animals-browser.mjs` 驗證隔離瀏覽器操作。
+- [研究與驗收](docs/RESEARCH.md) 列出證據及 PS5 待查事項。

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7ea">
+  <meta name="description" content="猛獸派對 PS5 全獎盃攻略、92 成就規劃、賽前速查及個人進度手帳。">
+  <title>猛獸派對｜PS5 全獎盃攻略</title>
+  <link rel="stylesheet" href="../../shared/ui-layout.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../../shared/ui-layout.js" data-game="party-animals" data-title="猛獸派對｜Party Animals" data-cloud="false"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳到主要內容</a>
+  <div class="layout">
+    <aside>
+      <div class="brand" hidden><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 14c-4 0-5 4-8 6-3 2-2 7 2 7 2 0 4-2 6-2s4 2 6 2c4 0 5-5 2-7-3-2-4-6-8-6Z"/><ellipse cx="6" cy="13" rx="2.5" ry="3.5" transform="rotate(-25 6 13)"/><ellipse cx="12" cy="8" rx="2.5" ry="3.5" transform="rotate(-10 12 8)"/><ellipse cx="20" cy="8" rx="2.5" ry="3.5" transform="rotate(10 20 8)"/><ellipse cx="26" cy="13" rx="2.5" ry="3.5" transform="rotate(25 26 13)"/></svg></div>
+      <details open id="menu">
+        <summary>功能選單</summary>
+        <nav id="navigation" aria-label="攻略功能">
+          <a href="#home">首頁</a><a href="#roadmap">時程 Roadmap</a><a href="#trophies">PS5 獎盃</a>
+          <a href="#planner">92 成就規劃器</a><a href="#maps">地圖與賽前速查</a>
+          <a href="#weekly">每週、等級與收藏</a><a href="#custom">約團與自訂房</a>
+          <a href="#missions">任務與技巧</a><a href="#sources">來源與設定</a>
+        </nav>
+      </details>
+    </aside>
+    <div class="workspace">
+      <header class="workspace-bar">
+        <span id="save-status" role="status">正在開啟本機進度…</span>
+        <div><button id="open-backup" type="button">備份與還原</button></div>
+      </header>
+      <main id="main" tabindex="-1"><p>正在載入攻略…</p></main>
+      <footer>非官方 PS5 攻略 · 進度由玩家手動核對</footer>
+    </div>
+  </div>
+  <div id="notice" class="notice" hidden>
+    <span id="notice-text" role="status"></span>
+    <button id="retry" type="button" hidden>重試儲存</button>
+    <button id="undo" type="button" hidden>撤銷上一步</button>
+    <button id="dismiss" type="button" aria-label="關閉提示">關閉</button>
+  </div>
+  <dialog id="backup-dialog">
+    <h2>備份與還原</h2><button type="button">關閉</button>
+    <div id="backup-tools-content">
+      <p>備份涵蓋攻略站的本機進度、歷史與復原紀錄。遊戲存檔及 PSN 資料由主機管理。</p>
+      <button type="button" id="export-progress">匯出進度 JSON</button>
+      <button type="button" id="import-open">匯入 JSON</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+      <button type="button" id="export-all">匯出完整復原備份</button>
+      <p class="meta">支援本模組 schema 1 的 JSON，檔案上限 10 MiB。備份可含玩家自己輸入的文字。</p>
+      <details class="reset"><summary>重設已知進度</summary>
+        <p>先下載重設前備份。重設會保留封存及資料庫內未知欄位。</p>
+        <button type="button" id="begin-reset">預覽重設</button>
+      </details>
+      <p id="backup-status" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="compare-dialog" data-gc-panel aria-labelledby="compare-title">
+    <div class="gc-dialog-heading"><h2 id="compare-title">預覽差異</h2><button id="back-backup" type="button">返回</button></div>
+    <div id="differences"></div>
+    <div class="controls">
+      <button id="download-recovery" type="button">下載本機與來源原文備份</button>
+      <label class="check"><input id="backup-confirmed" type="checkbox" disabled>我已確認下載完成，並同意套用所選差異</label>
+      <button id="apply-backup" type="button" class="primary" disabled>確認套用</button>
+    </div>
+    <p id="compare-status" role="status"></p>
+  </dialog>
+  <dialog id="tool-dialog" data-gc-panel aria-labelledby="tool-title">
+    <div class="gc-dialog-heading"><h2 id="tool-title"></h2><button id="close-tool" type="button">關閉</button></div>
+    <div id="tool-body"></div>
+  </dialog>
+</body>
+</html>

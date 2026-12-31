@@ -84,4 +84,7 @@ const tf2Check=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'ga
 results.push({slug:'titanfall-2',missions:9,helmets:46,loadouts:8,trophies:51,cores:7,cloudWrite:'not implemented'});
 const cocoonCheck=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/cocoon'),encoding:'utf8'});assert.equal(cocoonCheck.status,0,cocoonCheck.stdout+cocoonCheck.stderr);console.log(cocoonCheck.stdout.trim());
 results.push({slug:'cocoon',trophies:18,ancestors:11,cloudWrite:'not implemented'});
+const partyCheck=spawnSync(process.execPath,['games/party-animals/verify.mjs'],{cwd:root,encoding:'utf8'});
+assert.equal(partyCheck.status,0,partyCheck.stdout+partyCheck.stderr);
+results.push(JSON.parse(partyCheck.stdout));
 console.log(JSON.stringify({passed:true,modules:results}));
