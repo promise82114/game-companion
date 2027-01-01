@@ -146,6 +146,172 @@
     dialog.querySelector(':scope > .eyebrow')?.remove();
   }
 
+  const trophyTableGames = new Set([
+    'a-little-to-the-left', 'astro-bot', 'ball-x-pit', 'cat-quest-ii', 'cat-quest-iii', 'cocoon',
+    'dragon-quest-iii-hd-2d-remake', 'edfir', 'grounded', 'like-a-dragon-infinite-wealth',
+    'no-more-heroes-3', 'tails-noir', 'tails-of-iron-2', 'talos2', 'thank-goodness-youre-here',
+    'tin-hearts', 'titanfall-2',
+  ]);
+  const trophyData = JSON.parse(find('#gc-trophy-data')?.textContent || '{}');
+  const tierCodes = {
+    P:'platinum', platinum:'platinum', 白金:'platinum',
+    G:'gold', gold:'gold', 金:'gold',
+    S:'silver', silver:'silver', 銀:'silver',
+    B:'bronze', bronze:'bronze', 銅:'bronze',
+  };
+  const tierNames = {platinum:'白金', gold:'金', silver:'銀', bronze:'銅'};
+  const trophyControl = 'input[type=checkbox]:is([data-trophy], [data-group=trophies], [data-group=trophyEarned], [data-check=trophies])';
+
+  function trophyTierIcon(tier) {
+    const namespace = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(namespace, 'svg');
+    svg.dataset.trophyTier = tier;
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('fill','none');
+    svg.setAttribute('stroke','currentColor');
+    svg.setAttribute('stroke-width','1.7');
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label',tierNames[tier]+'獎盃');
+    const cup = document.createElementNS(namespace,'path');
+    cup.setAttribute('d','M8 4h8v7a4 4 0 0 1-8 0zm0 2H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v5m-4 0h8');
+    const badge = document.createElementNS(namespace,'path');
+    badge.setAttribute('d',{
+      platinum:'m12 6 2.4 3-2.4 3-2.4-3z',
+      gold:'m12 6 .9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z',
+      silver:'M14 9a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
+      bronze:'m12 7 2.3 4h-4.6z',
+    }[tier]);
+    badge.setAttribute('fill','currentColor');
+    badge.setAttribute('stroke','none');
+    svg.append(cup,badge);
+    return svg;
+  }
+
+  function prepareTrophyIdentity(row, input) {
+    const existing = row.querySelector('svg[data-tier], svg[data-trophy-tier]');
+    const annotated = row.querySelector('[data-tier], [data-trophy-grade], .trophy-grade, .grade, .badge');
+    const id = input.dataset.id || input.dataset.trophy || input.dataset.key;
+    const verified = trophyData[id];
+    const [tier, original] = Array.isArray(verified) ? verified : [verified];
+    const pieces = [...row.querySelectorAll('.pill, .pill .cf-zh, small, p:first-of-type, .meta')].slice(0,12)
+      .flatMap(element=>element.textContent.split(/[·：:]/));
+    const code = tier || existing?.dataset.tier || existing?.dataset.trophyTier ||
+      [annotated?.dataset.tier, annotated?.dataset.trophyGrade, annotated?.textContent, ...pieces]
+        .map(value=>tierCodes[value?.trim().replace(/(?:獎盃|盃|杯)$/,'')]).find(Boolean);
+    if (Object.hasOwn(tierNames,code)) {
+      const image = trophyTierIcon(code);
+      if (existing) existing.replaceWith(image);
+      else input.after(image);
+    }
+    if (original) {
+      const name = input.labels[0]?.querySelector('span');
+      if (name && !name.querySelector('.original-name')) {
+        const translation = document.createElement('small');
+        translation.className = 'original-name';
+        translation.lang = 'en';
+        translation.textContent = original;
+        name.append(translation);
+      }
+    }
+  }
+
+  function installTrophyRows(main) {
+    const focused = main.contains(document.activeElement) ? document.activeElement : null;
+    const groups = new Map();
+    for (const input of main.querySelectorAll(trophyControl)) {
+      const row = input.closest('tr, article.row, article.list-row, article.trophy-row, article.trophy-detail, .record, .row');
+      if (!row || row.hasAttribute('data-gc-trophy-row') || row.parentElement.closest('td, details, [data-gc-trophy-fields]')) continue;
+      row.dataset.gcTrophyRow = '';
+      prepareTrophyIdentity(row,input);
+      if (row.matches('tr, [role=row]')) continue;
+      if (!groups.has(row.parentElement)) groups.set(row.parentElement, []);
+      groups.get(row.parentElement).push(row);
+
+      const label = input.labels[0] || input.parentElement;
+      let name = [...row.children].find(element=>element !== input && element.contains(label));
+      if (input.parentElement === row && label !== row) {
+        name = document.createElement('div');
+        name.className = 'gc-trophy-direct-name';
+        const icon = row.querySelector(':scope > [data-trophy-tier]');
+        name.append(input);
+        if (icon) name.append(icon);
+        name.append(label);
+        row.prepend(name);
+      }
+      if (!name) continue;
+      row.setAttribute('role','row');
+      name.dataset.gcTrophyName = '';
+      name.setAttribute('role','cell');
+      const fields = document.createElement('div');
+      fields.dataset.gcTrophyFields = '';
+      fields.setAttribute('role','cell');
+      fields.append(...[...row.children].filter(element=>element!==name));
+      row.append(fields);
+      const action = document.createElement('div');
+      action.dataset.gcTrophyAction = '';
+      action.setAttribute('role','cell');
+      row.append(action);
+      const secondary = fields.querySelectorAll(
+        '.source-links, .source-refs, .source-mark, .trophy-instructions, ' +
+        'details, .body > p:nth-of-type(n+2)'
+      );
+      const topLevel = [...secondary].filter(node=>![...secondary].some(parent=>parent!==node&&parent.contains(node)));
+      if (topLevel.length) {
+        const detail = document.createElement('div');
+        detail.dataset.gcTrophyDetail = '';
+        detail.setAttribute('role','cell');
+        detail.id = 'gc-trophy-detail-' + (input.id || input.dataset.id || input.dataset.trophy);
+        detail.hidden = true;
+        detail.append(...topLevel);
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.textContent = '詳情';
+        toggle.setAttribute('aria-controls',detail.id);
+        toggle.setAttribute('aria-expanded','false');
+        toggle.addEventListener('click',()=>{
+          detail.hidden = !detail.hidden;
+          toggle.setAttribute('aria-expanded',String(!detail.hidden));
+          toggle.textContent = detail.hidden ? '詳情' : '收合';
+        });
+        action.append(toggle);
+        row.append(detail);
+      }
+    }
+    for (const [parent, rows] of groups) {
+      const selected = new Set(rows);
+      for (const first of rows) {
+        if (first.parentElement !== parent) continue;
+        const table = document.createElement('div');
+        table.dataset.gcTrophyTable = '';
+        table.setAttribute('role','table');
+        table.setAttribute('aria-label','獎盃列表');
+        const header = document.createElement('div');
+        header.dataset.gcTrophyHeader = '';
+        header.setAttribute('role','row');
+        for (const text of ['獎盃','取得條件與追蹤','詳情']) {
+          const column = document.createElement('span');
+          column.setAttribute('role','columnheader');
+          column.textContent = text;
+          header.append(column);
+        }
+        table.append(header);
+        first.before(table);
+        for (let node=first; node && selected.has(node);) {
+          const next=node.nextElementSibling;
+          table.append(node);
+          node=next;
+        }
+      }
+    }
+    if (focused?.isConnected && document.activeElement === document.body) focused.focus({preventScroll:true});
+  }
+
+  function prepareTrophyList(main) {
+    const active = trophyTableGames.has(slug) && /^獎盃列表/.test(main.querySelector('h1')?.textContent.trim() || '');
+    main.toggleAttribute('data-gc-standard-trophy', active);
+    if (active) installTrophyRows(main);
+  }
+
   function prepareSync(dialog) {
     prepareHeader(dialog, 'Google Drive 同步');
     if (dialog.querySelector('.gc-sync-connection')) return;
@@ -463,6 +629,7 @@
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = null;
+        prepareTrophyList(main);
         prepareChecklistOverview();
         enhanceFilters();
         const control = find(undoSelector);
@@ -492,7 +659,7 @@
   }
 
   function install() {
-    document.documentElement.dataset.gcLayoutVersion = '20261227.3';
+    document.documentElement.dataset.gcLayoutVersion = '20261227.6';
     const sidebar = find('aside');
     const main = find('main');
     sidebar.dataset.gcSidebar = '';

@@ -318,3 +318,68 @@ html body [data-gc-sidebar] nav :is([aria-current="page"], [aria-current="locati
   html body dialog[data-gc-panel] { padding: 16px !important; }
   html body [data-gc-panel] button { min-height: 44px; }
 }
+
+[data-gc-trophy-name], [data-gc-trophy-fields] { min-width: 0; overflow-wrap: anywhere; }
+[data-gc-standard-trophy] [data-gc-trophy-row] :is(.cf-original, .original-name, .english-name, .trophy-original, .en, .original) {
+  display: block;
+  font-size: var(--gc-type-caption);
+  font-weight: 400;
+}
+[data-gc-standard-trophy] svg[data-trophy-tier] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  vertical-align: middle;
+}
+[data-gc-standard-trophy] [data-trophy-tier="platinum"] { color: #7862bc; }
+[data-gc-standard-trophy] [data-trophy-tier="gold"] { color: #a66f13; }
+[data-gc-standard-trophy] [data-trophy-tier="silver"] { color: #637891; }
+[data-gc-standard-trophy] [data-trophy-tier="bronze"] { color: #9c5732; }
+[data-gc-trophy-table] {
+  --trophy-columns: minmax(0, 2fr) minmax(0, 3fr) 76px;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+}
+[data-gc-standard-trophy] [data-gc-trophy-table] > :is([data-gc-trophy-header], [data-gc-trophy-row]:has([data-gc-trophy-fields])) {
+  display: grid;
+  grid-template-columns: var(--trophy-columns);
+  align-items: start;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 0;
+  font-size: var(--gc-type-ui);
+}
+[data-gc-trophy-table] > [data-gc-trophy-header] {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+[data-gc-trophy-table] [data-gc-trophy-name] :is(label, .gc-trophy-direct-name) { gap: 7px; }
+[data-gc-trophy-table] [data-gc-trophy-name] :is(h2,h3,strong) { font-size: var(--gc-type-ui); }
+[data-gc-trophy-table] [data-gc-trophy-detail] {
+  grid-column: 1 / -1;
+  padding: 8px 12px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  overflow-wrap: anywhere;
+}
+[data-gc-trophy-detail][hidden] { display: none !important; }
+[data-gc-trophy-action] button { min-block-size: 32px; }
+[data-gc-trophy-table] .gc-trophy-direct-name {
+  display: flex;
+  align-items: flex-start;
+}
+[data-gc-trophy-table] :is([data-gc-trophy-name], [data-gc-trophy-fields], [data-gc-trophy-detail]) > :first-child { margin-block-start: 0; }
+[data-gc-trophy-table] :is([data-gc-trophy-name], [data-gc-trophy-fields], [data-gc-trophy-detail]) > :last-child { margin-block-end: 0; }
+
+@media (max-width: 720px) {
+  [data-gc-standard-trophy] [data-gc-trophy-table] > [data-gc-trophy-header] { display: none !important; }
+  [data-gc-standard-trophy] [data-gc-trophy-table] > [data-gc-trophy-row]:has([data-gc-trophy-fields]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    padding: 8px 0;
+  }
+  [data-gc-trophy-table] [data-gc-trophy-name] { grid-area: 1 / 1; }
+  [data-gc-trophy-table] [data-gc-trophy-action] { grid-area: 1 / 2; }
+  [data-gc-trophy-table] [data-gc-trophy-fields] { grid-column: 1 / -1; }
+  [data-gc-trophy-action] button { min-block-size: 44px; }
+}

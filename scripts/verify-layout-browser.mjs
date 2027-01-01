@@ -321,7 +321,7 @@ try {
     });
     await context.setOffline(true);
     await page.reload();
-    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261227.3');
+    await page.waitForFunction(() => document.documentElement.dataset.gcLayoutVersion === '20261227.6');
     assert.equal(await page.locator('[data-gc-content]').evaluate(element => getComputedStyle(element).getPropertyValue('--gc-type-reading').trim()), '16px');
     assert.equal(await page.locator('[data-gc-identity]').isVisible(), true);
     assert.equal(await page.locator('[data-gc-sidebar]').evaluate(element => element.getBoundingClientRect().width), 244);
