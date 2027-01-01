@@ -79,3 +79,24 @@ aside{background:var(--bg)}nav>a[aria-current=page]{background:#28251f;color:var
 .instruction-body > .instruction-text > strong,
 .instruction-body > .success > strong { display: block; }
 .operation { scroll-margin-top: 16px; }
+.operation h4 { margin: 0 0 8px; font-weight: 650; }
+.operation-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.instruction-body { max-width: 72ch; }
+.instruction-body > .instruction-text { margin-bottom: 12px; }
+.instruction-text ol { margin-bottom: 0; }
+.instruction-text li { margin: 0 0 8px; }
+.step-help { margin: 0 0 12px; }
+.step-help summary { width: fit-content; padding-inline-start: 0; }
+.step-continue {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: 5px;
+  background: var(--green);
+  color: #19150f;
+  text-decoration: none;
+  font-weight: 600;
+}
+.step-continue:hover { background: var(--orange); }

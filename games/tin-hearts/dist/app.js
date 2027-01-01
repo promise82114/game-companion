@@ -36,29 +36,47 @@ function levelNavigation(level) {
    <span>L${destination.n} ${esc(destination.displayName)}</span>
   </a>` : '').join('')}</nav>`;
 }
+const routeSteps = level => visiblePhases(level).flatMap(phase => phase.operations ?? [phase]);
+const pendingStep = step => !isDone(progress, 'steps', step.id);
+
 function nextInstruction(level) {
- if (!fullAnswers() || readRoute().target) return '';
- const step = visiblePhases(level)
-  .flatMap(phase => phase.operations ?? [phase])
-  .find(step => !isDone(progress, 'steps', step.id));
+ if (!fullAnswers()) return '';
+ const step = routeSteps(level).find(pendingStep);
  if (!step) return '';
  return `<section class="next-instruction" aria-labelledby="next-instruction-title">
   <h2 id="next-instruction-title">接下來做什麼</h2>
-  <p class="meta">第一個未勾選的步驟</p>
   <h3>${esc(step.title)}</h3>
-  <p class="instruction-text">${esc(step.action)}</p>
-  ${link('roadmap', '跳到這一步 ↓', level, step.id)}
+  ${step.look ? `<p><strong>先看哪裡：</strong>${esc(step.look)}</p>` : ''}
+  <p>${esc(step.before ?? step.instructions[0])}</p>
+  ${link('roadmap', '看這一步的完整操作', level, step.id)}
  </section>`;
+}
+
+function continueFrom(step) {
+ if (!fullAnswers() || pendingStep(step)) return '';
+ const steps = routeSteps(current());
+ const index = steps.findIndex(item => item.id === step.id);
+ if (index === -1) return '';
+ const next = steps.slice(index + 1).find(pendingStep) ?? steps.find(pendingStep);
+ const href = url('roadmap', current(), next?.id ?? 'exit-check');
+ const label = next ? (steps.indexOf(next) > index ? '下一步' : '回到未完成步驟') : '離開前核對';
+ return `<a class="step-continue" data-route href="${href}">${label}${next ? `：${esc(next.title)}` : ''}</a>`;
 }
 
 function instructionBody(step) {
  return `<div class="instruction-body">
-  <p class="instruction-text"><strong>照這樣做</strong>${esc(step.action)}</p>
+  ${step.look ? `<p><strong>先看哪裡：</strong>${esc(step.look)}</p>` : ''}
+  ${step.before ? `<p class="warning"><strong>動手前：</strong>${esc(step.before)}</p>` : ''}
+  <div class="instruction-text"><strong>照順序做</strong><ol>${step.instructions.map(action => `<li>${esc(action)}</li>`).join('')}</ol></div>
   <p class="success"><strong>看到這個結果再往下</strong>${esc(step.expected)}</p>
-  <p class="meta"><strong>時間控制：</strong>${esc(step.timeControl)}</p>
-  <p class="recovery"><strong>出錯時：</strong>${esc(step.fallback)}</p>
   ${diagram(step)}
-  ${step.videoUrl ? `<p class="meta">${external(step.videoUrl, videoAuthor(step) + ' ' + step.videoTime)}</p>` : ''}
+  ${step.sceneUrl ? `<p>${external(step.sceneUrl, '對照原攻略的遊戲畫面')}</p>` : ''}
+  <details class="step-help" id="help-${step.id}"><summary>卡住時怎麼辦</summary>
+   ${step.screenTerms.map(([word, explanation])=>`<p><strong>${esc(word)}：</strong>${esc(explanation)}</p>`).join('')}
+   <p><strong>時間控制：</strong>${esc(step.timeControl)}</p>
+   <p><strong>出錯時：</strong>${esc(step.fallback)}</p>
+   ${step.videoUrl ? `<p>${external(step.videoUrl, '看這一步的遊戲畫面 · ' + step.videoTime + ' · ' + videoAuthor(step))}</p>` : ''}
+  </details>
  </div>`;
 }
 function stats(){const applicable=levels.filter(l=>l.soldierApplicability==='applicable'),unknown=levels.filter(l=>l.soldierApplicability==='unknown').length;
@@ -70,21 +88,41 @@ const norm=v=>String(v).toLowerCase().replace(/\bl0*(\d+)\b/g,'l$1');
 const matchesText=row=>!search||norm(JSON.stringify(row)).includes(norm(search));
 const matches=(r,g)=>matchesText({...r,levelLabel:'L'+(levels.find(l=>l.id===r.levelId)?.n||'')})&&(status==='all'||isDone(progress,g,r.id)===(status==='done'));
 function inline(c){const done=isDone(progress,'checks',c.id);return `<div class="embedded ${done?'recorded':''}" id="entry-${c.id}">${check('checks',c.id,c.title)}<div ${done&&!peeks.has(c.id)?'hidden':''}><p><strong>定位：</strong>${esc(c.locator)}</p><p>${esc(c.action)}</p><p class="success">${esc(c.verify)}</p><p class="recovery">${esc(c.recovery)}</p>${c.coverage==='partial'?'<p class="warning">此項操作仍有研究缺口，不能當已核實完整路線。</p>':''}</div>${done?`<button data-peek="${c.id}">回看定位／收合</button>`:''}</div>`;}
-function operationRow(p){const done=isDone(progress,'steps',p.id),target=readRoute().target,show=!done||peeks.has(p.id)||target===p.id||p.checkIds.includes(target),open=(fullAnswers()&&!closedDetails.has('answer-'+p.id))||detailsState.has('answer-'+p.id)||target===p.id||p.checkIds.includes(target);return '<section class="operation" id="entry-'+p.id+'">'+check('steps',p.id,p.number+'. '+p.title)+(done?'<button data-peek="'+p.id+'">回看操作／收合</button>':'')+'<div '+(show?'':'hidden')+'><details class="answer" id="answer-'+p.id+'" '+(open?'open':'')+'><summary>操作與圖解</summary>'+instructionBody(p)+'</details></div>'+p.checkIds.map(id=>inline(checks.find(c=>c.id===id))).join('')+trophies.filter(t=>t.operationId===p.id).map(t=>check('trophies',t.id,'實際跳盃・'+t.titleZh,t.titleOriginal)).join('')+'</section>';}
+function operationRow(step) {
+ const done = !pendingStep(step);
+ const target = readRoute().target;
+ const id = 'answer-' + step.id;
+ const targeted = target === step.id || step.checkIds.includes(target);
+ const show = !done || peeks.has(step.id) || targeted;
+ const open = (fullAnswers() && !closedDetails.has(id)) || detailsState.has(id) || targeted;
+ const answer = show ? `<details class="answer" id="${id}" ${open ? 'open' : ''}>
+  <summary>操作與圖解</summary>${instructionBody(step)}</details>` : '';
+ return `<section class="operation" id="entry-${step.id}" aria-labelledby="heading-${step.id}">
+  <h4 id="heading-${step.id}" tabindex="-1">${step.number}. ${esc(step.title)}</h4>
+  ${answer}
+  ${step.checkIds.map(id => inline(checks.find(item => item.id === id))).join('')}
+  ${trophies.filter(t => t.operationId === step.id).map(t => check('trophies', t.id, '實際跳盃・' + t.titleZh, t.titleOriginal)).join('')}
+  <div class="operation-controls">
+   ${check('steps', step.id, '此步完成')}
+   ${done ? continueFrom(step) + `<button data-peek="${step.id}">回看／收合操作</button>` : ''}
+  </div>
+ </section>`;
+}
 function phaseRow(p){const done=isDone(progress,'steps',p.id),target=readRoute().target,pendingChildren=p.operations?.some(x=>!isDone(progress,'steps',x.id)),show=!done||pendingChildren||peeks.has(p.id)||p.checkIds.includes(target)||p.operations?.some(x=>x.id===target),open=(fullAnswers()&&!closedDetails.has('answer-'+p.id))||detailsState.has('answer-'+p.id)||target===p.id||p.checkIds.includes(target);
- const head='<div class="step-head"><h3 tabindex="-1">'+p.number+'. '+esc(p.title)+'</h3>'+check('steps',p.id,'此段操作完成')+(done?'<button data-peek="'+p.id+'">回看／收合</button>':'')+'</div>';
+ const head='<div class="step-head"><h3 tabindex="-1">'+p.number+'. '+esc(p.title)+'</h3>'+check('steps',p.id,'此段操作完成')+(done?(p.operations?.length?'':continueFrom(p))+'<button data-peek="'+p.id+'">回看／收合</button>':'')+'</div>';
  const body=p.operations?p.operations.map(operationRow).join(''):'<details class="answer" id="answer-'+p.id+'" '+(open?'open':'')+'><summary>'+(fullAnswers()?'完整操作與驗收':'顯示這一段解答')+'</summary>'+instructionBody(p)+'</details>';
- return '<article class="step '+(done?'done':'')+'" id="entry-'+p.id+'">'+head+(show?'<div>'+body+'</div>':'')+p.checkIds.filter(id=>id!=='th.event.l44-restart'&&(!checks.find(c=>c.id===id).operationId||!show)).map(id=>inline(checks.find(c=>c.id===id))).join('')+(!show&&p.operations?trophies.filter(t=>p.operations.some(op=>t.operationId===op.id)).map(t=>check('trophies',t.id,'實際跳盃・'+t.titleZh,t.titleOriginal)).join(''):'')+'</article>';
+ return '<article class="step '+(done?'done':'')+'" id="entry-'+p.id+'">'+head+(show?'<div>'+body+'</div>':p.operations?.length?continueFrom(p.operations.at(-1)):'')+p.checkIds.filter(id=>id!=='th.event.l44-restart'&&(!checks.find(c=>c.id===id).operationId||!show)).map(id=>inline(checks.find(c=>c.id===id))).join('')+(!show&&p.operations?trophies.filter(t=>p.operations.some(op=>t.operationId===op.id)).map(t=>check('trophies',t.id,'實際跳盃・'+t.titleZh,t.titleOriginal)).join(''):'')+'</article>';
 }
 
 function hintPanel(act){if(!act.limit)return '<p class="warning">首次到書房就補序章三解；晚期重玩前保護PS5存檔，網站JSON不是主機存檔。</p>';
  const value=progress.settings['hints.'+act.id]?.value,state=hintState(progress,act.id);
  return `<section class="hint-panel"><label>本幕「遊戲內」提示用量（留白＝未知）<input id="hint-count" type="number" min="0" max="1000000" value="${value??''}" data-act="${act.id}"></label><p class="${state==='over'?'warning':'meta'}">${state==='unknown'?'未確認；不當作0次':state==='safe'?`已記${value}次，在門檻內`:`已記${value}次，超過門檻`}。必須少於${act.limit}次，最多${act.limit-1}次；推薦0。本站解答不計遊戲提示，不承諾重玩會清零。</p></section>`;
 }
-function variantPanel(){const l=levels[43],v=l.variants.find(v=>v.id===variant);return '<section class="callout"><h2>L44 配置與補救</h2><label>依場景選擇路線<select id="variant">'+options(l.variants.map(v=>[v.id,v.title]),variant)+'</select></label><div id="variant-text"><p>'+esc(v.description)+'</p><p>本配置出口要求：'+v.exitTarget+'。這是來源路線對照，PS5台灣build尚未實機驗收。</p></div><p>'+external('https://www.youtube.com/watch?v=vajuR7jsQT8&t=222s','PS5示範 3:42 Restart')+'</p>'+inline(checks.find(c=>c.id==='th.event.l44-restart'))+'<p>多層舊版三雞各用原ID，不隨配置加倍：'+checks.filter(c=>c.levelId===levelId(44)&&c.kind==='chicken').filter(c=>isDone(progress,'checks',c.id)).length+'/3。</p><p>新版單雞若已拿，仍請逐一查看舊版三處；來源回報已滿18時底層第三雞可能不顯示。第二自由兵回頭、過橋找綠開架頂雞的PS短片另列為位置差異。</p>'+external('https://www.youtube.com/watch?v=c275lbQMM1E&t=6s','綠開架雞支路 0:06–0:23')+'</section>';}
+function variantChooser(){const l=levels[43],v=l.variants.find(v=>v.id===variant);return '<section class="callout"><h2>先確認你看到哪種配置</h2><label>依場景選擇路線<select id="variant">'+options(l.variants.map(v=>[v.id,v.title]),variant)+'</select></label><div id="variant-text"><p>'+esc(v.description)+'</p><p>本配置出口要求：'+v.exitTarget+'。這是來源路線對照，PS5台灣build尚未實機驗收。</p></div></section>';}
+function variantPanel(){return '<section class="callout"><h2>L44 補救與收集</h2><p>'+external('https://www.youtube.com/watch?v=vajuR7jsQT8&t=222s','PS5示範 3:42 Restart')+'</p>'+inline(checks.find(c=>c.id==='th.event.l44-restart'))+'<p>多層舊版三雞各用原ID，不隨配置加倍：'+checks.filter(c=>c.levelId===levelId(44)&&c.kind==='chicken').filter(c=>isDone(progress,'checks',c.id)).length+'/3。</p><p>新版單雞若已拿，仍請逐一查看舊版三處；來源回報已滿18時底層第三雞可能不顯示。第二自由兵回頭、過橋找綠開架頂雞的PS短片另列為位置差異。</p>'+external('https://www.youtube.com/watch?v=c275lbQMM1E&t=6s','綠開架雞支路 0:06–0:23')+'</section>';}
 
 function roadmap(){const l=current(),a=acts.find(a=>a.id===l.actId),reading=levels.find(x=>x.id===progress.settings.readCursor?.value),next=nextLevel(progress),related=trophies.filter(t=>t.levelId===l.id);
- return `<div class="page-heading"><div><p class="eyebrow">${esc(a.title)} · PS5 平面模式</p><h1>L${l.n} ${esc(l.displayName)}</h1><p class="meta">本站導航標題・${esc(l.sourceLabels.join(' / '))}</p></div><button class="primary" id="continue">返回實際進度${next?' L'+next.n:''}</button></div><p class="research-banner">逐關文字 ${research.sourceReviewedLevels}/52導航單元・來源路線及原創SVG查核。PS5實玩驗收 ${research.ps5PlayedLevels} 關；區域版本與跳盃限制見「操作與來源」。</p>${l.n===44?'':nextInstruction(l)}${stats()}${reading&&reading.id!==l.id?'<p class="meta">上次閱讀：'+levelLink(reading)+'；閱讀不代表完成。</p>':''}<div class="toolbar"><label>本幕關卡<select id="level-select">${options(levels.filter(x=>x.actId===l.actId).map(x=>[x.id,'L'+x.n+' '+x.displayName]),l.id)}</select></label><label>閱讀模式<select id="answer-mode">${options([['show','攻略模式・未完成段落展開'],['hide','自己解・保留白金警示']],fullAnswers()?'show':'hide')}</select></label></div>${l.n===44?'<p class="warning">'+warning44+'</p>':''}${l.n===51?'<p class="warning">最後一雞與走樓梯先做，再完成娃娃屋。Enlightened 版本故障尚無台灣PS5全面修復證據。</p>':''}${hintPanel(a)}<section class="callout"><h2>進關先辨認</h2><p>${esc(l.landmarks)}</p><p>本關必做：${l.soldierApplicability==='na'?'敘事段，無獨立士兵出口證據':l.soldierApplicability==='unknown'?'出口適用性待核；不要先勾全員':'全員到出口；本配置目標 '+(exitTarget(l)??l.exitRule??'依畫面分母核對')}${checks.filter(c=>c.levelId===l.id&&(c.kind!=='event'||c.chickenAlternative)&&(l.n!==44||visiblePhases(l).some(p=>p.checkIds.includes(c.id)||p.operations?.some(op=>op.checkIds.includes(c.id))))).map(c=>' · '+esc(c.title)).join('')}${related.length?' · '+related.map(t=>esc(t.titleZh)).join('／'):''}</p><details><summary>我卡住了・第一級站內提示</summary><p>先確認本段的目標機關：${esc(l.phases[0]?.title||'此候選段落的實際分組仍待核')}。${esc(l.phases.length>1?'逐段查看下面解答，普通兵安全等待後再控制自由兵。':'先看投影路線與地標，再放行第一兵。')}</p><button id="show-answers">第三級・展開全部站內解答</button></details></section>${l.n===44?variantPanel()+nextInstruction(l):''}${visiblePhases(l).length>1?'<div class="stage-links" aria-label="本關階段捷徑">'+visiblePhases(l).map(p=>link('roadmap',p.number+'. '+p.title,l,p.id)).join('')+'</div>':''}${l.gaps.length?'<div class="warning"><strong>來源差異與限制：</strong>'+l.gaps.map(esc).join('；')+'</div>':''}${visiblePhases(l).length?visiblePhases(l).map(phaseRow).join(''):'<p class="warning">此段尚無足夠證據建立完整解答；不以共通提示或影片連結充作答案。</p>'}<section class="exit-check"><h2>離開前核對</h2><p><strong>出口要求：${esc(l.n===44?String(exitTarget(l)):exitLabel(l))}</strong></p>${l.exitEvidenceNote?'<p class="meta">'+esc(l.exitEvidenceNote)+(l.exitEvidenceUrl?' · '+external(l.exitEvidenceUrl,'出口畫面時間戳'):'')+'</p>':''}<p>${esc(l.exitNote||'核對出口要求與實際抵達數、雞與特殊事件、供能輪內是否仍留兵，以及本幕遊戲內提示。重玩不會自動刪除本站勾選。')}</p>${check('levels',l.id,'此來源單元已通關／看完')}${l.soldierApplicability!=='na'?check('soldiers',l.id,l.n===37?'六名安全到劇情停時段・本關書房無兵屬設計':l.soldierApplicability==='unknown'?'我已在遊戲確認此段適用且全員抵達（適用性未核）':'此關全員抵達・另確認書房登錄'):'<p class="meta">全員 N/A：敘事單元，排除出口進度分母。</p>'}${related.filter(t=>!t.operationId).map(t=>check('trophies',t.id,'實際跳盃・'+t.titleZh,t.titleOriginal)).join('')}</section>${levelNavigation(l)}<h2>本關參考</h2><p>${external(l.n===44&&variant==='normal'?'https://www.youtube.com/watch?v=92jHqafLcSY&t=212s':videoUrl(l),l.n===44&&variant==='normal'?'X7X Vendetta 新版3:32':'The Welsh Hunter '+l.videoTime)} · ${esc(l.videoPrecision)}</p>${sourceRefs(l.sourceIds)}`;
+ return `<div class="page-heading"><div><p class="eyebrow">${esc(a.title)} · PS5 平面模式</p><h1>L${l.n} ${esc(l.displayName)}</h1><p class="meta">本站導航標題・${esc(l.sourceLabels.join(' / '))}</p></div><button class="primary" id="continue">返回實際進度${next?' L'+next.n:''}</button></div><p class="research-banner">逐關文字 ${research.sourceReviewedLevels}/52導航單元・來源路線及原創SVG查核。PS5實玩驗收 ${research.ps5PlayedLevels} 關；區域版本與跳盃限制見「操作與來源」。</p>${l.n===44?variantChooser():''}${nextInstruction(l)}${stats()}${reading&&reading.id!==l.id?'<p class="meta">上次閱讀：'+levelLink(reading)+'；閱讀不代表完成。</p>':''}<div class="toolbar"><label>本幕關卡<select id="level-select">${options(levels.filter(x=>x.actId===l.actId).map(x=>[x.id,'L'+x.n+' '+x.displayName]),l.id)}</select></label><label>閱讀模式<select id="answer-mode">${options([['show','攻略模式・未完成段落展開'],['hide','自己解・保留白金警示']],fullAnswers()?'show':'hide')}</select></label></div>${l.n===44?'<p class="warning">'+warning44+'</p>':''}${l.n===51?'<p class="warning">最後一雞與走樓梯先做，再完成娃娃屋。Enlightened 版本故障尚無台灣PS5全面修復證據。</p>':''}${hintPanel(a)}<section class="callout"><h2>進關先辨認</h2><p>${esc(l.landmarks)}</p><p>本關必做：${l.soldierApplicability==='na'?'敘事段，無獨立士兵出口證據':l.soldierApplicability==='unknown'?'出口適用性待核；不要先勾全員':'全員到出口；本配置目標 '+(exitTarget(l)??l.exitRule??'依畫面分母核對')}${checks.filter(c=>c.levelId===l.id&&(c.kind!=='event'||c.chickenAlternative)&&(l.n!==44||visiblePhases(l).some(p=>p.checkIds.includes(c.id)||p.operations?.some(op=>op.checkIds.includes(c.id))))).map(c=>' · '+esc(c.title)).join('')}${related.length?' · '+related.map(t=>esc(t.titleZh)).join('／'):''}</p><details><summary>我卡住了・第一級站內提示</summary><p>先確認本段的目標機關：${esc(l.phases[0]?.title||'此候選段落的實際分組仍待核')}。${esc(l.phases.length>1?'逐段查看下面解答，普通兵安全等待後再控制自由兵。':'先看投影路線與地標，再放行第一兵。')}</p><button id="show-answers">第三級・展開全部站內解答</button></details></section>${l.n===44?variantPanel():''}${visiblePhases(l).length>1?'<div class="stage-links" aria-label="本關階段捷徑">'+visiblePhases(l).map(p=>link('roadmap',p.number+'. '+p.title,l,p.id)).join('')+'</div>':''}${l.gaps.length?'<div class="warning"><strong>來源差異與限制：</strong>'+l.gaps.map(esc).join('；')+'</div>':''}${visiblePhases(l).length?visiblePhases(l).map(phaseRow).join(''):'<p class="warning">此段尚無足夠證據建立完整解答；不以共通提示或影片連結充作答案。</p>'}<section class="exit-check" id="entry-exit-check"><h2 id="heading-exit-check" tabindex="-1">離開前核對</h2><p><strong>出口要求：${esc(l.n===44?String(exitTarget(l)):exitLabel(l))}</strong></p>${l.exitEvidenceNote?'<p class="meta">'+esc(l.exitEvidenceNote)+(l.exitEvidenceUrl?' · '+external(l.exitEvidenceUrl,'出口畫面時間戳'):'')+'</p>':''}<p>${esc(l.exitNote||'核對出口要求與實際抵達數、雞與特殊事件、供能輪內是否仍留兵，以及本幕遊戲內提示。重玩不會自動刪除本站勾選。')}</p>${check('levels',l.id,'此來源單元已通關／看完')}${l.soldierApplicability!=='na'?check('soldiers',l.id,l.n===37?'六名安全到劇情停時段・本關書房無兵屬設計':l.soldierApplicability==='unknown'?'我已在遊戲確認此段適用且全員抵達（適用性未核）':'此關全員抵達・另確認書房登錄'):'<p class="meta">全員 N/A：敘事單元，排除出口進度分母。</p>'}${related.filter(t=>!t.operationId).map(t=>check('trophies',t.id,'實際跳盃・'+t.titleZh,t.titleOriginal)).join('')}</section>${levelNavigation(l)}<h2>本關參考</h2><p>${external(l.n===44&&variant==='normal'?'https://www.youtube.com/watch?v=92jHqafLcSY&t=212s':videoUrl(l),l.n===44&&variant==='normal'?'X7X Vendetta 新版3:32':'The Welsh Hunter '+l.videoTime)} · ${esc(l.videoPrecision)}</p>${sourceRefs(l.sourceIds)}`;
 }
 function checklist(){const soldierRows=levels.filter(l=>l.soldierApplicability!=='na').map(l=>({id:l.id,kind:'soldiers',title:'L'+l.n+' '+l.displayName,levelId:l.id,locator:l.soldierApplicability==='unknown'?'適用性未核，請先核對畫面是否有士兵出口':'出口要求：'+exitLabel(l)+'。核對實際到達數及書房登錄。'})),rows=[...checks,...soldierRows].filter(c=>(category==='all'||c.kind===category||(category==='chicken'&&c.chickenAlternative))&&matches(c,c.kind==='soldiers'?'soldiers':'checks'));
  return `<h1>白金查漏</h1><p>雞盃要求18；來源記載19個位置（含新版L44），不自動代勾舊雞。死亡5・策略3・L44補救1。預設只看未完成。</p>${stats()}${toolbar('<label>種類<select id="category">'+options([['all','全部'],...Object.entries(kinds)],category)+'</select></label>')}<p class="meta">目前 ${rows.length} 項・完成後立即移出未完成清單，切換全部可取消。</p>${rows.map(c=>`<article class="list-row" id="entry-${c.id}">${check(c.kind==='soldiers'?'soldiers':'checks',c.id,c.title)}<p>${esc(c.locator)}</p><p>${levelLink(levels.find(l=>l.id===c.levelId),c.kind==='soldiers'?'':c.id)}</p>${c.verify?'<p class="meta">'+esc(c.verify)+'</p>':''}</article>`).join('')||empty()}<h2>250死亡・手動估計</h2><p>通關後才建議於L10重玩墜落。保留全員紀錄，每輪親眼確認十兵死亡才按＋10；未滿十可直接改數字，直到實際跳盃才停止。</p><label>估計累計（留白＝未知）<input type="number" min="0" max="1000000" id="estimated-deaths" value="${progress.settings.estimatedDeaths?.value??''}"></label><div class="actions"><button data-death-delta="10">估計 +10</button><button data-death-delta="-10">估計 −10</button></div>${check('trophies',trophyId('cannon-fodder'),'已實際跳盃・炮灰','Cannon Fodder')}`;
@@ -98,11 +136,11 @@ function render(preserve=false){if(!ready)return;const active=document.activeEle
  $('stage-nav').innerHTML=acts.map(a=>`<a data-route href="${url('roadmap',levels[a.start-1])}" ${current().actId===a.id&&readRoute().view==='roadmap'?'aria-current="location"':''}>${esc(a.title)} <small>${count(progress,'levels',levels.filter(l=>l.actId===a.id))}/${a.end-a.start+1}</small></a>`).join('');
  document.querySelectorAll('aside nav>a').forEach(a=>a.setAttribute('aria-current',a.hash.startsWith('#/'+readRoute().view)?'page':'false'));
  $('save-state').textContent='本機進度・修訂 '+progress.revision;$('undo').hidden=!lastUndo;
- if(preserve){const el=focusId&&$(focusId);if(el){el.focus({preventScroll:true});if(selection)el.setSelectionRange(...selection);}else if(removed>=0){const rows=[...$('main').querySelectorAll('article')];(rows[Math.min(removed,rows.length-1)]?.querySelector('input,a')||$('main')).focus({preventScroll:true});}const newAnchor=anchorId&&$(anchorId);if(newAnchor&&top!==undefined)scrollBy(0,newAnchor.getBoundingClientRect().top-top);else scrollTo(0,y);}
+ if(preserve){const el=focusId&&$(focusId);if(el){el.focus({preventScroll:true});if(selection)el.setSelectionRange(...selection);}else if(removed>=0){const rows=[...$('main').querySelectorAll('article')];(rows[Math.min(removed,rows.length-1)]?.querySelector('input,a')||$('main')).focus({preventScroll:true});}const newAnchor=anchorId&&$(anchorId);if(active?.matches('.operation-controls input')&&el){const yNow=el.getBoundingClientRect().top;if(yNow<0||yNow>innerHeight-130)el.scrollIntoView({block:'center'});}else if(newAnchor&&top!==undefined)scrollBy(0,newAnchor.getBoundingClientRect().top-top);else scrollTo(0,y);}
 }
 async function refresh(){progress=await store.get();if(review){review.expired=true;gate();$('import-status').textContent='進度已變更，預覽已過期，請重新匯入比較。';}render(true);}
 function drain(){if(refreshPending){refreshPending=false;refresh().catch(e=>message(e.message));}}
-function locate(){const target=readRoute().target,el=target&&$('entry-'+target);if(el){el.scrollIntoView();(el.querySelector('input,h3,a')||el).focus({preventScroll:true});}else{scrollTo(0,0);$('main').focus({preventScroll:true});}}
+function locate(){const target=readRoute().target,el=target&&$('entry-'+target);if(el){el.scrollIntoView();(el.querySelector('h4,h2,input,h3,a')||el).focus({preventScroll:true});}else{scrollTo(0,0);$('main').focus({preventScroll:true});}}
 async function navigate(href){history.pushState({},'',href);reset();if(readRoute().view==='roadmap'){const c=checks.find(c=>c.id===readRoute().target);if(c)peeks.add(c.id);}render();if(matchMedia('(max-width:720px)').matches)$('menu').open=false;locate();if(readRoute().view==='roadmap')await save('settings','readCursor',{value:current().id},false);}
 async function save(g,id,value,rerender=true){if(busy){render(true);return;}busy=true;retry=()=>save(g,id,value);try{const r=await edit(store,g,id,value);progress=r.progress;if(g!=='settings'||id!=='readCursor'){lastUndo=r.undo;document.dispatchEvent(new CustomEvent('gc:progress-saved',{detail:[id]}));}if(g==='steps'&&value.done)peeks.delete(id);if(g==='settings'&&id==='answers'){detailsState=new Set();closedDetails.clear();}retry=null;$('retry').hidden=true;message('已保存於本機。');}catch(e){message('保存失敗：'+e.message+'；原紀錄保留，可重試。');$('retry').hidden=false;}finally{busy=false;if(rerender)render(!(g==='settings'&&id==='answers'));drain();}}
 function download(value,name){const blob=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'})),a=document.createElement('a');try{a.href=blob;a.download=name;a.click();}finally{setTimeout(()=>URL.revokeObjectURL(blob),1000);}}

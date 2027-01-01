@@ -15,10 +15,12 @@ function renderDiagram(phase){
  return `<figure class="diagram"><svg viewBox="0 0 480 ${rows.length*76+20}" role="img" aria-labelledby="title-${id} desc-${id}"><title id="title-${id}">${esc(phase.title)}・階段關係圖</title><desc id="desc-${id}">只表示文字已記載的機關順序，不是地形或精確擺位。${esc(rows.join('，接著'))}</desc><defs><marker id="arrow-${id}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="#d3b185"/></marker></defs>${rows.map((label,i)=>`<g><rect x="90" y="${i*76+12}" width="300" height="48" rx="${i===0?24:3}" fill="#22201d" stroke="#d3b185"/><text x="240" y="${i*76+43}" text-anchor="middle" fill="#f1ede7" font-size="19">${i+1} ${esc(label)}</text>${i<rows.length-1?`<path d="M240 ${i*76+60}v24" stroke="#d3b185" stroke-width="2" marker-end="url(#arrow-${id})"/>`:''}</g>`).join('')}</svg><figcaption>段落 ${phase.number} · 原創抽象順序圖（partial）・非比例位置圖；完整擺位仍待驗證。</figcaption><button data-zoom="${phase.id}">放大此圖</button></figure>`;
 }
 const mechanisms={
+ 'th.level.l05.phase.1.step.01':{title:'先擺門邊和鼠洞旁的兩個插點',left:['門邊的 U 形底座','拿 U 塊 → 對形放下'],right:['鼠洞旁的 T 形底座','拿 T 塊 → 讓兵轉進洞'],bottom:'兵箱暫時關著，另有兩個插點要補',arrows:'split'},
+ 'th.level.l23.phase.1.step.02':{title:'用士兵落點找到要調的車',left:['腳踏車旁的鼓 → 高架氣球','日晷邊緣 ↓ 第一個車載鼓'],right:['後續車載鼓逐段接住','最後彈向涼亭旁固定鼓'],bottom:'先對日晷下方第一個落點，再往涼亭調後面的車',arrows:'merge'},
  'th.level.l44.phase.normal.2.step.01':{title:'普通兵供輪，不佔自由兵艙',left:['① 一普通兵進桌上輪機','藍線供電 → 高艙亮起'],right:['② 改紅塊，餘兵去氣球','自由兵仍在高艙前平台'],bottom:'首兵已進輪才改向；自由兵等通電後另進高艙',arrows:'split'},
  'th.level.l44.phase.normal.6.step.02':{title:'中央塔：分高度走',left:['低處箱／木板平台','彩梯 ↑ 圓形泵頂'],right:['棕色橫管／木板','中央塔側平台 → 入艙'],bottom:'先取新版雞；普通六兵留末桌安全迴圈',arrows:'merge'},
  'th.level.l23.phase.2.step.01':{title:'花園前進與回程分開改風',left:['前進：長凳 → 涼亭','噴泉 → 鞦韆 → 風磨'],right:['回程：紅白花床','獨輪車 → 起點工作臺'],bottom:'回程只改必要兩段，不把噴泉整條風鏈反轉',arrows:'split'},
- 'th.level.l32.phase.1.step.02':{title:'分五加一・切換前後',left:['① 五兵先跨橋','② 五兵橋後等待'],right:['末兵留平台','③ 末兵才踩跑步機'],bottom:'五兵離橋前，不可切電',arrows:'split'},
+ 'th.level.l32.phase.1.step.02':{title:'數第五次碰紅塊，再轉同一塊',left:['前五名 → 碰紅塊轉向橋','第 5 名已轉向 → 暫停'],right:['轉紅塊 → 第 6 名去磚牆','在磚牆側留住單兵'],bottom:'五兵離橋前，不可切電',arrows:'split'},
  'th.level.l42.phase.2.step.04':{title:'雙側十兵同步夾擊',left:['左端十兵先困住','① 翻塊，碰左書本'],right:['右端十兵先困住','① 同時翻塊，碰右書本'],bottom:'蜘蛛轉向分散火力 → E 10/10',arrows:'merge'},
  'th.level.l51.phase.3.step.02':{title:'末鼓只給首兵走左桌',left:['① 首兵落左桌','紅塊 → 供能管'],right:['② 暫停改末鼓','餘兵 → 右桌閘／管'],bottom:'首兵過末鼓才改向；尾兵過橋前保留供能',arrows:'split'},
  'th.level.l51.phase.3.step.07':{title:'兩房前置缺一不可',left:['一樓餐廳','① 跑步機：第一綠燈'],right:['粉紅臥室高架','② 自由兵入電管'],bottom:'兩綠燈都亮 → 管路前置完成',arrows:'merge'},

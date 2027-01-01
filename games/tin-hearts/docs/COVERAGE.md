@@ -2,7 +2,7 @@
 
 2026-12-15（台灣）・1.0.0。由 node games/tin-hearts/report.mjs 產生。
 
-52個導航單元均有文字：42個解謎型單元、10個敘事單元；264個可獨立勾選操作、83張實際渲染的原創SVG。不是宣稱遊戲只有42個謎題或52個獨立關卡；序章與L49／50保留來源分組別名。
+52個導航單元均有文字：42個解謎型單元、10個敘事單元；264個可獨立勾選操作、89張實際渲染的原創SVG。不是宣稱遊戲只有42個謎題或52個獨立關卡；序章與L49／50保留來源分組別名。
 
 42個適用士兵檢查均有驗收要求；41個有數字目標，L23用來源明示的「普通隊伍與自由兵全部返回風磨」，尚無可讀數字分母。L37為六名安全後劇情停時，不要求不可能的入洞／書房六兵。
 
@@ -16,7 +16,7 @@
 |L2 兩插點的三種路線|4|3|1|ta3、iig1、video、strategist-guide|
 |L3 固定塊與時鐘|2|0|3|ta3、iig1、video|
 |L4 遠距操作與Helen相片|2|1|4|ta3、iig1、video|
-|L5 四個固定插點|2|0|5|ta3、iig1、video|
+|L5 四個固定插點|2|1|5|ta3、iig1、video|
 |L6 滑輪鞋與移動|2|1|6|ta3、iig1、video|
 |L7 散落六塊的閣樓|3|0|7|ta4、iig1、video|
 |L8 懷錶、自由稜柱與兩寶箱|4|1|8|ta4、iig1、video|
@@ -24,7 +24,7 @@
 |L10 繞行與書堆通道|5|1|10|ta4、iig1、video|
 |L11 解鎖軌道火車|2|1|7|ta4、iig1、video、backup-video|
 |L12 兩桌火車接力|3|1|10|ta4、iig1、video|
-|L13 橋下與雙鼓|2|1|10|ta4、iig1、video、backup-video|
+|L13 橋下與雙鼓|2|2|10|ta4、iig1、video、backup-video|
 |L14 避開驚嚇盒|2|1|10|ta4、iig1、video|
 |L15 可調鼓的接力|3|1|9|ta4、iig1、video|
 |L16 火車、氣球與炮擊書本|3|1|10|ta4、iig1、video、backup-video|
@@ -34,7 +34,7 @@
 |L20 第一次控制自由兵|5|1|6|ta5、iig19、video、backup-video|
 |L21 禮物堆與兩段炮擊|3|1|6|ta5、iig21、video、backup-video|
 |L22 臥室對話過場|1|0|N/A・敘事|ta5、iig21、video|
-|L23 花園風車與鳥屋|10|4|全隊＋自由兵回風磨；數字分母未讀取|ta5、iig21、video、garden23|
+|L23 花園風車與鳥屋|10|7|全隊＋自由兵回風磨；數字分母未讀取|ta5、iig21、video、garden23|
 |L24 餐廳花瓶裡的木塊|6|2|6|ta5、iig24、video|
 |L25 音樂室與遮住出口的畫|6|1|6|ta5、iig24、video、backup-video|
 |L26 飛船舵位|6|1|6|ta5、iig26、video|
@@ -43,7 +43,7 @@
 |L29 前門高架回程|6|1|6|ta5、iig26、video|
 |L30 四角基礎機器|5|1|4|ta6、iig30、video、backup-video|
 |L31 閥門開橋|3|1|6|ta6、iig30、video、backup-video|
-|L32 五加一分隊|6|2|6|ta6、iig32、video|
+|L32 五加一分隊|6|3|6|ta6、iig32、video|
 |L33 供能輪與關橋順序|8|2|6|ta6、iig33、video、backup-video|
 |L34 動力切換與壓碎機|5|1|7|ta6、iig34、video|
 |L35 返樓上的劇情|1|0|N/A・敘事|ta6、iig34、video|

@@ -7,6 +7,7 @@ import {enrichEarly} from './early-solutions.js';
 import {enrichExitEvidence} from './exit-evidence.js';
 import {enrichNewLayout} from './new-layout-solutions.js';
 import {reviewContent} from './content-review.js';
+import {applyBeginnerGuide} from './beginner-solutions.js';
 // 原創操作說明。舊 phase ID 保留；新增 operation ID 不繼承舊段落的完成勾選。
 const video='https://www.youtube.com/watch?v=h1Vh9Iw8rwI';
 const fallback='先暫停並倒帶到本步尚未分流的位置；重新看第一兵投影，正常速度驗證後再放行隊尾。若只是自由兵墜落，回到最近安全平台重走，先保住普通隊伍。';
@@ -162,5 +163,6 @@ export function enrichGuide(levels,checks,trophies,sources){
  levels[43].phases.find(p=>p.id.endsWith('.normal.7')).operations[1].checkIds.push('th.death.mechanical-spider');
  for(const c of checks.filter(c=>c.kind==='death')){c.coverage='source-located';if(!c.sourceIds.includes('video'))c.sourceIds.push('video');}
  reviewContent(levels,operations);
+ applyBeginnerGuide(levels);
 
 }

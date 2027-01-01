@@ -1,5 +1,13 @@
 # Tin Hearts 實作與來源覆核
 
+## 第一次遊玩時的讀法
+
+52 個導航單元的 264 個操作改用依序可讀的動作清單，保留同一筆操作的結果、獎盃、收藏與進度。進關時先呈現場景地標與第一個未完成的動作。已勾選的操作在原處提供下一個未完成步驟的連結，最後一項直接連至「離開前核對」。自己解模式隱藏解法預覽與接續捷徑。
+
+L5 固定塊、L13 列車、L23 棋桌與花園鼓路、L32 分隊等補了地標、時機或對照示意。L44 先選配置才提示下一步。全站現有 89 張原創示意圖；示意圖呈現機關的相對關係。需要比對實際擺位的步驟另附原攻略或影片參考。
+
+本輪核對包括 [第一幕](https://intoindiegames.com/walkthroughs/tin-hearts-walkthrough-prologue-and-act-1/)、[L23 花園](https://intoindiegames.com/walkthroughs/tin-hearts-walkthrough-act-2-levels-21-22/) 及 [L32 五加一](https://intoindiegames.com/walkthroughs/tin-hearts-walkthrough-act-3-levels-32/)。每個原步驟皆有閱讀格式更新，實際擺位與 PS5 按鍵的來源查核深度依關卡而異，目前 PS5 實玩仍未驗收。
+
 2026-12-15（台灣）・1.0.0。本次未commit、push、建立PR、觸發Actions或部署。
 
 2026-12-16 補查：已在「操作與來源」加入台灣官方 PS5 商品 `PPSA15719`／GSE／2023-09-27 與來源連結，明確區分商品 ID、安裝 build 和獎盃清單。L23 另查 TurnBuster65 52:02 風磨回程，最高720p仍無可靠分母；維持全隊及自由兵返回要求、數字覆蓋41/42。Enlightened 未找到台灣當前 build 的正式修復證據，亦不宣稱目前必定壞盃。詳見 [補查紀錄](RESEARCH_FOLLOWUP.md)。使用者已於後續明確授權本輪Tin Hearts更新commit、push及發布；只提交本模組六個檔案。實際結果以對應提交、Actions與正式站核對為準；前次發布紀錄在本文末。
