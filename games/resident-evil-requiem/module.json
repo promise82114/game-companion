@@ -1,0 +1,14 @@
+{
+  "gameId": "resident-evil-requiem",
+  "slug": "resident-evil-requiem",
+  "title": "惡靈古堡 安魂曲｜Resident Evil Requiem",
+  "description": "PS5 本體三周目攻略、50 座獎盃、收藏查漏及區域示意圖",
+  "moduleVersion": "0.1.1",
+  "progressSchema": 1,
+  "entry": "dist/index.html",
+  "publicPath": "games/resident-evil-requiem/",
+  "storagePrefix": "game-companion.resident-evil-requiem.",
+  "cloudWritesEnabled": false,
+  "publicationStatus": "research",
+  "publishResearchPreview": true
+}

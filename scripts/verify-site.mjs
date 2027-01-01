@@ -8,6 +8,16 @@ const originsConfig=JSON.parse(await fs.readFile(new URL('../games/dynasty-warri
 const originsDir=path.join(root,originsConfig.publicPath);
 const originsExpected=originsConfig.publicationStatus!=='research'||originsConfig.publishResearchPreview===true||process.argv.includes('--include-research');
 const originsPortal=await fs.readFile(path.join(root,'index.html'),'utf8');
+const requiemDir=path.join(root,'games/resident-evil-requiem');
+const requiemDist=new URL('../games/resident-evil-requiem/dist/',import.meta.url);
+assert.match(originsPortal,/href="games\/resident-evil-requiem\/"[^>]*>開啟研究預覽/);
+assert.deepEqual((await fs.readdir(requiemDir)).sort(),(await fs.readdir(requiemDist)).sort());
+for(const name of await fs.readdir(requiemDist)){
+ assert.deepEqual(await fs.readFile(path.join(requiemDir,name)),await fs.readFile(new URL(name,requiemDist)));
+}
+const requiemEntry=await fs.readFile(path.join(requiemDir,'index.html'),'utf8');
+assert.match(requiemEntry,/data-cloud="false"/);
+assert.doesNotMatch(requiemEntry,/ps5-acceptance|data-drive-/);
 const legendsConfig=JSON.parse(await fs.readFile(new URL('../games/minecraft-legends/module.json',import.meta.url),'utf8'));
 const legendsSource=new URL('../games/minecraft-legends/dist/',import.meta.url);
 assert.match(originsPortal,/href="games\/minecraft-legends\/"[^>]*>開啟研究預覽/);

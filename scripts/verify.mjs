@@ -9,6 +9,8 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const results=[];
+const requiemCheck=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/resident-evil-requiem'),encoding:'utf8'});
+assert.equal(requiemCheck.status,0,requiemCheck.stdout+requiemCheck.stderr);results.push(JSON.parse(requiemCheck.stdout));
 const originsCheck=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/dynasty-warriors-origins'),encoding:'utf8'});
 assert.equal(originsCheck.status,0,originsCheck.stdout+originsCheck.stderr);results.push(JSON.parse(originsCheck.stdout));
 const tailsNoirCheck=spawnSync(process.execPath,['verify.mjs'],{cwd:path.join(root,'games/tails-noir'),encoding:'utf8'});

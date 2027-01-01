@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Resident Evil Requiem PS5 本體三周目、獎盃、收藏及區域示意圖。">
+  <title>惡靈古堡 安魂曲｜PS5 攻略</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../../shared/ui-layout.css">
+  <script defer src="../../shared/ui-layout.js" data-gc-layout-loader data-game="resident-evil-requiem" data-title="惡靈古堡 安魂曲｜Resident Evil Requiem" data-cloud="false"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳至內容</a>
+  <aside>
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M16 3 27 9v14l-11 6-11-6V9zM16 3v26M5 9l22 14M27 9 5 23"/><circle cx="16" cy="16" r="5" fill="#261d1b"/></svg>
+      惡靈古堡 安魂曲
+    </a>
+    <details id="menu" open>
+      <summary>功能選單</summary>
+      <nav id="navigation" aria-label="攻略功能">
+        <a href="#/">首頁</a>
+        <div id="route-nav"></div>
+        <a href="#/trophies">獎盃列表</a>
+        <a href="#/collections">收藏清單</a>
+        <a href="#/maps">區域示意圖</a>
+        <a href="#/support">周目支援</a>
+        <a href="#/data">來源與覆蓋</a>
+      </nav>
+    </details>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <p id="feedback" role="status">讀取本機進度中</p>
+      <div class="actions">
+        <button id="undo" type="button" hidden>撤銷上一步</button>
+        <button id="open-backup" type="button">備份與還原</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><h1>惡靈古堡 安魂曲</h1><p>讀取攻略與本機進度中。</p></main>
+  </div>
+  <dialog id="backup-dialog" aria-labelledby="backup-title">
+    <h2 id="backup-title">備份與還原</h2>
+    <button type="button">關閉</button>
+    <p>安魂曲網站勾選與周目存於這個瀏覽器。PS5 遊戲存檔由主機管理。</p>
+    <p>可讀取本模組第 1 版進度 JSON 或完整復原包，最大 8 MiB。復原包另含保存的匯入兩端原文。</p>
+    <div class="actions">
+      <button id="export-progress" type="button">匯出進度 JSON</button>
+      <button id="import-open" type="button">匯入 JSON</button>
+      <button id="export-all" type="button">匯出完整復原備份</button>
+    </div>
+    <input id="import-file" type="file" accept=".json,application/json" hidden>
+    <p id="backup-status" role="status"></p>
+  </dialog>
+  <dialog id="import-dialog" data-gc-panel aria-labelledby="import-title">
+    <div class="gc-dialog-heading"><h2 id="import-title">比較匯入差異</h2><button type="button" id="cancel-import">返回</button></div>
+    <p>可取消選取任何差異。匯入檔缺少的本機項目會保留。未知欄位及兩端原文可從完整復原包取回。</p>
+    <div id="diff-rows" class="table-frame"></div>
+    <p id="import-status" role="status"></p>
+    <div class="actions">
+      <button id="download-before" type="button">下載匯入前復原備份</button>
+      <label class="check"><input type="checkbox" id="backup-ack" disabled> 我已保存備份檔案</label>
+      <button id="apply-import" type="button" disabled>確認套用</button>
+    </div>
+  </dialog>
+</body>
+</html>

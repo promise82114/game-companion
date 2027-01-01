@@ -1,5 +1,7 @@
 # Game Companion
 
+《惡靈古堡 安魂曲／Resident Evil Requiem》PS5 攻略研究預覽提供三周目導航、50 座本體獎盃、收藏查漏及區域示意圖。[開啟攻略展示](https://promise82114.github.io/game-companion/games/resident-evil-requiem/) · [模組說明](games/resident-evil-requiem/README.md)
+
 《真・三國無雙 起源》0.4.0 研究預覽供 GitHub Pages 發布，涵蓋 PS5 本篇 44 座及夢幻四英傑 12 座獎盃。收藏新增分類 SVG 與緊湊清單，沿用逐章路線、改命分頁及共用收藏進度。本篇任務 48 項、音樂 102 首、鍛鍊場 26 場。古錢已有 396 枚可逐筆對帳，剩餘 104 枚列於 16 個 PS5 查核窗口。 [開啟研究預覽](https://promise82114.github.io/game-companion/games/dynasty-warriors-origins/) · [PS5 古錢查核](https://promise82114.github.io/game-companion/games/dynasty-warriors-origins/#/data/guide/coin-ps5) · [模組與啟動](games/dynasty-warriors-origins/README.md) · [研究與驗收](games/dynasty-warriors-origins/docs/RESEARCH_AND_ACCEPTANCE.md)
 
 2026-12-15《錫之心／Tin Hearts》完成逐關模組：52個導航單元、264步、83張原創SVG、L44兩配置及三雞／補救、L51跨房23步、30盃與獨立本機進度。一般build可納入GitHub Pages；已授權本批commit／push及沿main Pages發布，結果以對應Actions與正式資源核對為準。來源覆核非PS5實玩驗收（0關）；L23數字分母、台灣build及Enlightened現況仍有明列限制。[啟動與部署](games/tin-hearts/README.md)、[逐關覆蓋](games/tin-hearts/docs/COVERAGE.md)、[實作與測試](games/tin-hearts/docs/IMPLEMENTATION.md)。

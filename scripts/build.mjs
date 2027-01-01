@@ -31,6 +31,7 @@ assert.ok(modules.length>0);assert.equal(new Set(modules.map(m=>m.gameId)).size,
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let html=await fs.readFile(path.join(root,'portal/index.html'),'utf8');
 const presentation={
+ 'resident-evil-requiem':{kind:'roadmap',features:['三周目導航','PS5 本體 50 座獎盃','收藏查漏與區域示意圖']},
  'minecraft-legends':{kind:'roadmap',features:['PS5 本體 31 座與免費更新 10 座','三輪戰役、多人房與收集查漏','九個失落傳奇挑戰']},
  'monster-hunter-stories':{kind:'roadmap',features:['51 座 PS4 獎盃與故事路線','100 隻噗吱豬、調合書與支線','戰鬥速查、培養與終局']},
  'tails-of-iron-2':{kind:'roadmap',features:['PS5 本體 27 座與擴充 6 座','原創探索圖與跨頁收藏','研究預覽，逐項標記資料缺口']},
@@ -59,7 +60,7 @@ const presentation={
 };
 html=html.replace('<!--GAME_COUNT-->',String(modules.length)).replace('<!--GAME_LIST-->',modules.map(m=>{
  const info=presentation[m.slug]||{kind:'checklist',features:[]};
- const openLabel=m.slug==='party-animals'?'開啟全獎盃攻略':['dynasty-warriors-origins','monster-hunter-stories','tails-of-iron-2','minecraft-legends'].includes(m.slug)&&m.publicationStatus==='research'?'開啟研究預覽':info.kind==='roadmap'?'開啟白金攻略':'開啟收集手帳';
+ const openLabel=m.slug==='party-animals'?'開啟全獎盃攻略':['dynasty-warriors-origins','monster-hunter-stories','tails-of-iron-2','minecraft-legends','resident-evil-requiem'].includes(m.slug)&&m.publicationStatus==='research'?'開啟研究預覽':info.kind==='roadmap'?'開啟白金攻略':'開啟收集手帳';
  return `<article class="game" data-kind="${info.kind}"><a class="game-cover" href="${m.publicPath}" tabindex="-1" aria-hidden="true"><img src="covers/${m.slug}.svg" alt="" width="600" height="360"></a><div class="game-body"><h3>${escape(m.title)}</h3><p>${escape(m.description||'武器、角色、配件與關卡收集手帳')}</p><ul class="game-features">${info.features.map(label=>`<li>${escape(label)}</li>`).join('')}</ul><div class="game-footer"><a class="open-game" href="${m.publicPath}">${openLabel} <span aria-hidden="true">→</span></a>${m.legacyUrl?`<a class="original" href="${escape(m.legacyUrl)}">舊站 ↗</a>`:''}</div></div></article>`;
 }).join('\n'));
 await fs.cp(path.join(root,'portal/covers'),path.join(output,'covers'),{recursive:true});
